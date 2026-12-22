@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "app", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8137", "--bind", "127.0.0.1", "--directory", "app"], "port": 8137 }
+  ]
+}

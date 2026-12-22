@@ -1,0 +1,66 @@
+{
+ "case": "60.6, 61.5, 62.7, 63.6, 64.4",
+ "title": "Initiative at the start of each scenario",
+ "source": "July 2021 Scenarios book pp. 28-37 (files scen/p005, p007, p010, p013, p014)",
+ "notes": [
+  "Outside the fixed span, initiative is rolled normally under 7.14.",
+  "62.7 and 63.6 speak of the first OpStage although 7.12 sets initiative for a whole Game-Turn. Crusader begins on OpStage 3, so the fixed initiative covers all that remains of its first Game-Turn; El Alamein begins on OpStage 1.",
+  "62.7 also says players roll normally in each OpStage after the first. first_roll is null for 62.7 and 63.6 because no Game-Turn is stated for it."
+ ],
+ "rows": [
+  {
+   "case": "60.6",
+   "scenario_group": "The Italians",
+   "start": "GT1 OpStage 1",
+   "initiative": "Axis",
+   "through": "end of GT1",
+   "first_roll": "GT2",
+   "optional_roll": false
+  },
+  {
+   "case": "61.5",
+   "scenario_group": "The Desert Fox",
+   "start": "GT26 OpStage 3",
+   "initiative": "Axis",
+   "through": "end of GT27",
+   "first_roll": "GT28",
+   "optional_roll": false
+  },
+  {
+   "case": "62.7",
+   "scenario_group": "Operation Crusader",
+   "start": "GT57 OpStage 3",
+   "initiative": "Commonwealth",
+   "through": "first OpStage",
+   "first_roll": null,
+   "optional_roll": true
+  },
+  {
+   "case": "63.6",
+   "scenario_group": "El Alamein",
+   "start": "GT102 OpStage 1",
+   "initiative": "Axis",
+   "through": "first OpStage",
+   "first_roll": null,
+   "optional_roll": true
+  },
+  {
+   "case": "64.4",
+   "scenario_group": "Campaign from September 1940",
+   "start": "GT1 OpStage 1",
+   "initiative": "Axis",
+   "through": "end of GT1",
+   "first_roll": "GT2",
+   "optional_roll": false
+  },
+  {
+   "case": "64.4",
+   "scenario_group": "Campaign from March 1941",
+   "start": "GT26 OpStage 3",
+   "initiative": "Axis",
+   "through": "end of GT27",
+   "first_roll": "GT28",
+   "optional_roll": false
+  }
+ ]
+}

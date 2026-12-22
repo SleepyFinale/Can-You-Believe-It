@@ -1,0 +1,87 @@
+{
+ "case": "forms",
+ "title": "Supply Fields on the Log Sheets",
+ "source": "1979 scan, Log Sheets (scan index 179 and 180)",
+ "notes": [
+  "Column headings as printed; only sheets that carry supply data are listed."
+ ],
+ "rows": [
+  {
+   "sheet": "Supply Dump Control Sheet",
+   "fields": [
+    "Hex Nr.",
+    "Supply Dump Nr.",
+    "Ammo Pts.",
+    "Fuel Pts.",
+    "Stores Pts.",
+    "Water Pts."
+   ]
+  },
+  {
+   "sheet": "Truck and Major End Items Control Sheet",
+   "fields": [
+    "Hex Nr.",
+    "CP's Expended",
+    "Truck Nr.",
+    "Total Truck Pts. (Light, Medium, Heavy)",
+    "Ammunition: Trucks with",
+    "Fuel: Trucks with",
+    "Stores: Trucks with",
+    "Water: Trucks with",
+    "Combat Arms & Prisoners",
+    "Empty Trucks (Light, Med, Heavy)"
+   ]
+  },
+  {
+   "sheet": "Forces Supply Summary",
+   "fields": [
+    "Stores (once a week)",
+    "Total Trucks (Convoy Pts.)",
+    "Fuel: Air Force",
+    "Fuel: Combat Units",
+    "Max.",
+    "Min.",
+    "Ammo: Combat Units",
+    "Air Force",
+    "Currently Available: Dump/Trucks (page), Ammunition, Fuel, Stores, Water"
+   ]
+  },
+  {
+   "sheet": "Supply Requisition Form",
+   "fields": [
+    "Unit",
+    "\"Empty\" Trucks",
+    "Ammo",
+    "Fuel",
+    "Stores",
+    "Water",
+    "Replacement Points"
+   ]
+  },
+  {
+   "sheet": "Brigade TOE and division log sheets (supply part)",
+   "fields": [
+    "1st Line Trucks (Light, Medium, Heavy)",
+    "Ammunition: Trucks, Points",
+    "Fuel: Trucks, Points",
+    "Stores: Trucks, Points",
+    "Water: Trucks, Points",
+    "Infantry/Guns: Trucks, Points"
+   ]
+  },
+  {
+   "sheet": "Field Commander Control Sheet",
+   "fields": [
+    "Units",
+    "CPA",
+    "Capability Points Expended",
+    "Cohesion",
+    "Breakdown Points",
+    "Close Assault: Offense, Defense",
+    "Fuel",
+    "Ammo",
+    "Stores: Front Line (approx), Other (approx)"
+   ]
+  }
+ ]
+}

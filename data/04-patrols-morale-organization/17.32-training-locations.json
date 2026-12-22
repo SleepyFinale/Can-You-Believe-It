@@ -1,0 +1,104 @@
+{
+ "case": "17.32, 20.43",
+ "title": "Training locations",
+ "source": "land p029 (17.32), land p033 (20.43); hexes from data/02-movement-stacking-zoc/important-locations.json where given",
+ "notes": [
+  "hexes null = no hex printed in the cited rule; read it from the map, which marks Training Areas (17.37).",
+  "17.32 says \"any one of three areas\" but names more places; Amiriya, Abouqir and Deghelia appear to belong to Alexandria."
+ ],
+ "rows": [
+  {
+   "side": "Commonwealth",
+   "place": "Cairo",
+   "hexes": [
+    "E1730",
+    "E1829",
+    "E1830",
+    "E1930",
+    "E1931"
+   ],
+   "trains": [
+    "units",
+    "replacement_points"
+   ],
+   "note": "Any one of the city hexes"
+  },
+  {
+   "side": "Commonwealth",
+   "place": "Helwan",
+   "hexes": [
+    "E1430"
+   ],
+   "trains": [
+    "units",
+    "replacement_points"
+   ],
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "place": "Alexandria",
+   "hexes": [
+    "E3613",
+    "E3714"
+   ],
+   "trains": [
+    "units",
+    "replacement_points"
+   ],
+   "note": "Any city hex"
+  },
+  {
+   "side": "Commonwealth",
+   "place": "Amiriya",
+   "hexes": [
+    "E3212"
+   ],
+   "trains": [
+    "units",
+    "replacement_points"
+   ],
+   "note": "Hex from the scenario air facility lists (Amiriya, E 3212); 17.32 prints none. Confirm on the map."
+  },
+  {
+   "side": "Commonwealth",
+   "place": "Abouqir (Aboukir)",
+   "hexes": [
+    "E3815"
+   ],
+   "trains": [
+    "units",
+    "replacement_points"
+   ],
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "place": "Deghelia",
+   "hexes": null,
+   "trains": [
+    "units",
+    "replacement_points"
+   ],
+   "note": "No hex printed. May be the Dekheila (E 3512) of the scenario air facility lists, but the spelling differs; confirm on the map."
+  },
+  {
+   "side": "Axis",
+   "place": "Tripoli",
+   "hexes": null,
+   "trains": [
+    "replacement_points"
+   ],
+   "note": "Off-map box; Axis units never train (17.3 clarification)"
+  },
+  {
+   "side": "Axis",
+   "place": "any major city",
+   "hexes": null,
+   "trains": [
+    "replacement_points"
+   ],
+   "note": null
+  }
+ ]
+}

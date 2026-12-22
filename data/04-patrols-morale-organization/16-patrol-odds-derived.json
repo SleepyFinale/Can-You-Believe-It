@@ -1,0 +1,161 @@
+{
+ "case": "16.6, 16.7",
+ "title": "Patrol outcome odds (derived)",
+ "source": "Computed from 16.6-patrol-survival.json and 16.7-patrol-reconnaissance.json",
+ "notes": [
+  "Not a printed table. Losses capped at the points sent. Without combat units in the hex the survival roll is skipped."
+ ],
+ "rows": [
+  {
+   "points_sent": 1,
+   "all_recce": false,
+   "combat_units_in_hex": true,
+   "survivors_out_of_6": {
+    "0": 3,
+    "1": 3
+   },
+   "expected_points_lost": 0.5,
+   "units_revealed_out_of_36": {
+    "0": 24,
+    "1": 6,
+    "2": 3,
+    "3": 3
+   }
+  },
+  {
+   "points_sent": 1,
+   "all_recce": null,
+   "combat_units_in_hex": false,
+   "survivors_out_of_6": {
+    "1": 6
+   },
+   "expected_points_lost": 0.0,
+   "units_revealed_out_of_36": {
+    "0": 12,
+    "1": 12,
+    "2": 6,
+    "3": 6
+   }
+  },
+  {
+   "points_sent": 1,
+   "all_recce": true,
+   "combat_units_in_hex": true,
+   "survivors_out_of_6": {
+    "0": 2,
+    "1": 4
+   },
+   "expected_points_lost": 0.333,
+   "units_revealed_out_of_36": {
+    "0": 20,
+    "1": 8,
+    "2": 4,
+    "3": 4
+   }
+  },
+  {
+   "points_sent": 2,
+   "all_recce": false,
+   "combat_units_in_hex": true,
+   "survivors_out_of_6": {
+    "0": 1,
+    "1": 2,
+    "2": 3
+   },
+   "expected_points_lost": 0.667,
+   "units_revealed_out_of_36": {
+    "0": 13,
+    "1": 10,
+    "2": 5,
+    "3": 5,
+    "4": 3
+   }
+  },
+  {
+   "points_sent": 2,
+   "all_recce": null,
+   "combat_units_in_hex": false,
+   "survivors_out_of_6": {
+    "2": 6
+   },
+   "expected_points_lost": 0.0,
+   "units_revealed_out_of_36": {
+    "0": 6,
+    "1": 12,
+    "2": 6,
+    "3": 6,
+    "4": 6
+   }
+  },
+  {
+   "points_sent": 2,
+   "all_recce": true,
+   "combat_units_in_hex": true,
+   "survivors_out_of_6": {
+    "1": 2,
+    "2": 4
+   },
+   "expected_points_lost": 0.333,
+   "units_revealed_out_of_36": {
+    "0": 8,
+    "1": 12,
+    "2": 6,
+    "3": 6,
+    "4": 4
+   }
+  },
+  {
+   "points_sent": 3,
+   "all_recce": false,
+   "combat_units_in_hex": true,
+   "survivors_out_of_6": {
+    "1": 1,
+    "2": 2,
+    "3": 3
+   },
+   "expected_points_lost": 0.667,
+   "units_revealed_out_of_36": {
+    "0": 4,
+    "1": 12,
+    "2": 6,
+    "3": 6,
+    "4": 5,
+    "all": 3
+   }
+  },
+  {
+   "points_sent": 3,
+   "all_recce": null,
+   "combat_units_in_hex": false,
+   "survivors_out_of_6": {
+    "3": 6
+   },
+   "expected_points_lost": 0.0,
+   "units_revealed_out_of_36": {
+    "1": 12,
+    "2": 6,
+    "3": 6,
+    "4": 6,
+    "all": 6
+   }
+  },
+  {
+   "points_sent": 3,
+   "all_recce": true,
+   "combat_units_in_hex": true,
+   "survivors_out_of_6": {
+    "2": 2,
+    "3": 4
+   },
+   "expected_points_lost": 0.333,
+   "units_revealed_out_of_36": {
+    "0": 2,
+    "1": 12,
+    "2": 6,
+    "3": 6,
+    "4": 6,
+    "all": 4
+   }
+  }
+ ]
+}

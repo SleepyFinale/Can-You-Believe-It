@@ -1,0 +1,549 @@
+{
+ "case": "48.0",
+ "title": "Sequence of Play (Logistics Game)",
+ "source": "Air & Logistics rulebook (July 2021, integrated errata), p.19-20; Player B repetition from Air & Logistics rulebook (July 2021, integrated errata), p.4 and Land p.13",
+ "notes": [
+  "No phase is lettered I in the source; it runs H then J.",
+  "Segments within phase C may be done in any order.",
+  "Phase H segments 1-4 may be repeated as a set (8.2).",
+  "48.0 omits the instruction to repeat phases for Player B; the Air sequence repeats G, H, J, K, L, M with A and B exchanged, and that is encoded in repeat_for_player_B.",
+  "48.0 III.B marks segments 1 and 2 as Air Game Only and leaves segment 3 unmarked; copied as printed.",
+  "The Movement Segment text calls the non-phasing player 'A'; this is a slip for B."
+ ],
+ "rows": [
+  {
+   "stage": "I",
+   "phase": null,
+   "segment": null,
+   "activity": "Initiative Determination",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": null,
+   "order": 1
+  },
+  {
+   "stage": "II",
+   "phase": "A",
+   "segment": null,
+   "activity": "Designation: assign planes to Land Support or Strategic missions",
+   "actor": "both",
+   "air_game_only": true,
+   "logistics_action": null,
+   "order": 2
+  },
+  {
+   "stage": "II",
+   "phase": "B",
+   "segment": null,
+   "activity": "Axis Malta Availability Determination",
+   "actor": "axis",
+   "air_game_only": true,
+   "logistics_action": null,
+   "order": 3
+  },
+  {
+   "stage": "II",
+   "phase": "C",
+   "segment": null,
+   "activity": "Strategic Mission Assignment",
+   "actor": "both",
+   "air_game_only": true,
+   "logistics_action": null,
+   "order": 4
+  },
+  {
+   "stage": "II",
+   "phase": "D",
+   "segment": null,
+   "activity": "Malta Raid",
+   "actor": "axis",
+   "air_game_only": true,
+   "logistics_action": null,
+   "order": 5
+  },
+  {
+   "stage": "III",
+   "phase": "A",
+   "segment": null,
+   "activity": "Naval Convoy Schedule: Axis determines next Game-Turn's tonnage (Convoy Level Chart, Capacity Table, one die) and plans cargo and routes",
+   "actor": "axis",
+   "air_game_only": false,
+   "logistics_action": "plan_axis_convoy",
+   "order": 6
+  },
+  {
+   "stage": "III",
+   "phase": "B",
+   "segment": "1",
+   "activity": "Naval Convoy Reconnaissance",
+   "actor": "commonwealth",
+   "air_game_only": true,
+   "logistics_action": null,
+   "order": 7
+  },
+  {
+   "stage": "III",
+   "phase": "B",
+   "segment": "2",
+   "activity": "Convoy Lane Assignment",
+   "actor": "both",
+   "air_game_only": true,
+   "logistics_action": null,
+   "order": 8
+  },
+  {
+   "stage": "III",
+   "phase": "B",
+   "segment": "3",
+   "activity": "Convoy Bombing",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": null,
+   "order": 9
+  },
+  {
+   "stage": "IV",
+   "phase": null,
+   "segment": null,
+   "activity": "Stores Expenditure Stage: distribute and expend stores; note units not supplied; apply weekly fuel and water evaporation/spillage",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": "weekly_stores_pasta_evaporation",
+   "order": 10
+  },
+  {
+   "stage": "V",
+   "phase": "A",
+   "segment": null,
+   "activity": "Initiative Declaration: initiative player chooses to be Player A or B",
+   "actor": "initiative player",
+   "air_game_only": false,
+   "logistics_action": null,
+   "order": 11
+  },
+  {
+   "stage": "V",
+   "phase": "B",
+   "segment": null,
+   "activity": "Weather Determination; hot weather evaporation applied now",
+   "actor": "initiative player",
+   "air_game_only": false,
+   "logistics_action": "weather_hot_evaporation_and_rain_refills_wells",
+   "order": 12
+  },
+  {
+   "stage": "V",
+   "phase": "C",
+   "segment": "1",
+   "activity": "Water Distribution",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": "distribute_water",
+   "order": 13
+  },
+  {
+   "stage": "V",
+   "phase": "C",
+   "segment": "2",
+   "activity": "Reorganization: attach/assign/detach units and trucks",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": null,
+   "order": 14
+  },
+  {
+   "stage": "V",
+   "phase": "C",
+   "segment": "3",
+   "activity": "Attrition: losses for units short of water or stores",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": "apply_attrition",
+   "order": 15
+  },
+  {
+   "stage": "V",
+   "phase": "C",
+   "segment": "4a",
+   "activity": "Construction Completion",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": null,
+   "order": 16
+  },
+  {
+   "stage": "V",
+   "phase": "C",
+   "segment": "4b",
+   "activity": "Construction Initiation/Continuation",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": "expend_construction_supplies",
+   "order": 17
+  },
+  {
+   "stage": "V",
+   "phase": "C",
+   "segment": "5a",
+   "activity": "Training Completion",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": null,
+   "order": 18
+  },
+  {
+   "stage": "V",
+   "phase": "C",
+   "segment": "5b",
+   "activity": "Training Initiation/Continuation",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": null,
+   "order": 19
+  },
+  {
+   "stage": "V",
+   "phase": "C",
+   "segment": "6",
+   "activity": "Supply Distribution: redistribute supplies in the same hex, load/unload trucks, within unit and hex capacities",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": "redistribute_and_load_free",
+   "order": 20
+  },
+  {
+   "stage": "V",
+   "phase": "C",
+   "segment": "7",
+   "activity": "Tactical Shipping between African ports",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": "interport_transport",
+   "order": 21
+  },
+  {
+   "stage": "V",
+   "phase": "D",
+   "segment": null,
+   "activity": "Naval Convoy Arrival: reinforcements, replacements and supplies arrive",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": "receive_supplies",
+   "order": 22
+  },
+  {
+   "stage": "V",
+   "phase": "E",
+   "segment": "1",
+   "activity": "Fleet Assignment",
+   "actor": "commonwealth",
+   "air_game_only": false,
+   "logistics_action": null,
+   "order": 23
+  },
+  {
+   "stage": "V",
+   "phase": "E",
+   "segment": "2",
+   "activity": "Fleet Repair",
+   "actor": "commonwealth",
+   "air_game_only": false,
+   "logistics_action": null,
+   "order": 24
+  },
+  {
+   "stage": "V",
+   "phase": "F",
+   "segment": "1",
+   "activity": "Mission Assignment (fueled planes only)",
+   "actor": "both",
+   "air_game_only": true,
+   "logistics_action": null,
+   "order": 25
+  },
+  {
+   "stage": "V",
+   "phase": "F",
+   "segment": "2",
+   "activity": "Mission Deployment",
+   "actor": "both",
+   "air_game_only": true,
+   "logistics_action": null,
+   "order": 26
+  },
+  {
+   "stage": "V",
+   "phase": "F",
+   "segment": "3",
+   "activity": "Air-to-Air Combat Resolution",
+   "actor": "both",
+   "air_game_only": true,
+   "logistics_action": null,
+   "order": 27
+  },
+  {
+   "stage": "V",
+   "phase": "F",
+   "segment": "4",
+   "activity": "Flak Resolution",
+   "actor": "both",
+   "air_game_only": true,
+   "logistics_action": "flak_ammo",
+   "order": 28
+  },
+  {
+   "stage": "V",
+   "phase": "F",
+   "segment": "5",
+   "activity": "Mission Completion",
+   "actor": "both",
+   "air_game_only": true,
+   "logistics_action": null,
+   "order": 29
+  },
+  {
+   "stage": "V",
+   "phase": "F",
+   "segment": "6",
+   "activity": "Return to Base",
+   "actor": "both",
+   "air_game_only": true,
+   "logistics_action": null,
+   "order": 30
+  },
+  {
+   "stage": "V",
+   "phase": "F",
+   "segment": "7",
+   "activity": "Tactical Maintenance: ready planes",
+   "actor": "both",
+   "air_game_only": true,
+   "logistics_action": "refuel_rearm_refit",
+   "order": 31
+  },
+  {
+   "stage": "V",
+   "phase": "G",
+   "segment": null,
+   "activity": "Reserve Designation",
+   "actor": "player A",
+   "air_game_only": false,
+   "logistics_action": null,
+   "repeat_for_player_B": true,
+   "order": 32
+  },
+  {
+   "stage": "V",
+   "phase": "H",
+   "segment": "1",
+   "activity": "Movement (not unattached trucks or tank recovery squadrons); reaction by the non-phasing player",
+   "actor": "player A",
+   "air_game_only": false,
+   "logistics_action": "expend_fuel",
+   "repeat_for_player_B": true,
+   "repeatable": true,
+   "order": 33
+  },
+  {
+   "stage": "V",
+   "phase": "H",
+   "segment": "2",
+   "activity": "Breakdown Determination",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": null,
+   "repeat_for_player_B": true,
+   "repeatable": true,
+   "order": 34
+  },
+  {
+   "stage": "V",
+   "phase": "H",
+   "segment": "3a",
+   "activity": "Position Determination",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": null,
+   "repeat_for_player_B": true,
+   "repeatable": true,
+   "order": 35
+  },
+  {
+   "stage": "V",
+   "phase": "H",
+   "segment": "3b",
+   "activity": "Barrage",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": "expend_ammo",
+   "repeat_for_player_B": true,
+   "repeatable": true,
+   "order": 36
+  },
+  {
+   "stage": "V",
+   "phase": "H",
+   "segment": "3c",
+   "activity": "Retreat Before Assault",
+   "actor": "player B",
+   "air_game_only": false,
+   "logistics_action": null,
+   "repeat_for_player_B": true,
+   "repeatable": true,
+   "order": 37
+  },
+  {
+   "stage": "V",
+   "phase": "H",
+   "segment": "3d",
+   "activity": "Force Assignment",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": null,
+   "repeat_for_player_B": true,
+   "repeatable": true,
+   "order": 38
+  },
+  {
+   "stage": "V",
+   "phase": "H",
+   "segment": "3e",
+   "activity": "Anti-Armor",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": "expend_ammo",
+   "repeat_for_player_B": true,
+   "repeatable": true,
+   "order": 39
+  },
+  {
+   "stage": "V",
+   "phase": "H",
+   "segment": "3f",
+   "activity": "Close Assault",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": "expend_ammo",
+   "repeat_for_player_B": true,
+   "repeatable": true,
+   "order": 40
+  },
+  {
+   "stage": "V",
+   "phase": "H",
+   "segment": "4",
+   "activity": "Reserve Release",
+   "actor": "player A",
+   "air_game_only": false,
+   "logistics_action": null,
+   "repeat_for_player_B": true,
+   "repeatable": true,
+   "order": 41
+  },
+  {
+   "stage": "V",
+   "phase": "J",
+   "segment": null,
+   "activity": "Truck Convoy Movement: Second and Third Line trucks, prisoners and guards",
+   "actor": "player A",
+   "air_game_only": false,
+   "logistics_action": "convoy_fuel_and_haulage",
+   "repeat_for_player_B": true,
+   "order": 42
+  },
+  {
+   "stage": "V",
+   "phase": "K",
+   "segment": null,
+   "activity": "Commonwealth Movement (rail), only if the phasing player is Commonwealth",
+   "actor": "player A",
+   "air_game_only": false,
+   "logistics_action": "rail_haulage",
+   "repeat_for_player_B": true,
+   "order": 43
+  },
+  {
+   "stage": "V",
+   "phase": "L",
+   "segment": "1",
+   "activity": "Towing (no fuel, stores or water; 21.65)",
+   "actor": "player A",
+   "air_game_only": false,
+   "logistics_action": null,
+   "repeat_for_player_B": true,
+   "order": 44
+  },
+  {
+   "stage": "V",
+   "phase": "L",
+   "segment": "2",
+   "activity": "Maintenance: repair vehicles",
+   "actor": "player A",
+   "air_game_only": false,
+   "logistics_action": "expend_repair_supplies",
+   "repeat_for_player_B": true,
+   "order": 45
+  },
+  {
+   "stage": "V",
+   "phase": "M",
+   "segment": null,
+   "activity": "Patrol, only if no combat this OpStage",
+   "actor": "player A",
+   "air_game_only": false,
+   "logistics_action": "patrol_supplies",
+   "repeat_for_player_B": true,
+   "order": 46
+  },
+  {
+   "stage": "VI",
+   "phase": null,
+   "segment": null,
+   "activity": "Second Operations Stage: repeat all of stage V",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": null,
+   "order": 47
+  },
+  {
+   "stage": "VII",
+   "phase": null,
+   "segment": null,
+   "activity": "Third Operations Stage: repeat all of stage V",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": null,
+   "order": 48
+  },
+  {
+   "stage": "VIII",
+   "phase": "A",
+   "segment": null,
+   "activity": "Return to Base for stage II missions",
+   "actor": "both",
+   "air_game_only": true,
+   "logistics_action": null,
+   "order": 49
+  },
+  {
+   "stage": "VIII",
+   "phase": "B",
+   "segment": null,
+   "activity": "Aircraft Maintenance for strategic planes",
+   "actor": "both",
+   "air_game_only": true,
+   "logistics_action": "refuel_rearm_refit",
+   "order": 50
+  },
+  {
+   "stage": "IX",
+   "phase": null,
+   "segment": null,
+   "activity": "End of Game-Turn",
+   "actor": "both",
+   "air_game_only": false,
+   "logistics_action": null,
+   "order": 51
+  }
+ ]
+}

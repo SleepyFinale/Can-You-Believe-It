@@ -1,0 +1,88 @@
+{
+ "case": "34.88",
+ "title": "Commonwealth Pilot Arrival Table",
+ "source": "1979 scan index 141 (numbered 34.86 there)",
+ "notes": [
+  "Two dice summed; columns are pilots received of each rating. 0 = printed dash.",
+  "Rolled once a month, November 1940 through October 1942."
+ ],
+ "rows": [
+  {
+   "dice": 2,
+   "one": 0,
+   "two": 0,
+   "three": 0,
+   "four": 0
+  },
+  {
+   "dice": 3,
+   "one": 0,
+   "two": 3,
+   "three": 0,
+   "four": 0
+  },
+  {
+   "dice": 4,
+   "one": 1,
+   "two": 0,
+   "three": 0,
+   "four": 1
+  },
+  {
+   "dice": 5,
+   "one": 1,
+   "two": 2,
+   "three": 1,
+   "four": 0
+  },
+  {
+   "dice": 6,
+   "one": 0,
+   "two": 1,
+   "three": 1,
+   "four": 0
+  },
+  {
+   "dice": 7,
+   "one": 2,
+   "two": 4,
+   "three": 0,
+   "four": 0
+  },
+  {
+   "dice": 8,
+   "one": 1,
+   "two": 3,
+   "three": 0,
+   "four": 0
+  },
+  {
+   "dice": 9,
+   "one": 2,
+   "two": 0,
+   "three": 1,
+   "four": 0
+  },
+  {
+   "dice": 10,
+   "one": 0,
+   "two": 1,
+   "three": 0,
+   "four": 1
+  },
+  {
+   "dice": 11,
+   "one": 2,
+   "two": 1,
+   "three": 0,
+   "four": 0
+  },
+  {
+   "dice": 12,
+   "one": 0,
+   "two": 0,
+   "three": 1,
+   "four": 0
+  }
+ ]
+}

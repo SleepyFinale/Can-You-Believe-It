@@ -1,0 +1,138 @@
+{
+ "case": "6.3",
+ "title": "Capability Point costs used by movement (extract)",
+ "source": "1979 scan p095 (table 6.3); land rulebook 2021 p014-p016, p031, p038, p040",
+ "notes": [
+  "Only the rows needed for movement; the full 6.3 table belongs to the Capability Point domain.",
+  "cp 'CPA' means the unit's own Capability Point Allowance. plus_terrain means the Terrain Effects Chart cost of the hex is added.",
+  "Detach/attach costs are paid by both the Parent Formation and the unit."
+ ],
+ "rows": [
+  {
+   "action": "Break Contact",
+   "cp": 2,
+   "plus_terrain": false,
+   "cases": "8.24, 8.65",
+   "comment": "Not paid when Reacting (8.52)."
+  },
+  {
+   "action": "Break Engaged",
+   "cp": 4,
+   "plus_terrain": false,
+   "cases": "8.24, 8.66",
+   "comment": "Not paid when Reacting (8.52), but an Engaged unit may not React (8.53d)."
+  },
+  {
+   "action": "Detach a unit",
+   "cp": 1,
+   "plus_terrain": false,
+   "cases": "19.43, 19.44, 8.56",
+   "comment": null
+  },
+  {
+   "action": "Attach an assigned unit",
+   "cp": 1,
+   "plus_terrain": false,
+   "cases": "19.41",
+   "comment": null
+  },
+  {
+   "action": "Attach an unassigned unit",
+   "cp": 2,
+   "plus_terrain": false,
+   "cases": "19.42",
+   "comment": null
+  },
+  {
+   "action": "Enter friendly minefield with Engineer",
+   "cp": 0,
+   "plus_terrain": true,
+   "cases": "26.24",
+   "comment": null
+  },
+  {
+   "action": "Enter friendly minefield, non-motorized, no Engineer",
+   "cp": 1,
+   "plus_terrain": true,
+   "cases": "8.37",
+   "comment": null
+  },
+  {
+   "action": "Enter friendly minefield, motorized, no Engineer",
+   "cp": 4,
+   "plus_terrain": true,
+   "cases": "8.37",
+   "comment": null
+  },
+  {
+   "action": "Enter enemy minefield, non-motorized, with Engineer",
+   "cp": 2,
+   "plus_terrain": true,
+   "cases": "6.3",
+   "comment": "Rules disagree: 26.24 says 4 additional; 23.21 says reduced to 3."
+  },
+  {
+   "action": "Enter enemy minefield, motorized, with Engineer",
+   "cp": 4,
+   "plus_terrain": true,
+   "cases": "6.3, 26.24",
+   "comment": "23.21 says reduced to 6, which matches 4 plus Clear terrain."
+  },
+  {
+   "action": "Enter enemy minefield, non-motorized, no Engineer",
+   "cp": 4,
+   "plus_terrain": true,
+   "cases": "8.37",
+   "comment": null
+  },
+  {
+   "action": "Enter enemy minefield, motorized, no Engineer",
+   "cp": "CPA",
+   "plus_terrain": true,
+   "cases": "26.21",
+   "comment": null
+  },
+  {
+   "action": "Be placed in or released from Reserve",
+   "cp": 0,
+   "plus_terrain": false,
+   "cases": "18.26",
+   "comment": null
+  },
+  {
+   "action": "Railroad transport of troops",
+   "cp": 0,
+   "plus_terrain": false,
+   "cases": "6.3, 8.7",
+   "comment": null
+  },
+  {
+   "action": "Load or unload troops/supplies on trucks during an Organization Phase",
+   "cp": 0,
+   "plus_terrain": false,
+   "cases": "6.3",
+   "comment": null
+  },
+  {
+   "action": "Load or unload troops/supplies on trucks at other times",
+   "cp": 2,
+   "plus_terrain": false,
+   "cases": "6.3, 53.24",
+   "comment": null
+  },
+  {
+   "action": "Infantry dismount from broken-down trucks",
+   "cp": 1,
+   "plus_terrain": false,
+   "cases": "21.45",
+   "comment": null
+  },
+  {
+   "action": "Move into or stay adjacent within an Enemy ZOC (ZOC entry surcharge)",
+   "cp": 0,
+   "plus_terrain": false,
+   "cases": "10.22",
+   "comment": null
+  }
+ ]
+}

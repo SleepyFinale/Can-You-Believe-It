@@ -1,0 +1,131 @@
+{
+ "case": "4.43-4.49",
+ "title": "Errata to charts printed in Section 4",
+ "source": "July 2021 Land book pp. 10-11 (red text)",
+ "notes": [
+  "Each belongs to another domain's chart and must be applied there.",
+  "The PzIIIE row is quoted in the chart's own column order; map it with the headings of chart 4.49.",
+  "4.46 rule change: Commonwealth tank regiments holding only American tanks (Grant, Sherman, Stuart) have a maximum of 9 TOE points instead of 10, from early 1942."
+ ],
+ "rows": [
+  {
+   "case": "4.43a",
+   "chart": "Reinforcement Schedule",
+   "side": "Commonwealth",
+   "item": "GT28 OpStage 2",
+   "correction": "Add: 42d RTR (1 Army); T: 4M 64 2"
+  },
+  {
+   "case": "4.43a",
+   "chart": "Reinforcement Schedule",
+   "side": "Commonwealth",
+   "item": "GT64 OpStage 2",
+   "correction": "Add withdrawal: 32nd Army Tank Bde (2); Tpt: 20/15"
+  },
+  {
+   "case": "4.43a",
+   "chart": "Reinforcement Schedule",
+   "side": "Commonwealth",
+   "item": "GT76 OpStage 2",
+   "correction": "Ignore the reference to 2/68; read 64/2 withdrawal"
+  },
+  {
+   "case": "4.44a",
+   "chart": "Aircraft Characteristics",
+   "side": "Commonwealth",
+   "item": "Gladiator",
+   "correction": "Fuel Consumption is 1"
+  },
+  {
+   "case": "4.44b(1)",
+   "chart": "OA Sheets",
+   "side": "Italian",
+   "item": "Sirte, Cirene and Marmarica Divisions",
+   "correction": "Sheets omitted from the 1979 charts"
+  },
+  {
+   "case": "4.44b(2)",
+   "chart": "OA / scenario setup",
+   "side": "Commonwealth",
+   "item": "1st Buffs and 1st Hampshires",
+   "correction": "Start the campaign and Italian scenarios assigned to The Matruh Garrison"
+  },
+  {
+   "case": "4.44b(3)",
+   "chart": "OA Sheets",
+   "side": "Commonwealth",
+   "item": "French Motor Marine Company",
+   "correction": "Arrival date is 'D'"
+  },
+  {
+   "case": "4.44b(4)",
+   "chart": "Aircraft Characteristics",
+   "side": "Commonwealth",
+   "item": "Legend",
+   "correction": "'F' = Reconnaissance should read 'R'"
+  },
+  {
+   "case": "4.44b(5)",
+   "chart": "Aircraft Characteristics",
+   "side": "Italian",
+   "item": "Re.2000",
+   "correction": "Appears in no scenario or reinforcement track; ignore"
+  },
+  {
+   "case": "4.44b(6)",
+   "chart": "OA Sheets",
+   "side": "German",
+   "item": "362 Artillery Battery (Non-Divisional)",
+   "correction": "ID Code is 'x', not 'w'"
+  },
+  {
+   "case": "4.44b (addition)",
+   "chart": "Aircraft Characteristics",
+   "side": "Italian",
+   "item": "Z506",
+   "correction": "Range is 110"
+  },
+  {
+   "case": "4.44c",
+   "chart": "Aircraft Characteristics",
+   "side": "German",
+   "item": "Bf.109E",
+   "correction": "Has no 'D' capability"
+  },
+  {
+   "case": "4.44c",
+   "chart": "Aircraft Characteristics",
+   "side": "German",
+   "item": "Bf.110 as a fighter",
+   "correction": "Maneuver 32 on Night missions only, otherwise 30"
+  },
+  {
+   "case": "4.47",
+   "chart": "Tank and Gun Characteristics",
+   "side": "Commonwealth",
+   "item": "A9 Cruiser",
+   "correction": "Armor Protection Rating is 1 (omitted from the Axis booklet copy)"
+  },
+  {
+   "case": "4.49",
+   "chart": "Tank and Gun Characteristics",
+   "side": "German",
+   "item": "7.62cm Pak(R)",
+   "correction": "CPA is 15"
+  },
+  {
+   "case": "4.49",
+   "chart": "Tank and Gun Characteristics",
+   "side": "German",
+   "item": "Marder",
+   "correction": "CPA is 25"
+  },
+  {
+   "case": "4.49",
+   "chart": "Tank and Gun Characteristics",
+   "side": "German",
+   "item": "PzIIIE",
+   "correction": "Whole row, reading across: 25 1 - 4 - 3 4/4 3 0"
+  }
+ ]
+}

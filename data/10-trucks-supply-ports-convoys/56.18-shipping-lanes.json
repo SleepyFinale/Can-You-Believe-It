@@ -1,0 +1,90 @@
+{
+ "case": "56.18, 56.11, 56.14",
+ "title": "Axis Shipping Lanes and Axis Naval Convoy Air Distance Chart",
+ "source": "1979 scan, scan index 71 (chart 56.18); first turns from July 2021 Air & Logistics rulebook p.24-25 (55.17, 56.14)",
+ "notes": [
+  "Distances in hexes from the place to the lane. null = printed '-'.",
+  "benghazi, derna, tobruk are rally points: a plane based in North Africa needs range >= base-to-rally + rally-to-lane.",
+  "first_game_turn 32 = May II 1941; 35 = June I 1941, after which Bizerta still needs a 12 on two dice (55.17). null = no date limit."
+ ],
+ "rows": [
+  {
+   "lane": 1,
+   "origin": "West Sicily",
+   "destination": "Bizerta",
+   "sicily": 20,
+   "italy": 56,
+   "crete": null,
+   "malta": 42,
+   "rally_benghazi": 126,
+   "rally_derna": 145,
+   "rally_tobruk": 165,
+   "first_game_turn": 35
+  },
+  {
+   "lane": 2,
+   "origin": "West Sicily",
+   "destination": "Tripoli",
+   "sicily": 45,
+   "italy": 82,
+   "crete": 134,
+   "malta": 35,
+   "rally_benghazi": 100,
+   "rally_derna": 135,
+   "rally_tobruk": 160,
+   "first_game_turn": null
+  },
+  {
+   "lane": 3,
+   "origin": "Italy",
+   "destination": "Benghazi",
+   "sicily": 41,
+   "italy": 79,
+   "crete": 80,
+   "malta": 50,
+   "rally_benghazi": 51,
+   "rally_derna": 57,
+   "rally_tobruk": 80,
+   "first_game_turn": null
+  },
+  {
+   "lane": 4,
+   "origin": "Greece",
+   "destination": "Benghazi",
+   "sicily": 83,
+   "italy": 117,
+   "crete": 38,
+   "malta": 80,
+   "rally_benghazi": 27,
+   "rally_derna": 22,
+   "rally_tobruk": 42,
+   "first_game_turn": 32
+  },
+  {
+   "lane": 5,
+   "origin": "Greece",
+   "destination": "Tobruk",
+   "sicily": 96,
+   "italy": 137,
+   "crete": 28,
+   "malta": 125,
+   "rally_benghazi": 44,
+   "rally_derna": 18,
+   "rally_tobruk": 26,
+   "first_game_turn": 32
+  },
+  {
+   "lane": 6,
+   "origin": "Italy",
+   "destination": "Tobruk",
+   "sicily": 57,
+   "italy": 101,
+   "crete": 62,
+   "malta": 70,
+   "rally_benghazi": 39,
+   "rally_derna": 38,
+   "rally_tobruk": 60,
+   "first_game_turn": null
+  }
+ ]
+}

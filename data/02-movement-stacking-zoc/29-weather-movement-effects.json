@@ -1,0 +1,46 @@
+{
+ "case": "29.4-29.5",
+ "title": "Weather effects on movement and breakdown",
+ "source": "Land rulebook 2021 p016 (8.41), p036 (21.37), p043 (29.3-29.5)",
+ "notes": [
+  "Extract for the movement calculator; the Weather section itself belongs to another domain. Weather never affects the Tripoli/Tunisia boxes (29.1)."
+ ],
+ "rows": [
+  {
+   "weather": "Normal",
+   "movement_cp_multiplier": 1,
+   "breakdown_column_shift": 0,
+   "effects": []
+  },
+  {
+   "weather": "Hot",
+   "movement_cp_multiplier": 1,
+   "breakdown_column_shift": 1,
+   "effects": [
+    "All map sections."
+   ]
+  },
+  {
+   "weather": "Sandstorm",
+   "movement_cp_multiplier": 2,
+   "breakdown_column_shift": 1,
+   "effects": [
+    "Affected map sections only; never over delta hexes.",
+    "CP costs of sandstorm hexes doubled (29.44).",
+    "Breakdown shift only if at least 50% of the unit's movement CP in that movement was spent in sandstorm hexes (21.37d, 29.45)."
+   ]
+  },
+  {
+   "weather": "Rainstorm",
+   "movement_cp_multiplier": 1,
+   "breakdown_column_shift": 0,
+   "effects": [
+    "Affected map sections only.",
+    "Roads have track movement and breakdown costs (29.56).",
+    "Wadi hexsides impassable except by road or railroad, at +2 CP (8.41, 29.55, footnote 10).",
+    "River hexsides impassable unless crossed by road or railroad (29.57).",
+    "Vehicles and motorized units may not enter, or if already there leave, delta hexes unless on a road or railroad (29.58)."
+   ]
+  }
+ ]
+}

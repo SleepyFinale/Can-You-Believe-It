@@ -1,0 +1,205 @@
+{
+ "case": "44.42",
+ "title": "Axis Malta Availability Table",
+ "source": "1979 scan index 177",
+ "notes": [
+  "Two dice summed. null = na, no forces available this Game-Turn.",
+  "in_play_percent: of each type in play and based in Italy/Sicily. strategic_percent: extra planes of each type not in play, as a percentage of ALL planes of that type in Italy/Sicily, fractions down."
+ ],
+ "rows": [
+  {
+   "dice": 2,
+   "I": {
+    "in_play_percent": 10,
+    "strategic_percent": 30
+   },
+   "II": {
+    "in_play_percent": 100,
+    "strategic_percent": 200
+   },
+   "III": null,
+   "IV": {
+    "in_play_percent": 50,
+    "strategic_percent": 100
+   }
+  },
+  {
+   "dice": 3,
+   "I": {
+    "in_play_percent": 50,
+    "strategic_percent": 50
+   },
+   "II": {
+    "in_play_percent": 10,
+    "strategic_percent": 10
+   },
+   "III": {
+    "in_play_percent": 100,
+    "strategic_percent": 100
+   },
+   "IV": {
+    "in_play_percent": 100,
+    "strategic_percent": 200
+   }
+  },
+  {
+   "dice": 4,
+   "I": null,
+   "II": {
+    "in_play_percent": 100,
+    "strategic_percent": 100
+   },
+   "III": {
+    "in_play_percent": 10,
+    "strategic_percent": 20
+   },
+   "IV": {
+    "in_play_percent": 100,
+    "strategic_percent": 100
+   }
+  },
+  {
+   "dice": 5,
+   "I": {
+    "in_play_percent": 25,
+    "strategic_percent": 25
+   },
+   "II": {
+    "in_play_percent": 50,
+    "strategic_percent": 50
+   },
+   "III": {
+    "in_play_percent": 100,
+    "strategic_percent": 200
+   },
+   "IV": {
+    "in_play_percent": 100,
+    "strategic_percent": 300
+   }
+  },
+  {
+   "dice": 6,
+   "I": {
+    "in_play_percent": 25,
+    "strategic_percent": 25
+   },
+   "II": {
+    "in_play_percent": 10,
+    "strategic_percent": 10
+   },
+   "III": {
+    "in_play_percent": 50,
+    "strategic_percent": 100
+   },
+   "IV": {
+    "in_play_percent": 100,
+    "strategic_percent": 100
+   }
+  },
+  {
+   "dice": 7,
+   "I": null,
+   "II": {
+    "in_play_percent": 25,
+    "strategic_percent": 50
+   },
+   "III": {
+    "in_play_percent": 100,
+    "strategic_percent": 100
+   },
+   "IV": {
+    "in_play_percent": 100,
+    "strategic_percent": 200
+   }
+  },
+  {
+   "dice": 8,
+   "I": {
+    "in_play_percent": 10,
+    "strategic_percent": 10
+   },
+   "II": null,
+   "III": {
+    "in_play_percent": 50,
+    "strategic_percent": 50
+   },
+   "IV": {
+    "in_play_percent": 100,
+    "strategic_percent": 100
+   }
+  },
+  {
+   "dice": 9,
+   "I": {
+    "in_play_percent": 50,
+    "strategic_percent": 25
+   },
+   "II": {
+    "in_play_percent": 25,
+    "strategic_percent": 25
+   },
+   "III": {
+    "in_play_percent": 25,
+    "strategic_percent": 50
+   },
+   "IV": {
+    "in_play_percent": 50,
+    "strategic_percent": 50
+   }
+  },
+  {
+   "dice": 10,
+   "I": null,
+   "II": {
+    "in_play_percent": 50,
+    "strategic_percent": 100
+   },
+   "III": {
+    "in_play_percent": 25,
+    "strategic_percent": 25
+   },
+   "IV": {
+    "in_play_percent": 100,
+    "strategic_percent": 200
+   }
+  },
+  {
+   "dice": 11,
+   "I": {
+    "in_play_percent": 25,
+    "strategic_percent": 50
+   },
+   "II": {
+    "in_play_percent": 100,
+    "strategic_percent": 100
+   },
+   "III": {
+    "in_play_percent": 100,
+    "strategic_percent": 300
+   },
+   "IV": {
+    "in_play_percent": 100,
+    "strategic_percent": 300
+   }
+  },
+  {
+   "dice": 12,
+   "I": {
+    "in_play_percent": 10,
+    "strategic_percent": 20
+   },
+   "II": {
+    "in_play_percent": 10,
+    "strategic_percent": 20
+   },
+   "III": {
+    "in_play_percent": 100,
+    "strategic_percent": 200
+   },
+   "IV": {
+    "in_play_percent": 25,
+    "strategic_percent": 75
+   }
+  }
+ ]
+}

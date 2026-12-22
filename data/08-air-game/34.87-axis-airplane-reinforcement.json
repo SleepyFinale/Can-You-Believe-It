@@ -1,0 +1,2261 @@
+{
+ "case": "34.87",
+ "title": "Axis Airplane Reinforcement Chart",
+ "source": "1979 scan index 176 (numbered 34.85 there)",
+ "notes": [
+  "Divide a month's planes as evenly as possible among its four Game-Turns.",
+  "January 1942 Italian BR20: the number is printed as the letter 'B', so number is null.",
+  "The footnotes (* six, † twelve operated as torpedo bombers) speak only of S.M.79s but also mark S.M.84s in April (†) and May (*) 1942.",
+  "'type' matches data/13-unit-data-axis/4.44-axis-aircraft-characteristics.json; 'printed' is the chart's spelling. Z1007 (Feb, Mar 1941) is taken as the Z1007bis, the only Z1007 on the characteristics chart."
+ ],
+ "rows": [
+  {
+   "month": "1940 Sep IV",
+   "gt_from": 2,
+   "gt_to": 2,
+   "german": [],
+   "italian": [
+    {
+     "type": "Ba 65",
+     "printed": "Ba65",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1940 Oct",
+   "gt_from": 3,
+   "gt_to": 6,
+   "german": [],
+   "italian": [
+    {
+     "type": "Ba 65",
+     "printed": "Ba65",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1940 Nov",
+   "gt_from": 7,
+   "gt_to": 10,
+   "german": [],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 16,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1940 Dec",
+   "gt_from": 11,
+   "gt_to": 14,
+   "german": [],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 40,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ba 65",
+     "printed": "Ba65",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Cant Z. 501 Gabbiano",
+     "printed": "Z501",
+     "number": 3,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ro 37bis",
+     "printed": "Ro37bis",
+     "number": 2,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 53,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1941 Jan",
+   "gt_from": 15,
+   "gt_to": 18,
+   "german": [],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 36,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ba 65",
+     "printed": "Ba65",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1941 Feb",
+   "gt_from": 19,
+   "gt_to": 22,
+   "german": [
+    {
+     "type": "Bf. 110",
+     "printed": "Bf110",
+     "number": 30,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Fw. 200 C",
+     "printed": "FW200C",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87B",
+     "printed": "Ju87B",
+     "number": 30,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88D",
+     "printed": "Ju88D",
+     "number": 36,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ba 65",
+     "printed": "Ba65",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Cant Z. 501 Gabbiano",
+     "printed": "Z501",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Cant Z. 1007bis Alcione",
+     "printed": "Z1007",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ro 37bis",
+     "printed": "Ro37bis",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1941 Mar",
+   "gt_from": 23,
+   "gt_to": 26,
+   "german": [
+    {
+     "type": "Bf. 110",
+     "printed": "Bf110",
+     "number": 32,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Hs. 126",
+     "printed": "Hs126",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87B",
+     "printed": "Ju87B",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 36,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 36,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ba 65",
+     "printed": "Ba65",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "B.R. 20 Cicogna",
+     "printed": "BR20",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Cant Z. 501 Gabbiano",
+     "printed": "Z501",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Cant Z. 1007bis Alcione",
+     "printed": "Z1007",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1941 Apr",
+   "gt_from": 27,
+   "gt_to": 30,
+   "german": [
+    {
+     "type": "Bf. 109E",
+     "printed": "Bf109E",
+     "number": 46,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 110",
+     "printed": "Bf110",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 52/3m",
+     "printed": "Ju52",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87B",
+     "printed": "Ju87B",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88D",
+     "printed": "Ju88D",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ba 65",
+     "printed": "Ba65",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "B.R. 20 Cicogna",
+     "printed": "BR20",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ro 37bis",
+     "printed": "Ro37bis",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1941 May",
+   "gt_from": 31,
+   "gt_to": 34,
+   "german": [
+    {
+     "type": "Bf. 109E",
+     "printed": "Bf109E",
+     "number": 42,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 110",
+     "printed": "Bf110",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "He. 111",
+     "printed": "He111",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 52/3m",
+     "printed": "Ju52",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87B",
+     "printed": "Ju87B",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88D",
+     "printed": "Ju88D",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C.R. 42AS Falco",
+     "printed": "CR42AS",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ba 65",
+     "printed": "Ba65",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "B.R. 20 Cicogna",
+     "printed": "BR20",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ca 311",
+     "printed": "Ca311",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Cant Z. 501 Gabbiano",
+     "printed": "Z501",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ro 37bis",
+     "printed": "Ro37bis",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 81 Pipistrello",
+     "printed": "SM81",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1941 Jun",
+   "gt_from": 35,
+   "gt_to": 38,
+   "german": [
+    {
+     "type": "Bf. 109E",
+     "printed": "Bf109E",
+     "number": 36,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "He. 111",
+     "printed": "He111",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87B",
+     "printed": "Ju87B",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88D",
+     "printed": "Ju88D",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": "printed '88D'"
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 30,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "B.R. 20 Cicogna",
+     "printed": "BR20",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ca 311",
+     "printed": "Ca311",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Cant Z. 501 Gabbiano",
+     "printed": "Z501",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 24,
+     "operated_as_torpedo_bombers": 6,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1941 Jul",
+   "gt_from": 39,
+   "gt_to": 42,
+   "german": [
+    {
+     "type": "Bf. 109E",
+     "printed": "Bf109E",
+     "number": 40,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 109F",
+     "printed": "Bf109F",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 110",
+     "printed": "Bf110",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 52/3m",
+     "printed": "Ju52",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 48,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ba 65",
+     "printed": "Ba65",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "B.R. 20 Cicogna",
+     "printed": "BR20",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ca 311",
+     "printed": "Ca311",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1941 Aug",
+   "gt_from": 43,
+   "gt_to": 46,
+   "german": [
+    {
+     "type": "Bf. 109E",
+     "printed": "Bf109E",
+     "number": 38,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 109F",
+     "printed": "Bf109F",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 110",
+     "printed": "Bf110",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87B",
+     "printed": "Ju87B",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88D",
+     "printed": "Ju88D",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "B.R. 20 Cicogna",
+     "printed": "BR20",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ca 311",
+     "printed": "Ca311",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 18,
+     "operated_as_torpedo_bombers": 6,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1941 Sep",
+   "gt_from": 47,
+   "gt_to": 50,
+   "german": [
+    {
+     "type": "Bf. 109E",
+     "printed": "Bf109E",
+     "number": 42,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 109F",
+     "printed": "Bf109F",
+     "number": 32,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 110",
+     "printed": "Bf110",
+     "number": 28,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Fw. 200 C",
+     "printed": "FW200C",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "He. 111",
+     "printed": "He111",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87B",
+     "printed": "Ju87B",
+     "number": 10,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87D",
+     "printed": "Ju87D",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88D",
+     "printed": "Ju88D",
+     "number": 30,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 36,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C.R. 42AS Falco",
+     "printed": "CR42AS",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "B.R. 20 Cicogna",
+     "printed": "BR20",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ca 311",
+     "printed": "Ca311",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1941 Oct",
+   "gt_from": 51,
+   "gt_to": 54,
+   "german": [
+    {
+     "type": "Bf. 109E",
+     "printed": "Bf109E",
+     "number": 56,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 109F",
+     "printed": "Bf109F",
+     "number": 42,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 110",
+     "printed": "Bf110",
+     "number": 28,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ar. 196",
+     "printed": "Ar196",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "He. 111",
+     "printed": "He111",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 52/3m",
+     "printed": "Ju52",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87D",
+     "printed": "Ju87D",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88D",
+     "printed": "Ju88D",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Re. 2001 Falco II",
+     "printed": "Re2001",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "B.R. 20 Cicogna",
+     "printed": "BR20",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 81 Pipistrello",
+     "printed": "SM81",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1941 Nov",
+   "gt_from": 55,
+   "gt_to": 58,
+   "german": [
+    {
+     "type": "Bf. 109E",
+     "printed": "Bf109E",
+     "number": 50,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 109F",
+     "printed": "Bf109F",
+     "number": 30,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 110",
+     "printed": "Bf110",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88C",
+     "printed": "Ju88C",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 52/3m",
+     "printed": "Ju52",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87D",
+     "printed": "Ju87D",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88D",
+     "printed": "Ju88D",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C.R. 42AS Falco",
+     "printed": "CR42AS",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 202 Folgore",
+     "printed": "C202",
+     "number": 60,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Re. 2001 Falco II",
+     "printed": "Re2001",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "B.R. 20 Cicogna",
+     "printed": "BR20",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ca 311",
+     "printed": "Ca311",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 36,
+     "operated_as_torpedo_bombers": 12,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1941 Dec",
+   "gt_from": 59,
+   "gt_to": 62,
+   "german": [
+    {
+     "type": "Bf. 109E",
+     "printed": "Bf109E",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 109F",
+     "printed": "Bf109F",
+     "number": 38,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 110",
+     "printed": "Bf110",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87D",
+     "printed": "Ju87D",
+     "number": 30,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88D",
+     "printed": "Ju88D",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 36,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 48,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 202 Folgore",
+     "printed": "C202",
+     "number": 60,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Re. 2001 Falco II",
+     "printed": "Re2001",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "B.R. 20 Cicogna",
+     "printed": "BR20",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Cant Z. 506B Airone/35",
+     "printed": "Z506B",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1942 Jan",
+   "gt_from": 63,
+   "gt_to": 66,
+   "german": [
+    {
+     "type": "Bf. 109E",
+     "printed": "Bf109E",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 109F",
+     "printed": "Bf109F",
+     "number": 48,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 110",
+     "printed": "Bf110",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88C",
+     "printed": "Ju88C",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "He. 111",
+     "printed": "He111",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 52/3m",
+     "printed": "Ju52",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87D",
+     "printed": "Ju87D",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88D",
+     "printed": "Ju88D",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 40,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Re. 2001 Falco II",
+     "printed": "Re2001",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "B.R. 20 Cicogna",
+     "printed": "BR20",
+     "number": null,
+     "operated_as_torpedo_bombers": null,
+     "note": "number printed as 'B'"
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1942 Feb",
+   "gt_from": 67,
+   "gt_to": 70,
+   "german": [
+    {
+     "type": "Bf. 109E",
+     "printed": "Bf109E",
+     "number": 36,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 109F",
+     "printed": "Bf109F",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 110",
+     "printed": "Bf110",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88C",
+     "printed": "Ju88C",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "He. 111",
+     "printed": "He111",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87D",
+     "printed": "Ju87D",
+     "number": 30,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88D",
+     "printed": "Ju88D",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 36,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 202 Folgore",
+     "printed": "C202",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Re. 2001 Falco II",
+     "printed": "Re2001",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "B.R. 20 Cicogna",
+     "printed": "BR20",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ca 311",
+     "printed": "Ca311",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1942 Mar",
+   "gt_from": 71,
+   "gt_to": 74,
+   "german": [
+    {
+     "type": "Bf. 109E",
+     "printed": "Bf109E",
+     "number": 9,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 109F",
+     "printed": "Bf109F",
+     "number": 45,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 110",
+     "printed": "Bf110",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 52/3m",
+     "printed": "Ju52",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87D",
+     "printed": "Ju87D",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88D",
+     "printed": "Ju88D",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 202 Folgore",
+     "printed": "C202",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Re. 2001 Falco II",
+     "printed": "Re2001",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 6,
+     "operated_as_torpedo_bombers": 6,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1942 Apr",
+   "gt_from": 75,
+   "gt_to": 78,
+   "german": [
+    {
+     "type": "Bf. 109F",
+     "printed": "Bf109F",
+     "number": 36,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 109G",
+     "printed": "Bf109G",
+     "number": 40,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 110",
+     "printed": "Bf110",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88C",
+     "printed": "Ju88C",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ar. 196",
+     "printed": "Ar196",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87D",
+     "printed": "Ju87D",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C.R. 42AS Falco",
+     "printed": "CR42AS",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 202 Folgore",
+     "printed": "C202",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Re. 2001 Falco II",
+     "printed": "Re2001",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "B.R. 20 Cicogna",
+     "printed": "BR20",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 84",
+     "printed": "SM84",
+     "number": 12,
+     "operated_as_torpedo_bombers": 12,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1942 May",
+   "gt_from": 79,
+   "gt_to": 82,
+   "german": [
+    {
+     "type": "Bf. 109F",
+     "printed": "Bf109F",
+     "number": 30,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 109G",
+     "printed": "Bf109G",
+     "number": 36,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Fw. 200 C",
+     "printed": "FW200C",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "He. 111",
+     "printed": "He111",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 52/3m",
+     "printed": "Ju52",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87D",
+     "printed": "Ju87D",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88D",
+     "printed": "Ju88D",
+     "number": 30,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 202 Folgore",
+     "printed": "C202",
+     "number": 36,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Re. 2001 Falco II",
+     "printed": "Re2001",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Cant Z. 1007bis Alcione",
+     "printed": "Z1007bis",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 84",
+     "printed": "SM84",
+     "number": 6,
+     "operated_as_torpedo_bombers": 6,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1942 Jun",
+   "gt_from": 83,
+   "gt_to": 86,
+   "german": [
+    {
+     "type": "Bf. 109F",
+     "printed": "Bf109F",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 109G",
+     "printed": "Bf109G",
+     "number": 48,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "He. 111",
+     "printed": "He111",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 52/3m",
+     "printed": "Ju52",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87D",
+     "printed": "Ju87D",
+     "number": 10,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88D",
+     "printed": "Ju88D",
+     "number": 30,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C.R. 42AS Falco",
+     "printed": "CR42AS",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 202 Folgore",
+     "printed": "C202",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Re. 2001 Falco II",
+     "printed": "Re2001",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ca 311",
+     "printed": "Ca311",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Cant Z. 1007bis Alcione",
+     "printed": "Z1007bis",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 84",
+     "printed": "SM84",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1942 Jul",
+   "gt_from": 87,
+   "gt_to": 90,
+   "german": [
+    {
+     "type": "Bf. 109F",
+     "printed": "Bf109F",
+     "number": 20,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Bf. 109G",
+     "printed": "Bf109G",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88C",
+     "printed": "Ju88C",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 52/3m",
+     "printed": "Ju52",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87D",
+     "printed": "Ju87D",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 202 Folgore",
+     "printed": "C202",
+     "number": 36,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Re. 2001 Falco II",
+     "printed": "Re2001",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Cant Z. 1007bis Alcione",
+     "printed": "Z1007bis",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 84",
+     "printed": "SM84",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1942 Aug",
+   "gt_from": 91,
+   "gt_to": 94,
+   "german": [
+    {
+     "type": "Bf. 109G",
+     "printed": "Bf109G",
+     "number": 36,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87D",
+     "printed": "Ju87D",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88D",
+     "printed": "Ju88D",
+     "number": 15,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 202 Folgore",
+     "printed": "C202",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 84",
+     "printed": "SM84",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1942 Sep",
+   "gt_from": 95,
+   "gt_to": 98,
+   "german": [
+    {
+     "type": "Bf. 109G",
+     "printed": "Bf109G",
+     "number": 45,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 52/3m",
+     "printed": "Ju52",
+     "number": 18,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87D",
+     "printed": "Ju87D",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88D",
+     "printed": "Ju88D",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 36,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C.R. 42AS Falco",
+     "printed": "CR42AS",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 202 Folgore",
+     "printed": "C202",
+     "number": 36,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Re. 2001 Falco II",
+     "printed": "Re2001",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Cant Z. 1007bis Alcione",
+     "printed": "Z1007bis",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 12,
+     "operated_as_torpedo_bombers": 12,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1942 Oct",
+   "gt_from": 99,
+   "gt_to": 102,
+   "german": [
+    {
+     "type": "Bf. 109G",
+     "printed": "Bf109G",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "He. 111",
+     "printed": "He111",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87D",
+     "printed": "Ju87D",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 88D",
+     "printed": "Ju88D",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C.R. 42AS Falco",
+     "printed": "CR42AS",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 202 Folgore",
+     "printed": "C202",
+     "number": 48,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "G. 50 Freccia",
+     "printed": "G50",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "S.M. 79 Sparviero",
+     "printed": "SM79",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1942 Nov",
+   "gt_from": 103,
+   "gt_to": 106,
+   "german": [
+    {
+     "type": "Bf. 109G",
+     "printed": "Bf109G",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "Ju. 87D",
+     "printed": "Ju87D",
+     "number": 8,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 36,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 202 Folgore",
+     "printed": "C202",
+     "number": 24,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  },
+  {
+   "month": "1942 Dec",
+   "gt_from": 107,
+   "gt_to": 110,
+   "german": [],
+   "italian": [
+    {
+     "type": "C.R. 42 Falco",
+     "printed": "CR42",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 200 Saetta",
+     "printed": "C200",
+     "number": 6,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    },
+    {
+     "type": "C 202 Folgore",
+     "printed": "C202",
+     "number": 12,
+     "operated_as_torpedo_bombers": null,
+     "note": null
+    }
+   ]
+  }
+ ]
+}

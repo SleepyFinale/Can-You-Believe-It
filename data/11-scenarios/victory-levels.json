@@ -1,0 +1,336 @@
+{
+ "case": "60.81-60.82, 61.8, 62.8, 63.91-63.92, 64.71-64.76",
+ "title": "Victory conditions and levels",
+ "source": "July 2021 Scenarios book pp.5, 8, 10, 13-15; scan indexes 78, 81, 83, 86-88",
+ "notes": [
+  "priority: check 1 first for each winner. min and max are inclusive unless a flag says otherwise. null = no limit.",
+  "campaign also covers the shorter campaign."
+ ],
+ "rows": [
+  {
+   "scenario": "graziani",
+   "case": "60.81",
+   "priority": 1,
+   "winner": "Axis",
+   "level": "Strategic",
+   "condition": "Take and hold Alexandria or Cairo (any hex) with a combat unit suppliable by convoy from any hex on map D.",
+   "test": null
+  },
+  {
+   "scenario": "graziani",
+   "case": "60.81",
+   "priority": 2,
+   "winner": "Axis",
+   "level": "Decisive",
+   "condition": "Take and hold both Mersa Matruh and Siwa with combat units suppliable by convoy from Tobruk.",
+   "test": null
+  },
+  {
+   "scenario": "graziani",
+   "case": "60.81",
+   "priority": 3,
+   "winner": "Axis",
+   "level": "Tactical",
+   "condition": "Take and hold Sidi Barrani, and keep Sollum (C4021), Fort Maddalena and Giarabub, in supply to Tobruk.",
+   "test": null
+  },
+  {
+   "scenario": "graziani",
+   "case": "60.81",
+   "priority": 1,
+   "winner": "Commonwealth",
+   "level": "Strategic",
+   "condition": "Take and hold Tobruk, with supply by truck convoy back to Alexandria or Cairo.",
+   "test": null
+  },
+  {
+   "scenario": "graziani",
+   "case": "60.81",
+   "priority": 2,
+   "winner": "Commonwealth",
+   "level": "Decisive",
+   "condition": "Take and hold Bardia, Fort Maddalena, Sidi Omar, Sollum and Siwa, same supply.",
+   "test": null
+  },
+  {
+   "scenario": "graziani",
+   "case": "60.81",
+   "priority": 3,
+   "winner": "Commonwealth",
+   "level": "Tactical",
+   "condition": "Take and hold Sollum, Halfaya Pass (C3922) and Siwa (C0127), same supply.",
+   "test": null
+  },
+  {
+   "scenario": "italian-campaign",
+   "case": "60.82",
+   "priority": 1,
+   "winner": "Commonwealth",
+   "level": "Strategic",
+   "condition": "No Italian combat unit on the game-map can trace a Supply Line.",
+   "test": null
+  },
+  {
+   "scenario": "italian-campaign",
+   "case": "60.82",
+   "priority": 2,
+   "winner": "higher total",
+   "level": "Victory",
+   "condition": "Most victory points.",
+   "test": {
+    "metric": "point_difference",
+    "min": 1,
+    "max": null
+   }
+  },
+  {
+   "scenario": "race-for-tobruk",
+   "case": "61.8",
+   "priority": 1,
+   "winner": "Axis",
+   "level": "Strategic",
+   "condition": "Hold Benghazi, Tobruk and Bardia plus any two villages/cities in Egypt.",
+   "test": null
+  },
+  {
+   "scenario": "race-for-tobruk",
+   "case": "61.8",
+   "priority": 2,
+   "winner": "Axis",
+   "level": "Decisive",
+   "condition": "Hold Tobruk and Bardia.",
+   "test": null
+  },
+  {
+   "scenario": "race-for-tobruk",
+   "case": "61.8",
+   "priority": 3,
+   "winner": "Axis",
+   "level": "Victory",
+   "condition": "Hold Tobruk.",
+   "test": null
+  },
+  {
+   "scenario": "race-for-tobruk",
+   "case": "61.8",
+   "priority": 1,
+   "winner": "Commonwealth",
+   "level": "Smashing",
+   "condition": "Hold all the above, including Benghazi (Benghazi, Tobruk and Bardia).",
+   "test": null
+  },
+  {
+   "scenario": "race-for-tobruk",
+   "case": "61.8",
+   "priority": 2,
+   "winner": "Commonwealth",
+   "level": "Victory",
+   "condition": "Hold Tobruk.",
+   "test": null
+  },
+  {
+   "scenario": "crusader",
+   "case": "62.8",
+   "priority": 1,
+   "winner": "higher total",
+   "level": "Strategic",
+   "condition": "Difference of the two totals.",
+   "test": {
+    "metric": "point_difference",
+    "min": 10,
+    "max": null
+   }
+  },
+  {
+   "scenario": "crusader",
+   "case": "62.8",
+   "priority": 1,
+   "winner": "higher total",
+   "level": "Decisive",
+   "condition": "Difference of the two totals.",
+   "test": {
+    "metric": "point_difference",
+    "min": 6,
+    "max": 9
+   }
+  },
+  {
+   "scenario": "crusader",
+   "case": "62.8",
+   "priority": 1,
+   "winner": "higher total",
+   "level": "Tactical",
+   "condition": "Difference of the two totals.",
+   "test": {
+    "metric": "point_difference",
+    "min": 1,
+    "max": 5
+   }
+  },
+  {
+   "scenario": "crusader",
+   "case": "62.8",
+   "priority": 1,
+   "winner": null,
+   "level": "Draw/Standoff",
+   "condition": "Difference of the two totals.",
+   "test": {
+    "metric": "point_difference",
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "scenario": "last-chance",
+   "case": "63.91",
+   "priority": 1,
+   "winner": "Axis",
+   "level": "Strategic",
+   "condition": "Occupy at least one hex of Alexandria with at least a brigade-equivalent unit. Supply does not matter.",
+   "test": null
+  },
+  {
+   "scenario": "last-chance",
+   "case": "63.91",
+   "priority": 2,
+   "winner": "higher total",
+   "level": "Tactical",
+   "condition": "Axis TOE points (any type) on map E against Commonwealth TOE points on map D, not counting Layforce and SAS.",
+   "test": {
+    "metric": "toe_difference",
+    "min": 1,
+    "max": null
+   }
+  },
+  {
+   "scenario": "long-retreat",
+   "case": "63.92",
+   "priority": 1,
+   "winner": "Axis",
+   "level": "Strategic",
+   "condition": "Axis points.",
+   "test": {
+    "metric": "axis_points",
+    "min": 10,
+    "max": null
+   }
+  },
+  {
+   "scenario": "long-retreat",
+   "case": "63.92",
+   "priority": 1,
+   "winner": "Axis",
+   "level": "Substantive",
+   "condition": "Axis points.",
+   "test": {
+    "metric": "axis_points",
+    "min": 4,
+    "max": 9
+   }
+  },
+  {
+   "scenario": "long-retreat",
+   "case": "63.92",
+   "priority": 1,
+   "winner": "Axis",
+   "level": "Marginal",
+   "condition": "Axis points.",
+   "test": {
+    "metric": "axis_points",
+    "min": 1,
+    "max": 3
+   }
+  },
+  {
+   "scenario": "long-retreat",
+   "case": "63.92",
+   "priority": 1,
+   "winner": "Commonwealth",
+   "level": "Victory",
+   "condition": "Axis has no points.",
+   "test": {
+    "metric": "axis_points",
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "scenario": "campaign",
+   "case": "64.71",
+   "priority": 1,
+   "winner": "Axis",
+   "level": "Automatic",
+   "condition": "Occupy every hex of Alexandria and Cairo for one full Game-Turn, with a truck route of at most 90 movement points to a dump that Tobruk or Tripoli can supply in any way. Ends the game at once.",
+   "test": null
+  },
+  {
+   "scenario": "campaign",
+   "case": "64.72",
+   "priority": 1,
+   "winner": "Commonwealth",
+   "level": "Automatic",
+   "condition": "From GT 35 OpStage 1: no Axis combat unit can trace 60 truck movement points to a dump and from there to Tobruk or Tripoli. Air and coastal shipping units do not count as units.",
+   "test": null
+  },
+  {
+   "scenario": "campaign",
+   "case": "64.76",
+   "priority": 2,
+   "winner": null,
+   "level": "Draw",
+   "condition": "Ratio of the higher total to the lower.",
+   "test": {
+    "metric": "point_ratio",
+    "min": 1,
+    "min_inclusive": true,
+    "max": 1,
+    "max_inclusive": true
+   }
+  },
+  {
+   "scenario": "campaign",
+   "case": "64.76",
+   "priority": 2,
+   "winner": "higher total",
+   "level": "Marginal",
+   "condition": "Ratio of the higher total to the lower.",
+   "test": {
+    "metric": "point_ratio",
+    "min": 1,
+    "min_inclusive": false,
+    "max": 1.5,
+    "max_inclusive": true
+   }
+  },
+  {
+   "scenario": "campaign",
+   "case": "64.76",
+   "priority": 2,
+   "winner": "higher total",
+   "level": "Decisive",
+   "condition": "Ratio of the higher total to the lower.",
+   "test": {
+    "metric": "point_ratio",
+    "min": 1.5,
+    "min_inclusive": false,
+    "max": 2.5,
+    "max_inclusive": true
+   }
+  },
+  {
+   "scenario": "campaign",
+   "case": "64.76",
+   "priority": 2,
+   "winner": "higher total",
+   "level": "Smashing",
+   "condition": "Ratio of the higher total to the lower.",
+   "test": {
+    "metric": "point_ratio",
+    "min": 2.5,
+    "min_inclusive": false,
+    "max": null,
+    "max_inclusive": true
+   }
+  }
+ ]
+}

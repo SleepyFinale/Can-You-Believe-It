@@ -1,0 +1,83 @@
+{
+ "case": "8.89",
+ "title": "Off-Map Land Unit Movement Distance Chart",
+ "source": "1979 scan p070; case 8.8 in land rulebook 2021 p017",
+ "notes": [
+  "Values are Operations Stages of continuous movement; symmetrical.",
+  "Brackets are printed as CPA 25 or more / 15 to 20 / less than 15. CPA 21-24 is not covered.",
+  "A unit may not exceed its Basic CPA in off-map movement and spends exactly its CPA each stage (8.83).",
+  "Chart end point 'Nofilia' stands for the map edge; the rules text uses hex A2802 (8.84, 8.85)."
+ ],
+ "rows": [
+  {
+   "from": "Tunis",
+   "to": "Gabes",
+   "opstages_cpa_25_plus": 1,
+   "opstages_cpa_15_to_20": 2,
+   "opstages_cpa_under_15": 5
+  },
+  {
+   "from": "Tunis",
+   "to": "Tripoli",
+   "opstages_cpa_25_plus": 2,
+   "opstages_cpa_15_to_20": 3,
+   "opstages_cpa_under_15": 8
+  },
+  {
+   "from": "Gabes",
+   "to": "Tripoli",
+   "opstages_cpa_25_plus": 1,
+   "opstages_cpa_15_to_20": 1,
+   "opstages_cpa_under_15": 3
+  },
+  {
+   "from": "Tunis",
+   "to": "Tripolitania",
+   "opstages_cpa_25_plus": 3,
+   "opstages_cpa_15_to_20": 4,
+   "opstages_cpa_under_15": 11
+  },
+  {
+   "from": "Gabes",
+   "to": "Tripolitania",
+   "opstages_cpa_25_plus": 2,
+   "opstages_cpa_15_to_20": 2,
+   "opstages_cpa_under_15": 6
+  },
+  {
+   "from": "Tripoli",
+   "to": "Tripolitania",
+   "opstages_cpa_25_plus": 1,
+   "opstages_cpa_15_to_20": 1,
+   "opstages_cpa_under_15": 3
+  },
+  {
+   "from": "Tunis",
+   "to": "Nofilia",
+   "opstages_cpa_25_plus": 4,
+   "opstages_cpa_15_to_20": 5,
+   "opstages_cpa_under_15": 14
+  },
+  {
+   "from": "Gabes",
+   "to": "Nofilia",
+   "opstages_cpa_25_plus": 3,
+   "opstages_cpa_15_to_20": 3,
+   "opstages_cpa_under_15": 9
+  },
+  {
+   "from": "Tripoli",
+   "to": "Nofilia",
+   "opstages_cpa_25_plus": 2,
+   "opstages_cpa_15_to_20": 2,
+   "opstages_cpa_under_15": 6
+  },
+  {
+   "from": "Tripolitania",
+   "to": "Nofilia",
+   "opstages_cpa_25_plus": 1,
+   "opstages_cpa_15_to_20": 1,
+   "opstages_cpa_under_15": 3
+  }
+ ]
+}

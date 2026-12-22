@@ -1,0 +1,179 @@
+{
+ "case": "6.12 (various)",
+ "title": "Capability Point costs stated in cases but missing from chart 6.3",
+ "source": "July 2021 rulebooks, Land and Air & Logistics, at each cited case",
+ "notes": [
+  "cp null means the cost is a formula given in note.",
+  "These belong to other rule sections and are gathered here so the CP ledger has one lookup."
+ ],
+ "rows": [
+  {
+   "case": "17.54",
+   "action": "Accept the voluntary surrender of enemy units",
+   "cp": 2,
+   "paid_by": "accepting combat unit",
+   "note": "If it cannot pay, the surrender may not take place.",
+   "book": "Land"
+  },
+  {
+   "case": "27.44",
+   "action": "Attempt to spot a desert raider whose hex is entered",
+   "cp": 1,
+   "paid_by": "spotting unit",
+   "note": "Once per Operations Stage for a phasing unit.",
+   "book": "Land"
+  },
+  {
+   "case": "27.59",
+   "action": "Truck convoy intercepted by a raider",
+   "cp": 5,
+   "paid_by": "convoy and raider, each",
+   "note": "Convoy is not required to exceed its CPA. Raider may then spend up to 5 more to leave the hex.",
+   "book": "Land"
+  },
+  {
+   "case": "27.63",
+   "action": "Raid on Rommel",
+   "cp": 10,
+   "paid_by": "LRDG",
+   "note": "LRDG with no CP remaining is eliminated.",
+   "book": "Land"
+  },
+  {
+   "case": "27.87",
+   "action": "SAS Brigade raid attempt",
+   "cp": 3,
+   "paid_by": "SAS Brigade",
+   "note": "Once per month, at least 6 Operations Stages apart.",
+   "book": "Land"
+  },
+  {
+   "case": "27.83",
+   "action": "SAS airdrop",
+   "cp": 5,
+   "paid_by": "SAS Brigade",
+   "note": "",
+   "book": "Land"
+  },
+  {
+   "case": "27.83",
+   "action": "SAS debarked by ship",
+   "cp": 5,
+   "paid_by": "SAS Brigade",
+   "note": "Per 50 ship Movement Points or fraction.",
+   "book": "Land"
+  },
+  {
+   "case": "27.73",
+   "action": "Layforce 'A' Battalion landing",
+   "cp": 5,
+   "paid_by": "Layforce 'A' Battalion",
+   "note": "Per 50 hexes moved by the transporting ships that stage, plus terrain in the landing hex.",
+   "book": "Land"
+  },
+  {
+   "case": "21.45",
+   "action": "Transfer supplies from broken-down to working trucks in the same hex",
+   "cp": 2,
+   "paid_by": "unit",
+   "note": "",
+   "book": "Land"
+  },
+  {
+   "case": "21.45",
+   "action": "Infantry dismounts from broken-down trucks",
+   "cp": 1,
+   "paid_by": "infantry",
+   "note": "CP already used while in the truck count against its foot CPA, but if more than the foot CPA was used only the foot CPA is counted.",
+   "book": "Land"
+  },
+  {
+   "case": "8.35-8.4 / TEC",
+   "action": "Terrain, hexside and weather movement costs",
+   "cp": null,
+   "paid_by": "moving unit",
+   "note": "See movement domain, Terrain Effects Chart 8.37.",
+   "book": "Land"
+  },
+  {
+   "case": "8.85",
+   "action": "Movement within or to/from Tripoli/Tunisia boxes",
+   "cp": null,
+   "paid_by": "moving unit",
+   "note": "Must spend exactly its CPA each Operations Stage of off-map movement.",
+   "book": "Land"
+  },
+  {
+   "case": "30.55",
+   "action": "Transfer between ports",
+   "cp": null,
+   "paid_by": "transferred unit",
+   "note": "Cost equals the unit's CPA; no CP may be spent before the Truck Convoy Segment.",
+   "book": "Land"
+  },
+  {
+   "case": "20.12",
+   "action": "Reinforcement debarking and first hex",
+   "cp": 0,
+   "paid_by": "unit",
+   "note": "",
+   "book": "Land"
+  },
+  {
+   "case": "27.15",
+   "action": "Form an LRDG unit",
+   "cp": 0,
+   "paid_by": "unit",
+   "note": "",
+   "book": "Land"
+  },
+  {
+   "case": "21.55",
+   "action": "Tow a captured broken-down vehicle up to 3 hexes at capture",
+   "cp": 0,
+   "paid_by": "capturing unit",
+   "note": "",
+   "book": "Land"
+  },
+  {
+   "case": "49.16",
+   "action": "Refuel ('gas up') from fuel in the hex",
+   "cp": 0,
+   "paid_by": "unit",
+   "note": "",
+   "book": "Air & Logistics"
+  },
+  {
+   "case": "49.17",
+   "action": "Emergency transfer (siphoning) of fuel between units",
+   "cp": 3,
+   "paid_by": "both units, each",
+   "note": "In any Movement Segment.",
+   "book": "Air & Logistics"
+  },
+  {
+   "case": "53.32",
+   "action": "Recover abandoned vehicles or guns",
+   "cp": 10,
+   "paid_by": "recovering unit and abandoned vehicle, each",
+   "note": "Not if either is adjacent to an enemy combat unit.",
+   "book": "Air & Logistics"
+  },
+  {
+   "case": "56.34",
+   "action": "Load Axis coastal ship",
+   "cp": 5,
+   "paid_by": "ship",
+   "note": "At the beginning of the Truck Convoy Phase.",
+   "book": "Air & Logistics"
+  },
+  {
+   "case": "56.34",
+   "action": "Unload Axis coastal ship",
+   "cp": 5,
+   "paid_by": "ship",
+   "note": "",
+   "book": "Air & Logistics"
+  }
+ ]
+}

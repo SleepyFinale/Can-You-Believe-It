@@ -1,0 +1,46 @@
+{
+ "case": "38.38B",
+ "title": "Aircraft Refit Table, by squadron",
+ "source": "1979 scan, Charts & Tables common to both players, p.10 (scan index 104; numbered 38.37 there)",
+ "notes": [
+  "One die + modifiers; round planes refitted up (38.34).",
+  "Modifiers in 38.38-refit-modifiers.json. Highest reachable total is 9."
+ ],
+ "rows": [
+  {
+   "modified_die_min": 1,
+   "modified_die_max": 1,
+   "percent_refitted": 100
+  },
+  {
+   "modified_die_min": 2,
+   "modified_die_max": 2,
+   "percent_refitted": 80
+  },
+  {
+   "modified_die_min": 3,
+   "modified_die_max": 3,
+   "percent_refitted": 70
+  },
+  {
+   "modified_die_min": 4,
+   "modified_die_max": 4,
+   "percent_refitted": 60
+  },
+  {
+   "modified_die_min": 5,
+   "modified_die_max": 5,
+   "percent_refitted": 50
+  },
+  {
+   "modified_die_min": 6,
+   "modified_die_max": 7,
+   "percent_refitted": 40
+  },
+  {
+   "modified_die_min": 8,
+   "modified_die_max": 9,
+   "percent_refitted": 33
+  }
+ ]
+}

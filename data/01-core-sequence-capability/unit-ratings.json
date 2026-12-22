@@ -1,0 +1,70 @@
+{
+ "case": "3.5",
+ "title": "Unit characteristics tracked per TOE Strength Point type",
+ "source": "July 2021 Land book pp. 7-8",
+ "notes": [
+  "Ratings belong to TOE points; a unit's abilities are those of its TOE points."
+ ],
+ "rows": [
+  {
+   "field": "cpa",
+   "name": "Capability Point Allowance",
+   "used_for": "Movement and all CP spending"
+  },
+  {
+   "field": "barrage",
+   "name": "Barrage Rating",
+   "used_for": "Indirect fire, Section 12"
+  },
+  {
+   "field": "vulnerability",
+   "name": "Vulnerability",
+   "used_for": "Gun loss or capture in a Forward Position, 12.1"
+  },
+  {
+   "field": "anti_armor",
+   "name": "Anti-Armor Strength",
+   "used_for": "Anti-Armor fire, Section 14"
+  },
+  {
+   "field": "armor_protection",
+   "name": "Armor Protection Rating",
+   "used_for": "Resisting Anti-Armor fire; sets Armor class (3.22)"
+  },
+  {
+   "field": "offensive_close_assault",
+   "name": "Offensive Close Assault Rating",
+   "used_for": "Section 15"
+  },
+  {
+   "field": "defensive_close_assault",
+   "name": "Defensive Assault Rating",
+   "used_for": "Section 15; ZOC minimum 10.15"
+  },
+  {
+   "field": "anti_aircraft",
+   "name": "Anti-Aircraft Rating",
+   "used_for": "Flak, Section 46"
+  },
+  {
+   "field": "max_toe",
+   "name": "Maximum TOE Strength",
+   "used_for": "Shell tests, replacements. 1 point is about 100-200 men, 5-8 vehicles or 4 guns"
+  },
+  {
+   "field": "basic_morale",
+   "name": "Basic Morale Rating",
+   "used_for": "-3 to +3; Section 17"
+  },
+  {
+   "field": "fuel_rate",
+   "name": "Fuel Rate",
+   "used_for": "Fuel per 5 CP of movement, 49.13"
+  },
+  {
+   "field": "breakdown_adjustment",
+   "name": "Breakdown Adjustment Rating (BAR)",
+   "used_for": "Section 21; standard-type values at 21.14"
+  }
+ ]
+}

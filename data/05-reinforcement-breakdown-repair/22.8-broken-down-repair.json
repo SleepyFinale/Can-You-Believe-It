@@ -1,0 +1,127 @@
+{
+ "case": "22.8",
+ "title": "Broken Down Vehicle Repair Table",
+ "source": "1979 scan, Common Charts & Tables p.8 (scan index 102)",
+ "notes": [
+  "Use the modified die. null = not possible.",
+  "field_truck_units: 1 = one Light or Medium Truck Point; 2 = two Light/Medium in any mix, or one Heavy.",
+  "field_recce = number of TOE points repaired.",
+  "Percent columns: fractions round up. ignore_if_single = a 10% result does nothing when only one TOE point is being repaired. The die 8 Major result has no such mark on the chart.",
+  "Modifiers: see modifiers. The last two sentences of the printed explanation (facility modifiers) are declared wrong by 2021 Land p.37 (22.8 correction); 22.34 governs."
+ ],
+ "modifiers": [
+  {
+   "case": "22.62, 22.7",
+   "when": "Field repair of a broken-down tank stacked with a Tank Delivery Squadron (Commonwealth) or the Mobile Tank Repair Squad (German tanks only)",
+   "die": -1
+  },
+  {
+   "case": "22.34a",
+   "when": "Facility in a Major City whose Fortification Level has been reduced by one",
+   "die": 1
+  },
+  {
+   "case": "22.34a",
+   "when": "Facility in a Major City whose Fortification Level has been reduced by two or three",
+   "die": 2
+  }
+ ],
+ "rows": [
+  {
+   "die_min": 0,
+   "die_max": 1,
+   "field_truck_units": 2,
+   "field_recce": 1,
+   "field_tank_percent": 25,
+   "field_tank_ignore_if_single": false,
+   "temporary_percent": 50,
+   "temporary_ignore_if_single": false,
+   "major_percent": 75,
+   "major_ignore_if_single": false
+  },
+  {
+   "die_min": 2,
+   "die_max": 2,
+   "field_truck_units": 1,
+   "field_recce": 0,
+   "field_tank_percent": 10,
+   "field_tank_ignore_if_single": true,
+   "temporary_percent": 33,
+   "temporary_ignore_if_single": false,
+   "major_percent": 50,
+   "major_ignore_if_single": false
+  },
+  {
+   "die_min": 3,
+   "die_max": 3,
+   "field_truck_units": 0,
+   "field_recce": 0,
+   "field_tank_percent": 10,
+   "field_tank_ignore_if_single": true,
+   "temporary_percent": 25,
+   "temporary_ignore_if_single": false,
+   "major_percent": 50,
+   "major_ignore_if_single": false
+  },
+  {
+   "die_min": 4,
+   "die_max": 4,
+   "field_truck_units": 0,
+   "field_recce": 0,
+   "field_tank_percent": 10,
+   "field_tank_ignore_if_single": true,
+   "temporary_percent": 25,
+   "temporary_ignore_if_single": false,
+   "major_percent": 50,
+   "major_ignore_if_single": false
+  },
+  {
+   "die_min": 5,
+   "die_max": 5,
+   "field_truck_units": 0,
+   "field_recce": 0,
+   "field_tank_percent": 0,
+   "field_tank_ignore_if_single": false,
+   "temporary_percent": 10,
+   "temporary_ignore_if_single": true,
+   "major_percent": 33,
+   "major_ignore_if_single": false
+  },
+  {
+   "die_min": 6,
+   "die_max": 6,
+   "field_truck_units": 0,
+   "field_recce": 0,
+   "field_tank_percent": 0,
+   "field_tank_ignore_if_single": false,
+   "temporary_percent": 10,
+   "temporary_ignore_if_single": true,
+   "major_percent": 33,
+   "major_ignore_if_single": false
+  },
+  {
+   "die_min": 7,
+   "die_max": 7,
+   "field_truck_units": null,
+   "field_recce": null,
+   "field_tank_percent": null,
+   "field_tank_ignore_if_single": false,
+   "temporary_percent": 10,
+   "temporary_ignore_if_single": true,
+   "major_percent": 25,
+   "major_ignore_if_single": false
+  },
+  {
+   "die_min": 8,
+   "die_max": 8,
+   "field_truck_units": null,
+   "field_recce": null,
+   "field_tank_percent": null,
+   "field_tank_ignore_if_single": false,
+   "temporary_percent": 10,
+   "temporary_ignore_if_single": true,
+   "major_percent": 10,
+   "major_ignore_if_single": false
+  }
+ ]
+}

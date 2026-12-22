@@ -1,0 +1,259 @@
+{
+ "case": "4.22",
+ "title": "Unit type symbols and categories",
+ "source": "July 2021 Land book pp. 8-9 (images); classes from 3.21-3.23 p. 6",
+ "notes": [
+  "combat_unit follows 3.23. default_target_class follows 3.22; the real class depends on the TOE points in the unit, so compute it from unit-target-classes.json.",
+  "inherently_motorized_symbol: null means motorized only with trucks attached, or not stated by the symbol; check the Unit Characteristics Chart."
+ ],
+ "rows": [
+  {
+   "category": "Infantry-Type",
+   "symbol": "Mechanized Infantry",
+   "combat_unit": true,
+   "default_target_class": "infantry",
+   "inherently_motorized_symbol": true,
+   "note": ""
+  },
+  {
+   "category": "Infantry-Type",
+   "symbol": "Motorized Infantry",
+   "combat_unit": true,
+   "default_target_class": "infantry",
+   "inherently_motorized_symbol": null,
+   "note": "Motorized CPA only while it actually has trucks."
+  },
+  {
+   "category": "Infantry-Type",
+   "symbol": "Motorcycle Infantry",
+   "combat_unit": true,
+   "default_target_class": "infantry",
+   "inherently_motorized_symbol": true,
+   "note": "Uses no Fuel and does not break down; may not enter hexes prohibited to Light Trucks."
+  },
+  {
+   "category": "Infantry-Type",
+   "symbol": "Motorized Machinegun",
+   "combat_unit": true,
+   "default_target_class": "infantry",
+   "inherently_motorized_symbol": null,
+   "note": "Motorized CPA only while it actually has trucks."
+  },
+  {
+   "category": "Infantry-Type",
+   "symbol": "Motorized Heavy Weapons",
+   "combat_unit": true,
+   "default_target_class": "infantry",
+   "inherently_motorized_symbol": null,
+   "note": "Motorized CPA only while it actually has trucks."
+  },
+  {
+   "category": "Infantry-Type",
+   "symbol": "Motorized Marines",
+   "combat_unit": true,
+   "default_target_class": "infantry",
+   "inherently_motorized_symbol": null,
+   "note": "Motorized CPA only while it actually has trucks."
+  },
+  {
+   "category": "Infantry-Type",
+   "symbol": "Infantry",
+   "combat_unit": true,
+   "default_target_class": "infantry",
+   "inherently_motorized_symbol": false,
+   "note": ""
+  },
+  {
+   "category": "Infantry-Type",
+   "symbol": "Commandos",
+   "combat_unit": true,
+   "default_target_class": "infantry",
+   "inherently_motorized_symbol": null,
+   "note": "Motorized CPA only while it actually has trucks."
+  },
+  {
+   "category": "Infantry-Type",
+   "symbol": "Motorized Mountain Infantry",
+   "combat_unit": true,
+   "default_target_class": "infantry",
+   "inherently_motorized_symbol": null,
+   "note": "Motorized CPA only while it actually has trucks."
+  },
+  {
+   "category": "Infantry-Type",
+   "symbol": "Airborne Infantry",
+   "combat_unit": true,
+   "default_target_class": "infantry",
+   "inherently_motorized_symbol": false,
+   "note": "Paradrop only if the OA Sheet lists the capability."
+  },
+  {
+   "category": "Infantry-Type",
+   "symbol": "Machinegun",
+   "combat_unit": true,
+   "default_target_class": "infantry",
+   "inherently_motorized_symbol": false,
+   "note": ""
+  },
+  {
+   "category": "Infantry-Type",
+   "symbol": "Heavy Weapons",
+   "combat_unit": true,
+   "default_target_class": "infantry",
+   "inherently_motorized_symbol": false,
+   "note": ""
+  },
+  {
+   "category": "Infantry-Type",
+   "symbol": "Marines",
+   "combat_unit": true,
+   "default_target_class": "infantry",
+   "inherently_motorized_symbol": false,
+   "note": ""
+  },
+  {
+   "category": "Tank-Type",
+   "symbol": "Tank",
+   "combat_unit": true,
+   "default_target_class": "armor",
+   "inherently_motorized_symbol": true,
+   "note": ""
+  },
+  {
+   "category": "Recce-Type",
+   "symbol": "Camel Recon",
+   "combat_unit": true,
+   "default_target_class": "armor if it has an Armor Protection Rating, else infantry",
+   "inherently_motorized_symbol": false,
+   "note": ""
+  },
+  {
+   "category": "Recce-Type",
+   "symbol": "Recon",
+   "combat_unit": true,
+   "default_target_class": "armor if it has an Armor Protection Rating, else infantry",
+   "inherently_motorized_symbol": true,
+   "note": ""
+  },
+  {
+   "category": "Recce-Type",
+   "symbol": "Motorcycle Recon",
+   "combat_unit": true,
+   "default_target_class": "armor if it has an Armor Protection Rating, else infantry",
+   "inherently_motorized_symbol": true,
+   "note": "Uses no Fuel and does not break down."
+  },
+  {
+   "category": "Recce-Type",
+   "symbol": "Armored Recon",
+   "combat_unit": true,
+   "default_target_class": "armor if it has an Armor Protection Rating, else infantry",
+   "inherently_motorized_symbol": true,
+   "note": ""
+  },
+  {
+   "category": "Recce-Type",
+   "symbol": "Armored Car",
+   "combat_unit": true,
+   "default_target_class": "armor if it has an Armor Protection Rating, else infantry",
+   "inherently_motorized_symbol": true,
+   "note": ""
+  },
+  {
+   "category": "Artillery-Type",
+   "symbol": "Artillery",
+   "combat_unit": true,
+   "default_target_class": "gun",
+   "inherently_motorized_symbol": null,
+   "note": "Has built-in transport unless the OA Sheet says otherwise; uses Fuel and Water but does not break down."
+  },
+  {
+   "category": "Artillery-Type",
+   "symbol": "Airborne Artillery",
+   "combat_unit": true,
+   "default_target_class": "gun",
+   "inherently_motorized_symbol": null,
+   "note": ""
+  },
+  {
+   "category": "Artillery-Type",
+   "symbol": "Self-propelled Artillery",
+   "combat_unit": true,
+   "default_target_class": "armor",
+   "inherently_motorized_symbol": null,
+   "note": "Uses Fuel and Water and does break down."
+  },
+  {
+   "category": "Artillery-Type",
+   "symbol": "Coast Defense Artillery",
+   "combat_unit": true,
+   "default_target_class": "gun",
+   "inherently_motorized_symbol": null,
+   "note": "See coastal gun types in the rules file; motorized ones can break down."
+  },
+  {
+   "category": "Anti-Tank-Type",
+   "symbol": "Anti-tank",
+   "combat_unit": true,
+   "default_target_class": "gun",
+   "inherently_motorized_symbol": null,
+   "note": ""
+  },
+  {
+   "category": "Anti-Tank-Type",
+   "symbol": "Tank Destroyer",
+   "combat_unit": true,
+   "default_target_class": "armor",
+   "inherently_motorized_symbol": null,
+   "note": ""
+  },
+  {
+   "category": "Anti-Tank-Type",
+   "symbol": "Anti-tank/Anti-aircraft",
+   "combat_unit": true,
+   "default_target_class": "gun",
+   "inherently_motorized_symbol": null,
+   "note": ""
+  },
+  {
+   "category": "Anti-Aircraft-Type",
+   "symbol": "Anti-air",
+   "combat_unit": true,
+   "default_target_class": "gun",
+   "inherently_motorized_symbol": null,
+   "note": ""
+  },
+  {
+   "category": "Anti-Aircraft-Type",
+   "symbol": "Heavy Anti-air",
+   "combat_unit": true,
+   "default_target_class": "gun",
+   "inherently_motorized_symbol": null,
+   "note": ""
+  },
+  {
+   "category": "Engineer-Type",
+   "symbol": "Engineer",
+   "combat_unit": false,
+   "default_target_class": "infantry",
+   "inherently_motorized_symbol": null,
+   "note": "Treated as a combat unit in certain situations only (3.23)."
+  },
+  {
+   "category": "Engineer-Type",
+   "symbol": "Railroad Engineer",
+   "combat_unit": false,
+   "default_target_class": "infantry",
+   "inherently_motorized_symbol": null,
+   "note": "Treated as a combat unit in certain situations only (3.23)."
+  },
+  {
+   "category": "Engineer-Type",
+   "symbol": "Road Construction",
+   "combat_unit": false,
+   "default_target_class": "infantry",
+   "inherently_motorized_symbol": null,
+   "note": "Treated as a combat unit in certain situations only (3.23)."
+  }
+ ]
+}

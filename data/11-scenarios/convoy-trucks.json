@@ -1,0 +1,266 @@
+{
+ "case": "60.33, 60.43, 61.35, 61.43, 62.34, 62.44, 63.34, 63.44",
+ "title": "Starting Second and Third Line trucks (and pooled First Line trucks)",
+ "source": "July 2021 Scenarios book pp.4, 6, 7, 9, 11, 12; scan indexes 77, 79, 80, 82, 84, 85",
+ "notes": [
+  "Truck Points. use: supply = 59.44 placement; air_facility = must start at an air facility (59.43); any = either; first_line_pool = assigned to units freely.",
+  "Default placement for supply trucks: a hex with a friendly combat unit, a supply dump, or a major city/town/oasis (59.44).",
+  "First Line trucks listed by hex are in the land-deployment files.",
+  "61.71 reduces the group 61 numbers only when the Air Game is abstracted; not used here."
+ ],
+ "rows": [
+  {
+   "scenario_group": 60,
+   "case": "60.33",
+   "side": "Axis",
+   "use": "supply",
+   "where": "Tripoli",
+   "light": 25,
+   "medium": 140,
+   "heavy": 40,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.33",
+   "side": "Axis",
+   "use": "supply",
+   "where": "Anywhere in Libya",
+   "light": 30,
+   "medium": 100,
+   "heavy": 25,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.33",
+   "side": "Axis",
+   "use": "air_facility",
+   "where": "Any air facility",
+   "light": 10,
+   "medium": 50,
+   "heavy": 0,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.43",
+   "side": "Commonwealth",
+   "use": "supply",
+   "where": "Any hex in Cairo",
+   "light": 0,
+   "medium": 40,
+   "heavy": 10,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.43",
+   "side": "Commonwealth",
+   "use": "supply",
+   "where": "Alexandria",
+   "light": 10,
+   "medium": 20,
+   "heavy": 0,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.43",
+   "side": "Commonwealth",
+   "use": "supply",
+   "where": "Anywhere on the maps",
+   "light": 15,
+   "medium": 40,
+   "heavy": 5,
+   "note": "Printed \"Anywhere, maps\" with the map letters missing in both editions."
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.43",
+   "side": "Commonwealth",
+   "use": "air_facility",
+   "where": "Any air facility",
+   "light": 5,
+   "medium": 30,
+   "heavy": 20,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.35",
+   "side": "Commonwealth",
+   "use": "any",
+   "where": "Any location on maps A through D, not E",
+   "light": 45,
+   "medium": 100,
+   "heavy": 25,
+   "note": "Includes trucks for dumps and air facilities."
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.35",
+   "side": "Commonwealth",
+   "use": "any",
+   "where": "Alexandria or Cairo",
+   "light": 25,
+   "medium": 175,
+   "heavy": 35,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.43",
+   "side": "Axis",
+   "use": "first_line_pool",
+   "where": "Italian units, as the player sees fit",
+   "light": 45,
+   "medium": 220,
+   "heavy": 50,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.43",
+   "side": "Axis",
+   "use": "any",
+   "where": "Any",
+   "light": 95,
+   "medium": 280,
+   "heavy": 50,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.43",
+   "side": "Axis",
+   "use": "air_facility",
+   "where": "Air facilities",
+   "light": 0,
+   "medium": 10,
+   "heavy": 0,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.34",
+   "side": "Commonwealth",
+   "use": "supply",
+   "where": "Any location on maps C through E",
+   "light": 150,
+   "medium": 400,
+   "heavy": 150,
+   "note": "At most 10 light, 20 medium and 10 heavy of these within five hexes of Tobruk."
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.34",
+   "side": "Commonwealth",
+   "use": "air_facility",
+   "where": "Any air facility except Tobruk",
+   "light": 0,
+   "medium": 80,
+   "heavy": 20,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.44",
+   "side": "Axis",
+   "use": "supply",
+   "where": "Anywhere on maps A and B",
+   "light": 45,
+   "medium": 120,
+   "heavy": 20,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.44",
+   "side": "Axis",
+   "use": "supply",
+   "where": "Tripoli",
+   "light": 20,
+   "medium": 35,
+   "heavy": 10,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.44",
+   "side": "Axis",
+   "use": "supply",
+   "where": "Nofilia",
+   "light": 20,
+   "medium": 25,
+   "heavy": 10,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.44",
+   "side": "Axis",
+   "use": "supply",
+   "where": "Derna",
+   "light": 15,
+   "medium": 20,
+   "heavy": 10,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.44",
+   "side": "Axis",
+   "use": "air_facility",
+   "where": "Any air facility",
+   "light": 30,
+   "medium": 60,
+   "heavy": 0,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.34",
+   "side": "Commonwealth",
+   "use": "supply",
+   "where": "Anywhere on maps D and E",
+   "light": 200,
+   "medium": 725,
+   "heavy": 225,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.34",
+   "side": "Commonwealth",
+   "use": "air_facility",
+   "where": "Any air facility",
+   "light": 0,
+   "medium": 100,
+   "heavy": 60,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.44",
+   "side": "Axis",
+   "use": "supply",
+   "where": "Anywhere on maps A through D",
+   "light": 115,
+   "medium": 350,
+   "heavy": 75,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.44",
+   "side": "Axis",
+   "use": "air_facility",
+   "where": "Any air facility",
+   "light": 50,
+   "medium": 100,
+   "heavy": 0,
+   "note": null
+  }
+ ]
+}

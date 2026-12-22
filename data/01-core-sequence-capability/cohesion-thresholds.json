@@ -1,0 +1,50 @@
+{
+ "case": "6.26 (various)",
+ "title": "Effects triggered at a Cohesion Level",
+ "source": "July 2021 Land and Air & Logistics rulebooks at the cited cases",
+ "notes": [
+  "at_or_below means the effect applies at that level or any worse (more negative) level."
+ ],
+ "rows": [
+  {
+   "at_or_below": -5,
+   "case": "8.97, 53.23",
+   "effect": "May not voluntarily detach its First Line Trucks completely; trucks may go with units it detaches (8.97 clarification)."
+  },
+  {
+   "at_or_below": -8,
+   "case": "16.15",
+   "effect": "May not assign TOE points to patrol."
+  },
+  {
+   "at_or_below": -10,
+   "case": "52.6",
+   "effect": "Italian battalion that misses its Pasta Point (1 Water with Stores) is treated as -26 until it receives it, then returns to its former level. Logistics Game."
+  },
+  {
+   "at_or_below": -11,
+   "case": "17.26a",
+   "effect": "Unit or formation of Basic Morale +1 or better no longer ignores a Surrender result on the Morale Modification Table."
+  },
+  {
+   "at_or_below": -17,
+   "case": "15.88",
+   "effect": "Surrenders automatically if assaulted (not merely when an enemy moves adjacent)."
+  },
+  {
+   "at_or_below": -17,
+   "case": "17.24",
+   "effect": "Uses the '-17 et seq.' row of the Morale Modification Table."
+  },
+  {
+   "at_or_below": -26,
+   "case": "6.26, 8.17, 13.1",
+   "effect": "May not move, attack, defend or Retreat Before Assault. Surrenders at once if an enemy combat unit of any size moves adjacent. May refuel; still consumes Stores and Water."
+  },
+  {
+   "at_or_below": -26,
+   "case": "10.14",
+   "effect": "Exerts no Zone of Control."
+  }
+ ]
+}

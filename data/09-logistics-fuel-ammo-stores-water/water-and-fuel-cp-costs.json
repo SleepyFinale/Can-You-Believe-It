@@ -1,0 +1,50 @@
+{
+ "case": "6.3",
+ "title": "Capability Point Costs of Logistics Actions",
+ "source": "1979 scan, Charts & Tables common to both players, p.1 (scan index 95); Air & Logistics rulebook (July 2021, integrated errata), p.21-22",
+ "notes": [
+  "Extract of 6.3 plus rule text; the full 6.3 table belongs to the capability point section."
+ ],
+ "rows": [
+  {
+   "action": "Draw water during an Organization Phase",
+   "cp": 0,
+   "source": "6.3"
+  },
+  {
+   "action": "Draw water at any other time",
+   "cp": 1,
+   "source": "6.3, 52.13"
+  },
+  {
+   "action": "Load/unload troops or supplies on trucks during an Organization Phase",
+   "cp": 0,
+   "source": "6.3"
+  },
+  {
+   "action": "Load/unload at any other time",
+   "cp": 2,
+   "source": "6.3"
+  },
+  {
+   "action": "Refuel from a source in the hex",
+   "cp": 0,
+   "source": "49.16"
+  },
+  {
+   "action": "Siphon fuel (each of both units)",
+   "cp": 3,
+   "source": "49.17"
+  },
+  {
+   "action": "Attempt to poison a well",
+   "cp": 1,
+   "source": "6.3, 52.16"
+  },
+  {
+   "action": "Attempt to sweeten a well",
+   "cp": 5,
+   "source": "6.3, 52.17"
+  }
+ ]
+}

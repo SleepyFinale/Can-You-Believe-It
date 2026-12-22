@@ -1,0 +1,37 @@
+{
+ "case": "54.3, 54.4, 8.7",
+ "title": "Coastal railroad limits by side",
+ "source": "July 2021 Air & Logistics rulebook p.24; July 2021 Land rulebook p.17 (8.7) and 24.6",
+ "notes": [
+  "Per Operations Stage. The Soluch-Benghazi-Barce line is never usable.",
+  "supply_tons for the Axis is per rolling stock set; 54.46 applies all Commonwealth limits to the Axis, so 1500 tons and 2 Stacking Points also cap it (interpretation)."
+ ],
+ "rows": [
+  {
+   "side": "Commonwealth",
+   "supply_tons_per_direction": 1500,
+   "supply_tons_per_rolling_stock_set": null,
+   "max_stacking_points_per_direction": 2,
+   "tons_needed_per_stacking_point": null,
+   "set_cost_stores": null,
+   "set_cost_fuel": null,
+   "min_contiguous_controlled_hexes": null,
+   "may_build_track": true,
+   "may_repair_track": true,
+   "closed_opstages_per_month": 1
+  },
+  {
+   "side": "Axis",
+   "supply_tons_per_direction": null,
+   "supply_tons_per_rolling_stock_set": 300,
+   "max_stacking_points_per_direction": null,
+   "tons_needed_per_stacking_point": 900,
+   "set_cost_stores": 250,
+   "set_cost_fuel": 100,
+   "min_contiguous_controlled_hexes": 5,
+   "may_build_track": false,
+   "may_repair_track": true,
+   "closed_opstages_per_month": null
+  }
+ ]
+}

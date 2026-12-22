@@ -1,0 +1,236 @@
+{
+ "case": "30.1, 30.6",
+ "title": "Commonwealth warships and Fleet Reinforcement Schedule",
+ "source": "Ratings: 1979 scan indexes 92 and 183 (Counter Section 6), 182 for San Giorgio. Schedule: 1979 scan index 141 (30.6)",
+ "notes": [
+  "gun = Gun Rating = Actual Barrage Points and hits to sink. aa = actual Anti-Air points.",
+  "valletta_group: of the ships deployed on GT 1, any one of group cruiser and any two of group destroyer may start at Valletta. All others start at Alexandria.",
+  "30.23 and 30.34 treat Ajax as a heavy cruiser with a rating of 4; its counter and the schedule say CL, 3/6. The counter is used.",
+  "can_fire_adjacent: battleships and heavy cruisers only (30.21).",
+  "San Giorgio is Italian, immobile at Tobruk (C4807) from the start of the campaign, and may fire into adjacent hexes (30.17).",
+  "Euryalus is spelled Eurylaus on the schedule.",
+  "Shorter scenarios give their own fleets: see 60.45, 61.37, 62.37, 63.36."
+ ],
+ "rows": [
+  {
+   "name": "Queen Elizabeth",
+   "type": "BB",
+   "gun": 6,
+   "aa": 12,
+   "arrives_gt": 33,
+   "arrives_ops": 1,
+   "valletta_group": null,
+   "side": "Commonwealth",
+   "can_fire_adjacent": true
+  },
+  {
+   "name": "Valiant",
+   "type": "BB",
+   "gun": 6,
+   "aa": 12,
+   "arrives_gt": 1,
+   "arrives_ops": 1,
+   "valletta_group": null,
+   "side": "Commonwealth",
+   "can_fire_adjacent": true
+  },
+  {
+   "name": "Barham",
+   "type": "BB",
+   "gun": 6,
+   "aa": 12,
+   "arrives_gt": 8,
+   "arrives_ops": 3,
+   "valletta_group": null,
+   "side": "Commonwealth",
+   "can_fire_adjacent": true
+  },
+  {
+   "name": "York",
+   "type": "CA",
+   "gun": 4,
+   "aa": 8,
+   "arrives_gt": 8,
+   "arrives_ops": 3,
+   "valletta_group": null,
+   "side": "Commonwealth",
+   "can_fire_adjacent": true
+  },
+  {
+   "name": "Fiji",
+   "type": "CA",
+   "gun": 4,
+   "aa": 8,
+   "arrives_gt": 33,
+   "arrives_ops": 1,
+   "valletta_group": null,
+   "side": "Commonwealth",
+   "can_fire_adjacent": true
+  },
+  {
+   "name": "Arethusa",
+   "type": "CL",
+   "gun": 3,
+   "aa": 6,
+   "arrives_gt": 1,
+   "arrives_ops": 1,
+   "valletta_group": "cruiser",
+   "side": "Commonwealth",
+   "can_fire_adjacent": false
+  },
+  {
+   "name": "Ajax",
+   "type": "CL",
+   "gun": 3,
+   "aa": 6,
+   "arrives_gt": 8,
+   "arrives_ops": 3,
+   "valletta_group": null,
+   "side": "Commonwealth",
+   "can_fire_adjacent": false
+  },
+  {
+   "name": "Euryalus",
+   "type": "CLAA",
+   "gun": 2,
+   "aa": 6,
+   "arrives_gt": 1,
+   "arrives_ops": 1,
+   "valletta_group": "cruiser",
+   "side": "Commonwealth",
+   "can_fire_adjacent": false
+  },
+  {
+   "name": "Dido",
+   "type": "CLAA",
+   "gun": 2,
+   "aa": 6,
+   "arrives_gt": 1,
+   "arrives_ops": 1,
+   "valletta_group": "cruiser",
+   "side": "Commonwealth",
+   "can_fire_adjacent": false
+  },
+  {
+   "name": "Naiad",
+   "type": "CLAA",
+   "gun": 2,
+   "aa": 6,
+   "arrives_gt": 33,
+   "arrives_ops": 1,
+   "valletta_group": null,
+   "side": "Commonwealth",
+   "can_fire_adjacent": false
+  },
+  {
+   "name": "Marne",
+   "type": "DD",
+   "gun": 1,
+   "aa": 3,
+   "arrives_gt": 8,
+   "arrives_ops": 3,
+   "valletta_group": null,
+   "side": "Commonwealth",
+   "can_fire_adjacent": false
+  },
+  {
+   "name": "Bedouin",
+   "type": "DD",
+   "gun": 1,
+   "aa": 3,
+   "arrives_gt": 1,
+   "arrives_ops": 1,
+   "valletta_group": "destroyer",
+   "side": "Commonwealth",
+   "can_fire_adjacent": false
+  },
+  {
+   "name": "Partridge",
+   "type": "DD",
+   "gun": 1,
+   "aa": 2,
+   "arrives_gt": 8,
+   "arrives_ops": 3,
+   "valletta_group": null,
+   "side": "Commonwealth",
+   "can_fire_adjacent": false
+  },
+  {
+   "name": "Ledbury",
+   "type": "DD",
+   "gun": 1,
+   "aa": 2,
+   "arrives_gt": 1,
+   "arrives_ops": 1,
+   "valletta_group": "destroyer",
+   "side": "Commonwealth",
+   "can_fire_adjacent": false
+  },
+  {
+   "name": "Lance",
+   "type": "DD",
+   "gun": 1,
+   "aa": 2,
+   "arrives_gt": 1,
+   "arrives_ops": 1,
+   "valletta_group": "destroyer",
+   "side": "Commonwealth",
+   "can_fire_adjacent": false
+  },
+  {
+   "name": "Jervis",
+   "type": "DD",
+   "gun": 1,
+   "aa": 2,
+   "arrives_gt": 1,
+   "arrives_ops": 1,
+   "valletta_group": "destroyer",
+   "side": "Commonwealth",
+   "can_fire_adjacent": false
+  },
+  {
+   "name": "Mohawk",
+   "type": "DD",
+   "gun": 1,
+   "aa": 2,
+   "arrives_gt": 1,
+   "arrives_ops": 1,
+   "valletta_group": "destroyer",
+   "side": "Commonwealth",
+   "can_fire_adjacent": false
+  },
+  {
+   "name": "Nubian",
+   "type": "DD",
+   "gun": 1,
+   "aa": 2,
+   "arrives_gt": 1,
+   "arrives_ops": 1,
+   "valletta_group": "destroyer",
+   "side": "Commonwealth",
+   "can_fire_adjacent": false
+  },
+  {
+   "name": "Airedale",
+   "type": "DD",
+   "gun": 1,
+   "aa": 1,
+   "arrives_gt": 1,
+   "arrives_ops": 1,
+   "valletta_group": "destroyer",
+   "side": "Commonwealth",
+   "can_fire_adjacent": false
+  },
+  {
+   "name": "San Giorgio",
+   "type": "CL",
+   "gun": 2,
+   "aa": 6,
+   "arrives_gt": 1,
+   "arrives_ops": 1,
+   "valletta_group": null,
+   "side": "Axis",
+   "can_fire_adjacent": true
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "case": "44.1",
+ "title": "Maltese air facilities",
+ "source": "1979 scan index 187 (Map A, Malta inset)",
+ "notes": [
+  "printed_level = maximum. Current capacity at the start comes from the scenario. Each level holds 18 planes of any type (44.14).",
+  "Malta hexes carry no numbers."
+ ],
+ "rows": [
+  {
+   "facility": "Takali",
+   "type": "airfield",
+   "printed_level": 6,
+   "max_planes": 108
+  },
+  {
+   "facility": "Luqa",
+   "type": "airfield",
+   "printed_level": 6,
+   "max_planes": 108
+  },
+  {
+   "facility": "Safi",
+   "type": "airfield",
+   "printed_level": 6,
+   "max_planes": 108
+  },
+  {
+   "facility": "Hal Far",
+   "type": "airfield",
+   "printed_level": 6,
+   "max_planes": 108
+  },
+  {
+   "facility": "Kalafrana",
+   "type": "flying boat basin",
+   "printed_level": 3,
+   "max_planes": 54
+  },
+  {
+   "facility": "Valetta",
+   "type": "flying boat alighting area",
+   "printed_level": 1,
+   "max_planes": 18
+  }
+ ]
+}

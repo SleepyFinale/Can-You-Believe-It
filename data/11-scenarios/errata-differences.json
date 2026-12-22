@@ -1,0 +1,107 @@
+{
+ "case": "59-64",
+ "title": "Differences between the 1979 and 2021 scenario text",
+ "source": "July 2021 Scenarios book pp.2-12, red text in the PDF; scan indexes 76-85; Land book p.10",
+ "notes": [
+  "Case 60-64 set-up pages in the 2021 book are the 1979 pages with edits, so all other misprints are shared by both editions.",
+  "Counter errata (Scenarios book p.17) are handled with the unit data."
+ ],
+ "rows": [
+  {
+   "case": "60.31",
+   "edition_1979": "Anywhere in Libya also lists a second \"XXI Cp (Ar)\"",
+   "edition_2021": "struck out",
+   "effect": "one XXI Corps artillery counter"
+  },
+  {
+   "case": "60.32",
+   "edition_1979": "plane \"2S01\"",
+   "edition_2021": "Z501",
+   "effect": "name only"
+  },
+  {
+   "case": "60.45",
+   "edition_1979": "lists of 14 ships at Alexandria and 4 at Valetta, no movement until September IV",
+   "edition_2021": "struck out",
+   "effect": "use 1 battleship, 3 cruisers, 7 destroyers per 30.6"
+  },
+  {
+   "case": "61.38",
+   "edition_1979": "\"ARTR assigned\"",
+   "edition_2021": "4 RTR assigned",
+   "effect": "4 RTR is in 4th Armored Brigade. Its OA sheet arrival is GT 29, later than this set-up"
+  },
+  {
+   "case": "61.41",
+   "edition_1979": "not mentioned",
+   "edition_2021": "German Mobile Tank Recovery Squadron starts in Tripolitania",
+   "effect": "addition"
+  },
+  {
+   "case": "62.31",
+   "edition_1979": "not mentioned",
+   "edition_2021": "three CW Tank Delivery Squadrons start in Cairo",
+   "effect": "omission"
+  },
+  {
+   "case": "62.33",
+   "edition_1979": "a second line \"Blenheim IV F's\" with 142/100",
+   "edition_2021": "Blenheim IV",
+   "effect": "name"
+  },
+  {
+   "case": "62.41",
+   "edition_1979": "not mentioned",
+   "edition_2021": "German Mobile Tank Recovery Squadron starts in Benghazi",
+   "effect": "omission"
+  },
+  {
+   "case": "63.31",
+   "edition_1979": "not mentioned",
+   "edition_2021": "three CW Tank Delivery Squadrons start in Cairo",
+   "effect": "omission"
+  },
+  {
+   "case": "63.33",
+   "edition_1979": "Dekheila 2 SGSUs",
+   "edition_2021": "1",
+   "effect": "SGSU total 37, was 38"
+  },
+  {
+   "case": "63.33",
+   "edition_1979": "1 additional airfield on map E",
+   "edition_2021": "2 additional airfields",
+   "effect": "one more airfield"
+  },
+  {
+   "case": "63.41",
+   "edition_1979": "not mentioned",
+   "edition_2021": "German Mobile Tank Recovery Squadron starts in Benghazi",
+   "effect": "omission"
+  },
+  {
+   "case": "59.45",
+   "edition_1979": "rule only",
+   "edition_2021": "note stresses that every truck may start loaded, above the listed supplies",
+   "effect": "clarification"
+  },
+  {
+   "case": "59.2",
+   "edition_1979": "Cp garbled",
+   "edition_2021": "Cp = Corps",
+   "effect": "clarification"
+  },
+  {
+   "case": "4.45 (Land p.10)",
+   "edition_1979": "1st Buffs and 1st Hampshires not placed in 60.41",
+   "edition_2021": "both start with the Matruh Garrison in the campaign and Italian scenarios",
+   "effect": "two more units at D3714"
+  },
+  {
+   "case": "4.45 (Land p.10)",
+   "edition_1979": "French Motor Marine Company has an arrival date",
+   "edition_2021": "it starts deployed",
+   "effect": "agrees with 60.41"
+  }
+ ]
+}

@@ -1,0 +1,1645 @@
+{
+ "case": "60.5, 61.33, 61.42, 62.33, 62.43, 63.33, 63.43",
+ "title": "Air facilities at the start",
+ "source": "July 2021 Scenarios book pp.5-9, 11, 12; scan indexes 78-85",
+ "notes": [
+  "choice = the player places count facilities where stated. name null = no name printed.",
+  "60.5: whoever controls a facility may use it. At the start those in Egypt are Commonwealth and those in Libya Italian; side is derived from that sentence and the map section, not printed per row.",
+  "Malta capacity is in malta.json. 63.33 also bases planes at Idku (E3817), Jebel Hamzi (E2024) and Dekheila (E3512), which are not in the facility paragraph."
+ ],
+ "rows": [
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Abbassia",
+   "hexes": [
+    "E2132"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Aboukir",
+   "hexes": [
+    "E3815"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Abu Seier",
+   "hexes": [],
+   "off_map": true,
+   "choice": null,
+   "note": "Printed off-map E(3433)."
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Alexandria",
+   "hexes": [
+    "E3613",
+    "E3714"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Almaza",
+   "hexes": [
+    "E2133"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Amiriya",
+   "hexes": [
+    "E2212"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": "Hex E2212 here, but 61.33 and 62.33 print E3212. Confirm on the map."
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "airfield",
+   "name": "Barce",
+   "hexes": [
+    "B5504"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "airfield",
+   "name": "Benina",
+   "hexes": [
+    "A4829"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Dekheila",
+   "hexes": [
+    "E3512"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Deversoir",
+   "hexes": [],
+   "off_map": true,
+   "choice": null,
+   "note": "Printed off-map E(1833)."
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "airfield",
+   "name": "El Adem",
+   "hexes": [
+    "C4507"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "airfield",
+   "name": "El Berca",
+   "hexes": [
+    "A4728"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Fayid",
+   "hexes": [],
+   "off_map": true,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "airfield",
+   "name": "Fort Maddalena",
+   "hexes": [
+    "C3019"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Ismailia",
+   "hexes": [],
+   "off_map": true,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Kabrit",
+   "hexes": [],
+   "off_map": true,
+   "choice": null,
+   "note": "Printed off-map E(1833), the same as Deversoir."
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "airfield",
+   "name": "Martuba",
+   "hexes": [
+    "B5526"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Mersa Matruh",
+   "hexes": [
+    "D3714"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "airfield",
+   "name": "Soluch",
+   "hexes": [
+    "A4130"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "airfield",
+   "name": null,
+   "hexes": [
+    "B5825"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "airfield",
+   "name": "Tripoli/Tunisia boxes (four)",
+   "hexes": [],
+   "off_map": true,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": "Augila",
+   "hexes": [
+    "B0707"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": "Bardia",
+   "hexes": [
+    "C4321"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": "Bir el Gubi",
+   "hexes": [
+    "C4108"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Burg el Arab",
+   "hexes": [
+    "E3109"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Buq Buq",
+   "hexes": [
+    "C3926"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": "El Agheila",
+   "hexes": [
+    "A1816"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "El Hamman",
+   "hexes": [
+    "E3007"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": "Fort Capuzzo",
+   "hexes": [
+    "C4020"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Fuka",
+   "hexes": [
+    "D3323"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": "Gambut",
+   "hexes": [
+    "C4414"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": "Gazala",
+   "hexes": [
+    "B4933"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": "Giarabub",
+   "hexes": [
+    "C1014"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": "Maraua",
+   "hexes": [
+    "B5410"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Maaten Baggush",
+   "hexes": [
+    "D3520"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": "Mechili",
+   "hexes": [
+    "B4921"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": "Menastir",
+   "hexes": [
+    "C4419"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Qotifiya",
+   "hexes": [
+    "D3227"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": "Sidi Azeiz",
+   "hexes": [
+    "C4218"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Sidi Barrani",
+   "hexes": [
+    "C4131"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Sidi Haneish",
+   "hexes": [
+    "D3418"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": null,
+   "type": "landing_strip",
+   "name": "Sidi Omar",
+   "hexes": [
+    "C3618"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": "On the frontier: take the country from the map."
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": null,
+   "type": "landing_strip",
+   "name": "Sollum",
+   "hexes": [
+    "C4021"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": "On the frontier: take the country from the map."
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Siwa",
+   "hexes": [
+    "C0127"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": "Tmimi",
+   "hexes": [
+    "B5229"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": "Tobruk",
+   "hexes": [
+    "C4807"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": "Ztert",
+   "hexes": [
+    "B5917"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": null,
+   "type": "landing_strip",
+   "name": null,
+   "hexes": [
+    "C4119"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": "On the frontier: take the country from the map."
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": null,
+   "hexes": [
+    "D3231"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": null,
+   "hexes": [
+    "D3416"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": null,
+   "hexes": [
+    "D3516"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": null,
+   "hexes": [
+    "D3903"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "flying_boat_basin",
+   "name": "Alexandria",
+   "hexes": [
+    "E3614"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Commonwealth",
+   "type": "flying_boat_basin",
+   "name": "Port Said",
+   "hexes": [],
+   "off_map": true,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "flying_boat_basin",
+   "name": "Bomba",
+   "hexes": [
+    "B5331"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.5",
+   "side": "Axis",
+   "type": "flying_boat_alighting_area",
+   "name": "Derna",
+   "hexes": [
+    "B5925"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "flying_boat_basin",
+   "name": "Alexandria",
+   "hexes": [
+    "E3614"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "flying_boat_basin",
+   "name": "Port Said",
+   "hexes": [],
+   "off_map": true,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Benina",
+   "hexes": [
+    "A4829"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Barce",
+   "hexes": [
+    "B5504"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Derna",
+   "hexes": [
+    "B5925"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Martuba",
+   "hexes": [
+    "B5526"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "El Adem",
+   "hexes": [
+    "C4507"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Mersa Matruh",
+   "hexes": [
+    "D3714"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Amiriya",
+   "hexes": [
+    "E3212"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Dekheila",
+   "hexes": [
+    "E3512"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Alexandria",
+   "hexes": [
+    "E3613",
+    "E3714"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Abbassia",
+   "hexes": [
+    "E2132"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Aboukir",
+   "hexes": [
+    "E3815"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Almaza",
+   "hexes": [
+    "E2133"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "The four off-map fields to the east",
+   "hexes": [],
+   "off_map": true,
+   "choice": null,
+   "note": "All off-map fields except Ethiopia."
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Agedabia",
+   "hexes": [
+    "A2629"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Antelat",
+   "hexes": [
+    "A3233"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Msus",
+   "hexes": [
+    "B4004"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "El Abiar",
+   "hexes": [
+    "B4901"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Maraua",
+   "hexes": [
+    "B5410"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Gazala",
+   "hexes": [
+    "B4933"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Tobruk",
+   "hexes": [
+    "C4807"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Gambut",
+   "hexes": [
+    "C4414"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Sidi Barrani",
+   "hexes": [
+    "C4131"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Gerawla",
+   "hexes": [
+    "D3516"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Sidi Haneish",
+   "hexes": [
+    "D3418"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Maaten Baggush",
+   "hexes": [
+    "D3520"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Fuka",
+   "hexes": [
+    "D3323"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": null,
+   "hexes": [],
+   "off_map": false,
+   "choice": {
+    "count": 3,
+    "where": "Anywhere on the map"
+   },
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.42",
+   "side": "Axis",
+   "type": "airfield",
+   "name": null,
+   "hexes": [],
+   "off_map": false,
+   "choice": {
+    "count": 1,
+    "where": "Any hex west of El Agheila (A1816)"
+   },
+   "note": "Any part of the Axis air force may also be in Italy/Sicily, within the minimum German plane limits of 43.1. Crete is British."
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.42",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": null,
+   "hexes": [],
+   "off_map": false,
+   "choice": {
+    "count": 1,
+    "where": "Any hex west of El Agheila (A1816)"
+   },
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "type": "flying_boat_basin",
+   "name": null,
+   "hexes": [],
+   "off_map": false,
+   "choice": {
+    "count": 1,
+    "where": "Anywhere on map D or E"
+   },
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "type": "flying_boat_basin",
+   "name": "Port Said",
+   "hexes": [],
+   "off_map": true,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Maaten Baggush",
+   "hexes": [
+    "D3520"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Fuka",
+   "hexes": [
+    "D3323"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Amiriya",
+   "hexes": [
+    "E3212"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Kabrit",
+   "hexes": [],
+   "off_map": true,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Tobruk",
+   "hexes": [
+    "C4807"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": null,
+   "hexes": [],
+   "off_map": false,
+   "choice": {
+    "count": 2,
+    "where": "Any two hexes of the Giarabub Oasis complex (C1014)"
+   },
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Gerawla",
+   "hexes": [
+    "D3516"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Sidi Haneish",
+   "hexes": [
+    "D3418"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "El Daba",
+   "hexes": [
+    "D3329"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Qotafiya",
+   "hexes": [
+    "D3227"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Abu Seier",
+   "hexes": [],
+   "off_map": true,
+   "choice": null,
+   "note": "Reduced: can maintain one squadron only."
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Fayid",
+   "hexes": [],
+   "off_map": true,
+   "choice": null,
+   "note": "Reduced: can maintain one squadron only."
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis",
+   "type": "airfield",
+   "name": "Benina",
+   "hexes": [
+    "A4829"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis",
+   "type": "airfield",
+   "name": "Derna",
+   "hexes": [
+    "B5925"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis",
+   "type": "airfield",
+   "name": "Tmimi",
+   "hexes": [
+    "B5229"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis",
+   "type": "airfield",
+   "name": "Gazala",
+   "hexes": [
+    "B4933"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis",
+   "type": "airfield",
+   "name": "Gambut",
+   "hexes": [
+    "C4414"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis",
+   "type": "airfield",
+   "name": "Martuba",
+   "hexes": [
+    "B5526"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis",
+   "type": "airfield",
+   "name": "Benghazi",
+   "hexes": [
+    "A4827"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis",
+   "type": "airfield",
+   "name": "Barce",
+   "hexes": [
+    "B5504"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis",
+   "type": "airfield",
+   "name": "Maraua",
+   "hexes": [
+    "B5410"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": null,
+   "hexes": [],
+   "off_map": false,
+   "choice": {
+    "count": 3,
+    "where": "Anywhere on maps A through C"
+   },
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis",
+   "type": "flying_boat_basin",
+   "name": null,
+   "hexes": [],
+   "off_map": false,
+   "choice": {
+    "count": 1,
+    "where": "Anywhere on map A or B"
+   },
+   "note": "Planes may also be based in Crete/Italy/Sicily within 43.1."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": null,
+   "hexes": [],
+   "off_map": false,
+   "choice": {
+    "count": 6,
+    "where": "Within one hex of Amiriya (the Amiriya complex)"
+   },
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Burg el Arab",
+   "hexes": [
+    "E3109"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Alexandria",
+   "hexes": [
+    "E3613",
+    "E3714"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Cairo",
+   "hexes": [
+    "E1730",
+    "E1829",
+    "E1830",
+    "E1930",
+    "E1931"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": "Wadi Natrun",
+   "hexes": [
+    "E2418"
+   ],
+   "off_map": false,
+   "choice": null,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": null,
+   "hexes": [],
+   "off_map": false,
+   "choice": {
+    "count": 2,
+    "where": "Anywhere on map E, not within five hexes of an enemy unit and not in the Qattara Depression"
+   },
+   "note": "1 in 1979; changed to 2 in 2021."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "type": "landing_strip",
+   "name": null,
+   "hexes": [],
+   "off_map": false,
+   "choice": {
+    "count": 3,
+    "where": "Anywhere on map E, not within five hexes of an enemy unit and not in the Qattara Depression"
+   },
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "type": "flying_boat_basin",
+   "name": null,
+   "hexes": [],
+   "off_map": false,
+   "choice": {
+    "count": 1,
+    "where": "Anywhere on map E, not within five hexes of an enemy unit and not in the Qattara Depression"
+   },
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "type": "flying_boat_alighting_area",
+   "name": null,
+   "hexes": [],
+   "off_map": false,
+   "choice": {
+    "count": 1,
+    "where": "Anywhere on map E, not within five hexes of an enemy unit and not in the Qattara Depression"
+   },
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "type": "airfield",
+   "name": "Seven off-map facilities",
+   "hexes": [],
+   "off_map": true,
+   "choice": null,
+   "note": "All undamaged. The type is not stated."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.43",
+   "side": "Axis",
+   "type": "airfield",
+   "name": null,
+   "hexes": [],
+   "off_map": false,
+   "choice": {
+    "count": 9,
+    "where": "Anywhere on maps A through D"
+   },
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.43",
+   "side": "Axis",
+   "type": "landing_strip",
+   "name": null,
+   "hexes": [],
+   "off_map": false,
+   "choice": {
+    "count": null,
+    "where": "Anywhere on maps A through D"
+   },
+   "note": "Garbled in both editions: \"nine Airfields, eight one Flying Boat Basin and One Flying Boat Alighting Area\". Eight landing strips is the likely meaning: confirm."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.43",
+   "side": "Axis",
+   "type": "flying_boat_basin",
+   "name": null,
+   "hexes": [],
+   "off_map": false,
+   "choice": {
+    "count": 1,
+    "where": "Anywhere on maps A through D"
+   },
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.43",
+   "side": "Axis",
+   "type": "flying_boat_alighting_area",
+   "name": null,
+   "hexes": [],
+   "off_map": false,
+   "choice": {
+    "count": 1,
+    "where": "Anywhere on maps A through D"
+   },
+   "note": null
+  }
+ ]
+}

@@ -1,0 +1,627 @@
+{
+ "case": "19.31",
+ "title": "Commonwealth Formation Organization Chart",
+ "source": "1979 scan p134 (0-based)",
+ "notes": [
+  "Slots are maximum ASSIGNED units (19.2, 19.21). More units can be attached under 19.5.",
+  "A slot with several types holds one of them. printed_stacking_points null = none printed.",
+  "size = marks drawn on the symbol: battalion, regiment, company, brigade; null = none drawn.",
+  "infantry_brigade_battle_group: 18th Australian, 1st Free French, Polish. infantry_brigade also covers the 3rd and 161st Indian Motor Brigade Groups. allied_infantry_brigade: 2nd Free French, 1st Greek.",
+  "The key prints an armored-division-like symbol beside \"Infantry division\"; the row itself shows infantry.",
+  "No Support Group type is given after GT 91."
+ ],
+ "type_key": {
+  "tank_battalion": "Tank battalion",
+  "infantry_battalion": "Infantry battalion, including motorized, Marine and Commando",
+  "machinegun_battalion": "Machinegun infantry battalion",
+  "artillery_unit": "Artillery regiment, artillery battalion or self-propelled artillery regiment",
+  "anti_tank_regiment": "Anti-tank, anti-tank/anti-aircraft or tank destroyer regiment",
+  "anti_tank_unit": "Any anti_tank_regiment type or an anti-tank company (0 Stacking)",
+  "light_aa_unit": "Light anti-aircraft regiment or battalion",
+  "armored_car_unit": "Armored car regiment or battalion",
+  "armored_recce_unit": "Armored reconnaissance regiment or battalion",
+  "engineer_battalion": "Only the 2/1 Australian Pioneer Battalion or a tank battalion made up solely of Scorpions",
+  "any_unit": "Any unit whose counter shows 1 or 0 Stacking Points, other than a tank battalion",
+  "support_group": "Support Group; renamed Motor Brigade Group after GT 70, counter symbol kept"
+ },
+ "rows": [
+  {
+   "formation": "armored_division",
+   "organization_type": "I",
+   "gt_ranges": [
+    [
+     1,
+     18
+    ]
+   ],
+   "stacking_points": 5,
+   "slots": [
+    {
+     "max": 2,
+     "types": [
+      "armored_brigade"
+     ],
+     "size": "brigade",
+     "printed_stacking_points": 2,
+     "requires_organization_type": "I"
+    },
+    {
+     "max": 1,
+     "types": [
+      "support_group"
+     ],
+     "size": "brigade",
+     "printed_stacking_points": 2,
+     "requires_organization_type": "I"
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "armored_division",
+   "organization_type": "II",
+   "gt_ranges": [
+    [
+     19,
+     70
+    ]
+   ],
+   "stacking_points": 5,
+   "slots": [
+    {
+     "max": 2,
+     "types": [
+      "armored_brigade"
+     ],
+     "size": "brigade",
+     "printed_stacking_points": 2,
+     "requires_organization_type": "II"
+    },
+    {
+     "max": 1,
+     "types": [
+      "support_group"
+     ],
+     "size": "brigade",
+     "printed_stacking_points": 2,
+     "requires_organization_type": "II"
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_car_unit",
+      "armored_recce_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "armored_division",
+   "organization_type": "III",
+   "gt_ranges": [
+    [
+     71,
+     91
+    ]
+   ],
+   "stacking_points": 5,
+   "slots": [
+    {
+     "max": 1,
+     "types": [
+      "armored_brigade"
+     ],
+     "size": "brigade",
+     "printed_stacking_points": 2,
+     "requires_organization_type": "III"
+    },
+    {
+     "max": 1,
+     "types": [
+      "support_group"
+     ],
+     "size": "brigade",
+     "printed_stacking_points": 2,
+     "requires_organization_type": "III"
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_car_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "armored_division",
+   "organization_type": "IV",
+   "gt_ranges": [
+    [
+     92,
+     null
+    ]
+   ],
+   "stacking_points": 5,
+   "slots": [
+    {
+     "max": 1,
+     "types": [
+      "armored_brigade"
+     ],
+     "size": "brigade",
+     "printed_stacking_points": 2,
+     "requires_organization_type": "II"
+    },
+    {
+     "max": 1,
+     "types": [
+      "infantry_brigade"
+     ],
+     "size": "brigade",
+     "printed_stacking_points": 2
+    },
+    {
+     "max": 3,
+     "types": [
+      "artillery_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "light_aa_unit"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "machinegun_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "engineer_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_car_unit",
+      "armored_recce_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "infantry_division",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 5,
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "infantry_brigade"
+     ],
+     "size": "brigade",
+     "printed_stacking_points": 2
+    },
+    {
+     "max": 3,
+     "types": [
+      "artillery_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "light_aa_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "machinegun_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "engineer_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_car_unit",
+      "armored_recce_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "armored_brigade",
+   "organization_type": "I",
+   "gt_ranges": [
+    [
+     1,
+     18
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "tank_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "armored_brigade",
+   "organization_type": "II",
+   "gt_ranges": [
+    [
+     19,
+     70
+    ],
+    [
+     92,
+     null
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "tank_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "infantry_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "armored_brigade",
+   "organization_type": "III",
+   "gt_ranges": [
+    [
+     71,
+     91
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "tank_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "infantry_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "support_group",
+   "organization_type": "I",
+   "gt_ranges": [
+    [
+     1,
+     18
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 2,
+     "types": [
+      "infantry_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_car_unit",
+      "armored_recce_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "support_group",
+   "organization_type": "II",
+   "gt_ranges": [
+    [
+     19,
+     70
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 1,
+     "types": [
+      "infantry_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_regiment"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": "Anti-tank slot drawn with a battalion mark, which the key does not define."
+  },
+  {
+   "formation": "support_group",
+   "organization_type": "III",
+   "gt_ranges": [
+    [
+     71,
+     91
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "infantry_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "infantry_brigade_battle_group",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 3,
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "infantry_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "light_aa_unit",
+      "machinegun_battalion"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_car_unit",
+      "armored_recce_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "any_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "infantry_brigade",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "infantry_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "allied_infantry_brigade",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "infantry_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_unit",
+      "anti_tank_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "any_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": null
+    }
+   ],
+   "note": null
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "case": "55.3",
+ "title": "Port Capacity and Efficiency Level Chart",
+ "source": "1979 scan, Common Charts & Tables p.15 (scan index 109); hexes and list of ports from Summary of Important Locations (scan index 72); blockable from July 2021 Air & Logistics rulebook p.25 (55.21)",
+ "notes": [
+  "Capacities are per Operations Stage at full efficiency. max_tonnage covers supplies in plus out.",
+  "null Stacking Points = printed 'na'.",
+  "The chart's 'All others' row is expanded to the five other places marked Port on scan index 72."
+ ],
+ "rows": [
+  {
+   "port": "Tripoli",
+   "hexes": null,
+   "max_efficiency": 10,
+   "stacking_points_in": 10,
+   "stacking_points_out": 15,
+   "max_tonnage": 15000,
+   "blockable": false,
+   "note": "Axis off-map box"
+  },
+  {
+   "port": "Bizerta",
+   "hexes": null,
+   "max_efficiency": 10,
+   "stacking_points_in": 10,
+   "stacking_points_out": 15,
+   "max_tonnage": 3333,
+   "blockable": false,
+   "note": "Tunis box; Axis may use it only after activation, see 55.17"
+  },
+  {
+   "port": "Alexandria",
+   "hexes": [
+    "E3613",
+    "E3714"
+   ],
+   "max_efficiency": 10,
+   "stacking_points_in": 5,
+   "stacking_points_out": 10,
+   "max_tonnage": 15000,
+   "blockable": false,
+   "note": null
+  },
+  {
+   "port": "Tobruk",
+   "hexes": [
+    "C4807"
+   ],
+   "max_efficiency": 5,
+   "stacking_points_in": 1,
+   "stacking_points_out": 3,
+   "max_tonnage": 1700,
+   "blockable": true,
+   "note": "San Giorgio blocks it at the start of the campaign (55.25)"
+  },
+  {
+   "port": "Benghazi",
+   "hexes": [
+    "A4827"
+   ],
+   "max_efficiency": 3,
+   "stacking_points_in": 2,
+   "stacking_points_out": 5,
+   "max_tonnage": 2500,
+   "blockable": true,
+   "note": null
+  },
+  {
+   "port": "Mersa Matruh",
+   "hexes": [
+    "D3714"
+   ],
+   "max_efficiency": 1,
+   "stacking_points_in": 1,
+   "stacking_points_out": 2,
+   "max_tonnage": 250,
+   "blockable": true,
+   "note": null
+  },
+  {
+   "port": "Bardia",
+   "hexes": [
+    "C4321"
+   ],
+   "max_efficiency": 1,
+   "stacking_points_in": 0,
+   "stacking_points_out": 1,
+   "max_tonnage": 400,
+   "blockable": true,
+   "note": "one unit of zero Stacking Points may be shipped in"
+  },
+  {
+   "port": "Sollum",
+   "hexes": [
+    "C4021"
+   ],
+   "max_efficiency": 1,
+   "stacking_points_in": 0,
+   "stacking_points_out": 1,
+   "max_tonnage": 250,
+   "blockable": true,
+   "note": "one unit of zero Stacking Points may be shipped in"
+  },
+  {
+   "port": "Derna",
+   "hexes": [
+    "B5925"
+   ],
+   "max_efficiency": 1,
+   "stacking_points_in": null,
+   "stacking_points_out": 1,
+   "max_tonnage": 300,
+   "blockable": true,
+   "note": null
+  },
+  {
+   "port": "Aboukir",
+   "hexes": [
+    "E3815"
+   ],
+   "max_efficiency": 1,
+   "stacking_points_in": null,
+   "stacking_points_out": null,
+   "max_tonnage": 100,
+   "blockable": false,
+   "note": "chart row 'All others'"
+  },
+  {
+   "port": "Nofilia",
+   "hexes": [
+    "A2703"
+   ],
+   "max_efficiency": 1,
+   "stacking_points_in": null,
+   "stacking_points_out": null,
+   "max_tonnage": 100,
+   "blockable": true,
+   "note": "chart row 'All others'"
+  },
+  {
+   "port": "Ras el Ali",
+   "hexes": [
+    "A2010"
+   ],
+   "max_efficiency": 1,
+   "stacking_points_in": null,
+   "stacking_points_out": null,
+   "max_tonnage": 100,
+   "blockable": true,
+   "note": "chart row 'All others'"
+  },
+  {
+   "port": "Rosetta",
+   "hexes": [
+    "E4019"
+   ],
+   "max_efficiency": 1,
+   "stacking_points_in": null,
+   "stacking_points_out": null,
+   "max_tonnage": 100,
+   "blockable": false,
+   "note": "chart row 'All others'"
+  },
+  {
+   "port": "Zuetina",
+   "hexes": [
+    "A2928"
+   ],
+   "max_efficiency": 1,
+   "stacking_points_in": null,
+   "stacking_points_out": null,
+   "max_tonnage": 100,
+   "blockable": true,
+   "note": "chart row 'All others'"
+  }
+ ]
+}

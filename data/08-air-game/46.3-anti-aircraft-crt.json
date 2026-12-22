@@ -1,0 +1,766 @@
+{
+ "case": "46.3",
+ "title": "Anti-Aircraft Combat Results Table",
+ "source": "1979 scan, Charts & Tables common to both players, p.13 (scan index 107)",
+ "notes": [
+  "Two dice read sequentially; min/max are Flak Points (TOE x AA rating, not divided by 10). Every column was machine-checked to cover all 36 rolls once.",
+  "Other missions: roll twice on the same column, planes destroyed then planes aborted. Fighter missions: one roll, destroyed only.",
+  "Density shift, printed note, confirmed by the 46.4 correction (airlog p018): each Target Group on Other Missions shifts one column right for each full 12 bomber/transport-class planes beyond the first 12 (24 = 1, 36 = 2, 48 = 3).",
+  "The aborted 37+ cell for result 3 prints '31..43'."
+ ],
+ "rows": [
+  {
+   "section": "other_missions",
+   "roll": "destroyed",
+   "columns": [
+    {
+     "column": 1,
+     "min": 1,
+     "max": 4,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 55,
+       "result": 0
+      },
+      {
+       "dice_min": 56,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 2,
+     "min": 5,
+     "max": 8,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 45,
+       "result": 0
+      },
+      {
+       "dice_min": 46,
+       "dice_max": 65,
+       "result": 1
+      },
+      {
+       "dice_min": 66,
+       "dice_max": 66,
+       "result": 2
+      }
+     ]
+    },
+    {
+     "column": 3,
+     "min": 9,
+     "max": 12,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 36,
+       "result": 0
+      },
+      {
+       "dice_min": 41,
+       "dice_max": 62,
+       "result": 1
+      },
+      {
+       "dice_min": 63,
+       "dice_max": 66,
+       "result": 2
+      }
+     ]
+    },
+    {
+     "column": 4,
+     "min": 13,
+     "max": 16,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 32,
+       "result": 0
+      },
+      {
+       "dice_min": 33,
+       "dice_max": 56,
+       "result": 1
+      },
+      {
+       "dice_min": 61,
+       "dice_max": 64,
+       "result": 2
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 3
+      }
+     ]
+    },
+    {
+     "column": 5,
+     "min": 17,
+     "max": 20,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 21,
+       "result": 0
+      },
+      {
+       "dice_min": 22,
+       "dice_max": 55,
+       "result": 1
+      },
+      {
+       "dice_min": 56,
+       "dice_max": 64,
+       "result": 2
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 3
+      }
+     ]
+    },
+    {
+     "column": 6,
+     "min": 21,
+     "max": 24,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 12,
+       "result": 0
+      },
+      {
+       "dice_min": 13,
+       "dice_max": 53,
+       "result": 1
+      },
+      {
+       "dice_min": 54,
+       "dice_max": 63,
+       "result": 2
+      },
+      {
+       "dice_min": 64,
+       "dice_max": 66,
+       "result": 3
+      }
+     ]
+    },
+    {
+     "column": 7,
+     "min": 25,
+     "max": 28,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 45,
+       "result": 1
+      },
+      {
+       "dice_min": 46,
+       "dice_max": 61,
+       "result": 2
+      },
+      {
+       "dice_min": 62,
+       "dice_max": 65,
+       "result": 3
+      },
+      {
+       "dice_min": 66,
+       "dice_max": 66,
+       "result": 4
+      }
+     ]
+    },
+    {
+     "column": 8,
+     "min": 29,
+     "max": 32,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 36,
+       "result": 1
+      },
+      {
+       "dice_min": 41,
+       "dice_max": 54,
+       "result": 2
+      },
+      {
+       "dice_min": 55,
+       "dice_max": 64,
+       "result": 3
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 4
+      }
+     ]
+    },
+    {
+     "column": 9,
+     "min": 33,
+     "max": 36,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 32,
+       "result": 1
+      },
+      {
+       "dice_min": 33,
+       "dice_max": 51,
+       "result": 2
+      },
+      {
+       "dice_min": 52,
+       "dice_max": 62,
+       "result": 3
+      },
+      {
+       "dice_min": 63,
+       "dice_max": 65,
+       "result": 4
+      },
+      {
+       "dice_min": 66,
+       "dice_max": 66,
+       "result": 5
+      }
+     ]
+    },
+    {
+     "column": 10,
+     "min": 37,
+     "max": null,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 24,
+       "result": 1
+      },
+      {
+       "dice_min": 25,
+       "dice_max": 43,
+       "result": 2
+      },
+      {
+       "dice_min": 44,
+       "dice_max": 56,
+       "result": 3
+      },
+      {
+       "dice_min": 61,
+       "dice_max": 64,
+       "result": 4
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "other_missions",
+   "roll": "aborted",
+   "columns": [
+    {
+     "column": 1,
+     "min": 1,
+     "max": 4,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 53,
+       "result": 0
+      },
+      {
+       "dice_min": 54,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 2,
+     "min": 5,
+     "max": 8,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 42,
+       "result": 0
+      },
+      {
+       "dice_min": 43,
+       "dice_max": 64,
+       "result": 1
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 2
+      }
+     ]
+    },
+    {
+     "column": 3,
+     "min": 9,
+     "max": 12,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 31,
+       "result": 0
+      },
+      {
+       "dice_min": 32,
+       "dice_max": 62,
+       "result": 1
+      },
+      {
+       "dice_min": 63,
+       "dice_max": 66,
+       "result": 2
+      }
+     ]
+    },
+    {
+     "column": 4,
+     "min": 13,
+     "max": 16,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 22,
+       "result": 0
+      },
+      {
+       "dice_min": 23,
+       "dice_max": 55,
+       "result": 1
+      },
+      {
+       "dice_min": 56,
+       "dice_max": 64,
+       "result": 2
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 3
+      }
+     ]
+    },
+    {
+     "column": 5,
+     "min": 17,
+     "max": 20,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 13,
+       "result": 0
+      },
+      {
+       "dice_min": 14,
+       "dice_max": 52,
+       "result": 1
+      },
+      {
+       "dice_min": 53,
+       "dice_max": 62,
+       "result": 2
+      },
+      {
+       "dice_min": 63,
+       "dice_max": 65,
+       "result": 3
+      },
+      {
+       "dice_min": 66,
+       "dice_max": 66,
+       "result": 4
+      }
+     ]
+    },
+    {
+     "column": 6,
+     "min": 21,
+     "max": 24,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 44,
+       "result": 1
+      },
+      {
+       "dice_min": 45,
+       "dice_max": 55,
+       "result": 2
+      },
+      {
+       "dice_min": 56,
+       "dice_max": 63,
+       "result": 3
+      },
+      {
+       "dice_min": 64,
+       "dice_max": 66,
+       "result": 4
+      }
+     ]
+    },
+    {
+     "column": 7,
+     "min": 25,
+     "max": 28,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 31,
+       "result": 1
+      },
+      {
+       "dice_min": 32,
+       "dice_max": 52,
+       "result": 2
+      },
+      {
+       "dice_min": 53,
+       "dice_max": 62,
+       "result": 3
+      },
+      {
+       "dice_min": 63,
+       "dice_max": 66,
+       "result": 4
+      }
+     ]
+    },
+    {
+     "column": 8,
+     "min": 29,
+     "max": 32,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 21,
+       "result": 1
+      },
+      {
+       "dice_min": 22,
+       "dice_max": 43,
+       "result": 2
+      },
+      {
+       "dice_min": 44,
+       "dice_max": 55,
+       "result": 3
+      },
+      {
+       "dice_min": 56,
+       "dice_max": 65,
+       "result": 4
+      },
+      {
+       "dice_min": 66,
+       "dice_max": 66,
+       "result": 5
+      }
+     ]
+    },
+    {
+     "column": 9,
+     "min": 33,
+     "max": 36,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 12,
+       "result": 1
+      },
+      {
+       "dice_min": 13,
+       "dice_max": 34,
+       "result": 2
+      },
+      {
+       "dice_min": 35,
+       "dice_max": 51,
+       "result": 3
+      },
+      {
+       "dice_min": 52,
+       "dice_max": 63,
+       "result": 4
+      },
+      {
+       "dice_min": 64,
+       "dice_max": 65,
+       "result": 5
+      },
+      {
+       "dice_min": 66,
+       "dice_max": 66,
+       "result": 6
+      }
+     ]
+    },
+    {
+     "column": 10,
+     "min": 37,
+     "max": null,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 26,
+       "result": 2
+      },
+      {
+       "dice_min": 31,
+       "dice_max": 43,
+       "result": 3
+      },
+      {
+       "dice_min": 44,
+       "dice_max": 54,
+       "result": 4
+      },
+      {
+       "dice_min": 55,
+       "dice_max": 62,
+       "result": 5
+      },
+      {
+       "dice_min": 63,
+       "dice_max": 65,
+       "result": 6
+      },
+      {
+       "dice_min": 66,
+       "dice_max": 66,
+       "result": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "section": "fighter_missions",
+   "roll": "destroyed",
+   "columns": [
+    {
+     "column": 1,
+     "min": 1,
+     "max": 4,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 64,
+       "result": 0
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 2,
+     "min": 5,
+     "max": 8,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 56,
+       "result": 0
+      },
+      {
+       "dice_min": 61,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 3,
+     "min": 9,
+     "max": 12,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 52,
+       "result": 0
+      },
+      {
+       "dice_min": 53,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 4,
+     "min": 13,
+     "max": 16,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 42,
+       "result": 0
+      },
+      {
+       "dice_min": 43,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 5,
+     "min": 17,
+     "max": 20,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 31,
+       "result": 0
+      },
+      {
+       "dice_min": 32,
+       "dice_max": 65,
+       "result": 1
+      },
+      {
+       "dice_min": 66,
+       "dice_max": 66,
+       "result": 2
+      }
+     ]
+    },
+    {
+     "column": 6,
+     "min": 21,
+     "max": 24,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 16,
+       "result": 0
+      },
+      {
+       "dice_min": 21,
+       "dice_max": 62,
+       "result": 1
+      },
+      {
+       "dice_min": 63,
+       "dice_max": 66,
+       "result": 2
+      }
+     ]
+    },
+    {
+     "column": 7,
+     "min": 25,
+     "max": 28,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 56,
+       "result": 1
+      },
+      {
+       "dice_min": 61,
+       "dice_max": 66,
+       "result": 2
+      }
+     ]
+    },
+    {
+     "column": 8,
+     "min": 29,
+     "max": 32,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 46,
+       "result": 1
+      },
+      {
+       "dice_min": 51,
+       "dice_max": 64,
+       "result": 2
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 3
+      }
+     ]
+    },
+    {
+     "column": 9,
+     "min": 33,
+     "max": 36,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 34,
+       "result": 1
+      },
+      {
+       "dice_min": 35,
+       "dice_max": 62,
+       "result": 2
+      },
+      {
+       "dice_min": 63,
+       "dice_max": 66,
+       "result": 3
+      }
+     ]
+    },
+    {
+     "column": 10,
+     "min": 37,
+     "max": null,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 16,
+       "result": 1
+      },
+      {
+       "dice_min": 21,
+       "dice_max": 56,
+       "result": 2
+      },
+      {
+       "dice_min": 61,
+       "dice_max": 66,
+       "result": 3
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

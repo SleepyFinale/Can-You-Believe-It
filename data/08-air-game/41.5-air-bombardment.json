@@ -1,0 +1,1574 @@
+{
+ "case": "41.5",
+ "title": "Air Bombardment and Secondary Barrage Targets Table",
+ "source": "1979 scan, Charts & Tables common to both players, p.12 (scan index 106), key p.13 (index 107); corrections airlog p012",
+ "notes": [
+  "Two dice read sequentially (11-66). min/max are Bomb Points; use 41.5-column-headings.json for torpedoes and barrage.",
+  "Every column was machine-checked to cover all 36 rolls once.",
+  "The printed row label Flak Suppression should read Flak Destruction (correction, airlog p012).",
+  "Key: an air landing strip is eliminated by any result of 1 or more. A dump also loses 1 Truck Point per 10%, if present. Subtract one from results of Land Support bombing against armor units."
+ ],
+ "rows": [
+  {
+   "target": "air_facility_or_port",
+   "result_unit": "levels lost (air facility capacity or port efficiency)",
+   "columns": [
+    {
+     "column": 1,
+     "min": 1,
+     "max": 20,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 62,
+       "result": 0
+      },
+      {
+       "dice_min": 63,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 2,
+     "min": 21,
+     "max": 40,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 55,
+       "result": 0
+      },
+      {
+       "dice_min": 56,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 3,
+     "min": 41,
+     "max": 80,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 51,
+       "result": 0
+      },
+      {
+       "dice_min": 52,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 4,
+     "min": 81,
+     "max": 120,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 42,
+       "result": 0
+      },
+      {
+       "dice_min": 43,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 5,
+     "min": 121,
+     "max": 160,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 36,
+       "result": 0
+      },
+      {
+       "dice_min": 41,
+       "dice_max": 62,
+       "result": 1
+      },
+      {
+       "dice_min": 63,
+       "dice_max": 66,
+       "result": 2
+      }
+     ]
+    },
+    {
+     "column": 6,
+     "min": 161,
+     "max": 200,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 31,
+       "result": 0
+      },
+      {
+       "dice_min": 32,
+       "dice_max": 56,
+       "result": 1
+      },
+      {
+       "dice_min": 61,
+       "dice_max": 66,
+       "result": 2
+      }
+     ]
+    },
+    {
+     "column": 7,
+     "min": 201,
+     "max": 260,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 15,
+       "result": 0
+      },
+      {
+       "dice_min": 16,
+       "dice_max": 55,
+       "result": 1
+      },
+      {
+       "dice_min": 56,
+       "dice_max": 65,
+       "result": 2
+      },
+      {
+       "dice_min": 66,
+       "dice_max": 66,
+       "result": 3
+      }
+     ]
+    },
+    {
+     "column": 8,
+     "min": 261,
+     "max": 320,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 12,
+       "result": 0
+      },
+      {
+       "dice_min": 13,
+       "dice_max": 46,
+       "result": 1
+      },
+      {
+       "dice_min": 51,
+       "dice_max": 64,
+       "result": 2
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 3
+      }
+     ]
+    },
+    {
+     "column": 9,
+     "min": 321,
+     "max": 390,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 43,
+       "result": 1
+      },
+      {
+       "dice_min": 44,
+       "dice_max": 63,
+       "result": 2
+      },
+      {
+       "dice_min": 64,
+       "dice_max": 65,
+       "result": 3
+      },
+      {
+       "dice_min": 66,
+       "dice_max": 66,
+       "result": 4
+      }
+     ]
+    },
+    {
+     "column": 10,
+     "min": 391,
+     "max": 470,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 36,
+       "result": 1
+      },
+      {
+       "dice_min": 41,
+       "dice_max": 55,
+       "result": 2
+      },
+      {
+       "dice_min": 56,
+       "dice_max": 63,
+       "result": 3
+      },
+      {
+       "dice_min": 64,
+       "dice_max": 66,
+       "result": 4
+      }
+     ]
+    },
+    {
+     "column": 11,
+     "min": 471,
+     "max": null,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 25,
+       "result": 1
+      },
+      {
+       "dice_min": 26,
+       "dice_max": 52,
+       "result": 2
+      },
+      {
+       "dice_min": 53,
+       "dice_max": 61,
+       "result": 3
+      },
+      {
+       "dice_min": 62,
+       "dice_max": 66,
+       "result": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "supply_dump",
+   "result_unit": "percent of each supply type lost",
+   "columns": [
+    {
+     "column": 1,
+     "min": 1,
+     "max": 20,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 62,
+       "result": 0
+      },
+      {
+       "dice_min": 63,
+       "dice_max": 66,
+       "result": 10
+      }
+     ]
+    },
+    {
+     "column": 2,
+     "min": 21,
+     "max": 40,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 56,
+       "result": 0
+      },
+      {
+       "dice_min": 61,
+       "dice_max": 66,
+       "result": 10
+      }
+     ]
+    },
+    {
+     "column": 3,
+     "min": 41,
+     "max": 80,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 46,
+       "result": 0
+      },
+      {
+       "dice_min": 51,
+       "dice_max": 66,
+       "result": 10
+      }
+     ]
+    },
+    {
+     "column": 4,
+     "min": 81,
+     "max": 120,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 34,
+       "result": 0
+      },
+      {
+       "dice_min": 35,
+       "dice_max": 64,
+       "result": 10
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 20
+      }
+     ]
+    },
+    {
+     "column": 5,
+     "min": 121,
+     "max": 160,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 16,
+       "result": 0
+      },
+      {
+       "dice_min": 21,
+       "dice_max": 56,
+       "result": 10
+      },
+      {
+       "dice_min": 61,
+       "dice_max": 66,
+       "result": 20
+      }
+     ]
+    },
+    {
+     "column": 6,
+     "min": 161,
+     "max": 200,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 46,
+       "result": 10
+      },
+      {
+       "dice_min": 51,
+       "dice_max": 64,
+       "result": 20
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 30
+      }
+     ]
+    },
+    {
+     "column": 7,
+     "min": 201,
+     "max": 260,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 34,
+       "result": 10
+      },
+      {
+       "dice_min": 35,
+       "dice_max": 56,
+       "result": 20
+      },
+      {
+       "dice_min": 61,
+       "dice_max": 66,
+       "result": 30
+      }
+     ]
+    },
+    {
+     "column": 8,
+     "min": 261,
+     "max": 320,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 16,
+       "result": 10
+      },
+      {
+       "dice_min": 21,
+       "dice_max": 46,
+       "result": 20
+      },
+      {
+       "dice_min": 51,
+       "dice_max": 64,
+       "result": 30
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 40
+      }
+     ]
+    },
+    {
+     "column": 9,
+     "min": 321,
+     "max": 390,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 34,
+       "result": 20
+      },
+      {
+       "dice_min": 35,
+       "dice_max": 56,
+       "result": 30
+      },
+      {
+       "dice_min": 61,
+       "dice_max": 66,
+       "result": 40
+      }
+     ]
+    },
+    {
+     "column": 10,
+     "min": 391,
+     "max": 470,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 16,
+       "result": 20
+      },
+      {
+       "dice_min": 21,
+       "dice_max": 46,
+       "result": 30
+      },
+      {
+       "dice_min": 51,
+       "dice_max": 64,
+       "result": 40
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 50
+      }
+     ]
+    },
+    {
+     "column": 11,
+     "min": 471,
+     "max": null,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 34,
+       "result": 30
+      },
+      {
+       "dice_min": 35,
+       "dice_max": 56,
+       "result": 40
+      },
+      {
+       "dice_min": 61,
+       "dice_max": 64,
+       "result": 50
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 75
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "fortification",
+   "result_unit": "1 = reduced one level",
+   "columns": [
+    {
+     "column": 1,
+     "min": 1,
+     "max": 20,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 65,
+       "result": 0
+      },
+      {
+       "dice_min": 66,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 2,
+     "min": 21,
+     "max": 40,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 63,
+       "result": 0
+      },
+      {
+       "dice_min": 64,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 3,
+     "min": 41,
+     "max": 80,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 56,
+       "result": 0
+      },
+      {
+       "dice_min": 61,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 4,
+     "min": 81,
+     "max": 120,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 52,
+       "result": 0
+      },
+      {
+       "dice_min": 53,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 5,
+     "min": 121,
+     "max": 160,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 43,
+       "result": 0
+      },
+      {
+       "dice_min": 44,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 6,
+     "min": 161,
+     "max": 200,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 33,
+       "result": 0
+      },
+      {
+       "dice_min": 34,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 7,
+     "min": 201,
+     "max": 260,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 24,
+       "result": 0
+      },
+      {
+       "dice_min": 25,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 8,
+     "min": 261,
+     "max": 320,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 16,
+       "result": 0
+      },
+      {
+       "dice_min": 21,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 9,
+     "min": 321,
+     "max": 390,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 13,
+       "result": 0
+      },
+      {
+       "dice_min": 14,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 10,
+     "min": 391,
+     "max": 470,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 11,
+       "result": 0
+      },
+      {
+       "dice_min": 12,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 11,
+     "min": 471,
+     "max": null,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "railroad",
+   "result_unit": "1 = destroyed",
+   "columns": [
+    {
+     "column": 1,
+     "min": 1,
+     "max": 20,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 63,
+       "result": 0
+      },
+      {
+       "dice_min": 64,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 2,
+     "min": 21,
+     "max": 40,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 61,
+       "result": 0
+      },
+      {
+       "dice_min": 62,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 3,
+     "min": 41,
+     "max": 80,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 53,
+       "result": 0
+      },
+      {
+       "dice_min": 54,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 4,
+     "min": 81,
+     "max": 120,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 43,
+       "result": 0
+      },
+      {
+       "dice_min": 44,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 5,
+     "min": 121,
+     "max": 160,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 32,
+       "result": 0
+      },
+      {
+       "dice_min": 33,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 6,
+     "min": 161,
+     "max": 200,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 22,
+       "result": 0
+      },
+      {
+       "dice_min": 23,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 7,
+     "min": 201,
+     "max": 260,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 14,
+       "result": 0
+      },
+      {
+       "dice_min": 15,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 8,
+     "min": 261,
+     "max": 320,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 9,
+     "min": 321,
+     "max": 390,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 10,
+     "min": 391,
+     "max": 470,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 11,
+     "min": 471,
+     "max": null,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "road",
+   "result_unit": "1 = destroyed (reduced to a track)",
+   "columns": [
+    {
+     "column": 1,
+     "min": 1,
+     "max": 20,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 65,
+       "result": 0
+      },
+      {
+       "dice_min": 66,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 2,
+     "min": 21,
+     "max": 40,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 63,
+       "result": 0
+      },
+      {
+       "dice_min": 64,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 3,
+     "min": 41,
+     "max": 80,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 56,
+       "result": 0
+      },
+      {
+       "dice_min": 61,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 4,
+     "min": 81,
+     "max": 120,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 51,
+       "result": 0
+      },
+      {
+       "dice_min": 52,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 5,
+     "min": 121,
+     "max": 160,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 36,
+       "result": 0
+      },
+      {
+       "dice_min": 41,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 6,
+     "min": 161,
+     "max": 200,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 25,
+       "result": 0
+      },
+      {
+       "dice_min": 26,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 7,
+     "min": 201,
+     "max": 260,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 16,
+       "result": 0
+      },
+      {
+       "dice_min": 21,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 8,
+     "min": 261,
+     "max": 320,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 13,
+       "result": 0
+      },
+      {
+       "dice_min": 14,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 9,
+     "min": 321,
+     "max": 390,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 10,
+     "min": 391,
+     "max": 470,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 11,
+     "min": 471,
+     "max": null,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "trucks_flak_units_fleet",
+   "result_unit": "Truck Points lost with cargo / flak TOE Strength Points destroyed / battalion-equivalents pinned / ship Damage Points",
+   "columns": [
+    {
+     "column": 1,
+     "min": 1,
+     "max": 20,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 62,
+       "result": 0
+      },
+      {
+       "dice_min": 63,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 2,
+     "min": 21,
+     "max": 40,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 46,
+       "result": 0
+      },
+      {
+       "dice_min": 51,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 3,
+     "min": 41,
+     "max": 80,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 16,
+       "result": 0
+      },
+      {
+       "dice_min": 21,
+       "dice_max": 66,
+       "result": 1
+      }
+     ]
+    },
+    {
+     "column": 4,
+     "min": 81,
+     "max": 120,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 12,
+       "result": 0
+      },
+      {
+       "dice_min": 13,
+       "dice_max": 42,
+       "result": 1
+      },
+      {
+       "dice_min": 43,
+       "dice_max": 66,
+       "result": 2
+      }
+     ]
+    },
+    {
+     "column": 5,
+     "min": 121,
+     "max": 160,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 24,
+       "result": 1
+      },
+      {
+       "dice_min": 25,
+       "dice_max": 46,
+       "result": 2
+      },
+      {
+       "dice_min": 51,
+       "dice_max": 66,
+       "result": 3
+      }
+     ]
+    },
+    {
+     "column": 6,
+     "min": 161,
+     "max": 200,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 36,
+       "result": 2
+      },
+      {
+       "dice_min": 41,
+       "dice_max": 62,
+       "result": 3
+      },
+      {
+       "dice_min": 63,
+       "dice_max": 66,
+       "result": 4
+      }
+     ]
+    },
+    {
+     "column": 7,
+     "min": 201,
+     "max": 260,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 16,
+       "result": 2
+      },
+      {
+       "dice_min": 21,
+       "dice_max": 46,
+       "result": 3
+      },
+      {
+       "dice_min": 51,
+       "dice_max": 66,
+       "result": 4
+      }
+     ]
+    },
+    {
+     "column": 8,
+     "min": 261,
+     "max": 320,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 34,
+       "result": 3
+      },
+      {
+       "dice_min": 35,
+       "dice_max": 64,
+       "result": 4
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 5
+      }
+     ]
+    },
+    {
+     "column": 9,
+     "min": 321,
+     "max": 390,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 16,
+       "result": 3
+      },
+      {
+       "dice_min": 21,
+       "dice_max": 56,
+       "result": 4
+      },
+      {
+       "dice_min": 61,
+       "dice_max": 64,
+       "result": 5
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 6
+      }
+     ]
+    },
+    {
+     "column": 10,
+     "min": 391,
+     "max": 470,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 46,
+       "result": 4
+      },
+      {
+       "dice_min": 51,
+       "dice_max": 56,
+       "result": 5
+      },
+      {
+       "dice_min": 61,
+       "dice_max": 66,
+       "result": 6
+      }
+     ]
+    },
+    {
+     "column": 11,
+     "min": 471,
+     "max": null,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 16,
+       "result": 4
+      },
+      {
+       "dice_min": 21,
+       "dice_max": 46,
+       "result": 5
+      },
+      {
+       "dice_min": 51,
+       "dice_max": 64,
+       "result": 6
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "target": "axis_naval_convoy",
+   "result_unit": "percent of each cargo type lost",
+   "columns": [
+    {
+     "column": 1,
+     "min": 1,
+     "max": 20,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 66,
+       "result": 0
+      }
+     ]
+    },
+    {
+     "column": 2,
+     "min": 21,
+     "max": 40,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 54,
+       "result": 0
+      },
+      {
+       "dice_min": 55,
+       "dice_max": 64,
+       "result": 5
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 10
+      }
+     ]
+    },
+    {
+     "column": 3,
+     "min": 41,
+     "max": 80,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 33,
+       "result": 0
+      },
+      {
+       "dice_min": 34,
+       "dice_max": 64,
+       "result": 5
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 10
+      }
+     ]
+    },
+    {
+     "column": 4,
+     "min": 81,
+     "max": 120,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 22,
+       "result": 0
+      },
+      {
+       "dice_min": 23,
+       "dice_max": 54,
+       "result": 5
+      },
+      {
+       "dice_min": 55,
+       "dice_max": 64,
+       "result": 10
+      },
+      {
+       "dice_min": 65,
+       "dice_max": 66,
+       "result": 20
+      }
+     ]
+    },
+    {
+     "column": 5,
+     "min": 121,
+     "max": 160,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 45,
+       "result": 5
+      },
+      {
+       "dice_min": 46,
+       "dice_max": 63,
+       "result": 10
+      },
+      {
+       "dice_min": 64,
+       "dice_max": 66,
+       "result": 20
+      }
+     ]
+    },
+    {
+     "column": 6,
+     "min": 161,
+     "max": 200,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 32,
+       "result": 5
+      },
+      {
+       "dice_min": 33,
+       "dice_max": 56,
+       "result": 10
+      },
+      {
+       "dice_min": 61,
+       "dice_max": 66,
+       "result": 20
+      }
+     ]
+    },
+    {
+     "column": 7,
+     "min": 201,
+     "max": 260,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 21,
+       "result": 5
+      },
+      {
+       "dice_min": 22,
+       "dice_max": 51,
+       "result": 10
+      },
+      {
+       "dice_min": 52,
+       "dice_max": 63,
+       "result": 20
+      },
+      {
+       "dice_min": 64,
+       "dice_max": 66,
+       "result": 25
+      }
+     ]
+    },
+    {
+     "column": 8,
+     "min": 261,
+     "max": 320,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 14,
+       "result": 5
+      },
+      {
+       "dice_min": 15,
+       "dice_max": 42,
+       "result": 10
+      },
+      {
+       "dice_min": 43,
+       "dice_max": 56,
+       "result": 20
+      },
+      {
+       "dice_min": 61,
+       "dice_max": 66,
+       "result": 25
+      }
+     ]
+    },
+    {
+     "column": 9,
+     "min": 321,
+     "max": 390,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 23,
+       "result": 10
+      },
+      {
+       "dice_min": 24,
+       "dice_max": 51,
+       "result": 20
+      },
+      {
+       "dice_min": 52,
+       "dice_max": 63,
+       "result": 25
+      },
+      {
+       "dice_min": 64,
+       "dice_max": 66,
+       "result": 30
+      }
+     ]
+    },
+    {
+     "column": 10,
+     "min": 391,
+     "max": 470,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 15,
+       "result": 10
+      },
+      {
+       "dice_min": 16,
+       "dice_max": 34,
+       "result": 20
+      },
+      {
+       "dice_min": 35,
+       "dice_max": 52,
+       "result": 25
+      },
+      {
+       "dice_min": 53,
+       "dice_max": 63,
+       "result": 30
+      },
+      {
+       "dice_min": 64,
+       "dice_max": 66,
+       "result": 40
+      }
+     ]
+    },
+    {
+     "column": 11,
+     "min": 471,
+     "max": null,
+     "outcomes": [
+      {
+       "dice_min": 11,
+       "dice_max": 24,
+       "result": 20
+      },
+      {
+       "dice_min": 25,
+       "dice_max": 36,
+       "result": 25
+      },
+      {
+       "dice_min": 41,
+       "dice_max": 54,
+       "result": 30
+      },
+      {
+       "dice_min": 55,
+       "dice_max": 63,
+       "result": 40
+      },
+      {
+       "dice_min": 64,
+       "dice_max": 66,
+       "result": 50
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

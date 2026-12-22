@@ -1,0 +1,89 @@
+{
+ "case": "20.78B",
+ "title": "Commonwealth Infantry Production Table",
+ "source": "1979 scan, Commonwealth Charts & Tables (scan index 140)",
+ "notes": [
+  "Sum of two dice. Printed 'none' is 0.",
+  "Chart: Date is the Game-Turn in which the points are planned; they arrive four Game-Turns later. See the .md for the 20.72 question.",
+  "All infantry points arriving in one Game-Turn go to the same city."
+ ],
+ "rows": [
+  {
+   "dice": 2,
+   "gt_3_30": 0,
+   "gt_31_46": 0,
+   "gt_47_102": 5,
+   "gt_103_107": 0
+  },
+  {
+   "dice": 3,
+   "gt_3_30": 3,
+   "gt_31_46": 4,
+   "gt_47_102": 22,
+   "gt_103_107": 5
+  },
+  {
+   "dice": 4,
+   "gt_3_30": 15,
+   "gt_31_46": 10,
+   "gt_47_102": 25,
+   "gt_103_107": 3
+  },
+  {
+   "dice": 5,
+   "gt_3_30": 0,
+   "gt_31_46": 22,
+   "gt_47_102": 13,
+   "gt_103_107": 2
+  },
+  {
+   "dice": 6,
+   "gt_3_30": 5,
+   "gt_31_46": 13,
+   "gt_47_102": 28,
+   "gt_103_107": 11
+  },
+  {
+   "dice": 7,
+   "gt_3_30": 6,
+   "gt_31_46": 15,
+   "gt_47_102": 20,
+   "gt_103_107": 0
+  },
+  {
+   "dice": 8,
+   "gt_3_30": 4,
+   "gt_31_46": 8,
+   "gt_47_102": 16,
+   "gt_103_107": 13
+  },
+  {
+   "dice": 9,
+   "gt_3_30": 5,
+   "gt_31_46": 18,
+   "gt_47_102": 30,
+   "gt_103_107": 1
+  },
+  {
+   "dice": 10,
+   "gt_3_30": 8,
+   "gt_31_46": 20,
+   "gt_47_102": 19,
+   "gt_103_107": 5
+  },
+  {
+   "dice": 11,
+   "gt_3_30": 10,
+   "gt_31_46": 25,
+   "gt_47_102": 35,
+   "gt_103_107": 7
+  },
+  {
+   "dice": 12,
+   "gt_3_30": 20,
+   "gt_31_46": 0,
+   "gt_47_102": 8,
+   "gt_103_107": 0
+  }
+ ]
+}

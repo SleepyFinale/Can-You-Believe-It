@@ -1,0 +1,38 @@
+{
+ "case": "52.8",
+ "title": "Poisoning and Sweetening Wells Table",
+ "source": "1979 scan, Charts & Tables common to both players, p.5 (scan index 99); Air & Logistics rulebook (July 2021, integrated errata), p.22 (52.16, 52.17)",
+ "notes": [
+  "Applies to villages and birs only."
+ ],
+ "rows": [
+  {
+   "attempt": "poison",
+   "cp_cost": 1,
+   "die_from": 1,
+   "die_to": 1,
+   "result": "poisoned"
+  },
+  {
+   "attempt": "poison",
+   "cp_cost": 1,
+   "die_from": 2,
+   "die_to": 6,
+   "result": "no effect; no further attempt on that well this OpStage"
+  },
+  {
+   "attempt": "sweeten",
+   "cp_cost": 5,
+   "die_from": 1,
+   "die_to": 3,
+   "result": "sweetened; water may be drawn as normal"
+  },
+  {
+   "attempt": "sweeten",
+   "cp_cost": 5,
+   "die_from": 4,
+   "die_to": 6,
+   "result": "no effect; may retry, but not beyond the unit's CPA"
+  }
+ ]
+}

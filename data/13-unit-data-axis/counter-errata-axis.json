@@ -1,0 +1,95 @@
+{
+ "case": "Counter addenda",
+ "title": "Counter errata for Axis units",
+ "source": "July 2021 Scenarios book p017",
+ "notes": [
+  "Sheet numbers are the errata headings, not always the physical sheet.",
+  "effect: display = art only; unit_class = changes target class or movement class; assignment = changes parent."
+ ],
+ "rows": [
+  {
+   "sheet": "1",
+   "counters": "63 Cir, 157, 158, 64 Cat, 141, 142, 101 Tst, 65, 66, 9 Brs, 102 Trn, 61, 62, 7 Brs, Ariete, 132 RC, 8 Brs, Littorio, 133 RC, 12 Brs, 136 GGFF",
+   "correction": "Headquarters stripe is missing.",
+   "effect": "display"
+  },
+  {
+   "sheet": "1",
+   "counters": "101 Tst, 65, 66",
+   "correction": "Should show motorized, not mechanized, infantry symbols (erratum text prints \"102 Tst\").",
+   "effect": "unit_class"
+  },
+  {
+   "sheet": "1",
+   "counters": "2/8Brs (Ariete)",
+   "correction": "Anti-tank battalion assigned directly to the Ariete HQ; abbreviation should be \"2 (Ariete)\".",
+   "effect": "assignment"
+  },
+  {
+   "sheet": "1",
+   "counters": "141 (64 Cat)",
+   "correction": "Organization size mark III is missing.",
+   "effect": "display"
+  },
+  {
+   "sheet": "1",
+   "counters": "IV/66 (101 Tst)",
+   "correction": "Should show heavy weapons, not anti-tank.",
+   "effect": "unit_class"
+  },
+  {
+   "sheet": "2",
+   "counters": "30 GaF (Bardia), 10 Brs, Libyan, 54 Ter, 4/10 Army",
+   "correction": "Headquarters stripe is missing. The unparenthesized stacking values of 54 Ter and 4/10 Army are correct.",
+   "effect": "display"
+  },
+  {
+   "sheet": "3",
+   "counters": "138 (238/2CN)",
+   "correction": "Should not have a headquarters stripe.",
+   "effect": "display"
+  },
+  {
+   "sheet": "4",
+   "counters": "ArKo 104",
+   "correction": "Headquarters stripe is missing.",
+   "effect": "display"
+  },
+  {
+   "sheet": "4",
+   "counters": "368",
+   "correction": "Should be a heavy anti-air battalion.",
+   "effect": "unit_class"
+  },
+  {
+   "sheet": "4",
+   "counters": "200 Regt (15 Pz)",
+   "correction": "Should show motorized infantry.",
+   "effect": "unit_class"
+  },
+  {
+   "sheet": "4",
+   "counters": "5 Le",
+   "correction": "Stacking value lacks its closing parenthesis.",
+   "effect": "display"
+  },
+  {
+   "sheet": "9",
+   "counters": "10 Brs HQ",
+   "correction": "Should show mechanized infantry.",
+   "effect": "unit_class"
+  },
+  {
+   "sheet": "9",
+   "counters": "5 DPtl, 23 DPtl",
+   "correction": "Should show reconnaissance symbols.",
+   "effect": "unit_class"
+  },
+  {
+   "sheet": "9",
+   "counters": "V, VI, VII (31/Tbk)",
+   "correction": "Abbreviations should be V/31, VI/31, VII/31 with Tobruk as parent; they do not belong to the 31 GaF regiment.",
+   "effect": "assignment"
+  }
+ ]
+}

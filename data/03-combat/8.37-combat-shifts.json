@@ -1,0 +1,239 @@
+{
+ "case": "8.37",
+ "title": "Terrain Effects Chart: combat adjustment columns only",
+ "source": "1979 scan p069",
+ "notes": [
+  "Shifts are columns: negative = left (favours the non-Phasing defender), positive = right (favours the attacker). null = not a number: see note / antiArmorProhibited.",
+  "The movement, breakdown and stacking columns of the same chart belong to the movement domain.",
+  "Village/Bir/Oasis and Railroad: use the other terrain in the hex.",
+  "Land p015 corrections: footnote 4 belongs to Major City; the track movement cost is not a combat matter.",
+  "For how shifts combine (best only for barrage; best in-hex plus hexside for anti-armor; cumulative for Close Assault) see 03-combat.md."
+ ],
+ "rows": [
+  {
+   "terrain": "clear",
+   "kind": "hex",
+   "barrageShift": 0,
+   "antiArmorShift": 0,
+   "closeAssaultShift": 0,
+   "antiArmorProhibited": false,
+   "note": null
+  },
+  {
+   "terrain": "gravel",
+   "kind": "hex",
+   "barrageShift": 0,
+   "antiArmorShift": 0,
+   "closeAssaultShift": 0,
+   "antiArmorProhibited": false,
+   "note": null
+  },
+  {
+   "terrain": "salt_marsh",
+   "kind": "hex",
+   "barrageShift": 0,
+   "antiArmorShift": 0,
+   "closeAssaultShift": 1,
+   "antiArmorProhibited": false,
+   "note": "Motorized units and AFVs may not assault units in it (8.44, 15.34)."
+  },
+  {
+   "terrain": "heavy_vegetation",
+   "kind": "hex",
+   "barrageShift": 0,
+   "antiArmorShift": -1,
+   "closeAssaultShift": -1,
+   "antiArmorProhibited": false,
+   "note": null
+  },
+  {
+   "terrain": "rough",
+   "kind": "hex",
+   "barrageShift": -1,
+   "antiArmorShift": -1,
+   "closeAssaultShift": -2,
+   "antiArmorProhibited": false,
+   "note": null
+  },
+  {
+   "terrain": "mountain",
+   "kind": "hex",
+   "barrageShift": -2,
+   "antiArmorShift": -2,
+   "closeAssaultShift": -3,
+   "antiArmorProhibited": false,
+   "note": null
+  },
+  {
+   "terrain": "delta",
+   "kind": "hex",
+   "barrageShift": 0,
+   "antiArmorShift": 0,
+   "closeAssaultShift": 0,
+   "antiArmorProhibited": false,
+   "note": null
+  },
+  {
+   "terrain": "desert",
+   "kind": "hex",
+   "barrageShift": 0,
+   "antiArmorShift": 0,
+   "closeAssaultShift": 0,
+   "antiArmorProhibited": false,
+   "note": null
+  },
+  {
+   "terrain": "major_city",
+   "kind": "hex",
+   "barrageShift": null,
+   "antiArmorShift": null,
+   "closeAssaultShift": null,
+   "antiArmorProhibited": false,
+   "note": "Use the fortification level: 2, or 3 for Alexandria and Cairo, less any reduction."
+  },
+  {
+   "terrain": "swamp",
+   "kind": "hex",
+   "barrageShift": 0,
+   "antiArmorShift": 0,
+   "closeAssaultShift": 0,
+   "antiArmorProhibited": false,
+   "note": null
+  },
+  {
+   "terrain": "road",
+   "kind": "hex",
+   "barrageShift": 0,
+   "antiArmorShift": 0,
+   "closeAssaultShift": 0,
+   "antiArmorProhibited": false,
+   "note": null
+  },
+  {
+   "terrain": "track",
+   "kind": "hex",
+   "barrageShift": 0,
+   "antiArmorShift": 0,
+   "closeAssaultShift": 0,
+   "antiArmorProhibited": false,
+   "note": null
+  },
+  {
+   "terrain": "ridge",
+   "kind": "hexside",
+   "barrageShift": 0,
+   "antiArmorShift": -2,
+   "closeAssaultShift": -2,
+   "antiArmorProhibited": false,
+   "note": "No anti-armor fire at all unless a road or track crosses it (14.34)."
+  },
+  {
+   "terrain": "up_slope",
+   "kind": "hexside",
+   "barrageShift": 0,
+   "antiArmorShift": -1,
+   "closeAssaultShift": -2,
+   "antiArmorProhibited": false,
+   "note": null
+  },
+  {
+   "terrain": "down_slope",
+   "kind": "hexside",
+   "barrageShift": 0,
+   "antiArmorShift": -1,
+   "closeAssaultShift": 1,
+   "antiArmorProhibited": false,
+   "note": "No anti-armor fire unless a road or track crosses it (14.34)."
+  },
+  {
+   "terrain": "up_escarpment",
+   "kind": "hexside",
+   "barrageShift": 0,
+   "antiArmorShift": null,
+   "closeAssaultShift": -3,
+   "antiArmorProhibited": true,
+   "note": "Motorized units may never assault up an escarpment (15.34)."
+  },
+  {
+   "terrain": "down_escarpment",
+   "kind": "hexside",
+   "barrageShift": 0,
+   "antiArmorShift": -2,
+   "closeAssaultShift": 1,
+   "antiArmorProhibited": false,
+   "note": "No anti-armor fire unless a track crosses it (14.34)."
+  },
+  {
+   "terrain": "wadi",
+   "kind": "hexside",
+   "barrageShift": 0,
+   "antiArmorShift": 0,
+   "closeAssaultShift": -1,
+   "antiArmorProhibited": false,
+   "note": null
+  },
+  {
+   "terrain": "major_river",
+   "kind": "hexside",
+   "barrageShift": 0,
+   "antiArmorShift": 0,
+   "closeAssaultShift": -6,
+   "antiArmorProhibited": false,
+   "note": null
+  },
+  {
+   "terrain": "minor_river",
+   "kind": "hexside",
+   "barrageShift": 0,
+   "antiArmorShift": 0,
+   "closeAssaultShift": -2,
+   "antiArmorProhibited": false,
+   "note": null
+  },
+  {
+   "terrain": "fortification_1",
+   "kind": "fortification",
+   "barrageShift": -1,
+   "antiArmorShift": -1,
+   "closeAssaultShift": -2,
+   "antiArmorProhibited": false,
+   "note": "Barrage: armor targets benefit only in a Major City hex."
+  },
+  {
+   "terrain": "fortification_2",
+   "kind": "fortification",
+   "barrageShift": -2,
+   "antiArmorShift": -2,
+   "closeAssaultShift": -3,
+   "antiArmorProhibited": false,
+   "note": "Barrage: armor targets benefit only in a Major City hex. Case 15.35 example uses 2, not 3, for Close Assault."
+  },
+  {
+   "terrain": "fortification_3",
+   "kind": "fortification",
+   "barrageShift": -2,
+   "antiArmorShift": -2,
+   "closeAssaultShift": -4,
+   "antiArmorProhibited": false,
+   "note": "Barrage: armor targets benefit only in a Major City hex. Units ignore Pinned results (25.24)."
+  },
+  {
+   "terrain": "defender_in_own_minefield",
+   "kind": "minefield",
+   "barrageShift": 0,
+   "antiArmorShift": -1,
+   "closeAssaultShift": -1,
+   "antiArmorProhibited": false,
+   "note": null
+  },
+  {
+   "terrain": "assaulting_force_in_enemy_minefield",
+   "kind": "minefield",
+   "barrageShift": 0,
+   "antiArmorShift": -1,
+   "closeAssaultShift": -1,
+   "antiArmorProhibited": false,
+   "note": "Only if the defender is not already getting the shift for occupying his own minefield (note 13)."
+  }
+ ]
+}

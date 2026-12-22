@@ -1,0 +1,65 @@
+{
+ "case": "7.2",
+ "title": "Initiative Ratings Chart",
+ "source": "1979 scan, Common Charts & Tables p.2 (scan page index 96); Commonwealth change turns confirmed on the Commonwealth Game-Turn Record Track, Map E (scan index 191)",
+ "notes": [
+  "For the Axis rows, the Holding Boxes on Map A for the Tripoli/Tunisia region are not part of the Game-Maps.",
+  "Section 31.0: at the start of each Game-Turn in which Rommel is present the Axis Player rolls two dice; on 12 Rommel is in Germany and the Axis rating is 3 for that Game-Turn."
+ ],
+ "rows": [
+  {
+   "side": "Commonwealth",
+   "condition": "Game-Turns 1 through 42 inclusive",
+   "gt_from": 1,
+   "gt_to": 42,
+   "rommel_on_map": null,
+   "german_combat_units_on_map": null,
+   "rating": 3
+  },
+  {
+   "side": "Commonwealth",
+   "condition": "Game-Turns 43 through 90 inclusive",
+   "gt_from": 43,
+   "gt_to": 90,
+   "rommel_on_map": null,
+   "german_combat_units_on_map": null,
+   "rating": 4
+  },
+  {
+   "side": "Commonwealth",
+   "condition": "Game-Turns 91 through 111 inclusive",
+   "gt_from": 91,
+   "gt_to": 111,
+   "rommel_on_map": null,
+   "german_combat_units_on_map": null,
+   "rating": 5
+  },
+  {
+   "side": "Axis",
+   "condition": "Rommel counter on the Game-Maps",
+   "gt_from": null,
+   "gt_to": null,
+   "rommel_on_map": true,
+   "german_combat_units_on_map": null,
+   "rating": 6
+  },
+  {
+   "side": "Axis",
+   "condition": "German land combat units but no Rommel counter on the Game-Maps",
+   "gt_from": null,
+   "gt_to": null,
+   "rommel_on_map": false,
+   "german_combat_units_on_map": true,
+   "rating": 3
+  },
+  {
+   "side": "Axis",
+   "condition": "No German combat units or Rommel counter on the Game-Maps",
+   "gt_from": null,
+   "gt_to": null,
+   "rommel_on_map": false,
+   "german_combat_units_on_map": false,
+   "rating": 1
+  }
+ ]
+}

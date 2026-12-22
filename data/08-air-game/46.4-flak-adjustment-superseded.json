@@ -1,0 +1,30 @@
+{
+ "case": "46.4",
+ "title": "Flak Adjustment Chart (WRONG - do not use)",
+ "source": "1979 scan, Charts & Tables common to both players, p.11 (scan index 105)",
+ "notes": [
+  "The July 2021 correction (airlog p018) says this chart is wrong and the notes under table 46.3 are right. Kept only as a record."
+ ],
+ "rows": [
+  {
+   "non_fighter_min": 1,
+   "non_fighter_max": 23,
+   "columns_right": 0
+  },
+  {
+   "non_fighter_min": 24,
+   "non_fighter_max": 47,
+   "columns_right": 1
+  },
+  {
+   "non_fighter_min": 48,
+   "non_fighter_max": 71,
+   "columns_right": 2
+  },
+  {
+   "non_fighter_min": 72,
+   "non_fighter_max": null,
+   "columns_right": 3
+  }
+ ]
+}

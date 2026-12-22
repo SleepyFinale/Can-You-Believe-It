@@ -1,0 +1,54 @@
+{
+ "case": "27.92",
+ "title": "Raid on Rommel Table",
+ "source": "1979 scan index 140 (Commonwealth charts, printed as 27.54)",
+ "notes": [
+  "Two dice summed, 10 CP, LRDG only. Maximum four attempts in a Campaign Game, one in a shorter scenario (27.64).",
+  "27.65 offers a joke +1 to the dice.",
+  "LRDG elim applies only if a combat or HQ unit is in the hex."
+ ],
+ "rows": [
+  {
+   "dice_min": 2,
+   "dice_max": 2,
+   "code": "AI temp 3",
+   "result": "Axis Initiative Rating is 3 for the next two Game-Turns' initiative determination"
+  },
+  {
+   "dice_min": 3,
+   "dice_max": 3,
+   "code": "LRDG elim",
+   "result": "Raider eliminated unless no combat or HQ unit is in the hex"
+  },
+  {
+   "dice_min": 4,
+   "dice_max": 8,
+   "code": "No effect",
+   "result": "No effect"
+  },
+  {
+   "dice_min": 9,
+   "dice_max": 9,
+   "code": "LRDG elim",
+   "result": "Raider eliminated unless no combat or HQ unit is in the hex"
+  },
+  {
+   "dice_min": 10,
+   "dice_max": 10,
+   "code": "No effect",
+   "result": "No effect"
+  },
+  {
+   "dice_min": 11,
+   "dice_max": 11,
+   "code": "LRDG elim",
+   "result": "Raider eliminated unless no combat or HQ unit is in the hex"
+  },
+  {
+   "dice_min": 12,
+   "dice_max": 12,
+   "code": "AI perm 3",
+   "result": "Remove the Rommel counter from the game; the Axis rating permanently loses the Rommel value"
+  }
+ ]
+}

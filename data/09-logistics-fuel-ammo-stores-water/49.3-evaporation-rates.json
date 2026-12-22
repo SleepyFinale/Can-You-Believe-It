@@ -1,0 +1,64 @@
+{
+ "case": "49.3",
+ "title": "Fuel and Water Evaporation and Spillage",
+ "source": "Air & Logistics rulebook (July 2021, integrated errata), p.21 (49.3), p.22 (52.44); Land p.43 (29.34); turn numbers from the Axis Game-Turn Record Track, scan index 190",
+ "notes": [
+  "The rulebook dates the exception 'September 1940 until the last Game-Turn (inclusive) in August 1941'. The turn track runs from GT 1 = Sep III 1940 to GT 46 = Aug IV 1941.",
+  "Rates apply per stored quantity, as a percentage of the current level.",
+  "'Rounded down' is printed for the weekly rate only; no rounding is printed for the 5% hot weather rate."
+ ],
+ "rows": [
+  {
+   "trigger": "weekly",
+   "when": "Stores Expenditure Stage",
+   "side": "axis",
+   "game_turn_from": 1,
+   "game_turn_to": null,
+   "supplies": [
+    "fuel",
+    "water"
+   ],
+   "percent": 6,
+   "rounding": "down"
+  },
+  {
+   "trigger": "weekly",
+   "when": "Stores Expenditure Stage",
+   "side": "commonwealth",
+   "game_turn_from": 1,
+   "game_turn_to": 46,
+   "supplies": [
+    "fuel",
+    "water"
+   ],
+   "percent": 9,
+   "rounding": "down"
+  },
+  {
+   "trigger": "weekly",
+   "when": "Stores Expenditure Stage",
+   "side": "commonwealth",
+   "game_turn_from": 47,
+   "game_turn_to": null,
+   "supplies": [
+    "fuel",
+    "water"
+   ],
+   "percent": 6,
+   "rounding": "down"
+  },
+  {
+   "trigger": "hot_weather",
+   "when": "Weather Determination Phase of the affected OpStage",
+   "side": "both",
+   "game_turn_from": 1,
+   "game_turn_to": null,
+   "supplies": [
+    "fuel",
+    "water"
+   ],
+   "percent": 5,
+   "rounding": null
+  }
+ ]
+}

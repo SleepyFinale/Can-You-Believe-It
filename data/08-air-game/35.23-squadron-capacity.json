@@ -1,0 +1,43 @@
+{
+ "case": "35.23",
+ "title": "Squadron Capacity Chart",
+ "source": "airlog p006 [35.23], corrected",
+ "notes": [
+  "gt: Game-Turn 38 is the last of June 1941 and 39 the first of July 1941 (month ranges in 34.84/34.85 charts).",
+  "The 1979 chart (scan index 104) splits the Commonwealth rows at 1941/1942; the rulebook's June/July 1941 split wins."
+ ],
+ "rows": [
+  {
+   "nationality": "Italian",
+   "gt_from": null,
+   "gt_to": null,
+   "ready": 9,
+   "reserve": 3,
+   "total": 12
+  },
+  {
+   "nationality": "German",
+   "gt_from": null,
+   "gt_to": null,
+   "ready": 12,
+   "reserve": 4,
+   "total": 16
+  },
+  {
+   "nationality": "Commonwealth",
+   "gt_from": null,
+   "gt_to": 38,
+   "ready": 12,
+   "reserve": 4,
+   "total": 16
+  },
+  {
+   "nationality": "Commonwealth",
+   "gt_from": 39,
+   "gt_to": null,
+   "ready": 18,
+   "reserve": 6,
+   "total": 24
+  }
+ ]
+}

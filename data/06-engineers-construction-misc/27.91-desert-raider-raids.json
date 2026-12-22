@@ -1,0 +1,139 @@
+{
+ "case": "27.91",
+ "title": "Desert Raider Raids",
+ "source": "1979 scan index 102 (Common Charts p.8), corrected to July 2021 Land pp.41-42 (27.5)",
+ "notes": [
+  "Every raid costs 5 CP; airfield plus planes in one raid costs 10, airfield resolved first.",
+  "No target in a Major City. No raider may repeat the same raid in the same hex, or attack the same convoy, more than once per Operations Stage.",
+  "Guarded dump: first roll two dice; the raid goes on only if the sum is higher than the guards' Raw Defensive Close Assault Strength (rule 27.55b; the chart says equal or higher), otherwise the raider is eliminated. Then use dump_guarded.",
+  "Convoy: add 1 to the die if any truck carries Replacement Points; a result of 6 or more eliminates the raider. If all trucks carry them the raider is eliminated with no roll and no loss. The chart instead re-rolls on a 6 and eliminates on 5-6."
+ ],
+ "rows": [
+  {
+   "target": "water_pipeline",
+   "die_min": 1,
+   "die_max": 4,
+   "result": "pipeline destroyed",
+   "raider_eliminated": false,
+   "requires_no_combat_units": true,
+   "limit": "once per Operations Stage"
+  },
+  {
+   "target": "water_pipeline",
+   "die_min": 5,
+   "die_max": 6,
+   "result": "no effect",
+   "raider_eliminated": false,
+   "requires_no_combat_units": true,
+   "limit": "once per Operations Stage"
+  },
+  {
+   "target": "airfield",
+   "die_min": 1,
+   "die_max": 2,
+   "result": "capacity reduced one level",
+   "raider_eliminated": false,
+   "requires_no_combat_units": true,
+   "limit": "once per airfield per Game-Turn"
+  },
+  {
+   "target": "airfield",
+   "die_min": 3,
+   "die_max": 6,
+   "result": "no effect",
+   "raider_eliminated": false,
+   "requires_no_combat_units": true,
+   "limit": "once per airfield per Game-Turn"
+  },
+  {
+   "target": "grounded_planes",
+   "die_min": 1,
+   "die_max": 2,
+   "result": "at least 10% of all planes in the hex destroyed, raider's choice",
+   "raider_eliminated": false,
+   "requires_no_combat_units": true,
+   "limit": null
+  },
+  {
+   "target": "grounded_planes",
+   "die_min": 3,
+   "die_max": 5,
+   "result": "no effect",
+   "raider_eliminated": false,
+   "requires_no_combat_units": true,
+   "limit": null
+  },
+  {
+   "target": "grounded_planes",
+   "die_min": 6,
+   "die_max": 6,
+   "result": "no effect",
+   "raider_eliminated": true,
+   "requires_no_combat_units": true,
+   "limit": null
+  },
+  {
+   "target": "dump_unguarded",
+   "die_min": 1,
+   "die_max": 2,
+   "result": "10% of all supplies destroyed",
+   "raider_eliminated": false,
+   "requires_no_combat_units": true,
+   "limit": null
+  },
+  {
+   "target": "dump_unguarded",
+   "die_min": 3,
+   "die_max": 6,
+   "result": "no effect",
+   "raider_eliminated": false,
+   "requires_no_combat_units": true,
+   "limit": null
+  },
+  {
+   "target": "dump_guarded",
+   "die_min": 1,
+   "die_max": 2,
+   "result": "10% of all supplies destroyed",
+   "raider_eliminated": false,
+   "requires_no_combat_units": false,
+   "limit": null
+  },
+  {
+   "target": "dump_guarded",
+   "die_min": 3,
+   "die_max": 5,
+   "result": "no effect",
+   "raider_eliminated": false,
+   "requires_no_combat_units": false,
+   "limit": null
+  },
+  {
+   "target": "dump_guarded",
+   "die_min": 6,
+   "die_max": 6,
+   "result": "no effect",
+   "raider_eliminated": true,
+   "requires_no_combat_units": false,
+   "limit": null
+  },
+  {
+   "target": "truck_convoy",
+   "die_min": 1,
+   "die_max": 2,
+   "result": "1 Truck Point and cargo destroyed; defender picks truck type, raider picks cargo",
+   "raider_eliminated": false,
+   "requires_no_combat_units": null,
+   "limit": "same convoy once per Operations Stage"
+  },
+  {
+   "target": "truck_convoy",
+   "die_min": 3,
+   "die_max": 6,
+   "result": "no effect; if any truck carries Replacement Points a modified 6 or 7 eliminates the raider",
+   "raider_eliminated": false,
+   "requires_no_combat_units": null,
+   "limit": "same convoy once per Operations Stage"
+  }
+ ]
+}

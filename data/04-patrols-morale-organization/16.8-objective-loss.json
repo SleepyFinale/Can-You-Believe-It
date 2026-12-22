@@ -1,0 +1,37 @@
+{
+ "case": "16.8",
+ "title": "Objective Loss Table",
+ "source": "1979 scan p097 (0-based; Common Charts p.3)",
+ "notes": [
+  "Losses in TOE Strength Points among units in the patrolled hex. Rolled even if the patrol was wiped out (16.34).",
+  "If the patrol was completely eliminated, use captured_if_patrol_eliminated / killed_if_patrol_eliminated.",
+  "Owner chooses the point, from a combat unit; with none present, in this order: Truck, AA/Flak, Engineer, HQ."
+ ],
+ "die": "1d6",
+ "rows": [
+  {
+   "die_min": 1,
+   "die_max": 4,
+   "killed": 0,
+   "captured": 0,
+   "killed_if_patrol_eliminated": 0,
+   "captured_if_patrol_eliminated": 0
+  },
+  {
+   "die_min": 5,
+   "die_max": 5,
+   "killed": 0,
+   "captured": 1,
+   "killed_if_patrol_eliminated": 1,
+   "captured_if_patrol_eliminated": 0
+  },
+  {
+   "die_min": 6,
+   "die_max": 6,
+   "killed": 1,
+   "captured": 0,
+   "killed_if_patrol_eliminated": 1,
+   "captured_if_patrol_eliminated": 0
+  }
+ ]
+}

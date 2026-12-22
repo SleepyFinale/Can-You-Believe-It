@@ -1,0 +1,30 @@
+{
+ "case": "54.5",
+ "title": "Equivalent Weights Chart, in Stacking Points (railroad and interport)",
+ "source": "1979 scan, Common Charts & Tables p.15 (scan index 109)",
+ "notes": [
+  "The last row is printed 'Unit of Stacking Points'. A number seems to be missing; 'unit of zero Stacking Points' is the likely sense but is not confirmed by the source."
+ ],
+ "rows": [
+  {
+   "item": "truck_or_motorization_point",
+   "stacking_points": 0.1,
+   "note": "printed 1/10; by rail only unattached points, or attached points in excess of the parent unit's total TOE Strength Points"
+  },
+  {
+   "item": "replacement_point",
+   "stacking_points": 0.2,
+   "note": "printed 1/5"
+  },
+  {
+   "item": "squadron_ground_support_unit",
+   "stacking_points": 0.5,
+   "note": "printed 1/2"
+  },
+  {
+   "item": "unit_of_stacking_points",
+   "stacking_points": 0.5,
+   "note": "printed 1/2; label incomplete, see notes"
+  }
+ ]
+}

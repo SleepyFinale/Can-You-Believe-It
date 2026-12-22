@@ -1,0 +1,45 @@
+{
+ "case": "41.39, 41.52",
+ "title": "Mining Harbor by Plane Table",
+ "source": "1979 scan, Charts & Tables common to both players, p.11 (scan index 105)",
+ "notes": [
+  "One die per six bombers; harbor mined on roll <= mined_max. Index = AVERAGE bombload of the six planes. mined_max 0 = impossible."
+ ],
+ "rows": [
+  {
+   "average_bombload_min": 0,
+   "average_bombload_max": 5,
+   "mined_max": 0
+  },
+  {
+   "average_bombload_min": 6,
+   "average_bombload_max": 10,
+   "mined_max": 1
+  },
+  {
+   "average_bombload_min": 11,
+   "average_bombload_max": 15,
+   "mined_max": 2
+  },
+  {
+   "average_bombload_min": 16,
+   "average_bombload_max": 20,
+   "mined_max": 3
+  },
+  {
+   "average_bombload_min": 21,
+   "average_bombload_max": 25,
+   "mined_max": 4
+  },
+  {
+   "average_bombload_min": 26,
+   "average_bombload_max": 30,
+   "mined_max": 5
+  },
+  {
+   "average_bombload_min": 31,
+   "average_bombload_max": null,
+   "mined_max": 6
+  }
+ ]
+}

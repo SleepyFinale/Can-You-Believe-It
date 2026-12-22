@@ -1,0 +1,354 @@
+{
+ "case": "37.4",
+ "title": "Air Distance Chart",
+ "source": "1979 scan index 70 (also Map C, index 189)",
+ "notes": [
+  "Hexes, symmetric. prohibited = the distance may not be flown directly.",
+  "On-map distances are counted by hex; 37.42 in data/02 gives common pairs."
+ ],
+ "rows": [
+  {
+   "part": "A",
+   "from": "Tripolitania",
+   "to": "Tripoli",
+   "hexes": 32,
+   "prohibited": false
+  },
+  {
+   "part": "A",
+   "from": "Tripolitania",
+   "to": "Gabes",
+   "hexes": 68,
+   "prohibited": false
+  },
+  {
+   "part": "A",
+   "from": "Tripoli",
+   "to": "Gabes",
+   "hexes": 40,
+   "prohibited": false
+  },
+  {
+   "part": "A",
+   "from": "Tripolitania",
+   "to": "Tunis",
+   "hexes": 91,
+   "prohibited": false
+  },
+  {
+   "part": "A",
+   "from": "Tripoli",
+   "to": "Tunis",
+   "hexes": 60,
+   "prohibited": false
+  },
+  {
+   "part": "A",
+   "from": "Gabes",
+   "to": "Tunis",
+   "hexes": 40,
+   "prohibited": false
+  },
+  {
+   "part": "A",
+   "from": "Tripolitania",
+   "to": "Malta",
+   "hexes": 60,
+   "prohibited": false
+  },
+  {
+   "part": "A",
+   "from": "Tripoli",
+   "to": "Malta",
+   "hexes": 42,
+   "prohibited": false
+  },
+  {
+   "part": "A",
+   "from": "Gabes",
+   "to": "Malta",
+   "hexes": 58,
+   "prohibited": false
+  },
+  {
+   "part": "A",
+   "from": "Tunis",
+   "to": "Malta",
+   "hexes": 52,
+   "prohibited": false
+  },
+  {
+   "part": "A",
+   "from": "Tripolitania",
+   "to": "Nofilia",
+   "hexes": 32,
+   "prohibited": false
+  },
+  {
+   "part": "A",
+   "from": "Tripoli",
+   "to": "Nofilia",
+   "hexes": 64,
+   "prohibited": false
+  },
+  {
+   "part": "A",
+   "from": "Gabes",
+   "to": "Nofilia",
+   "hexes": 104,
+   "prohibited": false
+  },
+  {
+   "part": "A",
+   "from": "Tunis",
+   "to": "Nofilia",
+   "hexes": 120,
+   "prohibited": false
+  },
+  {
+   "part": "A",
+   "from": "Tripolitania",
+   "to": "Benghazi",
+   "hexes": 44,
+   "prohibited": false
+  },
+  {
+   "part": "A",
+   "from": "Tripoli",
+   "to": "Benghazi",
+   "hexes": 88,
+   "prohibited": false
+  },
+  {
+   "part": "A",
+   "from": "Gabes",
+   "to": "Benghazi",
+   "hexes": 124,
+   "prohibited": false
+  },
+  {
+   "part": "A",
+   "from": "Tunis",
+   "to": "Benghazi",
+   "hexes": 136,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Crete",
+   "to": "Malta",
+   "hexes": 105,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Sicily",
+   "to": "Malta",
+   "hexes": 24,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Italy",
+   "to": "Malta",
+   "hexes": 72,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Crete",
+   "to": "Nofilia",
+   "hexes": null,
+   "prohibited": true
+  },
+  {
+   "part": "B",
+   "from": "Malta",
+   "to": "Nofilia",
+   "hexes": 80,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Sicily",
+   "to": "Nofilia",
+   "hexes": null,
+   "prohibited": true
+  },
+  {
+   "part": "B",
+   "from": "Italy",
+   "to": "Nofilia",
+   "hexes": null,
+   "prohibited": true
+  },
+  {
+   "part": "B",
+   "from": "Crete",
+   "to": "Benghazi",
+   "hexes": 62,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Malta",
+   "to": "Benghazi",
+   "hexes": 84,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Sicily",
+   "to": "Benghazi",
+   "hexes": 96,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Italy",
+   "to": "Benghazi",
+   "hexes": 138,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Crete",
+   "to": "Derna",
+   "hexes": 27,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Malta",
+   "to": "Derna",
+   "hexes": 108,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Sicily",
+   "to": "Derna",
+   "hexes": 105,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Italy",
+   "to": "Derna",
+   "hexes": 147,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Crete",
+   "to": "Tobruk",
+   "hexes": 48,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Malta",
+   "to": "Tobruk",
+   "hexes": 126,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Sicily",
+   "to": "Tobruk",
+   "hexes": null,
+   "prohibited": true
+  },
+  {
+   "part": "B",
+   "from": "Italy",
+   "to": "Tobruk",
+   "hexes": null,
+   "prohibited": true
+  },
+  {
+   "part": "B",
+   "from": "Crete",
+   "to": "Bardia",
+   "hexes": 50,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Malta",
+   "to": "Bardia",
+   "hexes": 144,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Sicily",
+   "to": "Bardia",
+   "hexes": null,
+   "prohibited": true
+  },
+  {
+   "part": "B",
+   "from": "Italy",
+   "to": "Bardia",
+   "hexes": null,
+   "prohibited": true
+  },
+  {
+   "part": "B",
+   "from": "Crete",
+   "to": "Mersa Matruh",
+   "hexes": 66,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Malta",
+   "to": "Mersa Matruh",
+   "hexes": null,
+   "prohibited": true
+  },
+  {
+   "part": "B",
+   "from": "Sicily",
+   "to": "Mersa Matruh",
+   "hexes": null,
+   "prohibited": true
+  },
+  {
+   "part": "B",
+   "from": "Italy",
+   "to": "Mersa Matruh",
+   "hexes": null,
+   "prohibited": true
+  },
+  {
+   "part": "B",
+   "from": "Crete",
+   "to": "Alexandria",
+   "hexes": 84,
+   "prohibited": false
+  },
+  {
+   "part": "B",
+   "from": "Malta",
+   "to": "Alexandria",
+   "hexes": null,
+   "prohibited": true
+  },
+  {
+   "part": "B",
+   "from": "Sicily",
+   "to": "Alexandria",
+   "hexes": null,
+   "prohibited": true
+  },
+  {
+   "part": "B",
+   "from": "Italy",
+   "to": "Alexandria",
+   "hexes": null,
+   "prohibited": true
+  }
+ ]
+}

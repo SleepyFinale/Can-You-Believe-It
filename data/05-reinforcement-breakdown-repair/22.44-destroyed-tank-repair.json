@@ -1,0 +1,75 @@
+{
+ "case": "22.44",
+ "title": "Destroyed Tanks Repair Table",
+ "source": "1979 scan, Common Charts & Tables p.8 (scan index 102)",
+ "notes": [
+  "One die per destroyed tank TOE point. R = repaired, J = junked (permanently lost), null = no effect, may try again in another OpStage.",
+  "+1 to the die at a Temporary (Minor) Repair Facility.",
+  "axis_* columns are the nationality of the tank at an Axis facility. cw_facility = any tank at a Commonwealth facility.",
+  "field = only a Tank Delivery Squadron on Commonwealth tanks, or the German Mobile Tank Repair Squad on German tanks."
+ ],
+ "modifiers": [
+  {
+   "when": "Temporary Repair Facility",
+   "die": 1
+  }
+ ],
+ "rows": [
+  {
+   "die": 1,
+   "field": "R",
+   "axis_german": "R",
+   "axis_italian": "R",
+   "axis_commonwealth": "R",
+   "cw_facility": "R"
+  },
+  {
+   "die": 2,
+   "field": null,
+   "axis_german": "R",
+   "axis_italian": "R",
+   "axis_commonwealth": "R",
+   "cw_facility": "R"
+  },
+  {
+   "die": 3,
+   "field": null,
+   "axis_german": "R",
+   "axis_italian": null,
+   "axis_commonwealth": null,
+   "cw_facility": null
+  },
+  {
+   "die": 4,
+   "field": null,
+   "axis_german": null,
+   "axis_italian": null,
+   "axis_commonwealth": null,
+   "cw_facility": null
+  },
+  {
+   "die": 5,
+   "field": null,
+   "axis_german": null,
+   "axis_italian": "J",
+   "axis_commonwealth": null,
+   "cw_facility": null
+  },
+  {
+   "die": 6,
+   "field": null,
+   "axis_german": "J",
+   "axis_italian": "J",
+   "axis_commonwealth": "J",
+   "cw_facility": "J"
+  },
+  {
+   "die": 7,
+   "field": null,
+   "axis_german": "J",
+   "axis_italian": "J",
+   "axis_commonwealth": "J",
+   "cw_facility": "J"
+  }
+ ]
+}

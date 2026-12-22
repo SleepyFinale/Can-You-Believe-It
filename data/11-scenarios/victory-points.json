@@ -1,0 +1,352 @@
+{
+ "case": "60.82, 62.8, 63.92, 64.73",
+ "title": "Victory points for holding places",
+ "source": "July 2021 Scenarios book pp.5, 10, 14; scan indexes 78, 83, 87",
+ "notes": [
+  "null = that side scores nothing in this scenario by rule. campaign also covers the shorter campaign.",
+  "Hexes come from the scenario text or data/02-movement-stacking-zoc/important-locations.json. What counts as holding differs per scenario: see victory-levels.json and the rules file."
+ ],
+ "rows": [
+  {
+   "scenario": "italian-campaign",
+   "case": "60.82",
+   "place": "Mersa Matruh",
+   "hexes": [
+    "D3714"
+   ],
+   "axis_points": 100,
+   "commonwealth_points": 0
+  },
+  {
+   "scenario": "italian-campaign",
+   "case": "60.82",
+   "place": "Tobruk",
+   "hexes": [
+    "C4807"
+   ],
+   "axis_points": 50,
+   "commonwealth_points": 25
+  },
+  {
+   "scenario": "italian-campaign",
+   "case": "60.82",
+   "place": "Derna",
+   "hexes": [
+    "B5925"
+   ],
+   "axis_points": 20,
+   "commonwealth_points": 30
+  },
+  {
+   "scenario": "italian-campaign",
+   "case": "60.82",
+   "place": "Giarabub",
+   "hexes": [
+    "C1014"
+   ],
+   "axis_points": 10,
+   "commonwealth_points": 10
+  },
+  {
+   "scenario": "italian-campaign",
+   "case": "60.82",
+   "place": "Siwa",
+   "hexes": [
+    "C0127"
+   ],
+   "axis_points": 10,
+   "commonwealth_points": 10
+  },
+  {
+   "scenario": "italian-campaign",
+   "case": "60.82",
+   "place": "Benghazi",
+   "hexes": [
+    "A4827"
+   ],
+   "axis_points": 10,
+   "commonwealth_points": 50
+  },
+  {
+   "scenario": "italian-campaign",
+   "case": "60.82",
+   "place": "Agedabia",
+   "hexes": [
+    "A2629"
+   ],
+   "axis_points": 10,
+   "commonwealth_points": 50
+  },
+  {
+   "scenario": "italian-campaign",
+   "case": "60.82",
+   "place": "Mersa Brega",
+   "hexes": [
+    "A2021"
+   ],
+   "axis_points": 0,
+   "commonwealth_points": 50
+  },
+  {
+   "scenario": "crusader",
+   "case": "62.8",
+   "place": "Tobruk",
+   "hexes": [
+    "C4807"
+   ],
+   "axis_points": 6,
+   "commonwealth_points": 4
+  },
+  {
+   "scenario": "crusader",
+   "case": "62.8",
+   "place": "Bardia",
+   "hexes": [
+    "C4321"
+   ],
+   "axis_points": 2,
+   "commonwealth_points": 3
+  },
+  {
+   "scenario": "crusader",
+   "case": "62.8",
+   "place": "Sollum",
+   "hexes": [
+    "C4021"
+   ],
+   "axis_points": 2,
+   "commonwealth_points": 2
+  },
+  {
+   "scenario": "crusader",
+   "case": "62.8",
+   "place": "Halfaya Pass (both hexes)",
+   "hexes": [
+    "C3922",
+    "C3821"
+   ],
+   "axis_points": 1,
+   "commonwealth_points": 1
+  },
+  {
+   "scenario": "crusader",
+   "case": "62.8",
+   "place": "Fort Maddalena",
+   "hexes": [
+    "C3019"
+   ],
+   "axis_points": 1,
+   "commonwealth_points": 2
+  },
+  {
+   "scenario": "crusader",
+   "case": "62.8",
+   "place": "Sidi Barrani",
+   "hexes": [
+    "C4131"
+   ],
+   "axis_points": 3,
+   "commonwealth_points": 0
+  },
+  {
+   "scenario": "crusader",
+   "case": "62.8",
+   "place": "Giarabub",
+   "hexes": [
+    "C1014"
+   ],
+   "axis_points": 1,
+   "commonwealth_points": 1
+  },
+  {
+   "scenario": "crusader",
+   "case": "62.8",
+   "place": "Siwa",
+   "hexes": [
+    "C0127"
+   ],
+   "axis_points": 2,
+   "commonwealth_points": 1
+  },
+  {
+   "scenario": "crusader",
+   "case": "62.8",
+   "place": "Fort Capuzzo",
+   "hexes": [
+    "C4020"
+   ],
+   "axis_points": 1,
+   "commonwealth_points": 1
+  },
+  {
+   "scenario": "long-retreat",
+   "case": "63.92",
+   "place": "Mersa Matruh",
+   "hexes": [
+    "D3714"
+   ],
+   "axis_points": 1,
+   "commonwealth_points": null
+  },
+  {
+   "scenario": "long-retreat",
+   "case": "63.92",
+   "place": "Bardia",
+   "hexes": [
+    "C4321"
+   ],
+   "axis_points": 3,
+   "commonwealth_points": null
+  },
+  {
+   "scenario": "long-retreat",
+   "case": "63.92",
+   "place": "Tobruk",
+   "hexes": [
+    "C4807"
+   ],
+   "axis_points": 5,
+   "commonwealth_points": null
+  },
+  {
+   "scenario": "long-retreat",
+   "case": "63.92",
+   "place": "Derna",
+   "hexes": [
+    "B5925"
+   ],
+   "axis_points": 2,
+   "commonwealth_points": null
+  },
+  {
+   "scenario": "long-retreat",
+   "case": "63.92",
+   "place": "Benghazi",
+   "hexes": [
+    "A4827"
+   ],
+   "axis_points": 3,
+   "commonwealth_points": null
+  },
+  {
+   "scenario": "long-retreat",
+   "case": "63.92",
+   "place": "El Agheila",
+   "hexes": [
+    "A1816"
+   ],
+   "axis_points": 1,
+   "commonwealth_points": null
+  },
+  {
+   "scenario": "long-retreat",
+   "case": "63.92",
+   "place": "Marble Arch",
+   "hexes": [
+    "A2109"
+   ],
+   "axis_points": 1,
+   "commonwealth_points": null
+  },
+  {
+   "scenario": "campaign",
+   "case": "64.73",
+   "place": "Mersa Matruh",
+   "hexes": [
+    "D3714"
+   ],
+   "axis_points": 100,
+   "commonwealth_points": 10
+  },
+  {
+   "scenario": "campaign",
+   "case": "64.73",
+   "place": "Sidi Barrani",
+   "hexes": [
+    "C4131"
+   ],
+   "axis_points": 50,
+   "commonwealth_points": 10
+  },
+  {
+   "scenario": "campaign",
+   "case": "64.73",
+   "place": "Siwa",
+   "hexes": [
+    "C0127"
+   ],
+   "axis_points": 20,
+   "commonwealth_points": 10
+  },
+  {
+   "scenario": "campaign",
+   "case": "64.73",
+   "place": "Jalo",
+   "hexes": [
+    "B0513"
+   ],
+   "axis_points": 10,
+   "commonwealth_points": 20
+  },
+  {
+   "scenario": "campaign",
+   "case": "64.73",
+   "place": "Giarabub",
+   "hexes": [
+    "C1014"
+   ],
+   "axis_points": 15,
+   "commonwealth_points": 10
+  },
+  {
+   "scenario": "campaign",
+   "case": "64.73",
+   "place": "Bardia",
+   "hexes": [
+    "C4321"
+   ],
+   "axis_points": 100,
+   "commonwealth_points": 50
+  },
+  {
+   "scenario": "campaign",
+   "case": "64.73",
+   "place": "Sollum",
+   "hexes": [
+    "C4021"
+   ],
+   "axis_points": 25,
+   "commonwealth_points": 10
+  },
+  {
+   "scenario": "campaign",
+   "case": "64.73",
+   "place": "Tobruk",
+   "hexes": [
+    "C4807"
+   ],
+   "axis_points": 200,
+   "commonwealth_points": 100
+  },
+  {
+   "scenario": "campaign",
+   "case": "64.73",
+   "place": "Derna",
+   "hexes": [
+    "B5925"
+   ],
+   "axis_points": 25,
+   "commonwealth_points": 50
+  },
+  {
+   "scenario": "campaign",
+   "case": "64.73",
+   "place": "Benghazi",
+   "hexes": [
+    "A4827"
+   ],
+   "axis_points": 75,
+   "commonwealth_points": 100
+  }
+ ]
+}

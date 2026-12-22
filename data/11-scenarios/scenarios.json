@@ -1,0 +1,182 @@
+{
+ "case": "60.2, 61.2, 62.2, 63.2, 64.2",
+ "title": "Playable scenarios: length and set-up",
+ "source": "July 2021 Scenarios book pp.4, 6, 8, 10, 14; Game-Turn Record Track (scan indexes 190-191)",
+ "notes": [
+  "setup_group points to the NN-land-deployment.json file and to rows with that scenario_group in the other files of this folder.",
+  "end is inclusive: play stops when that OpStage is complete.",
+  "Turns are counted as OpStages with 3 per Game-Turn: opstages = 3*(end_gt-start_gt) + (end_ops-start_ops) + 1."
+ ],
+ "rows": [
+  {
+   "id": "graziani",
+   "track_abbreviation": "Graz",
+   "name": "Graziani's Offensive",
+   "case": "60.22",
+   "setup_group": 60,
+   "start": {
+    "gt": 1,
+    "ops": 1
+   },
+   "end": {
+    "gt": 6,
+    "ops": 3
+   },
+   "opstages": 18,
+   "hours": [
+    25,
+    50
+   ],
+   "victory_case": "60.81",
+   "note": "The text cites 60.71 for victory; the conditions are in 60.81."
+  },
+  {
+   "id": "italian-campaign",
+   "track_abbreviation": "ItCam",
+   "name": "The Italian Campaign",
+   "case": "60.23",
+   "setup_group": 60,
+   "start": {
+    "gt": 1,
+    "ops": 1
+   },
+   "end": {
+    "gt": 20,
+    "ops": 3
+   },
+   "opstages": 60,
+   "hours": [
+    90,
+    150
+   ],
+   "victory_case": "60.82",
+   "note": "The text cites 60.72 for victory; the conditions are in 60.82."
+  },
+  {
+   "id": "race-for-tobruk",
+   "track_abbreviation": "Tobruk",
+   "name": "The Race for Tobruk",
+   "case": "61.2",
+   "setup_group": 61,
+   "start": {
+    "gt": 26,
+    "ops": 3
+   },
+   "end": {
+    "gt": 38,
+    "ops": 3
+   },
+   "opstages": 37,
+   "hours": [
+    75,
+    125
+   ],
+   "victory_case": "61.8",
+   "note": null
+  },
+  {
+   "id": "crusader",
+   "track_abbreviation": "Crusader",
+   "name": "Operation Crusader",
+   "case": "62.2",
+   "setup_group": 62,
+   "start": {
+    "gt": 57,
+    "ops": 3
+   },
+   "end": {
+    "gt": 65,
+    "ops": 1
+   },
+   "opstages": 23,
+   "hours": [
+    200,
+    250
+   ],
+   "victory_case": "62.8",
+   "note": null
+  },
+  {
+   "id": "last-chance",
+   "track_abbreviation": "Chance",
+   "name": "The Last Chance",
+   "case": "63.2",
+   "setup_group": 63,
+   "start": {
+    "gt": 102,
+    "ops": 1
+   },
+   "end": {
+    "gt": 102,
+    "ops": 3
+   },
+   "opstages": 3,
+   "hours": [
+    10,
+    10
+   ],
+   "victory_case": "63.91",
+   "note": "Garbled text: \"ends with the completion of the 3rd OpStage of Game Turn 102 1st OpStage of Game-Turn 111\". 63.1 says it lasts one Game-Turn and the track prints End: Chance(3) at GT 102."
+  },
+  {
+   "id": "long-retreat",
+   "track_abbreviation": "Retreat",
+   "name": "The Long Retreat",
+   "case": "63.2",
+   "setup_group": 63,
+   "start": {
+    "gt": 102,
+    "ops": 1
+   },
+   "end": {
+    "gt": 111,
+    "ops": 1
+   },
+   "opstages": 28,
+   "hours": [
+    50,
+    100
+   ],
+   "victory_case": "63.92",
+   "note": "63.2 says the end of the December 3/IV 1942 Game-Turn (GT 110 OpStage 3), but the stray phrase \"1st OpStage of Game-Turn 111\" and the track, End: Retreat(1) at GT 111, both give GT 111 OpStage 1. The track is used here: confirm."
+  },
+  {
+   "id": "campaign",
+   "track_abbreviation": "CNA",
+   "name": "The Campaign for North Africa",
+   "case": "64.2",
+   "setup_group": 60,
+   "start": {
+    "gt": 1,
+    "ops": 1
+   },
+   "end": {
+    "gt": 111,
+    "ops": 3
+   },
+   "opstages": 333,
+   "hours": null,
+   "victory_case": "64.7",
+   "note": "Set up with section 60."
+  },
+  {
+   "id": "desert-fox-campaign",
+   "track_abbreviation": "Fox",
+   "name": "Shorter campaign (from the arrival of Rommel)",
+   "case": "64.2",
+   "setup_group": 61,
+   "start": {
+    "gt": 26,
+    "ops": 3
+   },
+   "end": {
+    "gt": 111,
+    "ops": 3
+   },
+   "opstages": 256,
+   "hours": null,
+   "victory_case": "64.7",
+   "note": "Set up with section 61; production changes in 64.53-64.54."
+  }
+ ]
+}

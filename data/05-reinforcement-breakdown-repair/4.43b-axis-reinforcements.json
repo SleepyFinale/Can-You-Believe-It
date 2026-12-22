@@ -1,0 +1,2452 @@
+{
+ "case": "4.43b",
+ "title": "Axis Land Unit Reinforcement Schedule",
+ "source": "1979 scan, Axis Charts & Tables (scan indexes 144-145)",
+ "notes": [
+  "All arrive at Tripoli unless diverted to Benghazi under 20.15.",
+  "trucks are 1st Line and must arrive attached to any unit(s) of the same nationality arriving in that OpStage. Rows with no units are trucks that arrive alone; they may be treated as unattached 2nd/3rd Line trucks (unattached_allowed).",
+  "Units listed as arriving attached must do so unless the Axis Player diverts a battalion-equivalent to Benghazi.",
+  "parent: printed bracket ('5 Le' = 5th Light, '90 Le', '164 Le' = Light Divisions, 'ArKo' = ArKo 104; '*' printed as is). type: I infantry, T tank, R recon, Ar artillery, AT anti-tank."
+ ],
+ "rows": [
+  {
+   "game_turn": 9,
+   "op_stage": 2,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "XXV Corps Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 10,
+   "op_stage": 1,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "22 Brs Coy",
+     "hq_only": false,
+     "parent": null,
+     "type": "R",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 10,
+   "op_stage": 2,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "XXXIII Lib Bn",
+     "hq_only": false,
+     "parent": "*",
+     "type": "I",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 10,
+   "op_stage": 3,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "61 Sirte Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 35,
+    "heavy": 15
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 11,
+   "op_stage": 1,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "10 Brs Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 2,
+    "medium": 25,
+    "heavy": 3
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 12,
+   "op_stage": 1,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "60 Sabratha Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 35,
+    "heavy": 15
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 12,
+   "op_stage": 2,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "XXXIV Lib Bn",
+     "hq_only": false,
+     "parent": "*",
+     "type": "I",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 13,
+   "op_stage": 3,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "V(M) Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": "T",
+     "note": null
+    },
+    {
+     "name": "140 CCNN Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 15,
+   "op_stage": 2,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "XXXV Lib Bn",
+     "hq_only": false,
+     "parent": "*",
+     "type": "I",
+     "note": null
+    },
+    {
+     "name": "II/87 Bn",
+     "hq_only": false,
+     "parent": "*",
+     "type": "I",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 17,
+   "op_stage": 3,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "XXI(M) Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": "T",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 18,
+   "op_stage": 1,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "132 Ariete Div",
+     "hq_only": false,
+     "parent": null,
+     "type": "T",
+     "note": "Attached: I(L) & II(L) tank Bns"
+    }
+   ],
+   "trucks": {
+    "light": 25,
+    "medium": 40,
+    "heavy": 5
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 20,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "Rommel",
+     "hq_only": false,
+     "parent": "DAK",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 21,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "3rd Aufklarungs Bn",
+     "hq_only": false,
+     "parent": "5 Le",
+     "type": "R",
+     "note": null
+    },
+    {
+     "name": "39 Panzerjaeger Bn",
+     "hq_only": false,
+     "parent": "5 Le",
+     "type": "AT",
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 40,
+    "heavy": 0
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 21,
+   "op_stage": 1,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "102 Trento Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 95,
+    "heavy": 15
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 21,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "200 Eng Bn",
+     "hq_only": false,
+     "parent": "5 Le",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 21,
+   "op_stage": 2,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "27 Brescia Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "Attached: 33 CCNN Bn & 56 CCNN Bn"
+    }
+   ],
+   "trucks": {
+    "light": 15,
+    "medium": 40,
+    "heavy": 10
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 21,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "5 Le Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 22,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "5 Panzer Regt",
+     "hq_only": true,
+     "parent": "5 Le",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 22,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "I/5 Panzer Bn",
+     "hq_only": false,
+     "parent": "5 Le",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "606 Flak Bn",
+     "hq_only": false,
+     "parent": "5 Le",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 0,
+    "heavy": 10
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 22,
+   "op_stage": 2,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "17 Pavia Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "Attached: 9 CCNN Regt"
+    }
+   ],
+   "trucks": {
+    "light": 25,
+    "medium": 30,
+    "heavy": 0
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 22,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "605 Panzerjaeger Bn",
+     "hq_only": false,
+     "parent": "5 Le",
+     "type": "AT",
+     "note": null
+    },
+    {
+     "name": "I/33 Flak Bn",
+     "hq_only": false,
+     "parent": "5 Le",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 23,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "I/75 Arty Bn",
+     "hq_only": false,
+     "parent": "5 Le",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 24,
+   "op_stage": 1,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "25 Bologna Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "Attached: 32 CCNN Bn (printed \"32 32 CCNN Bn\")"
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 30,
+    "heavy": 10
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 24,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "II/5 Panzer Bn",
+     "hq_only": false,
+     "parent": "5 Le",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "529 CD Arty Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "532 CD Arty Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 10,
+    "heavy": 0
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 24,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "33 Panzerjaeger Bn",
+     "hq_only": false,
+     "parent": "15",
+     "type": "AT",
+     "note": null
+    },
+    {
+     "name": "528 Arty Bn",
+     "hq_only": false,
+     "parent": "ArKo",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "523 CD Arty Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "Tank Recovery Squadron",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "The German Mobile Tank Repair Squad of 22.7"
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 25,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "1st Coy of 300 Oasis Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "2nd Coy of 300 Oasis Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 25,
+   "op_stage": 1,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "55 Savona Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "Attached: 7 CCNN Regt"
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 45,
+    "heavy": 5
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 25,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "3rd Coy of 300 Oasis Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 25,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "2 MG Bn",
+     "hq_only": false,
+     "parent": "5 Le",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 40,
+    "heavy": 0
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 26,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "8 MG Bn",
+     "hq_only": false,
+     "parent": "5 Le",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 0,
+    "heavy": 5
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 26,
+   "op_stage": 1,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "Four arty Bns of 2nd Arty Ragruppamento",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 27,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "4th Coy of 300 Oasis Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 27,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "200 Schutzen Regt",
+     "hq_only": true,
+     "parent": "15",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "15 Kradschutzen Bn",
+     "hq_only": false,
+     "parent": "15",
+     "type": "I",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 27,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [],
+   "trucks": {
+    "light": 0,
+    "medium": 40,
+    "heavy": 0
+   },
+   "unattached_allowed": true,
+   "note": "Trucks only: 15 Panzer Div"
+  },
+  {
+   "game_turn": 28,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "15 Schutzen Bde",
+     "hq_only": true,
+     "parent": "15",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "104 Schutzen Regt",
+     "hq_only": true,
+     "parent": "15",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "33 Eng Bn",
+     "hq_only": false,
+     "parent": "15",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "I/104 Schutzen Bn",
+     "hq_only": false,
+     "parent": "15",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 28,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [],
+   "trucks": {
+    "light": 25,
+    "medium": 0,
+    "heavy": 0
+   },
+   "unattached_allowed": true,
+   "note": "Trucks only: 15 Panzer Div"
+  },
+  {
+   "game_turn": 28,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "33 Aufklarungs Bn",
+     "hq_only": false,
+     "parent": "15",
+     "type": "R",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 29,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "II/104 Schutzen Bn",
+     "hq_only": false,
+     "parent": "15",
+     "type": "I",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 29,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "5th Coy of 300 Oasis Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 0,
+    "heavy": 20
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 29,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "15 Panzer Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 40,
+    "heavy": 0
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 30,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "115 Schutzen Regt",
+     "hq_only": false,
+     "parent": "15",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 30,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "I/115 Arty Bn",
+     "hq_only": false,
+     "parent": "15",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "408 Arty Bn",
+     "hq_only": false,
+     "parent": "ArKo",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "362 Arty Bty",
+     "hq_only": false,
+     "parent": "ArKo",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "6th Coy of 300 Oasis Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "7th Coy of 300 Oasis Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 31,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [],
+   "trucks": {
+    "light": 0,
+    "medium": 20,
+    "heavy": 0
+   },
+   "unattached_allowed": true,
+   "note": "Trucks only: 15 Panzer Div"
+  },
+  {
+   "game_turn": 31,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "8 Panzer Regt",
+     "hq_only": true,
+     "parent": "15",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "I/8 Panzer Bn",
+     "hq_only": false,
+     "parent": "15",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "8th Coy of 300 Oasis Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "9th Coy of 300 Oasis Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 31,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "ArKo 104 Regt",
+     "hq_only": true,
+     "parent": null,
+     "type": "Ar",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 32,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "II/8 Panzer Bn",
+     "hq_only": false,
+     "parent": "15",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 32,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "155 Schutzen Regt",
+     "hq_only": false,
+     "parent": "90 Le",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "I/155 Arty Bn",
+     "hq_only": false,
+     "parent": "155",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 25,
+    "heavy": 10
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 33,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "33 Arty Regt",
+     "hq_only": false,
+     "parent": "15",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 20,
+    "heavy": 0
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 33,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "10th Coy of 300 Oasis Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 10,
+    "heavy": 0
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 34,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "900 Eng Bn",
+     "hq_only": false,
+     "parent": "90 Le",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 34,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "III/155 Arty Bn",
+     "hq_only": false,
+     "parent": "155",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "140 Arty Regt",
+     "hq_only": false,
+     "parent": "15",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 34,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "11th Coy of 300 Oasis Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 35,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "12th Coy of 300 Oasis Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 35,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "155 Arty Regt",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 36,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "557 Arty Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 37,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "361 Afrika Regt",
+     "hq_only": false,
+     "parent": "90 Le",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "613 Flak Bn",
+     "hq_only": false,
+     "parent": "90 Le",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 38,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [],
+   "trucks": {
+    "light": 0,
+    "medium": 0,
+    "heavy": 5
+   },
+   "unattached_allowed": true,
+   "note": "Trucks only: 90th Leichte Div"
+  },
+  {
+   "game_turn": 39,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "30 Flak Bty",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "13th Coy of 300 Oasis Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 40,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "1/902 Arty Bty",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 43,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "580 Aufklarungs Bn",
+     "hq_only": false,
+     "parent": "90 Le",
+     "type": "R",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 43,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [],
+   "trucks": {
+    "light": 0,
+    "medium": 15,
+    "heavy": 0
+   },
+   "unattached_allowed": true,
+   "note": "Trucks only: 90th Leichte Div"
+  },
+  {
+   "game_turn": 44,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "90 Light Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 10,
+    "heavy": 0
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 45,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "149 CD Arty Bn",
+     "hq_only": false,
+     "parent": "ArKo",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 45,
+   "op_stage": 1,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "RECAM",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 10,
+    "heavy": 0
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 49,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "III/255 Schutzen Bn",
+     "hq_only": false,
+     "parent": "90 Le",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "III/347 Schutzen Bn",
+     "hq_only": false,
+     "parent": "90 Le",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 50,
+   "op_stage": 3,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "101 Trieste Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "Less 8 Arm Brs Bn"
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 65,
+    "heavy": 5
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 51,
+   "op_stage": 3,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "IV Genoa MG Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 52,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "I/18 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 55,
+   "op_stage": 1,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "III(M) Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": "T",
+     "note": null
+    },
+    {
+     "name": "I Artc Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": "Ar",
+     "note": null
+    },
+    {
+     "name": "II Artc Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": "Ar",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 55,
+   "op_stage": 3,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "LII(M) Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": "T",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 58,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "612 Army Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 59,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "II/25 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "I/53 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 59,
+   "op_stage": 2,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "VI Aosta MG Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 60,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "368 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 61,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "841 Lt Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "192 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 62,
+   "op_stage": 3,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "133 Littorio Div",
+     "hq_only": false,
+     "parent": null,
+     "type": "T",
+     "note": null
+    },
+    {
+     "name": "5 Desert Patrol",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "23 Desert Patrol",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 40,
+    "medium": 50,
+    "heavy": 0
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 66,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "533 CD Arty Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 66,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "707 Heavy Weapons Coy",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "114 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 66,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "778 Naval Eng Coy",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "442 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 67,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "I/43 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 68,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "I/6 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 68,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "I/722 Arty Bty",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 70,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "617 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 70,
+   "op_stage": 2,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "8 Armored Bers Bn",
+     "hq_only": false,
+     "parent": "Trieste",
+     "type": "R",
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 5,
+    "heavy": 0
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 71,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "526 CD Arty Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 71,
+   "op_stage": 3,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "LI(M) Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": "T",
+     "note": null
+    },
+    {
+     "name": "DLIV Arty Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "DLVI Arty Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 74,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "364 Arty Bty",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 76,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "Sonderverband 288 Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 5,
+    "medium": 18,
+    "heavy": 4
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 76,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "708 Heavy Weapons Coy",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 80,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "1st Afrika Arty Regt",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 82,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "190 Arty Bn",
+     "hq_only": false,
+     "parent": "90 Le",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 85,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "13th Company of the Brandenburg Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 86,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "Ramcke Bde",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "V/Burchardt Bn",
+     "hq_only": false,
+     "parent": "Ramcke",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 87,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "IV/Schweiger Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 88,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "II/46 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 89,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "I/54 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 89,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "211 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 90,
+   "op_stage": 2,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "IV(M) Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": "T",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 91,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "190 Panzerjaeger Bn",
+     "hq_only": false,
+     "parent": "90 Le",
+     "type": "AT",
+     "note": null
+    },
+    {
+     "name": "243 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "I/Kroh Bn",
+     "hq_only": false,
+     "parent": "Ramcke",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 91,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "329 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 92,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "II/Heydte Bn",
+     "hq_only": false,
+     "parent": "Ramcke",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 92,
+   "op_stage": 1,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "XIII(M) Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": "T",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 92,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "II/12 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "358 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 92,
+   "op_stage": 2,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "16 Pistoia Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "Less 57 Brs Bn"
+    }
+   ],
+   "trucks": {
+    "light": 5,
+    "medium": 45,
+    "heavy": 0
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 92,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "860 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 93,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "164 Light Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "III/Hubner Bn",
+     "hq_only": false,
+     "parent": "Ramcke",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "609 Flak Bn",
+     "hq_only": false,
+     "parent": "164 Le",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 30,
+    "heavy": 0
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 93,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "II/5 Flak Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 30,
+    "heavy": 0
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 93,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "125 Panzergrenadier Regt",
+     "hq_only": false,
+     "parent": "164 Le",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "220 Eng Bn",
+     "hq_only": false,
+     "parent": "164 Le",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 94,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "382 Panzergrenadier Regt",
+     "hq_only": false,
+     "parent": "164 Le",
+     "type": null,
+     "note": "Parent printed \"164\""
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 94,
+   "op_stage": 2,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "164 Aufklarungs Bn",
+     "hq_only": false,
+     "parent": "164 Le",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 25,
+    "heavy": 20
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 94,
+   "op_stage": 2,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "185 Folgore Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 5,
+    "medium": 30,
+    "heavy": 5
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 94,
+   "op_stage": 3,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "I/78 Infantry Bn",
+     "hq_only": false,
+     "parent": "*",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 95,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "220 Arty Regt",
+     "hq_only": false,
+     "parent": "164 Le",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 95,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "433 Panzergrenadier Regt",
+     "hq_only": false,
+     "parent": "164 Le",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 25,
+    "heavy": 0
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 96,
+   "op_stage": 1,
+   "nationality": "German",
+   "units": [],
+   "trucks": {
+    "light": 10,
+    "medium": 0,
+    "heavy": 10
+   },
+   "unattached_allowed": true,
+   "note": "Trucks only: 164th Leichte Div"
+  },
+  {
+   "game_turn": 97,
+   "op_stage": 1,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "136 GGFF Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 5,
+    "medium": 20,
+    "heavy": 0
+   },
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 97,
+   "op_stage": 2,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "III/133 Infantry Bn",
+     "hq_only": false,
+     "parent": "*",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 97,
+   "op_stage": 3,
+   "nationality": "German",
+   "units": [
+    {
+     "name": "2nd Afrika Arty Regt",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "unattached_allowed": false,
+   "note": null
+  },
+  {
+   "game_turn": 99,
+   "op_stage": 2,
+   "nationality": "Italian",
+   "units": [
+    {
+     "name": "57 Brs Bn",
+     "hq_only": false,
+     "parent": "16 Pist",
+     "type": "I",
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 15,
+    "heavy": 0
+   },
+   "unattached_allowed": false,
+   "note": null
+  }
+ ]
+}

@@ -1,0 +1,804 @@
+{
+ "case": "35.1",
+ "title": "Squadron Ground Support Unit counters",
+ "source": "1979 scan index 181-183 (counter sections 2, 3, 4, 6)",
+ "notes": [
+  "CPA is the number on the counter. SGSUs are vehicles (medium trucks) with no combat strength and no Stacking Points.",
+  "USAF SGSUs may not be used before August 1, 1942 (Game-Turn 91).",
+  "IDs are historical only; German IDs hint at a plane type (35.29) but need not be followed."
+ ],
+ "rows": [
+  {
+   "id": "11RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "14RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "30RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "33RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "37RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "38RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "39RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "45RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "55RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "73RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "80RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "84RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "94RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "112RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "113RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "127RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "148RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "203RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "208RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "211RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "213RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "216RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "227RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "228RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "229RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "230RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "237RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "260RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "274RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "344RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "450RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "250RAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "805FAA",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "826FAA",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "889FAA",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "3RAAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "5RAAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "22RAAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "451RAAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "1SAAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "4SAAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "7SAAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "12SAAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "15SAAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "40SAAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "60SAAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "417RCAF",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "335 Grk",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "2Alsace",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "6 ACS",
+   "nationality": "Commonwealth",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "66USAF",
+   "nationality": "Commonwealth",
+   "cpa": 30,
+   "available_from_gt": 91
+  },
+  {
+   "id": "82USAF",
+   "nationality": "Commonwealth",
+   "cpa": 30,
+   "available_from_gt": 91
+  },
+  {
+   "id": "451USAF",
+   "nationality": "Commonwealth",
+   "cpa": 30,
+   "available_from_gt": 91
+  },
+  {
+   "id": "2/I St.G.1",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "1/I St.G.1",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "1/I JG 27",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "4/II JG 27",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "5/II JG 27",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "6/II JG 27",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "7/III JG 27",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "8/III JG 27",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "9/III JG 27",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "7/III JG 53",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "8/III JG 53",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "9/III JG 53",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "1/I JG 77",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "1/III JG 77",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "8/III JG 26",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "9/III JG 26",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "1/I NJG 2",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "8/III ZG 26",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "5/II NJG 2",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "2.(H) 14",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "4.(H) 12",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "1(F) 121",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "6/II St.G. 2",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "3/I St.G. 1",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "Stab St.G. 3",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "1/I St.G. 3",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "4/II St.G. 3",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "9/III St.G. 3",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "1/I SG 2",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "7/III ZG 1",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "5/II KLG 1",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "7/III KLG 1",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "7 KLG 26",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "4/II KG 100",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "1/I KG 54",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "Stab KLG 1",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "3/I KLG 1",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "8/III KLG 77",
+   "nationality": "German",
+   "cpa": 25,
+   "available_from_gt": null
+  },
+  {
+   "id": "14th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "11th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "96th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "5th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "35th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "20th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "83rd",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "73rd",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "84th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "79th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "81st",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "85th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "90th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "91st",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "87th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "115th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "95th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "151st",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "160th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "174th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "176th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "209th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "222nd",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "258th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "261st",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "278th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "236th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "358th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "363rd",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "368th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "374th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "384th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "604th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "377th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "353rd",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "193rd",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "88th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "70th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "75th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "2nd",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  },
+  {
+   "id": "210th",
+   "nationality": "Italian",
+   "cpa": 20,
+   "available_from_gt": null
+  }
+ ]
+}

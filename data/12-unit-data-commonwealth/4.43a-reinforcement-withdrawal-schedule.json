@@ -1,0 +1,2301 @@
+{
+ "case": "4.43a",
+ "title": "Commonwealth Land Unit Reinforcement and Withdrawal Schedule",
+ "source": "1979 scan p113-p114 (0-based), with errata land p010",
+ "notes": [
+  "gt/ops = Game-Turn and Operations Stage. event: arrive, withdraw (printed WD), return (Rtn), replace_hq, replacement_points.",
+  "Brackets in units: [parent formation], [I] infantry, [R] recon, [Less: ...] units not included. HQ = headquarters counter only. For the individual units join to the OA sheet files on arrival date.",
+  "trucks are 1st Line (attached) Truck Points; \"for\" is set where the chart names a recipient, otherwise they may be divided freely among the units.",
+  "tpt_truck_value / tpt_motorization: printed Tpt a/b. A withdrawn unit must take at least a Truck Value Points (Light 1/2, Medium 1, Heavy 2); b is used only with the abstract logistics game.",
+  "tpt_ref_ops_gt: the return brings back the same truck distribution that left at those withdrawals (chart prints OpS/GT).",
+  "The 32/3 replacement points arrive in Alexandria, as does \"A\" at 19/2."
+ ],
+ "rows": [
+  {
+   "gt": 1,
+   "ops": 3,
+   "event": "arrive",
+   "units": "Polish Bde",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 2,
+   "ops": 3,
+   "event": "arrive",
+   "units": "2 RTR, 7 RTR, 6th NZ Fld Arty Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 3,
+   "ops": 3,
+   "event": "arrive",
+   "units": "1 Fld Arty Regt [4 In]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 4,
+   "ops": 3,
+   "event": "arrive",
+   "units": "3rd Hussars [7]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 5,
+   "ops": 1,
+   "event": "arrive",
+   "units": "7 In Bde [4 In]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 5,
+     "medium": 20,
+     "heavy": 0
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 6,
+   "ops": 3,
+   "event": "arrive",
+   "units": "6 NZ Bde",
+   "trucks": [
+    {
+     "for": null,
+     "light": 25,
+     "medium": 85,
+     "heavy": 5
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 7,
+   "ops": 1,
+   "event": "arrive",
+   "units": "2/2 Aus Fld Arty Regt [6 Aus]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 8,
+   "ops": 3,
+   "event": "arrive",
+   "units": "11th Czech Bn",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 9,
+   "ops": 2,
+   "event": "arrive",
+   "units": "19 Aus Bde [6 Aus]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 28,
+     "medium": 74,
+     "heavy": 15
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 9,
+   "ops": 3,
+   "event": "arrive",
+   "units": "107th RHA",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 11,
+   "ops": 1,
+   "event": "arrive",
+   "units": "2/1 Aus Fld Arty Regt [6 Aus], 106 RHA [AT]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 11,
+   "ops": 2,
+   "event": "arrive",
+   "units": "13th LAA Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 12,
+   "ops": 3,
+   "event": "arrive",
+   "units": "74th HAA Regt, 52nd LAA Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 13,
+   "ops": 1,
+   "event": "arrive",
+   "units": "20 Aus Bde [9 Aus]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 10,
+     "medium": 25,
+     "heavy": 6
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 13,
+   "ops": 3,
+   "event": "withdraw",
+   "units": "5th In Bde [4 In]",
+   "trucks": null,
+   "tpt_truck_value": 10,
+   "tpt_motorization": 10,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 14,
+   "ops": 3,
+   "event": "arrive",
+   "units": "18 Aus Bde [*]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 12,
+     "medium": 30,
+     "heavy": 10
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 14,
+   "ops": 3,
+   "event": "withdraw",
+   "units": "7 In Bde [4 In]",
+   "trucks": null,
+   "tpt_truck_value": 23,
+   "tpt_motorization": 20,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 15,
+   "ops": 1,
+   "event": "arrive",
+   "units": "2nd Armored Div, 1st RHA, 51 Fld Arty Regt, 2nd HAA Regt",
+   "trucks": [
+    {
+     "for": "2nd",
+     "light": 4,
+     "medium": 72,
+     "heavy": 13
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 15,
+   "ops": 2,
+   "event": "arrive",
+   "units": "104th RHA",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 15,
+   "ops": 2,
+   "event": "withdraw",
+   "units": "4 In Div [Less (obviously) the 5th & 7th Bdes]",
+   "trucks": null,
+   "tpt_truck_value": 16,
+   "tpt_motorization": 12,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 16,
+   "ops": 1,
+   "event": "arrive",
+   "units": "64th Medium Arty Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 19,
+   "ops": 2,
+   "event": "arrive",
+   "units": "\"A\" [I; SpecSrvc] in Alexandria",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 20,
+   "ops": 3,
+   "event": "arrive",
+   "units": "HQ 9 Aus Div, 26 Aus Bde [9 Aus], 2/3 Aus AT Bn [9 Aus], HQ 22nd Guards Bde",
+   "trucks": [
+    {
+     "for": null,
+     "light": 10,
+     "medium": 25,
+     "heavy": 6
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 21,
+   "ops": 2,
+   "event": "arrive",
+   "units": "24 Aus Bde [9 Aus; Less: 2/32 Aus Bn], HQ 70 Infantry Div",
+   "trucks": [
+    {
+     "for": null,
+     "light": 10,
+     "medium": 34,
+     "heavy": 6
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 23,
+   "ops": 3,
+   "event": "arrive",
+   "units": "3rd In Motor Bde [Less: 2 In Fld Arty Bn]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 10,
+     "medium": 25,
+     "heavy": 0
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 23,
+   "ops": 3,
+   "event": "withdraw",
+   "units": "1st Armored Bde [2]",
+   "trucks": null,
+   "tpt_truck_value": 40,
+   "tpt_motorization": 30,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 25,
+   "ops": 1,
+   "event": "withdraw",
+   "units": "4th NZ Bde",
+   "trucks": null,
+   "tpt_truck_value": 10,
+   "tpt_motorization": 10,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 25,
+   "ops": 2,
+   "event": "withdraw",
+   "units": "2 NZ Div [Less: 4th & 5th Bdes, 4th Fld Arty Regt and 6th Fld Arty Regt]",
+   "trucks": null,
+   "tpt_truck_value": 25,
+   "tpt_motorization": 15,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 26,
+   "ops": 1,
+   "event": "withdraw",
+   "units": "16th Aus Bde [6 Aus]",
+   "trucks": null,
+   "tpt_truck_value": 20,
+   "tpt_motorization": 20,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 27,
+   "ops": 1,
+   "event": "arrive",
+   "units": "73rd AT Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 27,
+   "ops": 2,
+   "event": "withdraw",
+   "units": "6 Aus Div [Less: 16th & 17th Bdes]",
+   "trucks": null,
+   "tpt_truck_value": 78,
+   "tpt_motorization": 50,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 28,
+   "ops": 1,
+   "event": "arrive",
+   "units": "61st HAA Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 28,
+   "ops": 2,
+   "event": "arrive",
+   "units": "42 RTR [1 Army Tank Bde]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": "Omitted from the 1979 chart; added by land p010 with trucks printed \"T: 4M 64 2\". That text is garbled (the 64 2 looks like a stray copy of the next row, 64/2), so trucks is null: 4 Medium is the likely intent."
+  },
+  {
+   "gt": 28,
+   "ops": 2,
+   "event": "withdraw",
+   "units": "17 Aus Bde [6 Aus]",
+   "trucks": null,
+   "tpt_truck_value": 20,
+   "tpt_motorization": 20,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 28,
+   "ops": 3,
+   "event": "return",
+   "units": "4 In Div [Less: 7th & 11th Bdes]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 30,
+     "medium": 74,
+     "heavy": 16
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 29,
+   "ops": 2,
+   "event": "arrive",
+   "units": "4 RTR, Desert Tank Delivery Squadrons A, B & C",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 29,
+   "ops": 3,
+   "event": "arrive",
+   "units": "9 Aus Cavalry Regt, 2/7, 2/8 and 2/12 Aus Fld Arty Regts, 2/3 Aus LAA Regt and 2/1 Aus Pioneer Bn [all of 9 Aus], 2/5 Mahratta Light Infantry Bn [In]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 30,
+   "ops": 1,
+   "event": "arrive",
+   "units": "2/2 Aus MG Bn [9 Aus]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 30,
+   "ops": 1,
+   "event": "return",
+   "units": "11 In Bde [4 In]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 4,
+     "medium": 6,
+     "heavy": 1
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 30,
+   "ops": 2,
+   "event": "arrive",
+   "units": "37th LAA Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 30,
+   "ops": 2,
+   "event": "return",
+   "units": "7 In Bde [4 In]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 4,
+     "medium": 6,
+     "heavy": 1
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 31,
+   "ops": 1,
+   "event": "arrive",
+   "units": "1st, The Royal Dragoons [R], 1st LAA Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 31,
+   "ops": 1,
+   "event": "return",
+   "units": "6th NZ Bde [the three infantry battalions each with only 2 TOE Strength Points]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 6,
+     "medium": 6,
+     "heavy": 0
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 31,
+   "ops": 1,
+   "event": "return",
+   "units": "1st Armored Bde [2; note that the entire brigade is treated as a training battalion, see OA Sheet]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": [
+    {
+     "ops": 3,
+     "gt": 23
+    }
+   ],
+   "errata": null
+  },
+  {
+   "gt": 32,
+   "ops": 1,
+   "event": "arrive",
+   "units": "HQ 1 SA Div, 5 SA Bde [1 SA], 1st Imperial Light Horse [3/2 SA], 10 NZ RR Bn",
+   "trucks": [
+    {
+     "for": null,
+     "light": 10,
+     "medium": 34,
+     "heavy": 5
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 32,
+   "ops": 2,
+   "event": "arrive",
+   "units": "1st SA LAA Regt [1 SA]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 32,
+   "ops": 3,
+   "event": "replacement_points",
+   "units": "The Tiger Convoy (in Alexandria) of tank replacement points: 4 x Mk VI Light, 13 x Crusader I, 27 x Matilda and 3 x A13",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 33,
+   "ops": 1,
+   "event": "arrive",
+   "units": "4th Fld Arty Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 35,
+   "ops": 1,
+   "event": "arrive",
+   "units": "14 Infantry Bde [70], 5 NZ Bde, 5 NZ Fld Arty Regt, 7 NZ AT Regt, 14 NZ LAA Regt",
+   "trucks": [
+    {
+     "for": "14/70",
+     "light": 5,
+     "medium": 25,
+     "heavy": 6
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 35,
+   "ops": 1,
+   "event": "return",
+   "units": "the remainder of the 2nd NZ Division [the seven infantry-type units each with two TOE Strength Points]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": [
+    {
+     "ops": 1,
+     "gt": 25
+    },
+    {
+     "ops": 2,
+     "gt": 25
+    }
+   ],
+   "errata": null
+  },
+  {
+   "gt": 36,
+   "ops": 1,
+   "event": "arrive",
+   "units": "1st Army Tank Bde [Less 42 RTR]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 0,
+     "medium": 20,
+     "heavy": 4
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 36,
+   "ops": 1,
+   "event": "withdraw",
+   "units": "5 In Bde [again, 4 In]",
+   "trucks": null,
+   "tpt_truck_value": 32,
+   "tpt_motorization": 30,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 36,
+   "ops": 2,
+   "event": "arrive",
+   "units": "HQ 2 SA Div",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 36,
+   "ops": 3,
+   "event": "arrive",
+   "units": "2 SA Bde [1 SA; Less: Capetown Highlanders], 1 SA AT Regt [1 SA], 150 Infantry Bde [50]",
+   "trucks": [
+    {
+     "for": "1 SA",
+     "light": 10,
+     "medium": 34,
+     "heavy": 5
+    },
+    {
+     "for": "150",
+     "light": 8,
+     "medium": 30,
+     "heavy": 2
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 36,
+   "ops": 3,
+   "event": "withdraw",
+   "units": "HQ 70 Infantry Div, 16 Infantry Bde [70]",
+   "trucks": null,
+   "tpt_truck_value": 20,
+   "tpt_motorization": 20,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 37,
+   "ops": 2,
+   "event": "arrive",
+   "units": "1st SA Bde [1 SA; Less: 1st Transvaal Scots]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 10,
+     "medium": 34,
+     "heavy": 6
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 38,
+   "ops": 1,
+   "event": "arrive",
+   "units": "Capetown Highlanders Bn [2/1 SA], President Steyn MG Bn [1 SA], 3 SA Bde [2 SA; Less: 1st Imperial Light Horse], 6 SA Bde [2 SA]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 20,
+     "medium": 68,
+     "heavy": 12
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 38,
+   "ops": 2,
+   "event": "arrive",
+   "units": "9 In Bde [5 In]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 10,
+     "medium": 25,
+     "heavy": 5
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 38,
+   "ops": 2,
+   "event": "withdraw",
+   "units": "1 Essex Bn and 1st Durham Light Infantry Bn [both of 23/70]",
+   "trucks": null,
+   "tpt_truck_value": 15,
+   "tpt_motorization": 15,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 38,
+   "ops": 3,
+   "event": "arrive",
+   "units": "1st Transvaal Scots [1/1 SA], HQ 5 In Div, 144th Fld Arty Regt [5 In], 18th Fld Arty Regt",
+   "trucks": [
+    {
+     "for": "5 In",
+     "light": 0,
+     "medium": 4,
+     "heavy": 5
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 40,
+   "ops": 1,
+   "event": "arrive",
+   "units": "10 In Bde [5 In; Less: 3/18 Royal Garhwal Rifles]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 9,
+     "medium": 25,
+     "heavy": 5
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 40,
+   "ops": 1,
+   "event": "withdraw",
+   "units": "14 Infantry Bde [70]",
+   "trucks": null,
+   "tpt_truck_value": 20,
+   "tpt_motorization": 20,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 40,
+   "ops": 3,
+   "event": "arrive",
+   "units": "29 In Bde [5 In; Less: 3/2 Punjab Regt], 1st DOY Cavalry [R]",
+   "trucks": [
+    {
+     "for": "29/5 In",
+     "light": 10,
+     "medium": 25,
+     "heavy": 5
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 41,
+   "ops": 2,
+   "event": "arrive",
+   "units": "Die Middelandse MG Regt [2 SA], 14th LAA Regt, 87th HAA Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 41,
+   "ops": 3,
+   "event": "arrive",
+   "units": "3/2 Punjab Regt [29/5 In]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 42,
+   "ops": 3,
+   "event": "arrive",
+   "units": "88th HAA Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 43,
+   "ops": 1,
+   "event": "arrive",
+   "units": "102nd AT Regt, 57th HAA Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 43,
+   "ops": 2,
+   "event": "arrive",
+   "units": "7 SA Recce Bn [2 SA], 28 Fld Arty Regt [5 In]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 43,
+   "ops": 3,
+   "event": "arrive",
+   "units": "16th LAA Regt, 94th HAA Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 44,
+   "ops": 2,
+   "event": "arrive",
+   "units": "1st, 2nd and 5th SA Fld Arty Regts [all of 2 SA], 4th SA Armored Car Regt, 27th and 68th Medium Arty Regts",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 44,
+   "ops": 2,
+   "event": "withdraw",
+   "units": "150 Infantry Bde [50]",
+   "trucks": null,
+   "tpt_truck_value": 38,
+   "tpt_motorization": 32,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 44,
+   "ops": 3,
+   "event": "arrive",
+   "units": "4 SA Bde [2 SA]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 10,
+     "medium": 34,
+     "heavy": 6
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 45,
+   "ops": 1,
+   "event": "arrive",
+   "units": "4 SA Fld Arty Regt [1 SA], 2 SA AT Regt [2 SA], 2 SA LAA Regt [2 SA], 2nd LAA Regt, 89th HAA Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 46,
+   "ops": 1,
+   "event": "withdraw",
+   "units": "18 Aus Bde [i.e., all units assigned to the 7th Australian Division]",
+   "trucks": null,
+   "tpt_truck_value": 56,
+   "tpt_motorization": 40,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 46,
+   "ops": 3,
+   "event": "withdraw",
+   "units": "5 In Div [Less 10th & 29th Bdes]",
+   "trucks": null,
+   "tpt_truck_value": 27,
+   "tpt_motorization": 20,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 47,
+   "ops": 1,
+   "event": "arrive",
+   "units": "3rd SA Armored Car Bn [1 SA]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 47,
+   "ops": 2,
+   "event": "arrive",
+   "units": "Special Air Service Brigade [I], 6th SA Armored Car Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 48,
+   "ops": 2,
+   "event": "arrive",
+   "units": "60 Fld Arty Regt, 25th LAA Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 49,
+   "ops": 2,
+   "event": "withdraw",
+   "units": "9 Aus Div [Less: 20th & 26th Bdes]",
+   "trucks": null,
+   "tpt_truck_value": 67,
+   "tpt_motorization": 47,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 50,
+   "ops": 1,
+   "event": "arrive",
+   "units": "1 SA Road Construction Bn",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 50,
+   "ops": 1,
+   "event": "withdraw",
+   "units": "10 In Bde [5 In]",
+   "trucks": null,
+   "tpt_truck_value": 39,
+   "tpt_motorization": 30,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 50,
+   "ops": 2,
+   "event": "arrive",
+   "units": "23 Brigade AT Coy [23/70]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 50,
+   "ops": 2,
+   "event": "return",
+   "units": "16 Infantry Bde [70]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": [
+    {
+     "ops": 3,
+     "gt": 36
+    }
+   ],
+   "errata": null
+  },
+  {
+   "gt": 50,
+   "ops": 3,
+   "event": "arrive",
+   "units": "13th NZ RR Bn",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 51,
+   "ops": 1,
+   "event": "arrive",
+   "units": "3rd SA Fld Regt [1 SA]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 51,
+   "ops": 1,
+   "event": "replace_hq",
+   "units": "Replace the 3rd Armored Brigade's HQ with that of the 32nd Armored Brigade",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 51,
+   "ops": 2,
+   "event": "arrive",
+   "units": "22nd Armored Bde",
+   "trucks": [
+    {
+     "for": null,
+     "light": 5,
+     "medium": 30,
+     "heavy": 6
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 51,
+   "ops": 3,
+   "event": "arrive",
+   "units": "HQ 23 Infantry Bde [70]; 4th Borderers [23/70]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 51,
+   "ops": 3,
+   "event": "return",
+   "units": "1st Essex and 1st Durham Light Infantry Bns [both of 23/70]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": [
+    {
+     "ops": 2,
+     "gt": 38
+    }
+   ],
+   "errata": null
+  },
+  {
+   "gt": 52,
+   "ops": 1,
+   "event": "arrive",
+   "units": "7 SA Fld Arty Regt [1 SA]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 53,
+   "ops": 1,
+   "event": "arrive",
+   "units": "3/18 Royal Garhwals [10/5 In]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 53,
+   "ops": 2,
+   "event": "withdraw",
+   "units": "26 Aus Bde [9 Aus]",
+   "trucks": null,
+   "tpt_truck_value": 33,
+   "tpt_motorization": 21,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 54,
+   "ops": 1,
+   "event": "return",
+   "units": "14 Infantry Bde [70]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": [
+    {
+     "ops": 1,
+     "gt": 40
+    }
+   ],
+   "errata": null
+  },
+  {
+   "gt": 54,
+   "ops": 2,
+   "event": "withdraw",
+   "units": "20 Aus Bde [9 Aus]",
+   "trucks": null,
+   "tpt_truck_value": 33,
+   "tpt_motorization": 21,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 55,
+   "ops": 1,
+   "event": "arrive",
+   "units": "67th Medium Arty Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 56,
+   "ops": 2,
+   "event": "arrive",
+   "units": "78th Fld Arty Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 56,
+   "ops": 3,
+   "event": "arrive",
+   "units": "HQ 1st Armored Div",
+   "trucks": [
+    {
+     "for": null,
+     "light": 2,
+     "medium": 2,
+     "heavy": 0
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 58,
+   "ops": 2,
+   "event": "arrive",
+   "units": "50th Recce Regt [50], 34th LAA Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 58,
+   "ops": 3,
+   "event": "arrive",
+   "units": "2nd Armored Bde [1], 12th Lancers Bn [R, 1 Spt/1]",
+   "trucks": [
+    {
+     "for": "2/1",
+     "light": 10,
+     "medium": 30,
+     "heavy": 6
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 58,
+   "ops": 3,
+   "event": "return",
+   "units": "150 Infantry Bde [50]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": [
+    {
+     "ops": 2,
+     "gt": 44
+    }
+   ],
+   "errata": null
+  },
+  {
+   "gt": 59,
+   "ops": 2,
+   "event": "arrive",
+   "units": "68th and 69th HAA Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 59,
+   "ops": 3,
+   "event": "arrive",
+   "units": "1st Support Group [1]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 8,
+     "medium": 30,
+     "heavy": 6
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 60,
+   "ops": 1,
+   "event": "arrive",
+   "units": "3/10 Baluch Regt, 1/1 Punjab Regt [both In infantry bns]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 60,
+   "ops": 3,
+   "event": "arrive",
+   "units": "111th and 154th Fld Arty Regts, 95th AT Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 62,
+   "ops": 2,
+   "event": "arrive",
+   "units": "HQ 1 Free French Bde, 2nd and 3rd Battalions de legion etranger, 2nd Bn de marche, 1st Bn du Pacifique [all four are infantry bns of 1 FF]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 10,
+     "medium": 15,
+     "heavy": 3
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 63,
+   "ops": 1,
+   "event": "arrive",
+   "units": "1st Regt d'artillerie [1 FF X]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 63,
+   "ops": 1,
+   "event": "withdraw",
+   "units": "Polish Bde",
+   "trucks": null,
+   "tpt_truck_value": 25,
+   "tpt_motorization": 20,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 63,
+   "ops": 3,
+   "event": "arrive",
+   "units": "2nd NA AT Coy and 1st Bn de fusiliers [both of 1 FF X]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 64,
+   "ops": 2,
+   "event": "withdraw",
+   "units": "32nd Army Tank Bde [2]",
+   "trucks": null,
+   "tpt_truck_value": 20,
+   "tpt_motorization": 15,
+   "tpt_ref_ops_gt": null,
+   "errata": "Omitted from the 1979 chart; added by land p010."
+  },
+  {
+   "gt": 65,
+   "ops": 1,
+   "event": "arrive",
+   "units": "1st Sherwood Forresters [I]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 2,
+     "medium": 10,
+     "heavy": 0
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 65,
+   "ops": 3,
+   "event": "arrive",
+   "units": "1st Bn d'infanterie de marine [1 FF X]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 0,
+     "medium": 5,
+     "heavy": 0
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 66,
+   "ops": 1,
+   "event": "arrive",
+   "units": "82nd LAA Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 67,
+   "ops": 1,
+   "event": "withdraw",
+   "units": "HQ 7 Armored Bde [7]",
+   "trucks": null,
+   "tpt_truck_value": 3,
+   "tpt_motorization": 2,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 68,
+   "ops": 3,
+   "event": "arrive",
+   "units": "HQ 50 Infantry Div, 2nd Cheshire MG Bn and 74th Fld Arty Regt [both of 50]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 1,
+     "medium": 8,
+     "heavy": 5
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 69,
+   "ops": 1,
+   "event": "arrive",
+   "units": "69 Infantry Bde [50]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 8,
+     "medium": 30,
+     "heavy": 3
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 69,
+   "ops": 2,
+   "event": "arrive",
+   "units": "151 Infantry Bde, 72nd and 124th Fld Arty Regts [all of 50]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 8,
+     "medium": 30,
+     "heavy": 5
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 69,
+   "ops": 3,
+   "event": "arrive",
+   "units": "8th Armored Bde [10]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 8,
+     "medium": 20,
+     "heavy": 5
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 70,
+   "ops": 1,
+   "event": "arrive",
+   "units": "Royal Yugoslav Guards [I]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 70,
+   "ops": 2,
+   "event": "withdraw",
+   "units": "70 Infantry Div [again, Less 16th Bde]",
+   "trucks": null,
+   "tpt_truck_value": 50,
+   "tpt_motorization": 40,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 72,
+   "ops": 2,
+   "event": "withdraw",
+   "units": "2 NZ Div [again for the 4 NZ Bde]",
+   "trucks": null,
+   "tpt_truck_value": 107,
+   "tpt_motorization": 90,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 73,
+   "ops": 1,
+   "event": "return",
+   "units": "10 In Bde and 28th Fld Arty Regt [both of 5 In]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 10,
+     "medium": 27,
+     "heavy": 5
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 73,
+   "ops": 1,
+   "event": "withdraw",
+   "units": "16 Infantry Bde [again, 70]",
+   "trucks": null,
+   "tpt_truck_value": 20,
+   "tpt_motorization": 20,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 73,
+   "ops": 2,
+   "event": "arrive",
+   "units": "1/4 Essex Regiment [I, In]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 73,
+   "ops": 3,
+   "event": "arrive",
+   "units": "161 In Motor Bde",
+   "trucks": [
+    {
+     "for": null,
+     "light": 7,
+     "medium": 24,
+     "heavy": 5
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 75,
+   "ops": 1,
+   "event": "arrive",
+   "units": "84th AT Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 75,
+   "ops": 1,
+   "event": "withdraw",
+   "units": "7 In Bde [again, 4 In]",
+   "trucks": null,
+   "tpt_truck_value": 22,
+   "tpt_motorization": 20,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 75,
+   "ops": 3,
+   "event": "arrive",
+   "units": "2nd Free French Bde, 2/4 Gurkha Rifles, 3/9 the Jat Regiment and 1/5 Mahratta Light Infantry [the three are In infantry bns]",
+   "trucks": [
+    {
+     "for": "2 FF",
+     "light": 5,
+     "medium": 14,
+     "heavy": 2
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 75,
+   "ops": 3,
+   "event": "return",
+   "units": "HQ 5 In Div, 9 In Bde [5 In], 144 Fld Arty Regt [5 In]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 10,
+     "medium": 27,
+     "heavy": 6
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 76,
+   "ops": 2,
+   "event": "return",
+   "units": "32nd Army Tank Bde [2]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": [
+    {
+     "ops": 2,
+     "gt": 64
+    }
+   ],
+   "errata": "Chart prints Tpt \"See 2/68\"; land p010 replaces that with the added withdrawal at 64/2."
+  },
+  {
+   "gt": 76,
+   "ops": 3,
+   "event": "arrive",
+   "units": "2/7 Gurkha Rifles [I]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 79,
+   "ops": 1,
+   "event": "arrive",
+   "units": "HQ 10 Armored Div",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 79,
+   "ops": 2,
+   "event": "arrive",
+   "units": "1st South Wales Borderers [20/10 In]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 80,
+   "ops": 2,
+   "event": "arrive",
+   "units": "9 Armored Bde [10], 3rd Fld Arty Regt",
+   "trucks": [
+    {
+     "for": null,
+     "light": 8,
+     "medium": 30,
+     "heavy": 5
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 80,
+   "ops": 3,
+   "event": "arrive",
+   "units": "2nd In Fld Arty Regt [3 In Mtr X]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 81,
+   "ops": 3,
+   "event": "arrive",
+   "units": "HQ 10 In Div",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 82,
+   "ops": 2,
+   "event": "arrive",
+   "units": "25 In Bde Group [10 In]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 2,
+     "medium": 15,
+     "heavy": 3
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 82,
+   "ops": 3,
+   "event": "arrive",
+   "units": "20 In Bde Group [Less 1st South Wales Borderers] and 21 In Bde Group [both of 10 In]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 4,
+     "medium": 30,
+     "heavy": 6
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 83,
+   "ops": 3,
+   "event": "arrive",
+   "units": "69th Medium and 98th Fld Arty Regts",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 84,
+   "ops": 1,
+   "event": "arrive",
+   "units": "2/8 Gurkha Rifles [I, In]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 84,
+   "ops": 2,
+   "event": "arrive",
+   "units": "10th, QVOC Guides [R]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 84,
+   "ops": 3,
+   "event": "arrive",
+   "units": "6th Rajputana Rifles MG Bn [In]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 85,
+   "ops": 1,
+   "event": "arrive",
+   "units": "32nd and 121st Fld Arty Regts",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 85,
+   "ops": 2,
+   "event": "return",
+   "units": "2 NZ Div",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": [
+    {
+     "ops": 2,
+     "gt": 72
+    }
+   ],
+   "errata": null
+  },
+  {
+   "gt": 86,
+   "ops": 1,
+   "event": "arrive",
+   "units": "11th Fld Arty Regt, 53rd LAA Regt, 18 In Bde",
+   "trucks": [
+    {
+     "for": "18 In",
+     "light": 7,
+     "medium": 24,
+     "heavy": 2
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 86,
+   "ops": 3,
+   "event": "return",
+   "units": "9 Aus Div",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": [
+    {
+     "ops": 2,
+     "gt": 49
+    },
+    {
+     "ops": 2,
+     "gt": 53
+    },
+    {
+     "ops": 2,
+     "gt": 54
+    }
+   ],
+   "errata": null
+  },
+  {
+   "gt": 87,
+   "ops": 2,
+   "event": "arrive",
+   "units": "3/14 Punjab Regt [In]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 87,
+   "ops": 3,
+   "event": "arrive",
+   "units": "HQ 8 Armored Div, 23 Armored Bde [8], 2nd Derbyshire Yeomanry [R, 8]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 8,
+     "medium": 36,
+     "heavy": 8
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 88,
+   "ops": 1,
+   "event": "arrive",
+   "units": "24 Armored Bde [8]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 7,
+     "medium": 36,
+     "heavy": 8
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 88,
+   "ops": 1,
+   "event": "withdraw",
+   "units": "3rd In Motor Bde",
+   "trucks": null,
+   "tpt_truck_value": 30,
+   "tpt_motorization": 25,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 89,
+   "ops": 1,
+   "event": "arrive",
+   "units": "56th LAA Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 89,
+   "ops": 2,
+   "event": "arrive",
+   "units": "14th Sherwood Forresters [I]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 2,
+     "medium": 10,
+     "heavy": 0
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 89,
+   "ops": 3,
+   "event": "arrive",
+   "units": "53rd Fld Arty Regt, 5th RHA",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 90,
+   "ops": 1,
+   "event": "arrive",
+   "units": "131 Infantry Bde [44]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 10,
+     "medium": 35,
+     "heavy": 0
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 90,
+   "ops": 2,
+   "event": "arrive",
+   "units": "44 Infantry Div [Less 131 Bde, 57 AT Regt and the three Arty Regts]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 22,
+     "medium": 73,
+     "heavy": 20
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 92,
+   "ops": 2,
+   "event": "arrive",
+   "units": "HQ 51 Infantry Div, 1/7 Middlesex MG Bn [51], 51 Recce Bn [51], 13 AT Regt",
+   "trucks": [
+    {
+     "for": "51",
+     "light": 27,
+     "medium": 102,
+     "heavy": 19
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 92,
+   "ops": 3,
+   "event": "arrive",
+   "units": "152nd, 153rd and 154th Infantry Bde [all of 51]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 93,
+   "ops": 1,
+   "event": "arrive",
+   "units": "61st AT Regt, 126th, 127th and 128th Fld Arty Regts, 40th LAA Regt [all of 51]; 1st Greek Bde",
+   "trucks": [
+    {
+     "for": "Greek",
+     "light": 8,
+     "medium": 28,
+     "heavy": 6
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 93,
+   "ops": 2,
+   "event": "withdraw",
+   "units": "25 In Bde Group [10 In], 42nd and 44th RTR [both of 1 Army Tank Bde]",
+   "trucks": null,
+   "tpt_truck_value": 22,
+   "tpt_motorization": 18,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 94,
+   "ops": 1,
+   "event": "arrive",
+   "units": "Yorkshire Dragoons [I]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 2,
+     "medium": 10,
+     "heavy": 0
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 94,
+   "ops": 2,
+   "event": "arrive",
+   "units": "1/2 Gurkha Rifles [I, In]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 95,
+   "ops": 1,
+   "event": "arrive",
+   "units": "1st Free French Flying Column [R, 1 FF X]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 95,
+   "ops": 2,
+   "event": "arrive",
+   "units": "57 AT Regt, 57th, 58th and 65th Fld Arty Regts [all of 44]",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 97,
+   "ops": 2,
+   "event": "withdraw",
+   "units": "22nd/200th Guards Bde [HQ] and any three infantry battalions",
+   "trucks": null,
+   "tpt_truck_value": 26,
+   "tpt_motorization": 21,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 98,
+   "ops": 1,
+   "event": "arrive",
+   "units": "42nd LAA Regt",
+   "trucks": null,
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 99,
+   "ops": 1,
+   "event": "return",
+   "units": "42 and 44 RTR [1 Army; each with 10 TOE Strength Points of Scorpion mine clearing tanks]",
+   "trucks": [
+    {
+     "for": null,
+     "light": 4,
+     "medium": 0,
+     "heavy": 0
+    }
+   ],
+   "tpt_truck_value": null,
+   "tpt_motorization": null,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 100,
+   "ops": 2,
+   "event": "withdraw",
+   "units": "9 In Bde [again, 5 In]",
+   "trucks": null,
+   "tpt_truck_value": 40,
+   "tpt_motorization": 30,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 108,
+   "ops": 1,
+   "event": "withdraw",
+   "units": "9 Aus Div [again]",
+   "trucks": null,
+   "tpt_truck_value": 125,
+   "tpt_motorization": 90,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 110,
+   "ops": 1,
+   "event": "withdraw",
+   "units": "HQ 10 Armored Div",
+   "trucks": null,
+   "tpt_truck_value": 7,
+   "tpt_motorization": 3,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  },
+  {
+   "gt": 110,
+   "ops": 3,
+   "event": "withdraw",
+   "units": "9 Armored Bde [10]",
+   "trucks": null,
+   "tpt_truck_value": 33,
+   "tpt_motorization": 26,
+   "tpt_ref_ops_gt": null,
+   "errata": null
+  }
+ ]
+}

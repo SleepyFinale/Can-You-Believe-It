@@ -1,0 +1,1789 @@
+{
+ "case": "62.31, 62.41",
+ "title": "Scenario Group Three (Operation Crusader): land deployment, GT 57 OpStage 3",
+ "source": "July 2021 Scenarios book pp.8-9 (printed pp.31-32); scan indexes 81-82",
+ "notes": [
+  "ref links a printed unit to its OA data: Commonwealth = unit_key in 12-unit-data-commonwealth/4.45-oa-units.json; Axis = 'sheet|name' in 13-unit-data-axis/4.45-italian-oa-sheets.json, 4.45-german-oa-sheets.json or 4.45-missing-italian-divisions.json. ref null = no safe match, see note.",
+  "scope: unit = this counter only; formation = this headquarters plus everything assigned to it on the OA sheet, then apply less/detached/assigned/attached; hq_only = the headquarters counter alone; sheet = every unit on the OA sheet of ref. If consists_of is present it replaces the OA roster.",
+  "less = OA subordinates not present in this scenario group at this hex and no longer assigned; detached = still assigned but set up elsewhere; assigned = extra units assigned; attached = attached, not assigned.",
+  "hexes + within_hexes: the player may use any hex within that many hexes of a listed hex (0 = exactly those). area is used when no hex list is possible. With several hexes the player divides the units freely inside stacking limits (59.2).",
+  "first_line_trucks are Truck Points, to be split freely among the units of that row (59.42). null = none listed.",
+  "toe_override replaces the OA strength; anything not overridden starts as on the OA sheet, except tank rosters in tank-compositions.json.",
+  "formation scope still leaves out any unit whose OA arrival (or 4.43 schedule) is later than the scenario start, and any unit withdrawn by then. The books do not say this outright; it is the only reading that fits the counters."
+ ],
+ "rows": [
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": "Tobruk",
+   "hexes": [
+    "C4807"
+   ],
+   "within_hexes": 1,
+   "area": null,
+   "units": [
+    {
+     "name": "32 Army Tank Bde",
+     "ref": "2nd-armored-division/32 Army",
+     "scope": "formation",
+     "parent_as_printed": "2",
+     "assigned": [
+      {
+       "name": "1st RTR [7/7]",
+       "ref": "7th-armored-division/1 RTR",
+       "scope": "unit"
+      },
+      {
+       "name": "4th RTR",
+       "ref": "unassigned-armor-class-units/4 RTR",
+       "scope": "unit"
+      },
+      {
+       "name": "7th RTR",
+       "ref": "unassigned-armor-class-units/7 RTR",
+       "scope": "unit"
+      }
+     ]
+    },
+    {
+     "name": "Polish Bde",
+     "ref": "polish-brigade/Polish",
+     "scope": "formation"
+    },
+    {
+     "name": "70th Infantry Division",
+     "ref": "70th-infantry-division/70",
+     "scope": "formation",
+     "less": [
+      {
+       "name": "1 Argyll & Sutherland",
+       "ref": "70th-infantry-division/1 A&S",
+       "scope": "unit"
+      }
+     ],
+     "assigned": [
+      {
+       "name": "2nd Kings Own [in place of 1 A&S]",
+       "ref": "unassigned-british-infantry-type-units/2 KOR",
+       "scope": "unit"
+      },
+      {
+       "name": "1st RNF MG Bn",
+       "ref": "unassigned-british-infantry-type-units/1 RNF",
+       "scope": "unit"
+      },
+      {
+       "name": "1st RHA",
+       "ref": "unassigned-artillery-units/1 RHA",
+       "scope": "unit"
+      },
+      {
+       "name": "104th RHA",
+       "ref": "unassigned-artillery-units/104 RHA",
+       "scope": "unit"
+      },
+      {
+       "name": "107th RHA",
+       "ref": "unassigned-artillery-units/107 RHA",
+       "scope": "unit"
+      }
+     ],
+     "attached": [
+      {
+       "name": "144th Field Arty",
+       "ref": "5th-indian-division/144 Fld",
+       "scope": "unit"
+      },
+      {
+       "name": "2/13 Aus Inf Bn [20/9]",
+       "ref": "9th-australian-division/2/13 Aus",
+       "scope": "unit"
+      }
+     ]
+    },
+    {
+     "name": "12/15 Aus Inf Bn [0/9]",
+     "ref": null,
+     "scope": "unit",
+     "toe_override": {
+      "total": 4
+     },
+     "note": "No such counter. 2/15 Aus (20/9 Aus) is the likely one: confirm."
+    },
+    {
+     "name": "13th Light AA",
+     "ref": "unassigned-anti-aircraft-units/13 LAA",
+     "scope": "unit"
+    },
+    {
+     "name": "14th Light AA",
+     "ref": "unassigned-anti-aircraft-units/14 LAA",
+     "scope": "unit"
+    },
+    {
+     "name": "2nd Light AA",
+     "ref": "unassigned-anti-aircraft-units/2 LAA",
+     "scope": "unit"
+    },
+    {
+     "name": "89th Heavy AA",
+     "ref": "unassigned-anti-aircraft-units/89 HAA",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 20,
+    "medium": 135,
+    "heavy": 53
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C4111"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "7th Armored Bde",
+     "ref": "7th-armored-division/7#hq-bde",
+     "scope": "formation",
+     "parent_as_printed": "7",
+     "less": [
+      {
+       "name": "1 RTR",
+       "ref": "7th-armored-division/1 RTR",
+       "scope": "unit"
+      },
+      {
+       "name": "8 Hus",
+       "ref": "7th-armored-division/8 Hus",
+       "scope": "unit"
+      }
+     ],
+     "assigned": [
+      {
+       "name": "7th Hus [4/7]",
+       "ref": "7th-armored-division/7 Hus",
+       "scope": "unit"
+      },
+      {
+       "name": "6th RTR [4/7]",
+       "ref": "7th-armored-division/6 RTR",
+       "scope": "unit"
+      },
+      {
+       "name": "2nd RTR",
+       "ref": "unassigned-armor-class-units/2 RTR",
+       "scope": "unit"
+      }
+     ],
+     "attached": [
+      {
+       "name": "4th RHA [7Spt/7]",
+       "ref": "7th-armored-division/4 RHA",
+       "scope": "unit"
+      }
+     ]
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 30,
+    "heavy": 15
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": "Sidi Barrani",
+   "hexes": [
+    "C4131"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "Kings Dragoon Gds",
+     "ref": "2nd-armored-division/KDGd",
+     "scope": "unit",
+     "parent_as_printed": "2Spt/2"
+    },
+    {
+     "name": "67th Medium Arty",
+     "ref": "unassigned-artillery-units/67 Med",
+     "scope": "unit"
+    },
+    {
+     "name": "16th Light AA",
+     "ref": "unassigned-anti-aircraft-units/16 LAA",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 6,
+    "medium": 10,
+    "heavy": 3
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3814"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "4th South African Armored Car Bn",
+     "ref": "unassigned-south-african-units/4 SA",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 2,
+    "medium": 3,
+    "heavy": 1
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3814"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "4th Armored Bde",
+     "ref": "7th-armored-division/4",
+     "scope": "formation",
+     "parent_as_printed": "7",
+     "less": [
+      {
+       "name": "6 RTR",
+       "ref": "7th-armored-division/6 RTR",
+       "scope": "unit"
+      },
+      {
+       "name": "7 Hus",
+       "ref": "7th-armored-division/7 Hus",
+       "scope": "unit"
+      }
+     ],
+     "assigned": [
+      {
+       "name": "8th Hus [7/7]",
+       "ref": "7th-armored-division/8 Hus",
+       "scope": "unit"
+      },
+      {
+       "name": "3rd RTR [1/2]",
+       "ref": "2nd-armored-division/3 RTR",
+       "scope": "unit"
+      },
+      {
+       "name": "5th RTR [3/2]",
+       "ref": "2nd-armored-division/5 RTR",
+       "scope": "unit"
+      }
+     ],
+     "attached": [
+      {
+       "name": "102nd AT Regt",
+       "ref": "unassigned-anti-tank-regiments/102",
+       "scope": "unit"
+      },
+      {
+       "name": "2nd RHA [2Spt/2]",
+       "ref": "2nd-armored-division/2 RHA",
+       "scope": "unit"
+      }
+     ],
+     "note": "Now an independent brigade, no longer assigned to 7th Armored."
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 45,
+    "heavy": 15
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3823"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "11 In Bde",
+     "ref": "4th-indian-division/11 In",
+     "scope": "formation",
+     "parent_as_printed": "4 In",
+     "less": [
+      {
+       "name": "4/7 Rajp",
+       "ref": "4th-indian-division/4/7 Rajpt",
+       "scope": "unit"
+      }
+     ],
+     "assigned": [
+      {
+       "name": "2/5 Mahratta Light Inf [in its place]",
+       "ref": "unassigned-indian-units/2/5 Mah",
+       "scope": "unit"
+      }
+     ]
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 20,
+    "heavy": 5
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": "Sidi Suleiman",
+   "hexes": [
+    "C3721"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "Central India Horse Regt",
+     "ref": "4th-indian-division/1 CIH",
+     "scope": "unit",
+     "parent_as_printed": "4 In",
+     "toe_override": {
+      "total": 3
+     }
+    }
+   ],
+   "first_line_trucks": {
+    "light": 3,
+    "medium": 3,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3714"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "1st South African Division",
+     "ref": "1st-south-african-infantry-division/1 SA#hq-div",
+     "scope": "formation",
+     "detached": [
+      {
+       "name": "1 SA Bde",
+       "ref": "1st-south-african-infantry-division/1 SA#hq-bde",
+       "scope": "formation"
+      },
+      {
+       "name": "2 SA Bde",
+       "ref": "1st-south-african-infantry-division/2 SA",
+       "scope": "formation"
+      },
+      {
+       "name": "5 SA Bde",
+       "ref": "1st-south-african-infantry-division/5 SA",
+       "scope": "formation"
+      },
+      {
+       "name": "4th SA Field Arty",
+       "ref": "1st-south-african-infantry-division/4 SA Fld",
+       "scope": "unit"
+      }
+     ]
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 22,
+    "heavy": 6
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3614"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "7th Support Group",
+     "ref": "7th-armored-division/7 Spt",
+     "scope": "formation",
+     "parent_as_printed": "7",
+     "detached": [
+      {
+       "name": "11 Hus",
+       "ref": "7th-armored-division/11 Hus",
+       "scope": "unit"
+      },
+      {
+       "name": "4th RHA",
+       "ref": "7th-armored-division/4 RHA",
+       "scope": "unit"
+      }
+     ],
+     "assigned": [
+      {
+       "name": "1st Light AA",
+       "ref": "unassigned-anti-aircraft-units/1 LAA",
+       "scope": "unit"
+      },
+      {
+       "name": "60th Field Arty",
+       "ref": "unassigned-artillery-units/60 Fld",
+       "scope": "unit"
+      }
+     ]
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 30,
+    "heavy": 15
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3621"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "4th In Division",
+     "ref": "4th-indian-division/4 In",
+     "scope": "formation",
+     "detached": [
+      {
+       "name": "5 In Bde",
+       "ref": "4th-indian-division/5 In",
+       "scope": "formation"
+      },
+      {
+       "name": "7 In Bde",
+       "ref": "4th-indian-division/7 In",
+       "scope": "formation"
+      },
+      {
+       "name": "11 In Bde",
+       "ref": "4th-indian-division/11 In",
+       "scope": "formation"
+      },
+      {
+       "name": "Central India Horse",
+       "ref": "4th-indian-division/1 CIH",
+       "scope": "unit"
+      }
+     ]
+    },
+    {
+     "name": "8th Field Arty",
+     "ref": "unassigned-artillery-units/8 Fld",
+     "scope": "unit"
+    },
+    {
+     "name": "65th AT Regt",
+     "ref": "unassigned-anti-tank-regiments/65",
+     "scope": "unit"
+    },
+    {
+     "name": "57th Light AA",
+     "ref": "unassigned-anti-aircraft-units/57 LAA",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 20,
+    "heavy": 8
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": "Oxford Circus",
+   "hexes": [
+    "C3532"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "2nd South African Div",
+     "ref": "2nd-south-african-infantry-division/2 SA#hq-div",
+     "scope": "formation",
+     "detached": [
+      {
+       "name": "7 SA Armored Car",
+       "ref": "2nd-south-african-infantry-division/7 SA",
+       "scope": "unit"
+      },
+      {
+       "name": "2nd SA Field Arty",
+       "ref": "2nd-south-african-infantry-division/2SA NFA",
+       "scope": "unit"
+      },
+      {
+       "name": "2nd SA AT Regt",
+       "ref": "2nd-south-african-infantry-division/2 SA#anti-tank",
+       "scope": "unit"
+      }
+     ]
+    }
+   ],
+   "first_line_trucks": {
+    "light": 12,
+    "medium": 70,
+    "heavy": 14
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3521"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "1st Army Tank Bde",
+     "ref": "1st-army-tank-brigade/1 Army",
+     "scope": "formation"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 30,
+    "heavy": 17
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3530"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "73rd AT Regt",
+     "ref": "unassigned-anti-tank-regiments/73",
+     "scope": "unit"
+    },
+    {
+     "name": "7th Medium Arty",
+     "ref": "unassigned-artillery-units/7 Med",
+     "scope": "unit"
+    },
+    {
+     "name": "64th Medium Arty",
+     "ref": "unassigned-artillery-units/64 Med",
+     "scope": "unit"
+    },
+    {
+     "name": "68th Medium Arty",
+     "ref": "unassigned-artillery-units/68 Med",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 3,
+    "medium": 25,
+    "heavy": 5
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": "Bir Scheferzen",
+   "hexes": [
+    "C3419"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "7th In Bde",
+     "ref": "4th-indian-division/7 In",
+     "scope": "formation",
+     "parent_as_printed": "4 In"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 22,
+    "heavy": 5
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3426"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "5th In Bde",
+     "ref": "4th-indian-division/5 In",
+     "scope": "formation",
+     "parent_as_printed": "4 In",
+     "less": [
+      {
+       "name": "1 Royal Fusiliers",
+       "ref": "4th-indian-division/1 RFslr",
+       "scope": "unit"
+      }
+     ],
+     "assigned": [
+      {
+       "name": "1 Buffs [in its place]",
+       "ref": "unassigned-british-infantry-type-units/1 Buffs",
+       "scope": "unit"
+      }
+     ]
+    },
+    {
+     "name": "2nd South African AT Regt",
+     "ref": "2nd-south-african-infantry-division/2 SA#anti-tank",
+     "scope": "unit",
+     "parent_as_printed": "2 SA"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 20,
+    "heavy": 5
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3410"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "11th Hus",
+     "ref": "7th-armored-division/11 Hus",
+     "scope": "unit",
+     "parent_as_printed": "7Spt/7"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 10,
+    "heavy": 3
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3414"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "HQ: 7th Armored Division",
+     "ref": "7th-armored-division/7#hq-div",
+     "scope": "hq_only"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 2,
+    "medium": 2,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3318"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "2nd New Zealand Div",
+     "ref": "2nd-new-zealand-division/2 NZ",
+     "scope": "formation"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 15,
+    "medium": 75,
+    "heavy": 21
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3212"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "22 Armored Bde",
+     "ref": "22nd-armored-brigade/22",
+     "scope": "formation",
+     "note": "Now assigned to 7th Armored Division."
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 15,
+    "heavy": 10
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3111"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "1st South African Bde",
+     "ref": "1st-south-african-infantry-division/1 SA#hq-bde",
+     "scope": "formation",
+     "parent_as_printed": "1 SA"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 20,
+    "heavy": 3
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3015"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "22 Gds Bde",
+     "ref": "22nd-guards-brigade/22 Gds",
+     "scope": "formation",
+     "assigned": [
+      {
+       "name": "1st Tower Hamlet Rifles [Spt/2]",
+       "ref": "2nd-armored-division/1 THRf",
+       "scope": "unit"
+      },
+      {
+       "name": "3rd Coldstream Gds",
+       "ref": "unassigned-british-infantry-type-units/3 CldGds",
+       "scope": "unit"
+      }
+     ],
+     "attached": [
+      {
+       "name": "51st Field Arty",
+       "ref": "unassigned-artillery-units/51 Fld",
+       "scope": "unit"
+      }
+     ]
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 20,
+    "heavy": 10
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C2712"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "5th South African Bde",
+     "ref": "1st-south-african-infantry-division/5 SA",
+     "scope": "formation",
+     "parent_as_printed": "1 SA"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 20,
+    "heavy": 3
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": "Giarabub",
+   "hexes": [
+    "C1014"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "6th South African Armored Car Bn",
+     "ref": "unassigned-south-african-units/6 SA",
+     "scope": "unit"
+    },
+    {
+     "name": "7th SA Recce Bn",
+     "ref": "2nd-south-african-infantry-division/7 SA",
+     "scope": "unit",
+     "parent_as_printed": "2 SA"
+    },
+    {
+     "name": "29th In Bde",
+     "ref": "5th-indian-division/29 In",
+     "scope": "formation",
+     "parent_as_printed": "5 In",
+     "less": [
+      {
+       "name": "6/13 FFR",
+       "ref": "5th-indian-division/6/13 FFR",
+       "scope": "unit"
+      }
+     ],
+     "assigned": [
+      {
+       "name": "1st Royal Fusiliers [5/4 In, in its place]",
+       "ref": "4th-indian-division/1 RFslr",
+       "scope": "unit"
+      }
+     ],
+     "attached": [
+      {
+       "name": "2nd South African Field Arty Regt [2 SA]",
+       "ref": "2nd-south-african-infantry-division/2SA NFA",
+       "scope": "unit"
+      }
+     ]
+    }
+   ],
+   "first_line_trucks": {
+    "light": 7,
+    "medium": 25,
+    "heavy": 6
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": "Mersa Matruh",
+   "hexes": [
+    "D3714"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "2nd South African Bde",
+     "ref": "1st-south-african-infantry-division/2 SA",
+     "scope": "formation",
+     "parent_as_printed": "1 SA"
+    },
+    {
+     "name": "4th SA Field Arty",
+     "ref": "1st-south-african-infantry-division/4 SA Fld",
+     "scope": "unit",
+     "parent_as_printed": "1 SA"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 22,
+    "heavy": 6
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "D2001"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "1st South African Road Construction Bn",
+     "ref": "unassigned-south-african-units/1 SARC",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 3,
+    "medium": 0,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "62.31",
+   "side": "Commonwealth",
+   "place": "Cairo",
+   "hexes": [
+    "E1730",
+    "E1829",
+    "E1830",
+    "E1930",
+    "E1931"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "Three CW Tank Delivery Squadrons",
+     "ref": null,
+     "scope": "unit",
+     "note": "Omission added July 2021. No OA row; see the repair rules (22)."
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4014"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "33rd Aufklarungs Bn",
+     "ref": "15th Panzer Division|33rd Aufklarungs Bn",
+     "scope": "unit",
+     "parent_as_printed": "15"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 2,
+    "medium": 5,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4015"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "3rd Aufklarungs Bn",
+     "ref": "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|3rd Aufklarungs Bn",
+     "scope": "unit",
+     "parent_as_printed": "5 Le"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 2,
+    "medium": 5,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": "Bir el Gubi",
+   "hexes": [
+    "C4108"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "132 Ariete Div",
+     "ref": "132nd \"Ariete\" Divisione Corazzata (Armored)|Ariete (132nd) Div HQ",
+     "scope": "formation",
+     "attached": [
+      {
+       "name": "I(L)",
+       "ref": "Unassigned Armored Units (Italian)|I(L) Tank Bn",
+       "scope": "unit"
+      },
+      {
+       "name": "II(L)",
+       "ref": "Unassigned Armored Units (Italian)|II(L) Tank Bn",
+       "scope": "unit"
+      }
+     ],
+     "note": "Printed \"32 Ariete\"; hex printed \"C 4108z\". I(L) and II(L) are not in 62.41, but 62.42 gives them tanks and the Ariete OA sheet has them attached."
+    }
+   ],
+   "first_line_trucks": {
+    "light": 20,
+    "medium": 42,
+    "heavy": 11
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4216"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "21st Panzer Div",
+     "ref": "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|21st Panzer Div HQ",
+     "scope": "unit",
+     "consists_of": [
+      {
+       "name": "5th Panzer Regt",
+       "ref": "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|5th Panzer Regt HQ",
+       "scope": "formation",
+       "parent_as_printed": "5 Le"
+      },
+      {
+       "name": "104th Rifle Regt",
+       "ref": "15th Panzer Division|104th Schutzen Regt HQ",
+       "scope": "unit",
+       "parent_as_printed": "15",
+       "consists_of": [
+        {
+         "name": "2nd Bn, 104th Inf Regt [15]",
+         "ref": "15th Panzer Division|II/104 Schutzen Bn",
+         "scope": "unit"
+        },
+        {
+         "name": "8th MG Inf Bn [5 Le]",
+         "ref": "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|8th Machinegewehr Bn",
+         "scope": "unit"
+        },
+        {
+         "name": "708th Heavy Weapons Coy",
+         "ref": "Unassigned Infantry Units (German)|708 SchwInf Koy",
+         "scope": "unit",
+         "note": "The OA sheet has it arriving GT 76, later than this set-up. The set-up is the specific rule."
+        }
+       ]
+      },
+      {
+       "name": "39th Panzerjaeger Bn",
+       "ref": "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|39th Panzerjaeger Bn",
+       "scope": "unit",
+       "parent_as_printed": "5 Le"
+      },
+      {
+       "name": "155th Arty Regt",
+       "ref": "Non-Divisional Artillery Units (German)|155th Artillery Regt HQ",
+       "scope": "formation"
+      },
+      {
+       "name": "200th Pioneer Bn",
+       "ref": "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|200th Pioneer Bn",
+       "scope": "unit",
+       "note": "Parent printed \"5 13\", taken as 5 Le."
+      }
+     ],
+     "note": "The 21st Panzer headquarters replaces the 5th Light headquarters at GT 58 OpS 2 on the OA sheet; until then use the 5 Le headquarters counter."
+    }
+   ],
+   "first_line_trucks": {
+    "light": 12,
+    "medium": 45,
+    "heavy": 12
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4306"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "26th Arty Regt",
+     "ref": "17th \"Pavia\" Division (Semi-motorized)|26th Artillery Regt",
+     "scope": "unit",
+     "parent_as_printed": "12 Pav",
+     "note": "The counter reads 17 Pav."
+    },
+    {
+     "name": "57th Arty Regt",
+     "ref": "27th \"Brescia\" Division (Semi-motorized)|57th Artillery Regt",
+     "scope": "unit",
+     "parent_as_printed": "27 Bre"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 4,
+    "medium": 4,
+    "heavy": 4
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4406"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "RECAM",
+     "ref": "Raggruppamento Esplorante del Corpo Di Manovra (RECAM)|RECAM HQ",
+     "scope": "formation"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 15,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4407"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "17th Pavia Div",
+     "ref": "17th \"Pavia\" Division (Semi-motorized)|17th Pavia Div HQ",
+     "scope": "formation",
+     "detached": [
+      {
+       "name": "26th Arty Regt",
+       "ref": "17th \"Pavia\" Division (Semi-motorized)|26th Artillery Regt",
+       "scope": "unit"
+      }
+     ]
+    }
+   ],
+   "first_line_trucks": {
+    "light": 8,
+    "medium": 30,
+    "heavy": 4
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4408"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "155th Rifle Regt",
+     "ref": "90th Light (\"The Afrika\") Division|155th Schutzen Regt HQ",
+     "scope": "formation",
+     "parent_as_printed": "90 Le"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 18,
+    "heavy": 5
+   },
+   "note": "Hex printed \"f3C 4408\" in both editions."
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4411"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "361 Afrika Regt",
+     "ref": "90th Light (\"The Afrika\") Division|361st Afrika Regt HQ",
+     "scope": "formation",
+     "parent_as_printed": "90 Le"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 6,
+    "heavy": 3
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": "El Adem",
+   "hexes": [
+    "C4507"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "XXI Corps Arty",
+     "ref": "Unassigned Gun Units (Italian)|XXI Corps Artillery Regt",
+     "scope": "unit"
+    },
+    {
+     "name": "1/2AR",
+     "ref": "Unassigned Gun Units (Italian)|1st Bn, 2 Arty Rgppmnto",
+     "scope": "unit"
+    },
+    {
+     "name": "2/2AR",
+     "ref": "Unassigned Gun Units (Italian)|2nd Bn, 2 Arty Rgppmnto",
+     "scope": "unit"
+    },
+    {
+     "name": "3/2AR",
+     "ref": "Unassigned Gun Units (Italian)|3rd Bn, 2 Arty Rgppmnto",
+     "scope": "unit"
+    },
+    {
+     "name": "4/2AR",
+     "ref": "Unassigned Gun Units (Italian)|4th Bn, 2 Arty Rgppmnto",
+     "scope": "unit"
+    },
+    {
+     "name": "1st Articelere Regt",
+     "ref": "Unassigned Gun Units (Italian)|I Articelere Regt",
+     "scope": "unit"
+    },
+    {
+     "name": "2nd Articelere Regt",
+     "ref": "Unassigned Gun Units (Italian)|II Articelere Regt",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 20,
+    "heavy": 6
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4606",
+    "C4706"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "102nd Trento Div",
+     "ref": "102nd \"Trento\" Divisione Fanteria Motorizzate|102nd Trento Div HQ",
+     "scope": "formation"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 25,
+    "medium": 55,
+    "heavy": 15
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4608"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "25 Bologna Div",
+     "ref": "25th \"Bologna\" Division (Semi-motorized)|25th Bologna Div HQ",
+     "scope": "formation"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 8,
+    "medium": 25,
+    "heavy": 7
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4610"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "90th Light Div",
+     "ref": "90th Light (\"The Afrika\") Division|90th Light Div HQ",
+     "scope": "formation",
+     "less": [
+      {
+       "name": "190th Arty",
+       "ref": "90th Light (\"The Afrika\") Division|190th Artillery Regt",
+       "scope": "unit"
+      },
+      {
+       "name": "580th Recce",
+       "ref": "90th Light (\"The Afrika\") Division|580th Aufklarungs Bn",
+       "scope": "unit"
+      },
+      {
+       "name": "190th AT",
+       "ref": "90th Light (\"The Afrika\") Division|190th Panzerjaeger Bn",
+       "scope": "unit"
+      }
+     ],
+     "detached": [
+      {
+       "name": "361 Afrika Regt",
+       "ref": "90th Light (\"The Afrika\") Division|361st Afrika Regt HQ",
+       "scope": "formation"
+      },
+      {
+       "name": "155 Regt",
+       "ref": "90th Light (\"The Afrika\") Division|155th Schutzen Regt HQ",
+       "scope": "formation"
+      },
+      {
+       "name": "III/255",
+       "ref": "90th Light (\"The Afrika\") Division|III/255 Schutzen Bn",
+       "scope": "unit"
+      },
+      {
+       "name": "III/347",
+       "ref": "90th Light (\"The Afrika\") Division|III/347 Schutzen Bn",
+       "scope": "unit"
+      }
+     ],
+     "consists_of": [
+      {
+       "name": "613th Flak Bn",
+       "ref": "90th Light (\"The Afrika\") Division|613 Flak Bn",
+       "scope": "unit"
+      }
+     ],
+     "note": "The book states the result: only the headquarters and the 613th Flak Bn. 900th Pioneer Bn is not mentioned."
+    },
+    {
+     "name": "200th Rifle Regt",
+     "ref": "15th Panzer Division|200th Schutzen Regt HQ",
+     "scope": "unit",
+     "parent_as_printed": "15",
+     "consists_of": [
+      {
+       "name": "2nd MG Bn [5 Le]",
+       "ref": "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|2nd Machinegewehr Bn",
+       "scope": "unit"
+      },
+      {
+       "name": "15/200 Kradschutzen Bn [15]",
+       "ref": "15th Panzer Division|15th Kradschutzen Bn",
+       "scope": "unit"
+      }
+     ]
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 21,
+    "heavy": 1
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4613"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "15th Panzer Div",
+     "ref": "15th Panzer Division|15th Panzer Div HQ",
+     "scope": "formation",
+     "less": [
+      {
+       "name": "200th Rifle Regt",
+       "ref": "15th Panzer Division|200th Schutzen Regt HQ",
+       "scope": "formation"
+      },
+      {
+       "name": "104th Rifle Regt",
+       "ref": "15th Panzer Division|104th Schutzen Regt HQ",
+       "scope": "formation"
+      },
+      {
+       "name": "140th Arty Regt",
+       "ref": "15th Panzer Division|140th Artillery Regt",
+       "scope": "unit"
+      }
+     ],
+     "detached": [
+      {
+       "name": "33rd Recce",
+       "ref": "15th Panzer Division|33rd Aufklarungs Bn",
+       "scope": "unit"
+      }
+     ],
+     "toe_override": {
+      "33rd Artillery Regt": 6
+     }
+    }
+   ],
+   "first_line_trucks": {
+    "light": 15,
+    "medium": 50,
+    "heavy": 16
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4804"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "27th Brescia Div",
+     "ref": "27th \"Brescia\" Division (Semi-motorized)|27 Brescia Div HQ",
+     "scope": "formation",
+     "detached": [
+      {
+       "name": "57th Arty",
+       "ref": "27th \"Brescia\" Division (Semi-motorized)|57th Artillery Regt",
+       "scope": "unit"
+      }
+     ]
+    }
+   ],
+   "first_line_trucks": {
+    "light": 8,
+    "medium": 30,
+    "heavy": 4
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "B4432",
+    "C4303",
+    "C4102"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "101st Trieste Div",
+     "ref": "101st \"Trieste\" Division Fanteria Motorizzate|101st Trieste Div HQ",
+     "scope": "formation"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 20,
+    "medium": 50,
+    "heavy": 15
+   },
+   "note": "Divide approximately equally among the three hexes."
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [],
+   "within_hexes": 0,
+   "area": "Anywhere within the triangle C3916 - Sidi Omar (C3618) - C3922",
+   "units": [
+    {
+     "name": "55th Savona Div",
+     "ref": "55th \"Savona\" Division (Semi-motorized)|55th Savona Div HQ",
+     "scope": "formation",
+     "detached": [
+      {
+       "name": "II/15",
+       "ref": "55th \"Savona\" Division (Semi-motorized)|II/15 Infantry Bn",
+       "scope": "unit"
+      },
+      {
+       "name": "III/16",
+       "ref": "55th \"Savona\" Division (Semi-motorized)|III/16 Infantry Bn",
+       "scope": "unit"
+      }
+     ]
+    },
+    {
+     "name": "I/104 Rifle Bn",
+     "ref": "15th Panzer Division|I/104 Schutzen Bn",
+     "scope": "unit",
+     "parent_as_printed": "15 Panzer"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 10,
+    "medium": 25,
+    "heavy": 5
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": "Bardia",
+   "hexes": [
+    "C4321"
+   ],
+   "within_hexes": 1,
+   "area": null,
+   "units": [
+    {
+     "name": "2nd Oasis Coy",
+     "ref": "300th Oasis Battalion|2nd Oasis Koy",
+     "scope": "unit"
+    },
+    {
+     "name": "5th Oasis Coy",
+     "ref": "300th Oasis Battalion|5th Oasis Koy",
+     "scope": "unit"
+    },
+    {
+     "name": "6th Oasis Coy",
+     "ref": "300th Oasis Battalion|6th Oasis Koy",
+     "scope": "unit"
+    },
+    {
+     "name": "12th Oasis Coy",
+     "ref": "300th Oasis Battalion|12th Oasis Koy",
+     "scope": "unit"
+    },
+    {
+     "name": "13th Oasis Coy",
+     "ref": "300th Oasis Battalion|13th Oasis Koy",
+     "scope": "unit"
+    },
+    {
+     "name": "III/255 Rifle Bn",
+     "ref": "90th Light (\"The Afrika\") Division|III/255 Schutzen Bn",
+     "scope": "unit",
+     "parent_as_printed": "90 Le"
+    },
+    {
+     "name": "III/347 Rifle Bn",
+     "ref": "90th Light (\"The Afrika\") Division|III/347 Schutzen Bn",
+     "scope": "unit",
+     "parent_as_printed": "90 Le"
+    },
+    {
+     "name": "IV Genova MG Bn",
+     "ref": "Unassigned Infantry and Reconnaissance Units (Italian)|IV Genoa Machinegun Bn",
+     "scope": "unit"
+    },
+    {
+     "name": "350 GaF Arty Regt",
+     "ref": "Unassigned Gun Units (Italian)|350th Gaf S di C Arty Regt",
+     "scope": "unit"
+    },
+    {
+     "name": "II/15 Inf Bn",
+     "ref": "55th \"Savona\" Division (Semi-motorized)|II/15 Infantry Bn",
+     "scope": "unit",
+     "parent_as_printed": "55 Sav"
+    },
+    {
+     "name": "III/16 Inf Bn",
+     "ref": "55th \"Savona\" Division (Semi-motorized)|III/16 Infantry Bn",
+     "scope": "unit",
+     "parent_as_printed": "55 Sav"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 7,
+    "heavy": 10
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [],
+   "within_hexes": 0,
+   "area": "Attached to any Italian infantry division",
+   "units": [
+    {
+     "name": "III(M) Tank Bn",
+     "ref": "Unassigned Armored Units (Italian)|III(M) Tank Bn",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 2,
+    "medium": 6,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [],
+   "within_hexes": 0,
+   "area": "Attached to any Italian infantry division",
+   "units": [
+    {
+     "name": "LII(M) Tank Bn",
+     "ref": "Unassigned Armored Units (Italian)|LII(M) Tank Bn",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 2,
+    "medium": 6,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "62.41",
+   "side": "Axis",
+   "place": "Benghazi",
+   "hexes": [
+    "A4827"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "German Mobile Tank Recovery Squadron",
+     "ref": null,
+     "scope": "unit",
+     "note": "Omission added July 2021. No OA row; see the repair rules (22)."
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  }
+ ]
+}

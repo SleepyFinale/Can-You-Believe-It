@@ -1,0 +1,47 @@
+{
+ "case": "56.29",
+ "title": "Optional rule: letter budget for choosing convoy levels",
+ "source": "July 2021 Air & Logistics rulebook p.26 (56.29, addition); counts derived from 56.4 (scan index 178)",
+ "notes": [
+  "months_available counts how often each letter appears on chart 56.4 for the whole campaign.",
+  "No letter above B may be used in two successive months.",
+  "The rulebook's 'e.g. A=3x, G=2x' is only an illustration: G appears 3 times on the chart."
+ ],
+ "rows": [
+  {
+   "level": "A",
+   "months_available": 3,
+   "may_repeat_in_succession": true
+  },
+  {
+   "level": "B",
+   "months_available": 8,
+   "may_repeat_in_succession": true
+  },
+  {
+   "level": "C",
+   "months_available": 4,
+   "may_repeat_in_succession": false
+  },
+  {
+   "level": "D",
+   "months_available": 3,
+   "may_repeat_in_succession": false
+  },
+  {
+   "level": "E",
+   "months_available": 4,
+   "may_repeat_in_succession": false
+  },
+  {
+   "level": "F",
+   "months_available": 3,
+   "may_repeat_in_succession": false
+  },
+  {
+   "level": "G",
+   "months_available": 3,
+   "may_repeat_in_succession": false
+  }
+ ]
+}

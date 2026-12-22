@@ -1,0 +1,89 @@
+{
+ "case": "34.89b",
+ "title": "German Pilot Arrival Table",
+ "source": "1979 scan index 177",
+ "notes": [
+  "Two dice summed; columns are pilots received of each rating. 0 = printed dash.",
+  "Rolled once a month, March 1941 through October 1942.",
+  "In any OpStage of Game-Turn 29 a pilot rated Six (Marseille) also arrives, without a roll."
+ ],
+ "rows": [
+  {
+   "dice": 2,
+   "one": 0,
+   "two": 0,
+   "three": 0,
+   "four": 0
+  },
+  {
+   "dice": 3,
+   "one": 3,
+   "two": 0,
+   "three": 1,
+   "four": 1
+  },
+  {
+   "dice": 4,
+   "one": 0,
+   "two": 3,
+   "three": 0,
+   "four": 1
+  },
+  {
+   "dice": 5,
+   "one": 0,
+   "two": 2,
+   "three": 0,
+   "four": 0
+  },
+  {
+   "dice": 6,
+   "one": 1,
+   "two": 1,
+   "three": 1,
+   "four": 0
+  },
+  {
+   "dice": 7,
+   "one": 2,
+   "two": 0,
+   "three": 1,
+   "four": 1
+  },
+  {
+   "dice": 8,
+   "one": 0,
+   "two": 2,
+   "three": 1,
+   "four": 1
+  },
+  {
+   "dice": 9,
+   "one": 1,
+   "two": 0,
+   "three": 2,
+   "four": 0
+  },
+  {
+   "dice": 10,
+   "one": 3,
+   "two": 0,
+   "three": 0,
+   "four": 2
+  },
+  {
+   "dice": 11,
+   "one": 0,
+   "two": 1,
+   "three": 3,
+   "four": 1
+  },
+  {
+   "dice": 12,
+   "one": 0,
+   "two": 0,
+   "three": 1,
+   "four": 1
+  }
+ ]
+}

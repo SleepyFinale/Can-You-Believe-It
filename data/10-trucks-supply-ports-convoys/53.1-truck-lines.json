@@ -1,0 +1,38 @@
+{
+ "case": "53.1, 53.2, 8.18, 8.98",
+ "title": "Truck lines: how each may move",
+ "source": "July 2021 Air & Logistics rulebook p.23 (cases 53.11-53.23); July 2021 Land rulebook pp.16-18 (8.18, 8.9)",
+ "notes": [
+  "CPA values: 54.2-truck-characteristics.json.",
+  "Second and Third Line differ in name only (53.13)."
+ ],
+ "rows": [
+  {
+   "line": "First",
+   "attached_to_unit": true,
+   "counter": false,
+   "moves_in": "Movement and Combat Phase, with its unit",
+   "cpa_basis": "basic",
+   "may_exceed_cpa": true,
+   "record_on": "unit TOE sheet"
+  },
+  {
+   "line": "Second",
+   "attached_to_unit": false,
+   "counter": true,
+   "moves_in": "Truck Convoy Movement Phase only",
+   "cpa_basis": "extended",
+   "may_exceed_cpa": false,
+   "record_on": "Truck and Major End Items Control Sheet"
+  },
+  {
+   "line": "Third",
+   "attached_to_unit": false,
+   "counter": true,
+   "moves_in": "Truck Convoy Movement Phase only",
+   "cpa_basis": "extended",
+   "may_exceed_cpa": false,
+   "record_on": "Truck and Major End Items Control Sheet"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "case": "20.66a",
+ "title": "Axis Truck Production Chart",
+ "source": "1979 scan, Axis Charts & Tables (scan index 175)",
+ "notes": [
+  "first_plan_gt/last_plan_gt are Game-Turns in which the points may be planned; they arrive two Game-Turns later.",
+  "number is the whole-game total for that type, shared by both date bands. max is per Game-Turn."
+ ],
+ "rows": [
+  {
+   "item": "Light",
+   "class": "truck",
+   "number": 835,
+   "tonnage_per_point": 45,
+   "rates": [
+    {
+     "max": 4,
+     "max_per": "game_turn",
+     "first_plan_gt": 4,
+     "last_plan_gt": 12
+    },
+    {
+     "max": 15,
+     "max_per": "game_turn",
+     "first_plan_gt": 13,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "Medium",
+   "class": "truck",
+   "number": 2890,
+   "tonnage_per_point": 80,
+   "rates": [
+    {
+     "max": 20,
+     "max_per": "game_turn",
+     "first_plan_gt": 6,
+     "last_plan_gt": 12
+    },
+    {
+     "max": 50,
+     "max_per": "game_turn",
+     "first_plan_gt": 13,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "Heavy",
+   "class": "truck",
+   "number": 525,
+   "tonnage_per_point": 150,
+   "rates": [
+    {
+     "max": 3,
+     "max_per": "game_turn",
+     "first_plan_gt": 5,
+     "last_plan_gt": 12
+    },
+    {
+     "max": 8,
+     "max_per": "game_turn",
+     "first_plan_gt": 13,
+     "last_plan_gt": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "case": "4.21, 3.1",
+ "title": "Organization size symbols and equivalents",
+ "source": "July 2021 Land book pp. 5, 8; stacking values from 1979 scan, Common Charts p.2 (scan index 96)",
+ "notes": [
+  "Size for a rule is the equivalent in Stacking Points, not the historical name: many 'regiments' and British 'brigades' are battalions (4.45). Shell reduction is in 9.26-9.28.",
+  "stacking_points is chart 9.4, repeated because 6.27 uses it to find the largest unit; the stacking domain owns that chart."
+ ],
+ "rows": [
+  {
+   "symbol": "I",
+   "size": "Company, Battery",
+   "equivalent": "company",
+   "stacking_points": 0
+  },
+  {
+   "symbol": "II",
+   "size": "Battalion",
+   "equivalent": "battalion",
+   "stacking_points": 1
+  },
+  {
+   "symbol": "III",
+   "size": "Regiment",
+   "equivalent": null,
+   "stacking_points": null
+  },
+  {
+   "symbol": "X",
+   "size": "Brigade",
+   "equivalent": "brigade",
+   "stacking_points": 2
+  },
+  {
+   "symbol": "XX",
+   "size": "Division",
+   "equivalent": "division",
+   "stacking_points": 5
+  },
+  {
+   "symbol": "BG",
+   "size": "Battlegroup",
+   "equivalent": "brigade",
+   "stacking_points": 2
+  }
+ ]
+}

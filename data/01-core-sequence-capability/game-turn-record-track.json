@@ -1,0 +1,3286 @@
+{
+ "case": "5.1",
+ "title": "Game-Turn Record Tracks (Axis and Commonwealth), calendar and scheduled events",
+ "source": "1979 scan, Axis track on Map D (scan index 190), Commonwealth track on Map E (scan index 191), viewed at high zoom; errata from July 2021 Land p.10 case 4.43a",
+ "notes": [
+  "Every month has 4 Game-Turns and every year 48. op_stage is the Operations Stage in which the event happens; numbers in parentheses in event text are also Operations Stages.",
+  "Nationality codes: I Italian, G German, B British, In Indian, NZ New Zealander, A Australian, SA South African, Al Allies. CW (GT29) and Cw (GT32) are printed but not in the track legend. returning = printed 'ret', previously withdrawn units return.",
+  "cw_squadron_withdrawal = printed 'Wd: Sq', a turn in which air squadron withdrawals are required.",
+  "Scenario abbreviations: Graz Graziani's Offensive; ItCam Italian Campaign; Tobruk Race for Tobruk; Crusader Operation Crusader; Chance Last Chance; Retreat Long Retreat; CNA full campaign; Fox Desert Fox Campaign.",
+  "The track only flags that something arrives. The Reinforcement Schedules 4.43 list the units and prevail on content."
+ ],
+ "rows": [
+  {
+   "game_turn": 1,
+   "year": 1940,
+   "month": "Sep",
+   "week": 3,
+   "label": "Sep III 1940",
+   "axis_reinforcements": [],
+   "axis_events": "Begin: Graz(1)/ItCam(1)/CNA(1)",
+   "cw_reinforcements": [
+    {
+     "nationality": "Al",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "Armor org: I. Initiative: 3. Begin: Graz(1)/ItCam(1)/CNA(1)",
+   "errata": null
+  },
+  {
+   "game_turn": 2,
+   "year": 1940,
+   "month": "Sep",
+   "week": 4,
+   "label": "Sep IV 1940",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    },
+    {
+     "nationality": "NZ",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 3,
+   "year": 1940,
+   "month": "Oct",
+   "week": 1,
+   "label": "Oct I 1940",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": true,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 4,
+   "year": 1940,
+   "month": "Oct",
+   "week": 2,
+   "label": "Oct II 1940",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 5,
+   "year": 1940,
+   "month": "Oct",
+   "week": 3,
+   "label": "Oct III 1940",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 6,
+   "year": 1940,
+   "month": "Oct",
+   "week": 4,
+   "label": "Oct IV 1940",
+   "axis_reinforcements": [],
+   "axis_events": "End: Graz(3)",
+   "cw_reinforcements": [
+    {
+     "nationality": "NZ",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "End: Graz(3)",
+   "errata": null
+  },
+  {
+   "game_turn": 7,
+   "year": 1940,
+   "month": "Nov",
+   "week": 1,
+   "label": "Nov I 1940",
+   "axis_reinforcements": [],
+   "axis_events": "Roll for pilots (I)",
+   "cw_reinforcements": [
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "Roll for pilots",
+   "errata": null
+  },
+  {
+   "game_turn": 8,
+   "year": 1940,
+   "month": "Nov",
+   "week": 2,
+   "label": "Nov II 1940",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "Al",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": true,
+   "cw_events": "Fleet Rnf(3)",
+   "errata": null
+  },
+  {
+   "game_turn": 9,
+   "year": 1940,
+   "month": "Nov",
+   "week": 3,
+   "label": "Nov III 1940",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 10,
+   "year": 1940,
+   "month": "Nov",
+   "week": 4,
+   "label": "Nov IV 1940",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 11,
+   "year": 1940,
+   "month": "Dec",
+   "week": 1,
+   "label": "Dec I 1940",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": true,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 12,
+   "year": 1940,
+   "month": "Dec",
+   "week": 2,
+   "label": "Dec II 1940",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": true,
+   "cw_events": "Matruh garrison becomes Selby Force(2)",
+   "errata": null
+  },
+  {
+   "game_turn": 13,
+   "year": 1940,
+   "month": "Dec",
+   "week": 3,
+   "label": "Dec III 1940",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 14,
+   "year": 1940,
+   "month": "Dec",
+   "week": 4,
+   "label": "Dec IV 1940",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 15,
+   "year": 1941,
+   "month": "Jan",
+   "week": 1,
+   "label": "Jan I 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_squadron_withdrawal": true,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 16,
+   "year": 1941,
+   "month": "Jan",
+   "week": 2,
+   "label": "Jan II 1941",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 17,
+   "year": 1941,
+   "month": "Jan",
+   "week": 3,
+   "label": "Jan III 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 18,
+   "year": 1941,
+   "month": "Jan",
+   "week": 4,
+   "label": "Jan IV 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 19,
+   "year": 1941,
+   "month": "Feb",
+   "week": 1,
+   "label": "Feb I 1941",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": true,
+   "cw_events": "Armor org: II",
+   "errata": null
+  },
+  {
+   "game_turn": 20,
+   "year": 1941,
+   "month": "Feb",
+   "week": 2,
+   "label": "Feb II 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "axis_events": "End: ItCam(3)",
+   "cw_reinforcements": [
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 3
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "End: ItCam(3)",
+   "errata": null
+  },
+  {
+   "game_turn": 21,
+   "year": 1941,
+   "month": "Feb",
+   "week": 3,
+   "label": "Feb III 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "Disband Selby Force(3)",
+   "errata": null
+  },
+  {
+   "game_turn": 22,
+   "year": 1941,
+   "month": "Feb",
+   "week": 4,
+   "label": "Feb IV 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 23,
+   "year": 1941,
+   "month": "Mar",
+   "week": 1,
+   "label": "Mar I 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "axis_events": "Roll for pilots (G)",
+   "cw_reinforcements": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_squadron_withdrawal": true,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 24,
+   "year": 1941,
+   "month": "Mar",
+   "week": 2,
+   "label": "Mar II 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 25,
+   "year": 1941,
+   "month": "Mar",
+   "week": 3,
+   "label": "Mar III 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [
+    {
+     "nationality": "NZ",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "NZ",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 26,
+   "year": 1941,
+   "month": "Mar",
+   "week": 4,
+   "label": "Mar IV 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "axis_events": "Begin: Tobruk(3)/Fox(3)",
+   "cw_reinforcements": [],
+   "cw_withdrawals": [
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "Begin: Tobruk(3)/Fox(3)",
+   "errata": null
+  },
+  {
+   "game_turn": 27,
+   "year": 1941,
+   "month": "Apr",
+   "week": 1,
+   "label": "Apr I 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_squadron_withdrawal": true,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 28,
+   "year": 1941,
+   "month": "Apr",
+   "week": 2,
+   "label": "Apr II 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    },
+    {
+     "nationality": "In",
+     "returning": true,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": "4.43a: add 28/2, 42d RTR (1 Army); T: 4M 64 2. Not marked on the printed track."
+  },
+  {
+   "game_turn": 29,
+   "year": 1941,
+   "month": "Apr",
+   "week": 3,
+   "label": "Apr III 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": "Pilot Marseilles arrives",
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "CW",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 3
+    },
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 30,
+   "year": 1941,
+   "month": "Apr",
+   "week": 4,
+   "label": "Apr IV 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "In",
+     "returning": true,
+     "op_stage": 1
+    },
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "In",
+     "returning": true,
+     "op_stage": 2
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 31,
+   "year": 1941,
+   "month": "May",
+   "week": 1,
+   "label": "May I 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": "Tanks (G) BAR from 1 right to zero",
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": true,
+     "op_stage": 1
+    },
+    {
+     "nationality": "NZ",
+     "returning": true,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 32,
+   "year": 1941,
+   "month": "May",
+   "week": 2,
+   "label": "May II 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "SA",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "NZ",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "SA",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "Cw",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 33,
+   "year": 1941,
+   "month": "May",
+   "week": 3,
+   "label": "May III 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "Fleet Rnf(1)",
+   "errata": null
+  },
+  {
+   "game_turn": 34,
+   "year": 1941,
+   "month": "May",
+   "week": 4,
+   "label": "May IV 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 35,
+   "year": 1941,
+   "month": "Jun",
+   "week": 1,
+   "label": "Jun I 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": "Begin forced basing of bombers (G) on Crete. Begin attempts to open port of Bizerta",
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "NZ",
+     "returning": true,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": true,
+   "cw_events": "Begin using Ethiopia off-map air facility(1)",
+   "errata": null
+  },
+  {
+   "game_turn": 36,
+   "year": 1941,
+   "month": "Jun",
+   "week": 2,
+   "label": "Jun II 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "SA",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    },
+    {
+     "nationality": "SA",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 37,
+   "year": 1941,
+   "month": "Jun",
+   "week": 3,
+   "label": "Jun III 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "SA",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 38,
+   "year": 1941,
+   "month": "Jun",
+   "week": 4,
+   "label": "Jun IV 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": "End: Tobruk(3)",
+   "cw_reinforcements": [
+    {
+     "nationality": "SA",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    },
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 3
+    },
+    {
+     "nationality": "SA",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "End: Tobruk(3)",
+   "errata": null
+  },
+  {
+   "game_turn": 39,
+   "year": 1941,
+   "month": "Jul",
+   "week": 1,
+   "label": "Jul I 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "axis_events": "Begin upgrading eligible recon units. Earliest date for 10th Light Flotilla (I) raid on CW fleet",
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": true,
+   "cw_events": "Begin upgrading eligible recon units(1)",
+   "errata": null
+  },
+  {
+   "game_turn": 40,
+   "year": 1941,
+   "month": "Jul",
+   "week": 2,
+   "label": "Jul II 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 41,
+   "year": 1941,
+   "month": "Jul",
+   "week": 3,
+   "label": "Jul III 1941",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "SA",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 42,
+   "year": 1941,
+   "month": "Jul",
+   "week": 4,
+   "label": "Jul IV 1941",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 43,
+   "year": 1941,
+   "month": "Aug",
+   "week": 1,
+   "label": "Aug I 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "SA",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": true,
+   "cw_events": "Initiative: 4",
+   "errata": null
+  },
+  {
+   "game_turn": 44,
+   "year": 1941,
+   "month": "Aug",
+   "week": 2,
+   "label": "Aug II 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "SA",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "SA",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 45,
+   "year": 1941,
+   "month": "Aug",
+   "week": 3,
+   "label": "Aug III 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "SA",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 46,
+   "year": 1941,
+   "month": "Aug",
+   "week": 4,
+   "label": "Aug IV 1941",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 47,
+   "year": 1941,
+   "month": "Sep",
+   "week": 1,
+   "label": "Sep I 1941",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "SA",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "SA",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": true,
+   "cw_events": "Evaporation rates reduced",
+   "errata": null
+  },
+  {
+   "game_turn": 48,
+   "year": 1941,
+   "month": "Sep",
+   "week": 2,
+   "label": "Sep II 1941",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 49,
+   "year": 1941,
+   "month": "Sep",
+   "week": 3,
+   "label": "Sep III 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 50,
+   "year": 1941,
+   "month": "Sep",
+   "week": 4,
+   "label": "Sep IV 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "SA",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "B",
+     "returning": true,
+     "op_stage": 2
+    },
+    {
+     "nationality": "NZ",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 51,
+   "year": 1941,
+   "month": "Oct",
+   "week": 1,
+   "label": "Oct I 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "SA",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    },
+    {
+     "nationality": "B",
+     "returning": true,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 52,
+   "year": 1941,
+   "month": "Oct",
+   "week": 2,
+   "label": "Oct II 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "SA",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 53,
+   "year": 1941,
+   "month": "Oct",
+   "week": 3,
+   "label": "Oct III 1941",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 54,
+   "year": 1941,
+   "month": "Oct",
+   "week": 4,
+   "label": "Oct IV 1941",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": true,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 55,
+   "year": 1941,
+   "month": "Nov",
+   "week": 1,
+   "label": "Nov I 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 56,
+   "year": 1941,
+   "month": "Nov",
+   "week": 2,
+   "label": "Nov II 1941",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 57,
+   "year": 1941,
+   "month": "Nov",
+   "week": 3,
+   "label": "Nov III 1941",
+   "axis_reinforcements": [],
+   "axis_events": "Begin: Crusader(3)",
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "Begin: Crusader(3)",
+   "errata": null
+  },
+  {
+   "game_turn": 58,
+   "year": 1941,
+   "month": "Nov",
+   "week": 4,
+   "label": "Nov IV 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": "21 Div HQ (G) replaces 5th Lt Div HQ",
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    },
+    {
+     "nationality": "B",
+     "returning": true,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 59,
+   "year": 1941,
+   "month": "Dec",
+   "week": 1,
+   "label": "Dec I 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": true,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 60,
+   "year": 1941,
+   "month": "Dec",
+   "week": 2,
+   "label": "Dec II 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 61,
+   "year": 1941,
+   "month": "Dec",
+   "week": 3,
+   "label": "Dec III 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 62,
+   "year": 1941,
+   "month": "Dec",
+   "week": 4,
+   "label": "Dec IV 1941",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "Al",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 63,
+   "year": 1942,
+   "month": "Jan",
+   "week": 1,
+   "label": "Jan I 1942",
+   "axis_reinforcements": [],
+   "axis_events": "7.5cm (G) and 75/27 (I) guns may begin to use anti-armor rating",
+   "cw_reinforcements": [
+    {
+     "nationality": "Al",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "Al",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "Al",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_squadron_withdrawal": true,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 64,
+   "year": 1942,
+   "month": "Jan",
+   "week": 2,
+   "label": "Jan II 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "Al",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": "4.43a: add 64/2 withdrawal, 32nd Army Tank Bde (2); Tpt: 20/15. Not marked on the printed track."
+  },
+  {
+   "game_turn": 65,
+   "year": 1942,
+   "month": "Jan",
+   "week": 3,
+   "label": "Jan III 1942",
+   "axis_reinforcements": [],
+   "axis_events": "End: Crusader(1)",
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "End: Crusader(1)",
+   "errata": null
+  },
+  {
+   "game_turn": 66,
+   "year": 1942,
+   "month": "Jan",
+   "week": 4,
+   "label": "Jan IV 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 67,
+   "year": 1942,
+   "month": "Feb",
+   "week": 1,
+   "label": "Feb I 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_squadron_withdrawal": true,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 68,
+   "year": 1942,
+   "month": "Feb",
+   "week": 2,
+   "label": "Feb II 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "Armor attachments",
+   "errata": null
+  },
+  {
+   "game_turn": 69,
+   "year": 1942,
+   "month": "Feb",
+   "week": 3,
+   "label": "Feb III 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 70,
+   "year": 1942,
+   "month": "Feb",
+   "week": 4,
+   "label": "Feb IV 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 71,
+   "year": 1942,
+   "month": "Mar",
+   "week": 1,
+   "label": "Mar I 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 3
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "Armor org: III",
+   "errata": null
+  },
+  {
+   "game_turn": 72,
+   "year": 1942,
+   "month": "Mar",
+   "week": 2,
+   "label": "Mar II 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [
+    {
+     "nationality": "NZ",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 73,
+   "year": 1942,
+   "month": "Mar",
+   "week": 3,
+   "label": "Mar III 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 74,
+   "year": 1942,
+   "month": "Mar",
+   "week": 4,
+   "label": "Mar IV 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 75,
+   "year": 1942,
+   "month": "Apr",
+   "week": 1,
+   "label": "Apr I 1942",
+   "axis_reinforcements": [],
+   "axis_events": "May begin to create ad hoc anti-tank batteries",
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "Al",
+     "returning": false,
+     "op_stage": 3
+    },
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 3
+    },
+    {
+     "nationality": "In",
+     "returning": true,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "Begin augmenting eligible inf units with anti-tank(1)",
+   "errata": null
+  },
+  {
+   "game_turn": 76,
+   "year": 1942,
+   "month": "Apr",
+   "week": 2,
+   "label": "Apr II 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": true,
+     "op_stage": 2
+    },
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": "4.43a: the reference to 2/68 in 76/2 should be to the added 64/2 withdrawal."
+  },
+  {
+   "game_turn": 77,
+   "year": 1942,
+   "month": "Apr",
+   "week": 3,
+   "label": "Apr III 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 78,
+   "year": 1942,
+   "month": "Apr",
+   "week": 4,
+   "label": "Apr IV 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 79,
+   "year": 1942,
+   "month": "May",
+   "week": 1,
+   "label": "May I 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": true,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 80,
+   "year": 1942,
+   "month": "May",
+   "week": 2,
+   "label": "May II 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 81,
+   "year": 1942,
+   "month": "May",
+   "week": 3,
+   "label": "May III 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 82,
+   "year": 1942,
+   "month": "May",
+   "week": 4,
+   "label": "May IV 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 83,
+   "year": 1942,
+   "month": "Jun",
+   "week": 1,
+   "label": "Jun I 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 84,
+   "year": 1942,
+   "month": "Jun",
+   "week": 2,
+   "label": "Jun II 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 85,
+   "year": 1942,
+   "month": "Jun",
+   "week": 3,
+   "label": "Jun III 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "NZ",
+     "returning": true,
+     "op_stage": 2
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 86,
+   "year": 1942,
+   "month": "Jun",
+   "week": 4,
+   "label": "Jun IV 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "A",
+     "returning": true,
+     "op_stage": 2
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 87,
+   "year": 1942,
+   "month": "Jul",
+   "week": 1,
+   "label": "Jul I 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "Begin upgrading eligible inf units(1)",
+   "errata": null
+  },
+  {
+   "game_turn": 88,
+   "year": 1942,
+   "month": "Jul",
+   "week": 2,
+   "label": "Jul II 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 89,
+   "year": 1942,
+   "month": "Jul",
+   "week": 3,
+   "label": "Jul III 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 90,
+   "year": 1942,
+   "month": "Jul",
+   "week": 4,
+   "label": "Jul IV 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 91,
+   "year": 1942,
+   "month": "Aug",
+   "week": 1,
+   "label": "Aug I 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": true,
+   "cw_events": "Initiative: 5",
+   "errata": null
+  },
+  {
+   "game_turn": 92,
+   "year": 1942,
+   "month": "Aug",
+   "week": 2,
+   "label": "Aug II 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "Earliest date for RHA (B) to finish refitting with Bishops(3). Armor org: IV",
+   "errata": null
+  },
+  {
+   "game_turn": 93,
+   "year": 1942,
+   "month": "Aug",
+   "week": 3,
+   "label": "Aug III 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "Al",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 94,
+   "year": 1942,
+   "month": "Aug",
+   "week": 4,
+   "label": "Aug IV 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 3
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 95,
+   "year": 1942,
+   "month": "Sep",
+   "week": 1,
+   "label": "Sep I 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "Al",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 96,
+   "year": 1942,
+   "month": "Sep",
+   "week": 2,
+   "label": "Sep II 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 97,
+   "year": 1942,
+   "month": "Sep",
+   "week": 3,
+   "label": "Sep III 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 2
+    },
+    {
+     "nationality": "G",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 98,
+   "year": 1942,
+   "month": "Sep",
+   "week": 4,
+   "label": "Sep IV 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 99,
+   "year": 1942,
+   "month": "Oct",
+   "week": 1,
+   "label": "Oct I 1942",
+   "axis_reinforcements": [
+    {
+     "nationality": "I",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "axis_events": "End roll for pilots (G&I)",
+   "cw_reinforcements": [
+    {
+     "nationality": "B",
+     "returning": true,
+     "op_stage": 1
+    }
+   ],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "End roll for pilots",
+   "errata": null
+  },
+  {
+   "game_turn": 100,
+   "year": 1942,
+   "month": "Oct",
+   "week": 2,
+   "label": "Oct II 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [
+    {
+     "nationality": "In",
+     "returning": false,
+     "op_stage": 2
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 101,
+   "year": 1942,
+   "month": "Oct",
+   "week": 3,
+   "label": "Oct III 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 102,
+   "year": 1942,
+   "month": "Oct",
+   "week": 4,
+   "label": "Oct IV 1942",
+   "axis_reinforcements": [],
+   "axis_events": "Begin: Chance(1)/Retreat(1). End: Chance(3)",
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "Begin: Chance(1)/Retreat(1). End: Chance(3)",
+   "errata": null
+  },
+  {
+   "game_turn": 103,
+   "year": 1942,
+   "month": "Nov",
+   "week": 1,
+   "label": "Nov I 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": true,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 104,
+   "year": 1942,
+   "month": "Nov",
+   "week": 2,
+   "label": "Nov II 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 105,
+   "year": 1942,
+   "month": "Nov",
+   "week": 3,
+   "label": "Nov III 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 106,
+   "year": 1942,
+   "month": "Nov",
+   "week": 4,
+   "label": "Nov IV 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 107,
+   "year": 1942,
+   "month": "Dec",
+   "week": 1,
+   "label": "Dec I 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 108,
+   "year": 1942,
+   "month": "Dec",
+   "week": 2,
+   "label": "Dec II 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [
+    {
+     "nationality": "A",
+     "returning": false,
+     "op_stage": 1
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 109,
+   "year": 1942,
+   "month": "Dec",
+   "week": 3,
+   "label": "Dec III 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 110,
+   "year": 1942,
+   "month": "Dec",
+   "week": 4,
+   "label": "Dec IV 1942",
+   "axis_reinforcements": [],
+   "axis_events": null,
+   "cw_reinforcements": [],
+   "cw_withdrawals": [
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 1
+    },
+    {
+     "nationality": "B",
+     "returning": false,
+     "op_stage": 3
+    }
+   ],
+   "cw_squadron_withdrawal": false,
+   "cw_events": null,
+   "errata": null
+  },
+  {
+   "game_turn": 111,
+   "year": 1943,
+   "month": "Jan",
+   "week": 1,
+   "label": "Jan I 1943",
+   "axis_reinforcements": [],
+   "axis_events": "End: Retreat(1)/Fox(3)/CNA(3)",
+   "cw_reinforcements": [],
+   "cw_withdrawals": [],
+   "cw_squadron_withdrawal": false,
+   "cw_events": "End: Retreat(1)/Fox(3)/CNA(3)",
+   "errata": null
+  }
+ ]
+}

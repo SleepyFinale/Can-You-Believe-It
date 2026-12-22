@@ -1,0 +1,608 @@
+{
+ "case": "19.32, 19.33",
+ "title": "Italian and German Formation Organization Charts",
+ "source": "1979 scan p173 (Italian), p174 (German) (0-based)",
+ "notes": [
+  "Maximum units that may be ASSIGNED to each formation. Attachments beyond these follow 19.45 to 19.47 and the Maximum Attachment Chart 19.5.",
+  "stacking_points null on a slot = none printed.",
+  "Italian: an anti-tank battalion slot takes one battalion or up to three companies. An artillery regiment slot takes one regiment, or up to three artillery battalions, or a parachute artillery regiment.",
+  "German: \"Artillery (2 Stacking)\" = any artillery HQ except ArKo with all its units, or any three 1-Stacking artillery units. A tank destroyer slot also takes an anti-tank battalion. Infantry battalion = any infantry type except heavy weapons parachute."
+ ],
+ "rows": [
+  {
+   "nationality": "Italian",
+   "formation": "Armored division",
+   "stacking_points": 5,
+   "slots": [
+    {
+     "count": 1,
+     "unit": "Tank regiment",
+     "stacking_points": 2
+    },
+    {
+     "count": 1,
+     "unit": "Infantry regiment",
+     "stacking_points": 2
+    },
+    {
+     "count": 1,
+     "unit": "Armored car battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Anti-tank battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Artillery regiment",
+     "stacking_points": null
+    }
+   ],
+   "note": "May also assign self-propelled artillery battalions in its artillery slot."
+  },
+  {
+   "nationality": "Italian",
+   "formation": "Libyan Tank Command / tank group",
+   "stacking_points": 5,
+   "slots": [
+    {
+     "count": 2,
+     "unit": "Tank regiment",
+     "stacking_points": 3
+    }
+   ],
+   "note": "GT 1-26 only."
+  },
+  {
+   "nationality": "Italian",
+   "formation": "Motorized infantry division",
+   "stacking_points": 5,
+   "slots": [
+    {
+     "count": 2,
+     "unit": "Motorized infantry regiment",
+     "stacking_points": 2
+    },
+    {
+     "count": 1,
+     "unit": "Mechanized (Bersaglieri) regiment",
+     "stacking_points": 2
+    },
+    {
+     "count": 1,
+     "unit": "Anti-tank battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Artillery",
+     "stacking_points": null,
+     "note": "Drawn with a battalion mark (II); probably a regiment like the other divisions."
+    },
+    {
+     "count": 1,
+     "unit": "Anti-air unit (any)",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Machinegun battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Engineer battalion",
+     "stacking_points": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "formation": "Semi-motorized infantry division",
+   "stacking_points": 5,
+   "slots": [
+    {
+     "count": 2,
+     "unit": "Infantry regiment",
+     "stacking_points": 2
+    },
+    {
+     "count": 1,
+     "unit": "Anti-tank battalion or company",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Artillery regiment",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Machinegun battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Engineer battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Motorized Bersaglieri battalion OR Bersaglieri motorcycle recon company (0 Stacking)",
+     "stacking_points": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "formation": "Libyan infantry or parachute division",
+   "stacking_points": 5,
+   "slots": [
+    {
+     "count": 2,
+     "unit": "Infantry regiment",
+     "stacking_points": 2
+    },
+    {
+     "count": 1,
+     "unit": "Anti-tank company",
+     "stacking_points": 0
+    },
+    {
+     "count": 1,
+     "unit": "Artillery regiment",
+     "stacking_points": null
+    }
+   ],
+   "note": "Gruppo Maletti may assign a third regiment."
+  },
+  {
+   "nationality": "Italian",
+   "formation": "Tank regiment (3 Stacking)",
+   "stacking_points": 3,
+   "slots": [
+    {
+     "count": 5,
+     "unit": "Tank battalion",
+     "stacking_points": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "formation": "Tank regiment (2 Stacking)",
+   "stacking_points": 2,
+   "slots": [
+    {
+     "count": 3,
+     "unit": "Tank battalion",
+     "stacking_points": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "formation": "Bersaglieri regiment",
+   "stacking_points": 2,
+   "slots": [
+    {
+     "count": 2,
+     "unit": "Motorized infantry battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Motorcycle battalion OR another motorized battalion",
+     "stacking_points": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "formation": "Infantry regiment (leg, motorized or parachute)",
+   "stacking_points": 2,
+   "slots": [
+    {
+     "count": 3,
+     "unit": "Infantry battalion",
+     "stacking_points": null
+    }
+   ],
+   "note": "Normally all of the same style. 54 Territorial and 4/10 Army are single 2-Stacking counters without battalions."
+  },
+  {
+   "nationality": "Italian",
+   "formation": "Cavalry regiment",
+   "stacking_points": 2,
+   "slots": [
+    {
+     "count": 3,
+     "unit": "Cavalry battalion (including camel)",
+     "stacking_points": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "formation": "Saharan Detachment",
+   "stacking_points": 2,
+   "slots": [
+    {
+     "count": 2,
+     "unit": "Infantry battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Infantry or cavalry battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Machinegun battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Motorized machinegun company",
+     "stacking_points": 0
+    },
+    {
+     "count": 1,
+     "unit": "Artillery regiment",
+     "stacking_points": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "formation": "RECAM",
+   "stacking_points": 2,
+   "slots": [
+    {
+     "count": 1,
+     "unit": "Armored car battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Motorized machinegun company",
+     "stacking_points": 0
+    },
+    {
+     "count": 1,
+     "unit": "Artillery regiment",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Engineer battalion",
+     "stacking_points": null
+    }
+   ],
+   "note": "Does not count as an armored regiment for assignment to an armored division."
+  },
+  {
+   "nationality": "German",
+   "formation": "5th Light Division",
+   "stacking_points": 5,
+   "slots": [
+    {
+     "count": 1,
+     "unit": "Armored regiment",
+     "stacking_points": 2
+    },
+    {
+     "count": 2,
+     "unit": "Infantry battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Tank destroyer battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Anti-tank battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Artillery unit (1 Stacking)",
+     "stacking_points": 1
+    },
+    {
+     "count": 1,
+     "unit": "Heavy anti-air battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Light anti-air battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Armored recon battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Engineer battalion",
+     "stacking_points": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "formation": "21st Panzer Division",
+   "stacking_points": 5,
+   "slots": [
+    {
+     "count": 1,
+     "unit": "Armored regiment",
+     "stacking_points": 2
+    },
+    {
+     "count": 1,
+     "unit": "Infantry regiment",
+     "stacking_points": 2
+    },
+    {
+     "count": 1,
+     "unit": "Tank destroyer battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Anti-tank battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 2,
+     "unit": "Artillery unit (1 Stacking)",
+     "stacking_points": 1
+    },
+    {
+     "count": 1,
+     "unit": "Heavy anti-air battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Light anti-air battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Armored recon battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Engineer battalion",
+     "stacking_points": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "formation": "15th Panzer Division",
+   "stacking_points": 5,
+   "slots": [
+    {
+     "count": 1,
+     "unit": "Armored regiment",
+     "stacking_points": 2
+    },
+    {
+     "count": 1,
+     "unit": "15th Infantry Brigade",
+     "stacking_points": 3
+    },
+    {
+     "count": 1,
+     "unit": "Tank destroyer battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Artillery (2 Stacking)",
+     "stacking_points": 2
+    },
+    {
+     "count": 1,
+     "unit": "Armored recon battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Engineer battalion",
+     "stacking_points": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "formation": "90th Light Division",
+   "stacking_points": 5,
+   "slots": [
+    {
+     "count": 2,
+     "unit": "Infantry regiment",
+     "stacking_points": 2
+    },
+    {
+     "count": 2,
+     "unit": "Infantry battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Anti-tank battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Artillery unit (1 Stacking)",
+     "stacking_points": 1
+    },
+    {
+     "count": 1,
+     "unit": "Recon battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Engineer battalion",
+     "stacking_points": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "formation": "164th Light Division",
+   "stacking_points": 5,
+   "slots": [
+    {
+     "count": 3,
+     "unit": "Infantry regiment",
+     "stacking_points": 2
+    },
+    {
+     "count": 1,
+     "unit": "Anti-tank battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Artillery (2 Stacking)",
+     "stacking_points": 2
+    },
+    {
+     "count": 1,
+     "unit": "Light anti-air battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Recon battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Engineer battalion",
+     "stacking_points": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "formation": "Armored regiment",
+   "stacking_points": 2,
+   "slots": [
+    {
+     "count": 2,
+     "unit": "Tank battalion",
+     "stacking_points": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "formation": "15th Infantry Brigade",
+   "stacking_points": 3,
+   "slots": [
+    {
+     "count": 3,
+     "unit": "Infantry regiment",
+     "stacking_points": 2
+    }
+   ],
+   "note": "Never more than six infantry battalions in total. Used as an ordinary 2-Stacking regimental HQ it may have three infantry battalions at most (OA note b)."
+  },
+  {
+   "nationality": "German",
+   "formation": "Ramcke Brigade",
+   "stacking_points": 3,
+   "slots": [
+    {
+     "count": 5,
+     "unit": "Heavy weapons parachute battalion",
+     "stacking_points": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "formation": "Infantry regiment",
+   "stacking_points": 2,
+   "slots": [
+    {
+     "count": 3,
+     "unit": "Infantry battalion",
+     "stacking_points": null
+    }
+   ],
+   "note": "The 288 Sonderverband (chart misprints \"28th\") and 361st Afrika Regiments may stand in for any infantry regiment. No Battle Group may be assigned to a division."
+  },
+  {
+   "nationality": "German",
+   "formation": "288 Sonderverband",
+   "stacking_points": 2,
+   "slots": [
+    {
+     "count": 3,
+     "unit": "Infantry battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Anti-tank battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Engineer company",
+     "stacking_points": 0
+    }
+   ],
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "formation": "361st Afrika Regiment",
+   "stacking_points": 2,
+   "slots": [
+    {
+     "count": 2,
+     "unit": "Infantry battalion",
+     "stacking_points": null
+    },
+    {
+     "count": 1,
+     "unit": "Artillery unit (1 Stacking)",
+     "stacking_points": 1
+    }
+   ],
+   "note": null
+  }
+ ]
+}

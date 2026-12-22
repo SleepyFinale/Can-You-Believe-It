@@ -1,0 +1,81 @@
+{
+ "case": "52.1-52.3",
+ "title": "Water Source Types",
+ "source": "Air & Logistics rulebook (July 2021, integrated errata), p.22 (52.11-52.25, 52.3); Land p.17 (8.87)",
+ "notes": [
+  "No other hex has a well (52.11). Rainstorm wadis may not be used to draw water (29.55).",
+  "Scenario group 63 (63.73) also lets the Axis draw water through railroad hexes connected to Tobruk. 52.22 names only the Commonwealth."
+ ],
+ "rows": [
+  {
+   "source_type": "major_city",
+   "die_roll_needed": false,
+   "unlimited": true,
+   "can_deplete": false,
+   "can_poison": false,
+   "source_evaporates": false,
+   "free_stores": false,
+   "case": "52.13"
+  },
+  {
+   "source_type": "village",
+   "die_roll_needed": true,
+   "unlimited": false,
+   "can_deplete": true,
+   "can_poison": true,
+   "source_evaporates": false,
+   "free_stores": false,
+   "case": "52.13, 52.16"
+  },
+  {
+   "source_type": "bir",
+   "die_roll_needed": true,
+   "unlimited": false,
+   "can_deplete": true,
+   "can_poison": true,
+   "source_evaporates": false,
+   "free_stores": false,
+   "case": "52.13, 52.16"
+  },
+  {
+   "source_type": "oasis",
+   "die_roll_needed": false,
+   "unlimited": true,
+   "can_deplete": false,
+   "can_poison": false,
+   "source_evaporates": false,
+   "free_stores": true,
+   "case": "52.3"
+  },
+  {
+   "source_type": "pipeline",
+   "die_roll_needed": false,
+   "unlimited": true,
+   "can_deplete": false,
+   "can_poison": false,
+   "source_evaporates": false,
+   "free_stores": false,
+   "case": "52.23"
+  },
+  {
+   "source_type": "operating_railroad_hex_commonwealth",
+   "die_roll_needed": false,
+   "unlimited": true,
+   "can_deplete": false,
+   "can_poison": false,
+   "source_evaporates": false,
+   "free_stores": false,
+   "case": "52.22, 52.23"
+  },
+  {
+   "source_type": "tripoli_tunisia_or_in_transit_box",
+   "die_roll_needed": false,
+   "unlimited": true,
+   "can_deplete": false,
+   "can_poison": false,
+   "source_evaporates": false,
+   "free_stores": false,
+   "case": "8.87, 52.11"
+  }
+ ]
+}

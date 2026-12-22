@@ -1,0 +1,490 @@
+{
+ "case": "19.32",
+ "title": "Italian Formation Organization Chart",
+ "source": "1979 scan p173 (0-based)",
+ "notes": [
+  "Slots are maximum ASSIGNED units (19.2, 19.21). More units can be attached under 19.5.",
+  "A slot with several types holds one of them. printed_stacking_points null = none printed.",
+  "size = marks drawn on the symbol: battalion, regiment, company, brigade; null = none drawn.",
+  "19.2 speaks of an Italian armor \"Brigade\" of three battalions; that is the 2-Stacking tank regiment."
+ ],
+ "type_key": {
+  "anti_tank_battalion": "One anti-tank battalion or up to three anti-tank companies",
+  "anti_tank_unit": "One anti-tank battalion or one anti-tank company",
+  "artillery_regiment": "One artillery regiment, up to three artillery battalions, or a parachute artillery regiment",
+  "artillery_battalion": "Artillery battalion; armored divisions may assign self-propelled artillery battalions",
+  "cavalry_battalion": "Cavalry or camel cavalry battalion",
+  "infantry_battalion": "Leg, motorized or parachute infantry battalion",
+  "anti_aircraft_unit": "Any anti-aircraft unit"
+ },
+ "rows": [
+  {
+   "formation": "armored_division",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 5,
+   "slots": [
+    {
+     "max": 1,
+     "types": [
+      "tank_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 2
+    },
+    {
+     "max": 1,
+     "types": [
+      "infantry_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 2
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_car_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "tank_group",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     26
+    ]
+   ],
+   "stacking_points": 5,
+   "slots": [
+    {
+     "max": 2,
+     "types": [
+      "tank_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 3
+    }
+   ],
+   "note": "Specifically the Libyan Tank Command."
+  },
+  {
+   "formation": "motorized_infantry_division",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 5,
+   "slots": [
+    {
+     "max": 2,
+     "types": [
+      "motorized_infantry_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 2
+    },
+    {
+     "max": 1,
+     "types": [
+      "bersaglieri_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 2
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_aircraft_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "machinegun_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "engineer_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": "Artillery slot is drawn with a battalion mark; other divisions show a regiment. May be a misprint."
+  },
+  {
+   "formation": "semi_motorized_infantry_division",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 5,
+   "slots": [
+    {
+     "max": 2,
+     "types": [
+      "infantry_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 2
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "machinegun_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "engineer_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "bersaglieri_motorized_battalion",
+      "bersaglieri_motorcycle_recon_company"
+     ],
+     "size": null,
+     "printed_stacking_points": null,
+     "stacking_note": "1 for the battalion, 0 for the company"
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "libyan_or_parachute_infantry_division",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 5,
+   "slots": [
+    {
+     "max": 2,
+     "types": [
+      "infantry_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 2
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_company"
+     ],
+     "size": "company",
+     "printed_stacking_points": 0
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": "Gruppo Maletti may assign a third regiment."
+  },
+  {
+   "formation": "tank_regiment_3sp",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 3,
+   "slots": [
+    {
+     "max": 5,
+     "types": [
+      "tank_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": "Historically four light and one medium battalion."
+  },
+  {
+   "formation": "tank_regiment_2sp",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "tank_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "bersaglieri_regiment",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 2,
+     "types": [
+      "bersaglieri_motorized_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "bersaglieri_motorcycle_battalion",
+      "bersaglieri_motorized_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "infantry_regiment",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "infantry_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": "Leg, motorized or parachute; normally all battalions of one style. The 54th Territorial and 4th of the 10th Army are single counters (2 Stacking), not a headquarters and three battalions."
+  },
+  {
+   "formation": "cavalry_regiment",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "cavalry_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "saharan_detachment",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 2,
+     "types": [
+      "infantry_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "infantry_battalion",
+      "cavalry_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "machinegun_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "motorized_machinegun_company"
+     ],
+     "size": "company",
+     "printed_stacking_points": 0
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "recam",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 1,
+     "types": [
+      "armored_car_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "motorized_machinegun_company"
+     ],
+     "size": "company",
+     "printed_stacking_points": 0
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "engineer_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": "Raggruppamento Esplorante. Not an armored regiment for assignment to an armored division."
+  }
+ ]
+}

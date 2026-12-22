@@ -1,0 +1,168 @@
+{
+ "case": "4.5",
+ "title": "Log sheets provided with the game",
+ "source": "Land rulebook (July 2021) pp.11-12, cases 4.51-4.55; 1979 scan, Log Sheets (scan index 179) and (scan index 180)",
+ "notes": [
+  "group is the job that owns the sheet in 4.51-4.55. The grouping has no rules effect (4.51). The Air Marshal also uses the Supply Dump Control Sheet, and the Rear Area Commander the truck sheet.",
+  "printed_rows is the number of blank rows on one printed copy, for reference only. Players may copy and redesign the sheets (4.5), so none of these are limits. null = the sheet is boxes, not a table.",
+  "Fields are in log-sheet-fields.json. Forms the rules mention that are not among these are in other-records.json."
+ ],
+ "rows": [
+  {
+   "id": "field_commander",
+   "printed_title": "Field Commander Control Sheet",
+   "rulebook_title": "Field Commander Control Sheet",
+   "group": "field_commander",
+   "scan_index": 180,
+   "one_sheet_per": "commander",
+   "printed_rows": 15,
+   "layout": "One row per counter on the map, mostly divisions and a few brigades. A Stores box at top right. Six unlabelled note boxes (3 across, 2 down) at the bottom.",
+   "purpose": "Overview of each counter's CP, Cohesion, breakdown, assault strength, fuel and ammunition this OpStage",
+   "case": "4.52"
+  },
+  {
+   "id": "brigade_toe",
+   "printed_title": "Brigade TOE",
+   "rulebook_title": "Brigade TOE Log Sheet",
+   "group": "field_commander",
+   "scan_index": 180,
+   "one_sheet_per": "parent counter of brigade size or smaller",
+   "printed_rows": null,
+   "layout": "Two unlabelled areas: 8 boxes on the left (Maneuver Elements per 4.52) and 4 on the right (Augmentation). The upper row of truck boxes is Total and the lower is Empty by comparison with the division sheets; the brigade sheet does not label them.",
+   "purpose": "Full record of one brigade-size or smaller counter",
+   "case": "4.52"
+  },
+  {
+   "id": "infantry_division",
+   "printed_title": "Infantry Division Logsheet",
+   "rulebook_title": "Infantry Division TOE Log Sheet",
+   "group": "field_commander",
+   "scan_index": 179,
+   "one_sheet_per": "infantry division",
+   "printed_rows": null,
+   "layout": "1 HQ box; Maneuver Elements 3 rows of (infantry brigade = battalion + battalion + battalion); Support 11 boxes (7 above, 4 below); Augmentation 4 boxes.",
+   "purpose": "Full record of one infantry division",
+   "case": "4.52"
+  },
+  {
+   "id": "armored_division",
+   "printed_title": "Armored Division Log Sheet",
+   "rulebook_title": "Allied and Italian Armored and German Division TOE Log Sheets",
+   "group": "field_commander",
+   "scan_index": 179,
+   "one_sheet_per": "Allied or Italian armored division, or any German division",
+   "printed_rows": null,
+   "layout": "1 HQ box; Maneuver Elements and Support 21 free-form boxes; Augmentation 6 boxes.",
+   "purpose": "Full record of one armored or German division",
+   "case": "4.52"
+  },
+  {
+   "id": "vehicle_repair",
+   "printed_title": "Vehicle Repair Control Sheet",
+   "rulebook_title": "Vehicle Repair Control Sheet",
+   "group": "rear_area",
+   "scan_index": 180,
+   "one_sheet_per": "commander",
+   "printed_rows": 21,
+   "layout": "One row per marker.",
+   "purpose": "Broken-down vehicles, destroyed tanks and abandoned vehicles",
+   "case": "4.53"
+  },
+  {
+   "id": "naval_convoy",
+   "printed_title": "Naval Log Convoy Sheet",
+   "rulebook_title": "Naval Convoy Log Sheet",
+   "group": "rear_area",
+   "scan_index": 180,
+   "one_sheet_per": "side",
+   "printed_rows": 24,
+   "layout": "One row per convoy or shipment.",
+   "purpose": "Axis strategic convoys, and either side's tactical shipping",
+   "case": "4.53"
+  },
+  {
+   "id": "pow",
+   "printed_title": "POW Control Sheet",
+   "rulebook_title": "POW Control Sheet",
+   "group": "rear_area",
+   "scan_index": 180,
+   "one_sheet_per": "side",
+   "printed_rows": 20,
+   "layout": "Upper table of 6 rows for prisoners in camps; lower table of 14 rows for prisoners on the move, by marker.",
+   "purpose": "Prisoners, camps and guards",
+   "case": "4.53"
+  },
+  {
+   "id": "sgsu",
+   "printed_title": "Squadron Ground Support Unit Sheet",
+   "rulebook_title": "Squadron Ground Support Unit Sheet",
+   "group": "air_marshal",
+   "scan_index": 180,
+   "one_sheet_per": "air facility",
+   "printed_rows": null,
+   "layout": "6 squadron panels, the most an airfield can berth: 3 with plane lines 1-24, 3 with lines 1-18.",
+   "purpose": "Each squadron's planes, pilots, fuel, readiness, arming and missions",
+   "case": "4.54"
+  },
+  {
+   "id": "air_mission",
+   "printed_title": "Air Mission Control Sheet",
+   "rulebook_title": "Air Mission Log Sheet",
+   "group": "air_marshal",
+   "scan_index": 180,
+   "one_sheet_per": "side per OpStage or Game-Turn",
+   "printed_rows": 25,
+   "layout": "Rows by target hex and mission type; 25 unlabelled columns, one per base of origin.",
+   "purpose": "Coordinate all air missions",
+   "case": "4.54"
+  },
+  {
+   "id": "truck",
+   "printed_title": "Truck and Major End Items Control Sheet",
+   "rulebook_title": "Trucks and Major End Items Control Sheet",
+   "group": "logistics",
+   "scan_index": 179,
+   "one_sheet_per": "commander controlling Truck Convoys",
+   "printed_rows": 11,
+   "layout": "11 blocks, one per truck counter, each with 3 lines. Capacities per Truck Point are printed in the footer.",
+   "purpose": "Second and Third Line trucks: composition, load, position",
+   "case": "4.55"
+  },
+  {
+   "id": "supply_dump",
+   "printed_title": "Supply Dump Control Sheet",
+   "rulebook_title": "Supply Dumps Control Sheet",
+   "group": "logistics",
+   "scan_index": 180,
+   "one_sheet_per": "logistics commander; suggested one sheet for active dumps and one for the rest",
+   "printed_rows": 12,
+   "layout": "One row per dump.",
+   "purpose": "Contents and position of each dump",
+   "case": "4.55"
+  },
+  {
+   "id": "supply_summary",
+   "printed_title": "Forces Supply Summary",
+   "rulebook_title": "General Supply Net Sheet",
+   "group": "logistics",
+   "scan_index": 179,
+   "one_sheet_per": "side",
+   "printed_rows": 7,
+   "layout": "Header lines of needs per OpStage, then a table of what is available by dump or truck page.",
+   "purpose": "Compare supply needed with supply available",
+   "case": "4.55"
+  },
+  {
+   "id": "requisition",
+   "printed_title": "Supply Requisition Form",
+   "rulebook_title": "Supply Requisition Form",
+   "group": "logistics",
+   "scan_index": 179,
+   "one_sheet_per": "requesting commander",
+   "printed_rows": 7,
+   "layout": "One row per unit. Shares a sheet with the Forces Supply Summary.",
+   "purpose": "Units ask the logistics commander for supplies",
+   "case": "4.55"
+  }
+ ]
+}

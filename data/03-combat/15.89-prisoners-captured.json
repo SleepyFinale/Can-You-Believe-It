@@ -1,0 +1,35 @@
+{
+ "case": "15.89",
+ "title": "Prisoners Captured Results Table",
+ "source": "1979 scan p097 (chart sheet page 3)",
+ "notes": [
+  "One die, rolled only after a Captured result. Percentage of that side's casualties (infantry, armor and guns) taken as prisoners/captured equipment; round up (15.85).",
+  "The combat example (land p027) quotes 33% for a die of 4; the table and Case 15.73d both give 50%."
+ ],
+ "rows": [
+  {
+   "die": 1,
+   "percentCaptured": 10
+  },
+  {
+   "die": 2,
+   "percentCaptured": 25
+  },
+  {
+   "die": 3,
+   "percentCaptured": 33
+  },
+  {
+   "die": 4,
+   "percentCaptured": 50
+  },
+  {
+   "die": 5,
+   "percentCaptured": 50
+  },
+  {
+   "die": 6,
+   "percentCaptured": 75
+  }
+ ]
+}

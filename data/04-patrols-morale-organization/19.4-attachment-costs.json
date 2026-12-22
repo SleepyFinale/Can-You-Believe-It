@@ -1,0 +1,52 @@
+{
+ "case": "19.4, 19.6",
+ "title": "Attach, detach, assign and rebuild: timing and cost",
+ "source": "land p031, p032; 1979 scan p095 chart 6.3 agrees",
+ "notes": [
+  "CP is paid by each of the two units: the subsidiary and the parent. Both must be in the same hex."
+ ],
+ "rows": [
+  {
+   "action": "attach_assigned",
+   "when": "any time",
+   "cp_each": 1,
+   "case": "19.41"
+  },
+  {
+   "action": "attach_non_assigned",
+   "when": "owner's Reorganization Segment only",
+   "cp_each": 2,
+   "case": "19.42"
+  },
+  {
+   "action": "detach_assigned",
+   "when": "any time",
+   "cp_each": 1,
+   "case": "19.43"
+  },
+  {
+   "action": "detach_non_assigned",
+   "when": "owner's Reorganization Segment or Movement Segment",
+   "cp_each": 1,
+   "case": "19.44"
+  },
+  {
+   "action": "attach_together_units_just_detached",
+   "when": "with the detachment",
+   "cp_each": 0,
+   "case": "19.47"
+  },
+  {
+   "action": "assign_attached_independent_unit",
+   "when": "owner's Reorganization Segment only",
+   "cp_each": null,
+   "case": "19.2, 19.21"
+  },
+  {
+   "action": "absorb_2_replacement_points",
+   "when": "Organization Phase (Reorganization Segment, 20.49)",
+   "cp_each": 1,
+   "case": "19.68"
+  }
+ ]
+}

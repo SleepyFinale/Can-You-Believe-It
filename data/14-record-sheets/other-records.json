@@ -1,0 +1,136 @@
+{
+ "case": "various",
+ "title": "Records the rules call for under other names or without a form",
+ "source": "Land and Air & Logistics rulebooks (July 2021), cases cited per row",
+ "notes": [
+  "form_provided: whether one of the printed log sheets serves. sheet gives its id in log-sheets.json; that match is by content, since the rules do not equate the names."
+ ],
+ "rows": [
+  {
+   "name": "Replacement Point Availability and Assignment Sheets",
+   "case": "20.47",
+   "records": "Replacement Points by type, location, training and planned unit",
+   "form_provided": false,
+   "sheet": null
+  },
+  {
+   "name": "Broken Down Vehicles Sheet",
+   "case": "21.42",
+   "records": "Contents of each numbered Broken Down marker",
+   "form_provided": true,
+   "sheet": "vehicle_repair"
+  },
+  {
+   "name": "Control sheet (towing)",
+   "case": "21.64",
+   "records": "Split groups after a partial tow",
+   "form_provided": true,
+   "sheet": "vehicle_repair"
+  },
+  {
+   "name": "Squadron Composition Sheet",
+   "case": "34, 35.21, 35.24, 38.24, 38.46, 39.12",
+   "records": "Planes, pilots, fuel, arming, missions of a squadron",
+   "form_provided": true,
+   "sheet": "sgsu"
+  },
+  {
+   "name": "Squadron Control Sheet",
+   "case": "42.15",
+   "records": "Transfer missions",
+   "form_provided": true,
+   "sheet": "sgsu"
+  },
+  {
+   "name": "Convoy Control Sheet",
+   "case": "56.16",
+   "records": "Axis convoy contents and lane",
+   "form_provided": true,
+   "sheet": "naval_convoy"
+  },
+  {
+   "name": "Truck Convoy Sheet",
+   "case": "49.0",
+   "records": "Fuel carried by truck convoys",
+   "form_provided": true,
+   "sheet": "truck"
+  },
+  {
+   "name": "Ship Assignment Sheet",
+   "case": "30.34",
+   "records": "Gun Rating, damage and mission of each ship",
+   "form_provided": false,
+   "sheet": null
+  },
+  {
+   "name": "Any paper: gun positions",
+   "case": "12.12",
+   "records": "Forward or Back for each gun unit, secret, per Combat Segment",
+   "form_provided": false,
+   "sheet": null
+  },
+  {
+   "name": "Any paper: barrage targets",
+   "case": "11.0, 12.2",
+   "records": "Target of each barrage, plotted secretly",
+   "form_provided": false,
+   "sheet": null
+  },
+  {
+   "name": "Any paper: desert raiders",
+   "case": "27.32",
+   "records": "Every move and location of hidden raiders",
+   "form_provided": false,
+   "sheet": null
+  },
+  {
+   "name": "Any paper: Chariot Raid",
+   "case": "30.42",
+   "records": "OpStage the raid was planned and the seventh OpStage after it",
+   "form_provided": false,
+   "sheet": null
+  },
+  {
+   "name": "Any paper: bombers in each counter",
+   "case": "41.21, 34.73",
+   "records": "Which planes and squadrons each lettered aircraft counter stands for",
+   "form_provided": false,
+   "sheet": null
+  },
+  {
+   "name": "Any paper: Destroyed Tank markers",
+   "case": "14.46",
+   "records": "Exact contents of each marker",
+   "form_provided": true,
+   "sheet": "vehicle_repair"
+  },
+  {
+   "name": "Any record: air facility level",
+   "case": "36.14",
+   "records": "Current capacity level of each air facility",
+   "form_provided": false,
+   "sheet": null
+  },
+  {
+   "name": "Any record: supplies without a dump",
+   "case": "24.9",
+   "records": "Supplies lying in a hex with no constructed dump",
+   "form_provided": false,
+   "sheet": null
+  },
+  {
+   "name": "Any record: movement since refuelling",
+   "case": "49.15",
+   "records": "Distance or CP moved since each unit's fuel was replenished",
+   "form_provided": false,
+   "sheet": null
+  },
+  {
+   "name": "Any record: patrol points",
+   "case": "16.12",
+   "records": "TOE points detached to patrol, and their losses",
+   "form_provided": true,
+   "sheet": "brigade_toe, infantry_division, armored_division"
+  }
+ ]
+}

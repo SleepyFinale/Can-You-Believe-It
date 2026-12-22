@@ -1,0 +1,102 @@
+{
+ "case": "56.5",
+ "title": "Axis Naval Convoy Capacity Table",
+ "source": "1979 scan, Axis charts (scan index 178)",
+ "notes": [
+  "Tons = fixed + variable x one die, rounded up to the next 1,000.",
+  "tons_by_die is derived (die 1 to 6), rounding applied. Check: level E, die 4 = 21,000 (56.21 example)."
+ ],
+ "rows": [
+  {
+   "level": "A",
+   "fixed_tons": 6000,
+   "variable_tons_per_pip": 1000,
+   "tons_by_die": [
+    7000,
+    8000,
+    9000,
+    10000,
+    11000,
+    12000
+   ]
+  },
+  {
+   "level": "B",
+   "fixed_tons": 7000,
+   "variable_tons_per_pip": 1500,
+   "tons_by_die": [
+    9000,
+    10000,
+    12000,
+    13000,
+    15000,
+    16000
+   ]
+  },
+  {
+   "level": "C",
+   "fixed_tons": 10000,
+   "variable_tons_per_pip": 1500,
+   "tons_by_die": [
+    12000,
+    13000,
+    15000,
+    16000,
+    18000,
+    19000
+   ]
+  },
+  {
+   "level": "D",
+   "fixed_tons": 11000,
+   "variable_tons_per_pip": 2000,
+   "tons_by_die": [
+    13000,
+    15000,
+    17000,
+    19000,
+    21000,
+    23000
+   ]
+  },
+  {
+   "level": "E",
+   "fixed_tons": 11000,
+   "variable_tons_per_pip": 2500,
+   "tons_by_die": [
+    14000,
+    16000,
+    19000,
+    21000,
+    24000,
+    26000
+   ]
+  },
+  {
+   "level": "F",
+   "fixed_tons": 15000,
+   "variable_tons_per_pip": 2000,
+   "tons_by_die": [
+    17000,
+    19000,
+    21000,
+    23000,
+    25000,
+    27000
+   ]
+  },
+  {
+   "level": "G",
+   "fixed_tons": 32000,
+   "variable_tons_per_pip": 3000,
+   "tons_by_die": [
+    35000,
+    38000,
+    41000,
+    44000,
+    47000,
+    50000
+   ]
+  }
+ ]
+}

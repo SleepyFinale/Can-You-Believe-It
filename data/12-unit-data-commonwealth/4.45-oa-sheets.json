@@ -1,0 +1,550 @@
+{
+ "case": "4.45",
+ "title": "Commonwealth Organization at Arrival: sheet headings and notes",
+ "source": "1979 scan p115-p131 (0-based), printed there as 4.44B; errata land p010 and scen p017",
+ "notes": [
+  "basic_morale null = the HQ uses the morale of its attached units.",
+  "untrained_morale_on_arrival null = the sheet prints no second rating, so no training is needed. Exception: 20th Australian Brigade, see that sheet.",
+  "Notes are paraphrased; the leading letter matches note_refs in 4.45-oa-units.json. Dates inside notes are OpS/GT as printed."
+ ],
+ "rows": [
+  {
+   "sheet_id": "1st-armored-division",
+   "name": "1st Armored Division",
+   "nationality": "British",
+   "basic_morale": 2,
+   "untrained_morale_on_arrival": 1,
+   "source_page": "scan p115",
+   "notes": [
+    "a: 2nd Queens Own Dragoon Guards (the Bays).",
+    "b: 2nd Kings Royal Rifle Corps.",
+    "Historical: formed on armored division type II lines; the 22nd Armored Brigade was meant for this division but went to the 7th Armored."
+   ],
+   "unit_count": 12
+  },
+  {
+   "sheet_id": "2nd-armored-division",
+   "name": "2nd Armored Division",
+   "nationality": "British",
+   "basic_morale": 2,
+   "untrained_morale_on_arrival": 1,
+   "source_page": "scan p116",
+   "notes": [
+    "a: Undermanned; captured and disbanded within the year, remnants assigned elsewhere.",
+    "b: Went to Greece March 1941, back May 1941 without tanks as a battalion-size training unit. After its return it may not be used as an armored brigade HQ until OpS 1 of GT 72.",
+    "c: On 1 October 1941 (GT 51/1) the 3rd Armored Bde becomes the 32nd Army Tank Bde: swap the counter, no other effect. 5 RTR belongs to the 3rd Bde until then.",
+    "d: Later renamed 9th Rifle Brigade (a battalion).",
+    "e: Also known as 9th Kings Royal Rifle Corps."
+   ],
+   "unit_count": 13
+  },
+  {
+   "sheet_id": "7th-armored-division",
+   "name": "7th Armored Division",
+   "nationality": "British",
+   "basic_morale": 2,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p116",
+   "notes": [
+    "a: Later assigned to the 22nd Armored Brigade.",
+    "b: 8th King's Royal Irish Hussars.",
+    "c: The 7th Support Group was redesignated 7th Motor Brigade in February 1942: replace the mechanized HQ counter with the motorized one. Its battalions belong to the Support Group until then.",
+    "d: 1st Kings Royal Rifle Corps.",
+    "e: 11th Prince Albert's Own Hussars."
+   ],
+   "unit_count": 14
+  },
+  {
+   "sheet_id": "8th-armored-division",
+   "name": "8th Armored Division",
+   "nationality": "British",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": 0,
+   "source_page": "scan p117",
+   "notes": [
+    "a: 11th Kings Royal Rifle Corps.",
+    "Historical: its 8th Support Group was disbanded four days after arrival. Former units: 56 LAA, 14th Sherwood Forresters, 5 RHA, 73rd Anti-tank."
+   ],
+   "unit_count": 12
+  },
+  {
+   "sheet_id": "44th-infantry-division",
+   "name": "44th (Home Counties) Infantry Division",
+   "nationality": "British",
+   "basic_morale": 2,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p117",
+   "notes": [
+    "a: The 4th Buffs were never part of the 133rd Brigade in Africa.",
+    "Sheet heading prints \"Home Countries\"."
+   ],
+   "unit_count": 20
+  },
+  {
+   "sheet_id": "10th-armored-division",
+   "name": "10th Armored Division",
+   "nationality": "British",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": -1,
+   "source_page": "scan p118",
+   "notes": [
+    "a: Formerly the 1st Cavalry Division. The Royals (armored cars) were assigned once the division became operable."
+   ],
+   "unit_count": 8
+  },
+  {
+   "sheet_id": "50th-infantry-division",
+   "name": "50th (Northumbrian) Infantry Division",
+   "nationality": "British",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p118",
+   "notes": [
+    "a: The 150th Brigade came early, was withdrawn August 1941 (note says 3/45, the schedule says 44/2) and returned November 1941 (3/58).",
+    "b: Formerly 4th Royal Northumberland Fusiliers; operated independently as a motor battalion."
+   ],
+   "unit_count": 18
+  },
+  {
+   "sheet_id": "1st-army-tank-brigade",
+   "name": "1st Army Tank Brigade",
+   "nationality": "British",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": 0,
+   "source_page": "scan p118",
+   "notes": [
+    "a: Its regiments often served attached to infantry divisions and brigades.",
+    "b: Refitted with Scorpion mine-clearing tanks for El Alamein (schedule 93/2 and 99/1)."
+   ],
+   "unit_count": 4
+  },
+  {
+   "sheet_id": "51st-infantry-division",
+   "name": "51st (Highland) Infantry Division",
+   "nationality": "British",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p119",
+   "notes": [
+    "a: Formerly the 27th Infantry Brigade.",
+    "b: Sometimes known as 7/10 Argyll & Sutherland."
+   ],
+   "unit_count": 20
+  },
+  {
+   "sheet_id": "70th-infantry-division",
+   "name": "70th Infantry Division",
+   "nationality": "British",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p119",
+   "notes": [
+    "a: Originally the 6th Infantry Division.",
+    "b: The 22nd Guards Brigade was assigned here from February 1941 (2/20) through April 1941 (1/28).",
+    "c: Withdrawn to Syria July 1941, back October 1941.",
+    "d: Originally attached to the 4th Indian Division; withdrawn to Syria June to September 1941; withdrawn again March 1942 (3/71).",
+    "e: Dissolved August 1940, reformed May 1941, returned October 1941 (3/51), whole brigade sent to India February 1942 (3/70).",
+    "f: Not assigned to the 23rd until June 1941 (3/38); detached January 1942.",
+    "1 A&S prints its arrival as a lower-case d, and 1 Dur Lt its ID code as a capital M; both normalized here."
+   ],
+   "unit_count": 16
+  },
+  {
+   "sheet_id": "22nd-armored-brigade",
+   "name": "22nd Armored Brigade",
+   "nationality": "British",
+   "basic_morale": 2,
+   "untrained_morale_on_arrival": 1,
+   "source_page": "scan p120",
+   "notes": [
+    "a: County of London Yeomanry."
+   ],
+   "unit_count": 4
+  },
+  {
+   "sheet_id": "selby-force-the-matruh-garrison",
+   "name": "Selby Force / The Matruh Garrison",
+   "nationality": "British",
+   "basic_morale": null,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p120",
+   "notes": [
+    "Morale is that of the attached units. Brigade-level HQ, Mersa Matruh garrison HQ at the start. Deployed at 1/1.",
+    "May not be voluntarily moved until it becomes Selby Force or until the OpStage in which it is Close Assaulted.",
+    "No units may be assigned; up to six may be attached and count as Mersa Matruh garrison units.",
+    "At GT 12 OpS 2 it becomes Selby Force (the only Commonwealth Battle Group): free movement, attachment limits change, no longer a garrison.",
+    "Disbanded in the Organization Phase of GT 21 OpS 3: remove the counter and detach everything.",
+    "Errata (land p010): the 1st Buffs and 1st Hampshires start the campaign and Italian scenarios as part of the Matruh Garrison.",
+    "The sheet does not print a counter abbreviation."
+   ],
+   "unit_count": 1
+  },
+  {
+   "sheet_id": "22nd-guards-brigade",
+   "name": "22nd Guards Brigade (200th Guards Brigade)",
+   "nationality": "British",
+   "basic_morale": null,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p120",
+   "notes": [
+    "Morale is that of the attached units. Two counters exist: 22 Gds and 200 Gds. Infantry brigade HQ with no battalions initially assigned.",
+    "If attached to an armored division it has the attributes of a Motor Brigade Group and may use that period's formation organization.",
+    "Renamed 200th Guards Brigade January 1942, 200th Guards Motor Brigade Group April 1942, 201st Guards Motor Brigade Group May 1942.",
+    "Arrival is taken from the reinforcement schedule (20/3); the sheet has no arrival column and its text says formed 3/21.",
+    "Assigned to the 70th Infantry Division February 1941 (2/21) until April 1941 (1/29)."
+   ],
+   "unit_count": 1
+  },
+  {
+   "sheet_id": "unassigned-anti-tank-regiments",
+   "name": "Unassigned Anti-tank Regiments",
+   "nationality": "British",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p120",
+   "notes": [
+    "a: The Norfolk Yeomanry.",
+    "b: Northumberland Hussars; not the 102(NH) unit. Only this unit may be refitted with Deacons (SP 6-pounder), any number of times: it and trained SP 6-pounder points must stay in Cairo two continuous Game-Turns, then the Deacons go in while an equal number of its AT points become trained Replacement Points.",
+    "Other AT units may take Deacons only up to their free TOE space."
+   ],
+   "unit_count": 8
+  },
+  {
+   "sheet_id": "unassigned-armor-class-units",
+   "name": "Unassigned Armor-Class Units",
+   "nationality": "British",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p121",
+   "notes": [
+    "a: Later assigned to the 9th Armored Brigade, 10th Armored Division (then 3 Grant and 7 Stuart).",
+    "b: On arrival it was assigned to the 4/7 Armored Brigade.",
+    "d: 10th Queen Victoria's Own Corps of Guides.",
+    "e: The Royals."
+   ],
+   "unit_count": 6
+  },
+  {
+   "sheet_id": "unassigned-british-infantry-type-units",
+   "name": "Unassigned British Infantry-type Units",
+   "nationality": "British",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p121",
+   "notes": [
+    "a: Replaced the 1st Royal Fusiliers in the 5th Indian Brigade October to December 1941.",
+    "b: Served under the 22nd Guards Brigade.",
+    "c: Sent to Malta early February 1941.",
+    "d: Sent to Syria June 1941 (3/36) to join the 161st Indian Motor Brigade.",
+    "e: Sent to Malta July 1941.",
+    "f: 1st Royal Northumberland Fusiliers.",
+    "g: Layforce commandos, a composite of several commando units. Arrives in Alexandria (20.14).",
+    "h: May be paradropped (Air Game).",
+    "j: Attached to the 201st Guards Brigade; lost at Tobruk June 1942.",
+    "l: From the original 8th Support Group.",
+    "Errata (land p010): 1 Buffs and 1 Hamp start the campaign and Italian scenarios as part of the Matruh Garrison."
+   ],
+   "unit_count": 14
+  },
+  {
+   "sheet_id": "unassigned-artillery-units",
+   "name": "Unassigned Artillery Units",
+   "nationality": "British",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p122",
+   "notes": [
+    "a: Attached to the 18th Indian Brigade briefly, then served with the 10th Indian Division.",
+    "b: Not a separate unit: the refitted form of the 1st Armored Division's 11 RHA. One RHA regiment assigned to a Commonwealth armored division may be refitted with up to six Bishops (free, not from Production) by spending four continuous Game-Turns in Cairo.",
+    "b (cont.): the 11 RHA may not finish before 92/3, any other RHA not before 94/3. At the end the 25-pounder points it held when refitting began become Bishops, even if some were lost during the refit."
+   ],
+   "unit_count": 27
+  },
+  {
+   "sheet_id": "unassigned-anti-aircraft-units",
+   "name": "Unassigned Anti-aircraft Units",
+   "nationality": "British",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p123",
+   "notes": [],
+   "unit_count": 27
+  },
+  {
+   "sheet_id": "6th-australian-division",
+   "name": "6th Australian Division",
+   "nationality": "Australian",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": -3,
+   "source_page": "scan p123",
+   "notes": [
+    "a: In poor condition for training and equipment on arrival; not committed for months."
+   ],
+   "unit_count": 16
+  },
+  {
+   "sheet_id": "9th-australian-division",
+   "name": "9th Australian Division",
+   "nationality": "Australian",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p124",
+   "notes": [
+    "a: The 20th Brigade (HQ and three battalions) arrives with an untrained morale of 0 and may be trained to +1.",
+    "b: Has all normal engineer battalion capabilities plus those of ID code q. When the 9th returns it is treated as the 2/3 Pioneer; one counter serves both.",
+    "c: Treated as the 2/4 LAA once the division returns from Palestine.",
+    "Errata (scen p017): the HQ counter should not show Engineering Capability; the sheet already shows none."
+   ],
+   "unit_count": 21
+  },
+  {
+   "sheet_id": "18th-australian-brigade",
+   "name": "18th Australian Brigade",
+   "nationality": "Australian",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": 0,
+   "source_page": "scan p124",
+   "notes": [
+    "a: Part of the 7th Australian Division, whose HQ and other brigades are not in the game. Every unit listed is assigned to this brigade (18 Aus/*), although four are printed without indentation.",
+    "b: Historically 6th Division support units."
+   ],
+   "unit_count": 8
+  },
+  {
+   "sheet_id": "4th-indian-division",
+   "name": "4th Indian Division",
+   "nationality": "Indian",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": 0,
+   "source_page": "scan p125",
+   "notes": [
+    "a: Withdrawn mid-December 1940, returned April 1941.",
+    "b: 2nd Queens Own Cameron Highlanders.",
+    "c: Arrives with trucks only. Until trained it is a motorized infantry unit with ID code l, no matter how much combat it sees. Once trained it becomes a reconnaissance battalion at no cost. The note calls that code \"kk as listed\", but the list prints ll."
+   ],
+   "unit_count": 17
+  },
+  {
+   "sheet_id": "3rd-indian-motorized-brigade-group",
+   "name": "3rd Indian Motorized Brigade Group",
+   "nationality": "Indian",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": 0,
+   "source_page": "scan p125",
+   "notes": [
+    "a: The note says the brigade was withdrawn June 1941 (3/36) and returned May 1942 (3/80); the schedule has no such events, only a withdrawal at 88/1.",
+    "b: Gardner's Horse.",
+    "c: 11th Prince Albert Victor's Own Cavalry, Frontier Force.",
+    "d: 18th King Edward VII's Own Cavalry."
+   ],
+   "unit_count": 5
+  },
+  {
+   "sheet_id": "5th-indian-division",
+   "name": "5th Indian Division",
+   "nationality": "Indian",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p126",
+   "notes": [
+    "a: The 3rd and 4th Field Artillery Regiments were eventually assigned.",
+    "b: 3rd Royal Bn, 12th Frontier Force Regiment.",
+    "c: Printed without indentation; read here as assigned to the 5th Indian Division, as the schedule says.",
+    "d: Surrey and Sussex Yeomanry Queen Mary's Regiment.",
+    "e: Skinner's Horse, armored cars; left for Cyprus late August 1941."
+   ],
+   "unit_count": 16
+  },
+  {
+   "sheet_id": "unassigned-indian-units",
+   "name": "Unassigned Indian Units",
+   "nationality": "Indian",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p126",
+   "notes": [
+    "a: Really a British unit.",
+    "b: 13th Duke of Connaught's Own Lancers; arrives attached, not assigned, to the 18th Indian Brigade (also listed on that sheet)."
+   ],
+   "unit_count": 14
+  },
+  {
+   "sheet_id": "10th-indian-division",
+   "name": "10th Indian Division",
+   "nationality": "Indian",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p127",
+   "notes": [
+    "a: The artillery regiments assigned to the brigades count against the three allowed to the division, but not against maximum attachments. The 20th Brigade Group was later replaced by the 5th Indian Brigade.",
+    "b: Two battalions short; those places were held by the 1/6 Rajputana Rifles (11th Bde, 4th Indian) and the 3/18 Royal Garhwal (5th Indian).",
+    "c: Kent Yeomanry.",
+    "d: The 1st Argyll and Sutherland served here in place of the 1 DCLI.",
+    "e: 1st Duke of Cornwall's Light Infantry.",
+    "f: The 3/1 Punjab (5th Bde, 4th Indian) was assigned when the brigade arrived."
+   ],
+   "unit_count": 12
+  },
+  {
+   "sheet_id": "18th-indian-brigade",
+   "name": "18th Indian Brigade",
+   "nationality": "Indian",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p127",
+   "notes": [
+    "a: Originally part of the 8th Indian Division.",
+    "b: The sheet also lists the 13th DCO Lancers (13 DCL, 1/86), attached but not assigned. Its data is on the Unassigned Indian Units sheet; the duplicate row is left out here. Counter errata (scen p017) agree: its parent indicator should be a dash."
+   ],
+   "unit_count": 3
+  },
+  {
+   "sheet_id": "161st-indian-motor-brigade",
+   "name": "161st Indian Motor Brigade",
+   "nationality": "Indian",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p127",
+   "notes": [
+    "a: Formerly a British brigade on Cyprus; served under the 5th Indian Division."
+   ],
+   "unit_count": 3
+  },
+  {
+   "sheet_id": "2nd-new-zealand-division",
+   "name": "2nd New Zealand Division",
+   "nationality": "New Zealand",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p128",
+   "notes": [
+    "a: Sent to Greece and Crete spring 1941, back in action August 1941; withdrawn March 1942 and returned June 1942. 4th NZ Brigade withdrawn again September 1942 (no such schedule entry).",
+    "b: Actually arrived March 1941 and went straight to Greece; in play from August 1941.",
+    "The 14th NZ LAA is printed without indentation; the schedule legend assigns every NZ unit except the two railroad units to this division.",
+    "Errata (scen p017): the 2 NZ Cavalry counter should show an armored recon symbol."
+   ],
+   "unit_count": 21
+  },
+  {
+   "sheet_id": "unassigned-new-zealand-units",
+   "name": "Unassigned New Zealand Units",
+   "nationality": "New Zealand",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p129",
+   "notes": [
+    "a: Railroad units, restricted in their engineering capabilities."
+   ],
+   "unit_count": 2
+  },
+  {
+   "sheet_id": "1st-south-african-infantry-division",
+   "name": "1st South African Infantry Division",
+   "nationality": "South African",
+   "basic_morale": 0,
+   "untrained_morale_on_arrival": -3,
+   "source_page": "scan p129",
+   "notes": [
+    "a: Poorly trained and only partly equipped on arrival.",
+    "b: Duke of Edinburgh's Own.",
+    "c: Mounted in name only.",
+    "d: Transvaal Horse Artillery."
+   ],
+   "unit_count": 20
+  },
+  {
+   "sheet_id": "2nd-south-african-infantry-division",
+   "name": "2nd South African Infantry Division",
+   "nationality": "South African",
+   "basic_morale": 0,
+   "untrained_morale_on_arrival": -1,
+   "source_page": "scan p130",
+   "notes": [
+    "a: Mounted in name only.",
+    "b: Cape Field Artillery.",
+    "c: Natal Field Artillery.",
+    "d: Captured at Tobruk June 1942.",
+    "The sheet prints the abbreviation 1 SA Plc for the 2nd S. African Police too; probably a misprint for 2 SA Plc."
+   ],
+   "unit_count": 20
+  },
+  {
+   "sheet_id": "unassigned-south-african-units",
+   "name": "Unassigned South African Units",
+   "nationality": "South African",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p128",
+   "notes": [
+    "b: Later combined as the 4/6 SA Armored Car Regiment.",
+    "c: Historically paved the Siwa Track (Mersa Matruh to Siwa)."
+   ],
+   "unit_count": 3
+  },
+  {
+   "sheet_id": "1st-free-french-brigade",
+   "name": "1st Free French Brigade",
+   "nationality": "Allied",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p130",
+   "notes": [
+    "a: One unit over its Formation Organization level. It may not attach any units until it conforms, and once losses bring it into line it must obey the limit.",
+    "b: French Foreign Legion.",
+    "e: Amalgam of the 21st North African and 2nd Free French Anti-tank companies.",
+    "f: 1st Marine Fusiliers.",
+    "g: Ad hoc unit, not truly armored cars.",
+    "The French 149mm gun is on the Italian chart (4.48), not the Commonwealth one."
+   ],
+   "unit_count": 10
+  },
+  {
+   "sheet_id": "2nd-free-french-brigade",
+   "name": "2nd Free French Brigade",
+   "nationality": "Allied",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p131",
+   "notes": [],
+   "unit_count": 4
+  },
+  {
+   "sheet_id": "1st-greek-infantry-brigade-group",
+   "name": "1st Greek Infantry Brigade Group",
+   "nationality": "Allied",
+   "basic_morale": 0,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p131",
+   "notes": [
+    "a: Their 2/2 Close Assault Ratings already include the Greek machinegun company, which has no counter."
+   ],
+   "unit_count": 5
+  },
+  {
+   "sheet_id": "polish-brigade",
+   "name": "Polish (Carpathian) Brigade",
+   "nationality": "Allied",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": -1,
+   "source_page": "scan p131",
+   "notes": [
+    "a: Historically took orders from the 6th Australian Division at the start.",
+    "b: Polish Carpathian Rifle Battalions."
+   ],
+   "unit_count": 8
+  },
+  {
+   "sheet_id": "unassigned-allied-units",
+   "name": "Unassigned Allied Units",
+   "nationality": "Allied",
+   "basic_morale": 1,
+   "untrained_morale_on_arrival": null,
+   "source_page": "scan p131",
+   "notes": [
+    "a: A company of the 1st Free French Motor Marine Battalion. Errata (land p010): arrival is D; the 1979 sheet prints 3/65.",
+    "b: Served as Tobruk fortress troops with the 70th Infantry Division."
+   ],
+   "unit_count": 2
+  }
+ ]
+}

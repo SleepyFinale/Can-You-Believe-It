@@ -1,0 +1,1244 @@
+{
+ "case": "60.32, 60.42, 60.46, 61.33-61.34, 61.42, 62.33, 62.36, 62.43, 63.33, 63.37, 63.43",
+ "title": "Starting aircraft",
+ "source": "July 2021 Scenarios book pp.4-7, 8, 9, 11, 12; scan indexes 77-85",
+ "notes": [
+  "refitted is part of available. All planes start fueled and armed, free (59.32). None may be refitted in the first OpStage of any scenario (59.36, 60.32, 63.43).",
+  "Plane names are normalized (for example Me Bf109F and Bf109F). Match them to the aircraft characteristics charts.",
+  "60.32: Italian Z501 and 62.33: Blenheim IV (142/100) are 2021 corrections; the 1979 text has 2S01 and a second Blenheim IVF line.",
+  "60.42: the Morane 406 and Potez 63/11 may share a squadron (Free French).",
+  "61.42 prints no German numbers: it says all German planes due before GT 26 OpStage 3, all refitted. Those rows are derived from 34.87 and use its plane names."
+ ],
+ "rows": [
+  {
+   "scenario_group": 60,
+   "case": "60.32",
+   "side": "Axis",
+   "based": "North Africa",
+   "plane": "CR 42",
+   "available": 65,
+   "refitted": 25,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.32",
+   "side": "Axis",
+   "based": "North Africa",
+   "plane": "CR 32",
+   "available": 70,
+   "refitted": 28,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.32",
+   "side": "Axis",
+   "based": "North Africa",
+   "plane": "Ba 65",
+   "available": 10,
+   "refitted": 2,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.32",
+   "side": "Axis",
+   "based": "North Africa",
+   "plane": "Ba 88",
+   "available": 24,
+   "refitted": 6,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.32",
+   "side": "Axis",
+   "based": "North Africa",
+   "plane": "SM 79",
+   "available": 133,
+   "refitted": 35,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.32",
+   "side": "Axis",
+   "based": "North Africa",
+   "plane": "SM 81",
+   "available": 17,
+   "refitted": 4,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.32",
+   "side": "Axis",
+   "based": "North Africa",
+   "plane": "Ca 309",
+   "available": 56,
+   "refitted": 12,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.32",
+   "side": "Axis",
+   "based": "North Africa",
+   "plane": "Ro 37bis",
+   "available": 10,
+   "refitted": 6,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.32",
+   "side": "Axis",
+   "based": "North Africa",
+   "plane": "Z 501",
+   "available": 9,
+   "refitted": 9,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.42",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Lysander",
+   "available": 12,
+   "refitted": 8,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.42",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Bombay",
+   "available": 15,
+   "refitted": 12,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.42",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Sunderland",
+   "available": 18,
+   "refitted": 11,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.42",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Blenheim I",
+   "available": 26,
+   "refitted": 18,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.42",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Blenheim IV",
+   "available": 12,
+   "refitted": 12,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.42",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Blenheim IVF",
+   "available": 9,
+   "refitted": 5,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.42",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Gladiator",
+   "available": 36,
+   "refitted": 30,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.42",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Hurricane I",
+   "available": 6,
+   "refitted": 4,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.42",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Morane 406",
+   "available": 4,
+   "refitted": 2,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.42",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Potez 63/11",
+   "available": 2,
+   "refitted": 2,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.42",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Valentia",
+   "available": 3,
+   "refitted": 1,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.46",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Hurricane I",
+   "available": 15,
+   "refitted": 12,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.46",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Swordfish",
+   "available": 12,
+   "refitted": 9,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.46",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Gladiator",
+   "available": 3,
+   "refitted": 3,
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.46",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Sea Gladiator",
+   "available": 1,
+   "refitted": 1,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "based": "Benina (A4829)",
+   "plane": "Hurricane I",
+   "available": 15,
+   "refitted": 15,
+   "note": "One SGSU per line."
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "based": "Agedabia (A2629)",
+   "plane": "Lysander",
+   "available": 3,
+   "refitted": 3,
+   "note": "One SGSU per line."
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "based": "Maraua (B5410)",
+   "plane": "Blenheim IV",
+   "available": 15,
+   "refitted": 15,
+   "note": "One SGSU per line."
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "based": "Barce (B5504)",
+   "plane": "Lysander",
+   "available": 9,
+   "refitted": 9,
+   "note": "One SGSU per line."
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.33",
+   "side": "Commonwealth",
+   "based": "Tobruk (C4807)",
+   "plane": "Hurricane I",
+   "available": 16,
+   "refitted": 16,
+   "note": "One SGSU per line. Hex printed C 4907."
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.34",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Hurricane I",
+   "available": 24,
+   "refitted": 24,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.34",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Wellington I",
+   "available": 12,
+   "refitted": 12,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.34",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Swordfish",
+   "available": 10,
+   "refitted": 10,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.34",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Sunderland",
+   "available": 5,
+   "refitted": 5,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.34",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Maryland",
+   "available": 4,
+   "refitted": 4,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.42",
+   "side": "Axis",
+   "based": "North Africa or Italy/Sicily",
+   "plane": "CR 42",
+   "available": 61,
+   "refitted": 27,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.42",
+   "side": "Axis",
+   "based": "North Africa or Italy/Sicily",
+   "plane": "G 50",
+   "available": 62,
+   "refitted": 33,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.42",
+   "side": "Axis",
+   "based": "North Africa or Italy/Sicily",
+   "plane": "BR 20",
+   "available": 1,
+   "refitted": 0,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.42",
+   "side": "Axis",
+   "based": "North Africa or Italy/Sicily",
+   "plane": "SM 79",
+   "available": 30,
+   "refitted": 14,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.42",
+   "side": "Axis",
+   "based": "North Africa or Italy/Sicily",
+   "plane": "Z 1007bis",
+   "available": 1,
+   "refitted": 1,
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.42, 34.87",
+   "side": "Axis (German)",
+   "based": "North Africa or Italy/Sicily",
+   "plane": "Bf. 110",
+   "available": 62,
+   "refitted": 62,
+   "note": "Derived: sum of the February and March 1941 arrivals in 34.87. GT 26's share is counted because a Game-Turn's planes may arrive in its first OpStage (34.84)."
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.42, 34.87",
+   "side": "Axis (German)",
+   "based": "North Africa or Italy/Sicily",
+   "plane": "Fw. 200 C",
+   "available": 15,
+   "refitted": 15,
+   "note": "Derived: sum of the February and March 1941 arrivals in 34.87. GT 26's share is counted because a Game-Turn's planes may arrive in its first OpStage (34.84)."
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.42, 34.87",
+   "side": "Axis (German)",
+   "based": "North Africa or Italy/Sicily",
+   "plane": "Ju. 87B",
+   "available": 45,
+   "refitted": 45,
+   "note": "Derived: sum of the February and March 1941 arrivals in 34.87. GT 26's share is counted because a Game-Turn's planes may arrive in its first OpStage (34.84)."
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.42, 34.87",
+   "side": "Axis (German)",
+   "based": "North Africa or Italy/Sicily",
+   "plane": "Ju. 88D",
+   "available": 36,
+   "refitted": 36,
+   "note": "Derived: sum of the February and March 1941 arrivals in 34.87. GT 26's share is counted because a Game-Turn's planes may arrive in its first OpStage (34.84)."
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.42, 34.87",
+   "side": "Axis (German)",
+   "based": "North Africa or Italy/Sicily",
+   "plane": "Hs. 126",
+   "available": 12,
+   "refitted": 12,
+   "note": "Derived: sum of the February and March 1941 arrivals in 34.87. GT 26's share is counted because a Game-Turn's planes may arrive in its first OpStage (34.84)."
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Hurricane I",
+   "available": 82,
+   "refitted": 64,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Hurricane IIA",
+   "available": 66,
+   "refitted": 60,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Hurricane IIB",
+   "available": 42,
+   "refitted": 36,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Blenheim IVF",
+   "available": 24,
+   "refitted": 16,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Tomahawk",
+   "available": 88,
+   "refitted": 64,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Beaufighter",
+   "available": 22,
+   "refitted": 16,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Blenheim IV",
+   "available": 142,
+   "refitted": 100,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Wellington IC",
+   "available": 110,
+   "refitted": 80,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Boston",
+   "available": 20,
+   "refitted": 16,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.33",
+   "side": "Commonwealth",
+   "based": "North Africa",
+   "plane": "Maryland",
+   "available": 32,
+   "refitted": 12,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.36",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Swordfish",
+   "available": 3,
+   "refitted": 3,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.36",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Hurricane IIB",
+   "available": 28,
+   "refitted": 24,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.36",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Beaufighter IC",
+   "available": 8,
+   "refitted": 6,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.36",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Hurricane I",
+   "available": 10,
+   "refitted": 9,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.36",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Hurricane IIA",
+   "available": 12,
+   "refitted": 11,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.36",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Wellington IC",
+   "available": 13,
+   "refitted": 13,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis (Italian)",
+   "based": "North Africa or Crete/Italy/Sicily",
+   "plane": "MC 200",
+   "available": 35,
+   "refitted": 20,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis (Italian)",
+   "based": "North Africa or Crete/Italy/Sicily",
+   "plane": "CR 42",
+   "available": 23,
+   "refitted": 8,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis (Italian)",
+   "based": "North Africa or Crete/Italy/Sicily",
+   "plane": "G 50",
+   "available": 28,
+   "refitted": 20,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis (Italian)",
+   "based": "North Africa or Crete/Italy/Sicily",
+   "plane": "BR 20",
+   "available": 29,
+   "refitted": 15,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis (Italian)",
+   "based": "North Africa or Crete/Italy/Sicily",
+   "plane": "Ju 87D",
+   "available": 9,
+   "refitted": 5,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis (Italian)",
+   "based": "North Africa or Crete/Italy/Sicily",
+   "plane": "SM 79",
+   "available": 21,
+   "refitted": 10,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis (German)",
+   "based": "North Africa or Crete/Italy/Sicily",
+   "plane": "Ju 88D",
+   "available": 83,
+   "refitted": 45,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis (German)",
+   "based": "North Africa or Crete/Italy/Sicily",
+   "plane": "He 111",
+   "available": 27,
+   "refitted": 15,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis (German)",
+   "based": "North Africa or Crete/Italy/Sicily",
+   "plane": "Ju 87D",
+   "available": 94,
+   "refitted": 90,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis (German)",
+   "based": "North Africa or Crete/Italy/Sicily",
+   "plane": "Bf 109E",
+   "available": 19,
+   "refitted": 13,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis (German)",
+   "based": "North Africa or Crete/Italy/Sicily",
+   "plane": "Bf 109F",
+   "available": 40,
+   "refitted": 27,
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.43",
+   "side": "Axis (German)",
+   "based": "North Africa or Crete/Italy/Sicily",
+   "plane": "Bf 110C",
+   "available": 23,
+   "refitted": 13,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Burg el Arab (E3109)",
+   "plane": "Spitfire VB",
+   "available": 18,
+   "refitted": 18,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Burg el Arab (E3109)",
+   "plane": "Hurricane IIA",
+   "available": 12,
+   "refitted": 12,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Burg el Arab (E3109)",
+   "plane": "Tomahawk",
+   "available": 6,
+   "refitted": 6,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Burg el Arab (E3109)",
+   "plane": "Maryland",
+   "available": 4,
+   "refitted": 4,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Burg el Arab (E3109)",
+   "plane": "Baltimore",
+   "available": 4,
+   "refitted": 4,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Wadi Natrun (E2418)",
+   "plane": "Maryland",
+   "available": 12,
+   "refitted": 12,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Deversoir (off-map)",
+   "plane": "Mitchell II",
+   "available": 39,
+   "refitted": 39,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Amiriya complex",
+   "plane": "Boston III",
+   "available": 48,
+   "refitted": 48,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Amiriya complex",
+   "plane": "Baltimore II",
+   "available": 24,
+   "refitted": 24,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Amiriya complex",
+   "plane": "Baltimore III",
+   "available": 24,
+   "refitted": 24,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Amiriya complex",
+   "plane": "Tomahawk",
+   "available": 16,
+   "refitted": 16,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Amiriya complex",
+   "plane": "Kittyhawk I",
+   "available": 56,
+   "refitted": 56,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Amiriya complex",
+   "plane": "Kittyhawk II",
+   "available": 91,
+   "refitted": 91,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Amiriya complex",
+   "plane": "Kittyhawk III",
+   "available": 39,
+   "refitted": 39,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Amiriya complex",
+   "plane": "Hurricane IIB",
+   "available": 48,
+   "refitted": 48,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Amiriya complex",
+   "plane": "Hurricane IIC",
+   "available": 64,
+   "refitted": 64,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Amiriya complex",
+   "plane": "Hurricane IID",
+   "available": 32,
+   "refitted": 32,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Amiriya complex",
+   "plane": "Hurricane IIE",
+   "available": 16,
+   "refitted": 16,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Amiriya complex",
+   "plane": "Spitfire VB",
+   "available": 48,
+   "refitted": 48,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Idku (E3817)",
+   "plane": "Beaufighter IC",
+   "available": 16,
+   "refitted": 16,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Idku (E3817)",
+   "plane": "Beaufighter VIF",
+   "available": 16,
+   "refitted": 16,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Abu Seier (off-map)",
+   "plane": "Wellington IC",
+   "available": 32,
+   "refitted": 32,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Jebel Hamzi (E2024)",
+   "plane": "Wellington IC",
+   "available": 32,
+   "refitted": 32,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Kabrit (off-map)",
+   "plane": "Wellington IC",
+   "available": 16,
+   "refitted": 16,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Kabrit (off-map)",
+   "plane": "Wellington II",
+   "available": 16,
+   "refitted": 16,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Dekheila (E3512)",
+   "plane": "Albacore",
+   "available": 24,
+   "refitted": 24,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Ismailia (off-map)",
+   "plane": "Hudson",
+   "available": 32,
+   "refitted": 32,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.33",
+   "side": "Commonwealth",
+   "based": "Ismailia (off-map)",
+   "plane": "Bombay",
+   "available": 22,
+   "refitted": 22,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.37",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Wellington V",
+   "available": 5,
+   "refitted": 5,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.37",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Baltimore I",
+   "available": 4,
+   "refitted": 4,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.37",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Baltimore II",
+   "available": 3,
+   "refitted": 3,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.37",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Beaufighter IC",
+   "available": 12,
+   "refitted": 5,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.37",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Beaufighter VIF",
+   "available": 8,
+   "refitted": 6,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.37",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Spitfire VB",
+   "available": 54,
+   "refitted": 33,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.37",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Spitfire VC",
+   "available": 18,
+   "refitted": 10,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.37",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Hurricane IIC",
+   "available": 8,
+   "refitted": 8,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.37",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Albacore",
+   "available": 3,
+   "refitted": 3,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.37",
+   "side": "Commonwealth",
+   "based": "Malta",
+   "plane": "Swordfish",
+   "available": 3,
+   "refitted": 3,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.43",
+   "side": "Axis (German)",
+   "based": "North Africa",
+   "plane": "Ju 87D",
+   "available": 70,
+   "refitted": 44,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.43",
+   "side": "Axis (German)",
+   "based": "North Africa",
+   "plane": "Bf 109F",
+   "available": 83,
+   "refitted": 40,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.43",
+   "side": "Axis (German)",
+   "based": "North Africa",
+   "plane": "Bf 109G",
+   "available": 90,
+   "refitted": 50,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.43",
+   "side": "Axis (German)",
+   "based": "North Africa",
+   "plane": "Bf 109E",
+   "available": 16,
+   "refitted": 6,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.43",
+   "side": "Axis (German)",
+   "based": "North Africa",
+   "plane": "Bf 110C",
+   "available": 16,
+   "refitted": 10,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.43",
+   "side": "Axis (German)",
+   "based": "Crete",
+   "plane": "Ju 88",
+   "available": 75,
+   "refitted": 60,
+   "note": "No SGSUs or pilots needed."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.43",
+   "side": "Axis (German)",
+   "based": "Crete",
+   "plane": "He 111",
+   "available": 15,
+   "refitted": 10,
+   "note": "No SGSUs or pilots needed."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.43",
+   "side": "Axis (Italian)",
+   "based": "North Africa",
+   "plane": "Z 1007",
+   "available": 14,
+   "refitted": 14,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.43",
+   "side": "Axis (Italian)",
+   "based": "North Africa",
+   "plane": "CR 42",
+   "available": 125,
+   "refitted": 75,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.43",
+   "side": "Axis (Italian)",
+   "based": "North Africa",
+   "plane": "G 50",
+   "available": 12,
+   "refitted": 0,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.43",
+   "side": "Axis (Italian)",
+   "based": "North Africa",
+   "plane": "MC 200",
+   "available": 58,
+   "refitted": 40,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.43",
+   "side": "Axis (Italian)",
+   "based": "North Africa",
+   "plane": "MC 202",
+   "available": 139,
+   "refitted": 84,
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.43",
+   "side": "Axis (Italian)",
+   "based": "North Africa",
+   "plane": "SM 79",
+   "available": 34,
+   "refitted": 24,
+   "note": null
+  }
+ ]
+}

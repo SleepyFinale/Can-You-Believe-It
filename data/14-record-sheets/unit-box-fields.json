@@ -1,0 +1,137 @@
+{
+ "case": "4.52 B",
+ "title": "Contents of one unit box on a TOE Log Sheet",
+ "source": "Land rulebook (July 2021) pp.11-12, cases 4.51-4.55",
+ "notes": [
+  "One box per weapons system: a tank or gun unit with several types takes several boxes but remains one unit (4.46, 4.52 B).",
+  "A unit that is assigned but not attached keeps its box, marked detached. No other unit may take that place (4.52 B, 19.28)."
+ ],
+ "rows": [
+  {
+   "key": "name",
+   "label": "Unit name",
+   "type": "text",
+   "required": true,
+   "note": null
+  },
+  {
+   "key": "unit_type",
+   "label": "Type",
+   "type": "ref",
+   "required": true,
+   "note": null
+  },
+  {
+   "key": "weapon_type",
+   "label": "Weapons system",
+   "type": "ref",
+   "required": false,
+   "note": "Tanks and guns"
+  },
+  {
+   "key": "cpa",
+   "label": "CPA",
+   "type": "number",
+   "required": true,
+   "note": "A mixed unit normally has the CPA of its slowest point (4.46)"
+  },
+  {
+   "key": "fuel_rate",
+   "label": "Fuel Rate",
+   "type": "number",
+   "required": false,
+   "note": "Vehicles only"
+  },
+  {
+   "key": "breakdown_rating",
+   "label": "Breakdown Rate (BAR)",
+   "type": "text",
+   "required": false,
+   "note": "Vehicles only"
+  },
+  {
+   "key": "toe_current",
+   "label": "Current TOE Strength",
+   "type": "number",
+   "required": true,
+   "note": null
+  },
+  {
+   "key": "toe_maximum",
+   "label": "Maximum TOE Strength",
+   "type": "number",
+   "required": true,
+   "note": "Not in the 4.52 list; needed for 19.61, 19.82, 19.96"
+  },
+  {
+   "key": "barrage",
+   "label": "Barrage rating",
+   "type": "number",
+   "required": false,
+   "note": null
+  },
+  {
+   "key": "anti_armor",
+   "label": "Anti-Armor rating",
+   "type": "number",
+   "required": false,
+   "note": null
+  },
+  {
+   "key": "vulnerability",
+   "label": "Vulnerability rating",
+   "type": "number",
+   "required": false,
+   "note": "Not multiplied by TOE (11.38)"
+  },
+  {
+   "key": "armor_protection",
+   "label": "Armor Protection rating",
+   "type": "number",
+   "required": false,
+   "note": "Not multiplied by TOE (11.38)"
+  },
+  {
+   "key": "close_assault_offense",
+   "label": "Offensive Close Assault rating",
+   "type": "number",
+   "required": true,
+   "note": null
+  },
+  {
+   "key": "close_assault_defense",
+   "label": "Defensive Close Assault rating",
+   "type": "number",
+   "required": true,
+   "note": null
+  },
+  {
+   "key": "anti_aircraft",
+   "label": "Anti-Aircraft rating",
+   "type": "number",
+   "required": false,
+   "note": null
+  },
+  {
+   "key": "attachment_state",
+   "label": "Attachment",
+   "type": "enum: attached, detached",
+   "required": true,
+   "note": "detached = assigned here but elsewhere"
+  },
+  {
+   "key": "assigned_parent",
+   "label": "Assigned parent",
+   "type": "ref",
+   "required": false,
+   "note": "Differs from this sheet's counter for units in Augmentation"
+  },
+  {
+   "key": "garrison",
+   "label": "Garrison unit",
+   "type": "boolean",
+   "required": false,
+   "note": "4.52 B puts this in the Notes"
+  }
+ ]
+}

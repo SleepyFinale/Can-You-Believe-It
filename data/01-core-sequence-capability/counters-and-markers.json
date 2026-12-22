@@ -1,0 +1,266 @@
+{
+ "case": "4.23, 4.24",
+ "title": "Counter and informational marker summary",
+ "source": "July 2021 Land book pp. 8-9 (images)",
+ "notes": [
+  "Markers map to states the app should track.",
+  "4.23/4.24 grouping follows page position; pages 8-9 run the list across both pages."
+ ],
+ "rows": [
+  {
+   "front": "Trucks in Convoy (unattached, 2nd/3rd line)",
+   "back": null,
+   "case": "4.23"
+  },
+  {
+   "front": "German Squadron Ground Support Unit",
+   "back": null,
+   "case": "4.23"
+  },
+  {
+   "front": "Commonwealth/Italian Squadron Ground Support Unit",
+   "back": null,
+   "case": "4.23"
+  },
+  {
+   "front": "Tank Delivery (CW)/Tank Recovery (German) Squadron",
+   "back": null,
+   "case": "4.23"
+  },
+  {
+   "front": "Axis POWs",
+   "back": "CW POWs",
+   "case": "4.23"
+  },
+  {
+   "front": "Axis Prisoner Guards",
+   "back": "CW Prisoner Guards",
+   "case": "4.23"
+  },
+  {
+   "front": "Desert Raider",
+   "back": null,
+   "case": "4.23"
+  },
+  {
+   "front": "Commonwealth Warship",
+   "back": null,
+   "case": "4.23"
+  },
+  {
+   "front": "Axis Coastal Shipping",
+   "back": null,
+   "case": "4.23"
+  },
+  {
+   "front": "Infantry Replacement Points",
+   "back": null,
+   "case": "4.23"
+  },
+  {
+   "front": "Gun Replacement Points",
+   "back": null,
+   "case": "4.23"
+  },
+  {
+   "front": "Tank Replacement Points",
+   "back": null,
+   "case": "4.23"
+  },
+  {
+   "front": "Game-Turn",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Operations Stage",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Initiative",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Rain Storm",
+   "back": "Sand Storm",
+   "case": "4.24"
+  },
+  {
+   "front": "Construction Underway",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Supply Dump",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Airfield (capacity 6)",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Air Landing Strip (capacity 1)",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Flying Boat Basin (capacity 3)",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Flying Boat Alighting Area (capacity 1)",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Temporary Repair Facility",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Minefield (status unknown)",
+   "back": "Real Minefield",
+   "case": "4.24"
+  },
+  {
+   "front": "Minefield (status unknown)",
+   "back": "Dummy Minefield",
+   "case": "4.24"
+  },
+  {
+   "front": "Fortification Level 1",
+   "back": "Fortification Level 0",
+   "case": "4.24"
+  },
+  {
+   "front": "Fortification Level 1",
+   "back": "Fortification Level 2",
+   "case": "4.24"
+  },
+  {
+   "front": "Pinned",
+   "back": "Road Ends",
+   "case": "4.24"
+  },
+  {
+   "front": "Construction Underway",
+   "back": "Destroyed Road",
+   "case": "4.24"
+  },
+  {
+   "front": "Railhead",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Blocked Harbor",
+   "back": "Destroyed Railroad",
+   "case": "4.24"
+  },
+  {
+   "front": "Repair Facility Damaged",
+   "back": "Destroyed Road",
+   "case": "4.24"
+  },
+  {
+   "front": "Italian Fighter (single-wing)",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "CW/German Fighter",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Italian Fighter (biplane)",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Bomber",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Flying Boat",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Dive Bomber",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Transport",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Mined Harbor",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Axis POW Camp",
+   "back": "CW POW Camp",
+   "case": "4.24"
+  },
+  {
+   "front": "Destroyed Tank",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Broken Down Vehicle",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Abandoned Vehicle",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Short of Stores and/or Water",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Destroyed Pipeline",
+   "back": "Off Road/Track",
+   "case": "4.24"
+  },
+  {
+   "front": "Air Bombardment/Artillery Barrage Impact",
+   "back": null,
+   "case": "4.24"
+  },
+  {
+   "front": "Destroyed Pipeline",
+   "back": "In Training",
+   "case": "4.24"
+  },
+  {
+   "front": "Reserve 1",
+   "back": "Reserve 2",
+   "case": "4.24"
+  },
+  {
+   "front": "Town/Village Well Depleted",
+   "back": "Poisoned well (symbol; caption not separate)",
+   "case": "4.24"
+  },
+  {
+   "front": "Engaged",
+   "back": "In Contact",
+   "case": "4.24"
+  }
+ ]
+}

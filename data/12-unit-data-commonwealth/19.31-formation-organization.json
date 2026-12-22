@@ -1,0 +1,545 @@
+{
+ "case": "19.31",
+ "title": "Commonwealth Formation Organization Chart",
+ "source": "1979 scan p134 (0-based)",
+ "notes": [
+  "Slots are the maximum assigned units; a slot with two types holds either one. gt_ranges null end = to the end of the game.",
+  "subtype = organization type required of that brigade.",
+  "infantry_brigade_battle_group applies only to the 18th Australian, 1st Free French and Polish brigades. allied_infantry_brigade applies to the 2nd Free French and 1st Greek. The 3rd and 161st Indian Motor Brigade Groups use infantry_brigade.",
+  "artillery_unit: artillery regiment, battalion or SP artillery regiment. anti_tank_regiment: AT, AT/AA or tank destroyer regiment. anti_tank_unit: those or an AT company. light_aa_unit: LAA regiment or battalion.",
+  "infantry_battalion includes motorized, marine and commando battalions. engineer_battalion: only the 2/1 Australian Pioneer or a tank battalion made up solely of Scorpions. any_unit: any non-tank counter with stacking value 1 or 0.",
+  "The support group II anti-tank slot is drawn with a battalion symbol (II), all others with a regiment symbol (III). Slots drawn without a printed 1 are read as one.",
+  "No support group type exists after GT 91."
+ ],
+ "rows": [
+  {
+   "formation": "armored_division",
+   "organization_type": "I",
+   "stacking_points": 5,
+   "gt_ranges": [
+    [
+     1,
+     18
+    ]
+   ],
+   "slots": [
+    {
+     "max": 2,
+     "types": [
+      "armored_brigade"
+     ],
+     "subtype": "I"
+    },
+    {
+     "max": 1,
+     "types": [
+      "support_group"
+     ],
+     "subtype": "I"
+    }
+   ]
+  },
+  {
+   "formation": "armored_division",
+   "organization_type": "II",
+   "stacking_points": 5,
+   "gt_ranges": [
+    [
+     19,
+     70
+    ]
+   ],
+   "slots": [
+    {
+     "max": 2,
+     "types": [
+      "armored_brigade"
+     ],
+     "subtype": "II"
+    },
+    {
+     "max": 1,
+     "types": [
+      "support_group"
+     ],
+     "subtype": "II"
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_car_unit",
+      "armored_recce_unit"
+     ],
+     "subtype": null
+    }
+   ]
+  },
+  {
+   "formation": "armored_division",
+   "organization_type": "III",
+   "stacking_points": 5,
+   "gt_ranges": [
+    [
+     71,
+     91
+    ]
+   ],
+   "slots": [
+    {
+     "max": 1,
+     "types": [
+      "armored_brigade"
+     ],
+     "subtype": "III"
+    },
+    {
+     "max": 1,
+     "types": [
+      "support_group"
+     ],
+     "subtype": "III"
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_car_unit"
+     ],
+     "subtype": null
+    }
+   ]
+  },
+  {
+   "formation": "armored_division",
+   "organization_type": "IV",
+   "stacking_points": 5,
+   "gt_ranges": [
+    [
+     92,
+     null
+    ]
+   ],
+   "slots": [
+    {
+     "max": 1,
+     "types": [
+      "armored_brigade"
+     ],
+     "subtype": "II"
+    },
+    {
+     "max": 1,
+     "types": [
+      "infantry_brigade"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 3,
+     "types": [
+      "artillery_unit"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_regiment"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "light_aa_unit"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "machinegun_battalion"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "engineer_battalion"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_car_unit",
+      "armored_recce_unit"
+     ],
+     "subtype": null
+    }
+   ]
+  },
+  {
+   "formation": "infantry_division",
+   "organization_type": null,
+   "stacking_points": 5,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "infantry_brigade"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 3,
+     "types": [
+      "artillery_unit"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_regiment"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "light_aa_unit"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "machinegun_battalion"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "engineer_battalion"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_car_unit",
+      "armored_recce_unit"
+     ],
+     "subtype": null
+    }
+   ]
+  },
+  {
+   "formation": "armored_brigade",
+   "organization_type": "I",
+   "stacking_points": 2,
+   "gt_ranges": [
+    [
+     1,
+     18
+    ]
+   ],
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "tank_battalion"
+     ],
+     "subtype": null
+    }
+   ]
+  },
+  {
+   "formation": "armored_brigade",
+   "organization_type": "II",
+   "stacking_points": 2,
+   "gt_ranges": [
+    [
+     19,
+     70
+    ],
+    [
+     92,
+     null
+    ]
+   ],
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "tank_battalion"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "infantry_battalion"
+     ],
+     "subtype": null
+    }
+   ]
+  },
+  {
+   "formation": "armored_brigade",
+   "organization_type": "III",
+   "stacking_points": 2,
+   "gt_ranges": [
+    [
+     71,
+     91
+    ]
+   ],
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "tank_battalion"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "infantry_battalion"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_unit"
+     ],
+     "subtype": null
+    }
+   ]
+  },
+  {
+   "formation": "support_group",
+   "organization_type": "I",
+   "stacking_points": 2,
+   "gt_ranges": [
+    [
+     1,
+     18
+    ]
+   ],
+   "slots": [
+    {
+     "max": 2,
+     "types": [
+      "infantry_battalion"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_unit"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_regiment"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_car_unit",
+      "armored_recce_unit"
+     ],
+     "subtype": null
+    }
+   ]
+  },
+  {
+   "formation": "support_group",
+   "organization_type": "II",
+   "stacking_points": 2,
+   "gt_ranges": [
+    [
+     19,
+     70
+    ]
+   ],
+   "slots": [
+    {
+     "max": 1,
+     "types": [
+      "infantry_battalion"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_unit"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_regiment"
+     ],
+     "subtype": null
+    }
+   ]
+  },
+  {
+   "formation": "support_group",
+   "organization_type": "III",
+   "stacking_points": 2,
+   "gt_ranges": [
+    [
+     71,
+     91
+    ]
+   ],
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "infantry_battalion"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_unit"
+     ],
+     "subtype": null
+    }
+   ]
+  },
+  {
+   "formation": "infantry_brigade_battle_group",
+   "organization_type": null,
+   "stacking_points": 3,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "infantry_battalion"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_unit"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_unit"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "light_aa_unit",
+      "machinegun_battalion"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_car_unit",
+      "armored_recce_unit"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "any_unit"
+     ],
+     "subtype": null
+    }
+   ]
+  },
+  {
+   "formation": "infantry_brigade",
+   "organization_type": null,
+   "stacking_points": 2,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "infantry_battalion"
+     ],
+     "subtype": null
+    }
+   ]
+  },
+  {
+   "formation": "allied_infantry_brigade",
+   "organization_type": null,
+   "stacking_points": 2,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "infantry_battalion"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_unit",
+      "anti_tank_unit"
+     ],
+     "subtype": null
+    },
+    {
+     "max": 1,
+     "types": [
+      "any_unit"
+     ],
+     "subtype": null
+    }
+   ]
+  }
+ ]
+}

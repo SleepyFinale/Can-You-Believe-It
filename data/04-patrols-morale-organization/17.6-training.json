@@ -1,0 +1,46 @@
+{
+ "case": "17.6, 17.34, 20.43",
+ "title": "Training Chart",
+ "source": "1979 scan p099 (0-based; Common Charts p.5); 1979 rulebook 20.43, scan p030",
+ "notes": [
+  "The July 2021 book keeps the 20.43 heading but omits its schedule; the 1979 text has the same figures except that it does not mention Commandos.",
+  "Same content as data/05-reinforcement-breakdown-repair/17.6-training.json."
+ ],
+ "rows": [
+  {
+   "id": "infantry",
+   "type": "Infantry Replacement Point (except Commando)",
+   "ops_stages": 3,
+   "gives": "trained point",
+   "note": null
+  },
+  {
+   "id": "tank_or_recce",
+   "type": "Tank or Recce (including armored car) Replacement Point",
+   "ops_stages": 6,
+   "gives": "trained point",
+   "note": null
+  },
+  {
+   "id": "gun",
+   "type": "Gun Replacement Point",
+   "ops_stages": 1,
+   "gives": "trained point",
+   "note": "Uncrating rather than training. Also used for 19.84 and 19.95 anti-tank points."
+  },
+  {
+   "id": "commando",
+   "type": "Commando Replacement Point",
+   "ops_stages": 12,
+   "gives": "trained point",
+   "note": "Must be trained by its assigned unit."
+  },
+  {
+   "id": "commonwealth_unit",
+   "type": "Untrained Commonwealth unit",
+   "ops_stages": 6,
+   "gives": "+1 Basic Morale",
+   "note": "Repeat until the designated Basic Morale (17.34)."
+  }
+ ]
+}

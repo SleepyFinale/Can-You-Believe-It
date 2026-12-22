@@ -1,0 +1,68 @@
+{
+ "case": "9.4",
+ "title": "Stacking Point Values (Unit Equivalents)",
+ "source": "1979 scan p096",
+ "notes": [
+  "Read each row as: a full unit of type 'full', or a shell of type 'shell', has this Stacking Point value.",
+  "'Super Brigade' is a term for brigades that were in effect light infantry divisions.",
+  "Truck Points in Convoy count only for the Road/Track limit."
+ ],
+ "rows": [
+  {
+   "full": "Division",
+   "shell": null,
+   "stacking_points": 5,
+   "per_points": null,
+   "rounding": null,
+   "road_only": false
+  },
+  {
+   "full": "Super Brigade",
+   "shell": "Division",
+   "stacking_points": 3,
+   "per_points": null,
+   "rounding": null,
+   "road_only": false
+  },
+  {
+   "full": "(Standard) Brigade, Battle Group",
+   "shell": null,
+   "stacking_points": 2,
+   "per_points": null,
+   "rounding": null,
+   "road_only": false
+  },
+  {
+   "full": "Battalion",
+   "shell": "Any Brigade, Battle-Group",
+   "stacking_points": 1,
+   "per_points": null,
+   "rounding": null,
+   "road_only": false
+  },
+  {
+   "full": "Company",
+   "shell": "Battalion, HQ, any attached units",
+   "stacking_points": 0,
+   "per_points": null,
+   "rounding": null,
+   "road_only": false
+  },
+  {
+   "full": "Truck Points in Convoy",
+   "shell": null,
+   "stacking_points": 0.5,
+   "per_points": 5,
+   "rounding": "up (each 5 or fraction thereof)",
+   "road_only": true
+  },
+  {
+   "full": "Replacement Points",
+   "shell": null,
+   "stacking_points": 1,
+   "per_points": 5,
+   "rounding": "up (each 5 or fraction thereof)",
+   "road_only": false
+  }
+ ]
+}

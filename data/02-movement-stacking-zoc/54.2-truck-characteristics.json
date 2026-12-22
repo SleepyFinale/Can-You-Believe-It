@@ -1,0 +1,65 @@
+{
+ "case": "54.2",
+ "title": "Truck Characteristics Chart",
+ "source": "1979 scan p108",
+ "notes": [
+  "Capacities are maxima per one Truck Point; null means 'na' (not allowed).",
+  "breakdown_adjustment -2 is the printed 2L (two columns left).",
+  "cpa_supplies_convoy applies only to trucks in convoy carrying supplies.",
+  "Light Trucks not moving along a road gain 1 extra BP for each hex entered and hexside crossed. The printed example totals 18, but its own terms (4+4+1+1) give 10; case 8.41 also gives 4 BP for a wadi by track. Use 10.",
+  "Case 6.17 instead asks for one Medium or Heavy Truck Point per TOE point of a 0+ CPA AA unit."
+ ],
+ "rows": [
+  {
+   "truck_type": "Light",
+   "cpa_infantry": 25,
+   "cpa_guns": null,
+   "cpa_supplies_convoy": 40,
+   "toe_infantry": 0.5,
+   "toe_artillery": null,
+   "toe_anti_aircraft": 1,
+   "ammo": 2,
+   "fuel": 50,
+   "stores": 6,
+   "water": 40,
+   "fuel_capacity": 8,
+   "fuel_consumption_factor": 1,
+   "breakdown_adjustment": -2,
+   "off_road_extra_breakdown_per_hex_or_hexside": 1
+  },
+  {
+   "truck_type": "Medium",
+   "cpa_infantry": 20,
+   "cpa_guns": 15,
+   "cpa_supplies_convoy": 30,
+   "toe_infantry": 1,
+   "toe_artillery": 1,
+   "toe_anti_aircraft": 2,
+   "ammo": 4,
+   "fuel": 120,
+   "stores": 15,
+   "water": 100,
+   "fuel_capacity": 6,
+   "fuel_consumption_factor": 1,
+   "breakdown_adjustment": -2,
+   "off_road_extra_breakdown_per_hex_or_hexside": 0
+  },
+  {
+   "truck_type": "Heavy",
+   "cpa_infantry": 20,
+   "cpa_guns": 15,
+   "cpa_supplies_convoy": 30,
+   "toe_infantry": 2,
+   "toe_artillery": 1,
+   "toe_anti_aircraft": 4,
+   "ammo": 8,
+   "fuel": 250,
+   "stores": 30,
+   "water": 200,
+   "fuel_capacity": 6,
+   "fuel_consumption_factor": 1,
+   "breakdown_adjustment": -2,
+   "off_road_extra_breakdown_per_hex_or_hexside": 0
+  }
+ ]
+}

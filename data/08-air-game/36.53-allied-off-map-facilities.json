@@ -1,0 +1,61 @@
+{
+ "case": "36.53",
+ "title": "Allied Off-Map Air Facilities Chart",
+ "source": "1979 scan index 70 (also printed on Map C, index 189)",
+ "notes": [
+  "Distance in hexes from the facility to its entry/exit hex; add map hexes from there.",
+  "No planes may be based in Ethiopia before the first OpStage of Game-Turn 35.",
+  "max_squadrons null = unlimited."
+ ],
+ "rows": [
+  {
+   "facility": "Port Said",
+   "type": "flying boat basin",
+   "entry_hex": "E4033",
+   "distance": 12,
+   "max_squadrons": 3
+  },
+  {
+   "facility": "Abu Seier",
+   "type": "airfield",
+   "entry_hex": "E3433",
+   "distance": 7,
+   "max_squadrons": 9
+  },
+  {
+   "facility": "Ismailia",
+   "type": "airfield",
+   "entry_hex": "E3433",
+   "distance": 9,
+   "max_squadrons": 9
+  },
+  {
+   "facility": "Fayid",
+   "type": "airfield",
+   "entry_hex": "E1833",
+   "distance": 11,
+   "max_squadrons": 9
+  },
+  {
+   "facility": "Deversoir",
+   "type": "airfield",
+   "entry_hex": "E1833",
+   "distance": 12,
+   "max_squadrons": 9
+  },
+  {
+   "facility": "Kabrit",
+   "type": "airfield",
+   "entry_hex": "E1833",
+   "distance": 13,
+   "max_squadrons": 9
+  },
+  {
+   "facility": "Ethiopia",
+   "type": "airfield",
+   "entry_hex": "E0127",
+   "distance": 60,
+   "max_squadrons": null
+  }
+ ]
+}

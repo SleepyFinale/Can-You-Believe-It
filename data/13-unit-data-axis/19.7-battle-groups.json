@@ -1,0 +1,183 @@
+{
+ "case": "19.7, 19.8",
+ "title": "Axis Battle Groups (Kampfgruppen)",
+ "source": "1979 scan p164 (Kampfgruppen sheet), Italian OA sheet list, p182 counter sheet 4 (0-based); land p032 19.7-19.8",
+ "notes": [
+  "Names carry no rules meaning.",
+  "See limits for the numbers. Order of authority: rule text over sheet notes."
+ ],
+ "limits": {
+  "German": {
+   "id_code": "b",
+   "basic_morale": "that of the attached units",
+   "max_battalions": 4,
+   "max_tank_battalions": 1,
+   "max_infantry_battalions": 2,
+   "extra_companies": 2,
+   "max_artillery_type_units": 2,
+   "artillery_exception": "No limit of two if the group is the 1st or 2nd Afrika Artillery Regiment HQ",
+   "max_italian_units_total_all_groups": 3,
+   "may_exceed_counter_count": true
+  },
+  "Italian": {
+   "id_code": null,
+   "basic_morale": null,
+   "max_battalions": 3,
+   "max_tank_battalions": 1,
+   "max_infantry_battalions": 2,
+   "extra_companies": 1,
+   "max_groups_at_once": 2
+  },
+  "anti_tank_augmentation": {
+   "max_at_points": 6,
+   "min_initial_at_points": 3,
+   "single_gun_type": true,
+   "captured_guns_allowed": false,
+   "required_at_strength_fraction": 0.67,
+   "stacking_points": 0,
+   "cpa": "that of the anti-tank points",
+   "earliest_gt_rule_19_82": "any time",
+   "earliest_gt_chart_notes": "75/1"
+  }
+ },
+ "rows": [
+  {
+   "nationality": "German",
+   "name": "Badde",
+   "counter": null,
+   "counter_stacking_points": null
+  },
+  {
+   "nationality": "German",
+   "name": "Bach",
+   "counter": "Bach",
+   "counter_stacking_points": 2
+  },
+  {
+   "nationality": "German",
+   "name": "Dedeking",
+   "counter": null,
+   "counter_stacking_points": null
+  },
+  {
+   "nationality": "German",
+   "name": "Fischer",
+   "counter": null,
+   "counter_stacking_points": null
+  },
+  {
+   "nationality": "German",
+   "name": "Graf",
+   "counter": "Graf",
+   "counter_stacking_points": 2
+  },
+  {
+   "nationality": "German",
+   "name": "Kaiser",
+   "counter": null,
+   "counter_stacking_points": null
+  },
+  {
+   "nationality": "German",
+   "name": "Knabe",
+   "counter": "Knabe",
+   "counter_stacking_points": 2
+  },
+  {
+   "nationality": "German",
+   "name": "Kost",
+   "counter": null,
+   "counter_stacking_points": null
+  },
+  {
+   "nationality": "German",
+   "name": "Marcks",
+   "counter": "Marcks",
+   "counter_stacking_points": 2
+  },
+  {
+   "nationality": "German",
+   "name": "Menny",
+   "counter": null,
+   "counter_stacking_points": null
+  },
+  {
+   "nationality": "German",
+   "name": "Mitte",
+   "counter": null,
+   "counter_stacking_points": null
+  },
+  {
+   "nationality": "German",
+   "name": "Pfeiffer",
+   "counter": "Pfeiffer",
+   "counter_stacking_points": 2
+  },
+  {
+   "nationality": "German",
+   "name": "Schwerin",
+   "counter": "Schwrn",
+   "counter_stacking_points": 2
+  },
+  {
+   "nationality": "German",
+   "name": "Voss",
+   "counter": "Voss",
+   "counter_stacking_points": 2
+  },
+  {
+   "nationality": "Italian",
+   "name": "Allegri",
+   "counter": null,
+   "counter_stacking_points": null
+  },
+  {
+   "nationality": "Italian",
+   "name": "Bignami",
+   "counter": null,
+   "counter_stacking_points": null
+  },
+  {
+   "nationality": "Italian",
+   "name": "Calpani",
+   "counter": null,
+   "counter_stacking_points": null
+  },
+  {
+   "nationality": "Italian",
+   "name": "Crucilla",
+   "counter": null,
+   "counter_stacking_points": null
+  },
+  {
+   "nationality": "Italian",
+   "name": "Fabrizi",
+   "counter": null,
+   "counter_stacking_points": null
+  },
+  {
+   "nationality": "Italian",
+   "name": "Ferrara",
+   "counter": null,
+   "counter_stacking_points": null
+  },
+  {
+   "nationality": "Italian",
+   "name": "Moech",
+   "counter": null,
+   "counter_stacking_points": null
+  },
+  {
+   "nationality": "Italian",
+   "name": "Pacquali",
+   "counter": null,
+   "counter_stacking_points": null
+  },
+  {
+   "nationality": "Italian",
+   "name": "Piana",
+   "counter": null,
+   "counter_stacking_points": null
+  }
+ ]
+}

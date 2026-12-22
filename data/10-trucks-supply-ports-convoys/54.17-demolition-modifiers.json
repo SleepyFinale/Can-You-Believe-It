@@ -1,0 +1,51 @@
+{
+ "case": "54.17",
+ "title": "Supply Dump Demolition Table modifiers",
+ "source": "1979 scan, Common Charts & Tables p.14 (scan index 108)",
+ "notes": [
+  "Cumulative across groups; at most one row applies within a group, except extra_cpa which counts once per extra third (0, 1 or 2).",
+  "Group dump_total is skipped in a Major City hex."
+ ],
+ "rows": [
+  {
+   "group": "extra_cpa",
+   "condition": "each additional 1/3 of the unit's basic CPA expended",
+   "modifier": 1
+  },
+  {
+   "group": "unit_size",
+   "condition": "attempting unit is a full (non-shell) division",
+   "modifier": 1
+  },
+  {
+   "group": "unit_size",
+   "condition": "attempting unit(s) total 1 Stacking Point or less",
+   "modifier": -1
+  },
+  {
+   "group": "location",
+   "condition": "Major City hex",
+   "modifier": -2
+  },
+  {
+   "group": "dump_total",
+   "condition": "not a Major City; dump holds 500 or fewer points in total",
+   "modifier": 1
+  },
+  {
+   "group": "dump_total",
+   "condition": "not a Major City; dump holds 4000 or more points in total",
+   "modifier": -1
+  },
+  {
+   "group": "ownership",
+   "condition": "attempting unit(s) just captured the dump",
+   "modifier": 1
+  },
+  {
+   "group": "ownership",
+   "condition": "dump not just captured and nearest enemy unit is at least 20 CP away for a medium truck",
+   "modifier": -1
+  }
+ ]
+}

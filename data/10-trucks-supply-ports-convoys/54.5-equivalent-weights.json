@@ -1,0 +1,96 @@
+{
+ "case": "54.5",
+ "title": "Equivalent Weights Chart, in tonnage",
+ "source": "1979 scan, Common Charts & Tables p.15 (scan index 109)",
+ "notes": [
+  "Tons per point for naval convoy, interport transfer, railroad and air transport.",
+  "tons null: see note. Tonnage of replacements by Axis Naval Convoy is in the Axis Replacement Pool 20.66 (Axis charts, scan index 175).",
+  "Infantry replacement = 30 tons each by convoy (20.62, 56.24)."
+ ],
+ "rows": [
+  {
+   "item": "ammo",
+   "mode": "any",
+   "tons": 4,
+   "points_per_ton": 0.25,
+   "note": null
+  },
+  {
+   "item": "fuel",
+   "mode": "any",
+   "tons": 0.125,
+   "points_per_ton": 8,
+   "note": "printed 1/8"
+  },
+  {
+   "item": "stores",
+   "mode": "any",
+   "tons": 1,
+   "points_per_ton": 1,
+   "note": null
+  },
+  {
+   "item": "water",
+   "mode": "any",
+   "tons": 0.16666666666666666,
+   "points_per_ton": 6,
+   "note": "printed 1/6"
+  },
+  {
+   "item": "replacement_point",
+   "mode": "axis_naval_convoy",
+   "tons": null,
+   "points_per_ton": null,
+   "note": "varies by type, see 20.66"
+  },
+  {
+   "item": "replacement_point",
+   "mode": "interport",
+   "tons": null,
+   "points_per_ton": null,
+   "note": "not applicable; use Stacking Points"
+  },
+  {
+   "item": "replacement_point",
+   "mode": "railroad",
+   "tons": null,
+   "points_per_ton": null,
+   "note": "not applicable; use Stacking Points"
+  },
+  {
+   "item": "replacement_point",
+   "mode": "air",
+   "tons": 2,
+   "points_per_ton": 0.5,
+   "note": "infantry-class replacement points only"
+  },
+  {
+   "item": "truck_or_motorization_point",
+   "mode": "axis_naval_convoy",
+   "tons": null,
+   "points_per_ton": null,
+   "note": "varies by type, see 20.66"
+  },
+  {
+   "item": "truck_or_motorization_point",
+   "mode": "railroad",
+   "tons": null,
+   "points_per_ton": null,
+   "note": "not applicable; use Stacking Points"
+  },
+  {
+   "item": "truck_or_motorization_point",
+   "mode": "interport",
+   "tons": 50,
+   "points_per_ton": 0.02,
+   "note": "only unattached points, or attached points in excess of the parent unit's total TOE Strength Points"
+  },
+  {
+   "item": "truck_or_motorization_point",
+   "mode": "air",
+   "tons": null,
+   "points_per_ton": null,
+   "note": "prohibited"
+  }
+ ]
+}

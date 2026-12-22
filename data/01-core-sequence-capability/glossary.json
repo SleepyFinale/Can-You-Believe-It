@@ -1,0 +1,175 @@
+{
+ "case": "3.1",
+ "title": "Glossary of game terms",
+ "source": "July 2021 Land book pp. 4-6",
+ "notes": [
+  "Definitions are paraphrased for in-app help.",
+  "The scan's glossary is unchanged except for the clarifications to Parent Unit and Pinned."
+ ],
+ "rows": [
+  {
+   "term": "Actual Combat Value",
+   "definition": "Raw Points converted for combat resolution: Raw / 10 (chart 11.4)."
+  },
+  {
+   "term": "Air Facility",
+   "definition": "Air base: Airfield (large) or Air Landing Strip (small); for flying boats, Flying Boat Basin (large) or Alighting Area (small)."
+  },
+  {
+   "term": "Armored Vehicle",
+   "definition": "Tank, tank destroyer, armored car or self-propelled gun. Not halftracks or motorcycles."
+  },
+  {
+   "term": "Assault",
+   "definition": "Close-range ground combat: Anti-Armor (14.0) then Close Assault (15.0). A Probe is an Assault with minimal force."
+  },
+  {
+   "term": "Assigned",
+   "definition": "Organizationally part of a parent, wherever it is. Limited in number."
+  },
+  {
+   "term": "Attached",
+   "definition": "In the parent's hex and represented on the map by the parent's counter. A unit can be assigned to one parent and attached to another."
+  },
+  {
+   "term": "Battle Group",
+   "definition": "Brigade-equivalent headquarters able to attach many unit types."
+  },
+  {
+   "term": "Breakdown",
+   "definition": "Chance of vehicles becoming unusable from distance, terrain and type."
+  },
+  {
+   "term": "Breaking Off",
+   "definition": "Leaving combat status: Contact (light) or Engaged (heavy)."
+  },
+  {
+   "term": "Capability Point",
+   "definition": "Unit of time and effort; each unit has a Capability Point Allowance per Operations Stage."
+  },
+  {
+   "term": "Cohesion Level",
+   "definition": "Current effectiveness, changed by Reorganization and Disorganization Points."
+  },
+  {
+   "term": "Combat Air Patrol",
+   "definition": "Offensive: hunt intruders. Defensive: escort."
+  },
+  {
+   "term": "Combat Unit",
+   "definition": "Unit able to engage others in combat. HQs, Engineers and Dummy Tank Formations count in certain situations only."
+  },
+  {
+   "term": "Combined Arms Attack",
+   "definition": "Tanks in Close Assault backed by at least as many infantry TOE points; otherwise tank values are reduced."
+  },
+  {
+   "term": "Desert Raider",
+   "definition": "Company-size jeep group, normally moving unseen."
+  },
+  {
+   "term": "Efficiency Level",
+   "definition": "A port's handling ability and resilience."
+  },
+  {
+   "term": "Engineering Capability",
+   "definition": "An HQ's ability to construct and demolish."
+  },
+  {
+   "term": "Gun",
+   "definition": "Artillery, Anti-Tank or Anti-Aircraft."
+  },
+  {
+   "term": "Headquarters",
+   "definition": "Unit made of subsidiary units shown by its counter or by their own."
+  },
+  {
+   "term": "Holding-Off Barrage",
+   "definition": "Barrage that removes the duty to Close Assault an adjacent enemy unit."
+  },
+  {
+   "term": "Initiative",
+   "definition": "Holder decides who is Player A in each of the three Operations Stages."
+  },
+  {
+   "term": "Involuntary Movement",
+   "definition": "A Retreat forced by Close Assault."
+  },
+  {
+   "term": "Maneuver Element",
+   "definition": "A formation's tank and infantry units."
+  },
+  {
+   "term": "Morale",
+   "definition": "Willingness to fight; Basic Morale can be raised by training up to its rating and exceeded through success."
+  },
+  {
+   "term": "Motorized Unit",
+   "definition": "Moves by wheeled or tracked vehicle, permanently or by attached trucks."
+  },
+  {
+   "term": "Organization Size",
+   "definition": "Division-, Brigade-, Battalion- or Company-equivalent (-Eq)."
+  },
+  {
+   "term": "Parent Unit / Parent Formation",
+   "definition": "Clarification: a Parent Unit has counters attached; a Parent Formation has counters assigned. The rules mix the terms."
+  },
+  {
+   "term": "Pinned",
+   "definition": "Barrage: no voluntary movement for the rest of that Combat Phase and no combat. Air bombardment: different, see 41.9."
+  },
+  {
+   "term": "Reaction",
+   "definition": "Non-phasing unit moving away from an approaching enemy."
+  },
+  {
+   "term": "Readying Aircraft",
+   "definition": "Arming, fueling and refitting."
+  },
+  {
+   "term": "Reinforcement",
+   "definition": "Unit arriving after the start."
+  },
+  {
+   "term": "Replacement",
+   "definition": "Personnel or equipment points used to rebuild units."
+  },
+  {
+   "term": "Sequential Dice Roll",
+   "definition": "Two dice read as tens (larger die) and units (smaller die), 11 to 66."
+  },
+  {
+   "term": "Shell Unit",
+   "definition": "Unit below its minimum TOE or subsidiary units (9.26)."
+  },
+  {
+   "term": "Squadron Ground Support Unit (SGSU)",
+   "definition": "Ground crew and base of an air squadron."
+  },
+  {
+   "term": "Stacking Point",
+   "definition": "Ground or road space a unit takes."
+  },
+  {
+   "term": "Supplies",
+   "definition": "Ammo, Fuel, Stores, Water."
+  },
+  {
+   "term": "TOE Strength Point",
+   "definition": "Basic strength step: about 100 men, 5-8 armored vehicles or 4-8 guns."
+  },
+  {
+   "term": "Unit",
+   "definition": "A counter able to spend Capability Points."
+  },
+  {
+   "term": "Upgrading",
+   "definition": "Raising a unit's combat effectiveness."
+  },
+  {
+   "term": "Zone of Control",
+   "definition": "Up to the six adjacent hexes; opposing units must stop on entering and must attack adjacent units."
+  }
+ ]
+}

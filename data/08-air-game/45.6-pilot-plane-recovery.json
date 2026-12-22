@@ -1,0 +1,47 @@
+{
+ "case": "45.6",
+ "title": "Pilot and Plane Recovery Table",
+ "source": "1979 scan, Charts & Tables common to both players, p.10 (scan index 104)",
+ "notes": [
+  "One die per plane. Repair costs 1 Stores and 1 Fuel Point per plane.",
+  "shot_down applies only to planes with pilots (fighters and fighter-bombers), lost to planes or flak.",
+  "Attempt only during the first eligible Maintenance Segment/Phase after the loss. A repaired plane is unfueled, unarmed and unfit, and gets no normal maintenance until one Game-Turn after the roll. A surviving pilot returns one Game-Turn after the roll."
+ ],
+ "rows": [
+  {
+   "cause": "strafed_on_ground",
+   "die_min": 1,
+   "die_max": 2,
+   "plane_repairable": true,
+   "pilot_survives": null
+  },
+  {
+   "cause": "strafed_on_ground",
+   "die_min": 3,
+   "die_max": 6,
+   "plane_repairable": false,
+   "pilot_survives": null
+  },
+  {
+   "cause": "shot_down",
+   "die_min": 1,
+   "die_max": 1,
+   "plane_repairable": true,
+   "pilot_survives": true
+  },
+  {
+   "cause": "shot_down",
+   "die_min": 2,
+   "die_max": 2,
+   "plane_repairable": false,
+   "pilot_survives": true
+  },
+  {
+   "cause": "shot_down",
+   "die_min": 3,
+   "die_max": 6,
+   "plane_repairable": false,
+   "pilot_survives": false
+  }
+ ]
+}

@@ -1,0 +1,431 @@
+{
+ "case": "5.2, 48.0",
+ "title": "What to update on the sheets in each phase",
+ "source": "Compiled for this spec from the cases cited; phase ids from data/01-core-sequence-capability/sequence-of-play.json",
+ "notes": [
+  "A derived checklist, not a printed table. The owning domains hold the full rules; this only says which records change when.",
+  "scope player_part = once for Player A and once for Player B. The Movement and Combat steps can repeat.",
+  "OpStage counters are cleared at V.A here for convenience. Rest recovery (6.24) must be tested before the CP totals are cleared."
+ ],
+ "rows": [
+  {
+   "sequence_id": "I",
+   "scope": "game_turn",
+   "module": "core",
+   "update": "Record initiative winner; apply turn-track-events for the new Game-Turn",
+   "sheets": [],
+   "case": "7.0"
+  },
+  {
+   "sequence_id": "II.A",
+   "scope": "game_turn",
+   "module": "air",
+   "update": "Mark each plane Strategic or Land Support",
+   "sheets": [
+    "sgsu"
+   ],
+   "case": null
+  },
+  {
+   "sequence_id": "II.C",
+   "scope": "game_turn",
+   "module": "air",
+   "update": "Enter strategic missions",
+   "sheets": [
+    "sgsu",
+    "air_mission"
+   ],
+   "case": "39.12"
+  },
+  {
+   "sequence_id": "III.A",
+   "scope": "game_turn",
+   "module": "logistics",
+   "update": "Enter lane, arrival, cargo and tonnage of Axis convoys; plan Replacement Points",
+   "sheets": [
+    "naval_convoy"
+   ],
+   "case": "56.16"
+  },
+  {
+   "sequence_id": "III.B",
+   "scope": "game_turn",
+   "module": "logistics",
+   "update": "Reduce cargo by losses",
+   "sheets": [
+    "naval_convoy"
+   ],
+   "case": null
+  },
+  {
+   "sequence_id": "IV",
+   "scope": "game_turn",
+   "module": "logistics",
+   "update": "Subtract stores and Italian Pasta water; note shortages; apply weekly evaporation of fuel and water",
+   "sheets": [
+    "supply_dump",
+    "truck",
+    "brigade_toe",
+    "infantry_division",
+    "armored_division"
+   ],
+   "case": "51.1, 52.6, 49.3, 52.44"
+  },
+  {
+   "sequence_id": "V.A",
+   "scope": "operations_stage",
+   "module": "core",
+   "update": "Set CP expended and Breakdown Points to 0 for units, guards, prisoners and trucks",
+   "sheets": [
+    "field_commander",
+    "truck",
+    "pow"
+   ],
+   "case": "6.16"
+  },
+  {
+   "sequence_id": "V.B",
+   "scope": "operations_stage",
+   "module": "core",
+   "update": "Record weather by map section; take the extra hot-weather loss of fuel and stored water at once; mark depleted wells refilled where it rains",
+   "sheets": [
+    "supply_dump",
+    "truck"
+   ],
+   "case": "29.34, 49.3, 52.15"
+  },
+  {
+   "sequence_id": "V.C.1",
+   "scope": "operations_stage",
+   "module": "logistics",
+   "update": "Subtract water issued",
+   "sheets": [
+    "supply_dump",
+    "truck",
+    "brigade_toe",
+    "infantry_division",
+    "armored_division"
+   ],
+   "case": null
+  },
+  {
+   "sequence_id": "V.C.2",
+   "scope": "operations_stage",
+   "module": "core",
+   "update": "Change attachments, assignments and trucks; absorb Replacement Points",
+   "sheets": [
+    "brigade_toe",
+    "infantry_division",
+    "armored_division",
+    "truck"
+   ],
+   "case": "19.2, 20.49"
+  },
+  {
+   "sequence_id": "V.C.3",
+   "scope": "operations_stage",
+   "module": "logistics",
+   "update": "Reduce TOE for water or stores shortage",
+   "sheets": [
+    "brigade_toe",
+    "infantry_division",
+    "armored_division"
+   ],
+   "case": null
+  },
+  {
+   "sequence_id": "V.C.4a",
+   "scope": "operations_stage",
+   "module": "core",
+   "update": "Complete construction",
+   "sheets": [
+    "supply_dump"
+   ],
+   "case": null
+  },
+  {
+   "sequence_id": "V.C.4b",
+   "scope": "operations_stage",
+   "module": "core",
+   "update": "Record work started or continued; subtract its supplies",
+   "sheets": [
+    "supply_dump"
+   ],
+   "case": "24.0"
+  },
+  {
+   "sequence_id": "V.C.5a",
+   "scope": "operations_stage",
+   "module": "core",
+   "update": "Record completed training: Morale of units, trained Replacement Points",
+   "sheets": [
+    "brigade_toe",
+    "infantry_division",
+    "armored_division"
+   ],
+   "case": "17.3"
+  },
+  {
+   "sequence_id": "V.C.5b",
+   "scope": "operations_stage",
+   "module": "core",
+   "update": "Record training started or continued",
+   "sheets": [],
+   "case": "17.3"
+  },
+  {
+   "sequence_id": "V.C.6",
+   "scope": "operations_stage",
+   "module": "logistics",
+   "update": "Move supplies between dumps, trucks and units",
+   "sheets": [
+    "supply_dump",
+    "truck",
+    "requisition",
+    "supply_summary"
+   ],
+   "case": null
+  },
+  {
+   "sequence_id": "V.C.7",
+   "scope": "operations_stage",
+   "module": "logistics",
+   "update": "Move coastal cargo",
+   "sheets": [
+    "naval_convoy",
+    "supply_dump"
+   ],
+   "case": null
+  },
+  {
+   "sequence_id": "V.D",
+   "scope": "operations_stage",
+   "module": "core",
+   "update": "Add arriving units, Replacement Points and convoy cargo; set up new log sheets",
+   "sheets": [
+    "naval_convoy",
+    "supply_dump",
+    "brigade_toe",
+    "infantry_division",
+    "armored_division"
+   ],
+   "case": "4.42"
+  },
+  {
+   "sequence_id": "V.E.1",
+   "scope": "operations_stage",
+   "module": "core",
+   "update": "Record the assignment of each Commonwealth ship; no printed form",
+   "sheets": [],
+   "case": "30.34"
+  },
+  {
+   "sequence_id": "V.E.2",
+   "scope": "operations_stage",
+   "module": "core",
+   "update": "Record ship repairs; no printed form",
+   "sheets": [],
+   "case": "30.0"
+  },
+  {
+   "sequence_id": "V.F.1",
+   "scope": "operations_stage",
+   "module": "air",
+   "update": "Enter Land Support missions",
+   "sheets": [
+    "sgsu",
+    "air_mission"
+   ],
+   "case": "41.21"
+  },
+  {
+   "sequence_id": "V.F.4",
+   "scope": "operations_stage",
+   "module": "air",
+   "update": "Subtract flak ammunition; record plane losses and aborts",
+   "sheets": [
+    "sgsu",
+    "supply_dump",
+    "brigade_toe",
+    "infantry_division",
+    "armored_division"
+   ],
+   "case": "50.2"
+  },
+  {
+   "sequence_id": "V.F.5",
+   "scope": "operations_stage",
+   "module": "air",
+   "update": "Record plane and pilot losses, clear fuel, ready and ammunition of planes that flew",
+   "sheets": [
+    "sgsu"
+   ],
+   "case": "34.74, 38.45"
+  },
+  {
+   "sequence_id": "V.F.7",
+   "scope": "operations_stage",
+   "module": "air",
+   "update": "Subtract fuel and ammunition; mark planes fueled and ready",
+   "sheets": [
+    "sgsu",
+    "supply_dump"
+   ],
+   "case": "38.24"
+  },
+  {
+   "sequence_id": "V.H.1",
+   "scope": "player_part",
+   "module": "core",
+   "update": "Add CP, Breakdown Points and Disorganization; subtract fuel; record CP spent in reaction by the other side",
+   "sheets": [
+    "field_commander",
+    "brigade_toe",
+    "infantry_division",
+    "armored_division"
+   ],
+   "case": "6.14"
+  },
+  {
+   "sequence_id": "V.H.2",
+   "scope": "player_part",
+   "module": "core",
+   "update": "Move broken-down points from the unit to a marker",
+   "sheets": [
+    "vehicle_repair"
+   ],
+   "case": "21.42"
+  },
+  {
+   "sequence_id": "V.H.3a",
+   "scope": "player_part",
+   "module": "core",
+   "update": "Note Forward or Back for guns",
+   "sheets": [
+    "brigade_toe",
+    "infantry_division",
+    "armored_division"
+   ],
+   "case": "12.12"
+  },
+  {
+   "sequence_id": "V.H.3b",
+   "scope": "player_part",
+   "module": "core",
+   "update": "Subtract ammunition and CP; reduce TOE",
+   "sheets": [
+    "field_commander",
+    "brigade_toe",
+    "infantry_division",
+    "armored_division"
+   ],
+   "case": null
+  },
+  {
+   "sequence_id": "V.H.3e",
+   "scope": "player_part",
+   "module": "core",
+   "update": "Subtract ammunition; record destroyed tanks by marker",
+   "sheets": [
+    "vehicle_repair",
+    "brigade_toe",
+    "infantry_division",
+    "armored_division"
+   ],
+   "case": "14.24, 14.46"
+  },
+  {
+   "sequence_id": "V.H.3f",
+   "scope": "player_part",
+   "module": "core",
+   "update": "Subtract ammunition; reduce TOE; change Cohesion; add prisoners and guards",
+   "sheets": [
+    "field_commander",
+    "brigade_toe",
+    "infantry_division",
+    "armored_division",
+    "pow"
+   ],
+   "case": null
+  },
+  {
+   "sequence_id": "V.J",
+   "scope": "player_part",
+   "module": "core",
+   "update": "Add CP; change location and loads of convoy trucks; move prisoners",
+   "sheets": [
+    "truck",
+    "supply_dump",
+    "pow"
+   ],
+   "case": null
+  },
+  {
+   "sequence_id": "V.K",
+   "scope": "player_part",
+   "module": "core",
+   "update": "Change location of units and supplies moved by rail",
+   "sheets": [
+    "supply_dump",
+    "brigade_toe",
+    "infantry_division",
+    "armored_division"
+   ],
+   "case": "54.3, 8.7"
+  },
+  {
+   "sequence_id": "V.L.1",
+   "scope": "player_part",
+   "module": "core",
+   "update": "Change vehicle location, splitting rows if only part is towed",
+   "sheets": [
+    "vehicle_repair"
+   ],
+   "case": "21.64"
+  },
+  {
+   "sequence_id": "V.L.2",
+   "scope": "player_part",
+   "module": "core",
+   "update": "Remove repaired vehicles; subtract repair supplies",
+   "sheets": [
+    "vehicle_repair",
+    "supply_dump"
+   ],
+   "case": null
+  },
+  {
+   "sequence_id": "V.M",
+   "scope": "player_part",
+   "module": "core",
+   "update": "Note patrol points and losses",
+   "sheets": [
+    "brigade_toe",
+    "infantry_division",
+    "armored_division"
+   ],
+   "case": "16.12"
+  },
+  {
+   "sequence_id": "VIII.B",
+   "scope": "game_turn",
+   "module": "air",
+   "update": "Refuel and refit strategic planes",
+   "sheets": [
+    "sgsu",
+    "supply_dump"
+   ],
+   "case": "38.24, 38.32"
+  },
+  {
+   "sequence_id": "IX",
+   "scope": "game_turn",
+   "module": "core",
+   "update": "Advance the Game-Turn; clear strategic missions",
+   "sheets": [
+    "sgsu"
+   ],
+   "case": null
+  }
+ ]
+}

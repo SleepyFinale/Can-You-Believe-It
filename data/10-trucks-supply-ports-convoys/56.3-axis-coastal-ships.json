@@ -1,0 +1,49 @@
+{
+ "case": "56.31, 4.21",
+ "title": "Axis Coastal Shipping counters",
+ "source": "1979 scan, Counter Section Nr. 5 (scan index 92); all nine counter sections checked (scan indexes 90-94)",
+ "notes": [
+  "Capacity is one cargo type at a time. Derived points use the 54.5 weights.",
+  "CPA 50, one CP per sea hex, 5 CP to load, 5 CP to unload, no fuel (56.31-56.35).",
+  "Off-map: four 'Tripoli-Tunis' boxes per Operations Stage (56.31 addition).",
+  "Starting places: group 60 Tripoli (60.35); group 62 anywhere on Maps A, B and C (62.46); group 63 any port between Tobruk and Tripoli (63.45); group 61 not stated. All start empty (59.54)."
+ ],
+ "rows": [
+  {
+   "ship": "A",
+   "capacity_tons": 1000,
+   "cpa": 50,
+   "max_ammo": 250,
+   "max_fuel": 8000,
+   "max_stores": 1000,
+   "max_water": 6000
+  },
+  {
+   "ship": "B",
+   "capacity_tons": 1000,
+   "cpa": 50,
+   "max_ammo": 250,
+   "max_fuel": 8000,
+   "max_stores": 1000,
+   "max_water": 6000
+  },
+  {
+   "ship": "C",
+   "capacity_tons": 1000,
+   "cpa": 50,
+   "max_ammo": 250,
+   "max_fuel": 8000,
+   "max_stores": 1000,
+   "max_water": 6000
+  },
+  {
+   "ship": "D",
+   "capacity_tons": 2000,
+   "cpa": 50,
+   "max_ammo": 500,
+   "max_fuel": 16000,
+   "max_stores": 2000,
+   "max_water": 12000
+  }
+ ]
+}

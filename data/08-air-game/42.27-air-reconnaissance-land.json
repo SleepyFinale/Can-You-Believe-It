@@ -1,0 +1,61 @@
+{
+ "case": "42.27",
+ "title": "Air Reconnaissance of Land Units Table",
+ "source": "1979 scan, Charts & Tables common to both players, p.11 (scan index 105)",
+ "notes": [
+  "One die, +1 per four planes completing the mission (ignore fractions).",
+  "revealed = battalion-equivalents; 'all' = every unit in the hex whatever its size."
+ ],
+ "rows": [
+  {
+   "modified_die_min": 1,
+   "modified_die_max": 2,
+   "revealed": 0
+  },
+  {
+   "modified_die_min": 3,
+   "modified_die_max": 4,
+   "revealed": 1
+  },
+  {
+   "modified_die_min": 5,
+   "modified_die_max": 6,
+   "revealed": 2
+  },
+  {
+   "modified_die_min": 7,
+   "modified_die_max": 7,
+   "revealed": 3
+  },
+  {
+   "modified_die_min": 8,
+   "modified_die_max": 8,
+   "revealed": 4
+  },
+  {
+   "modified_die_min": 9,
+   "modified_die_max": 9,
+   "revealed": 5
+  },
+  {
+   "modified_die_min": 10,
+   "modified_die_max": 10,
+   "revealed": 6
+  },
+  {
+   "modified_die_min": 11,
+   "modified_die_max": 11,
+   "revealed": 7
+  },
+  {
+   "modified_die_min": 12,
+   "modified_die_max": 12,
+   "revealed": 8
+  },
+  {
+   "modified_die_min": 13,
+   "modified_die_max": null,
+   "revealed": "all"
+  }
+ ]
+}

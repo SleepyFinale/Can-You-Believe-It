@@ -1,0 +1,34 @@
+{
+ "case": "30.46",
+ "title": "Chariot Raid Table",
+ "source": "1979 scan index 176 (Axis charts)",
+ "notes": [
+  "One die. The total of the dice rolled is Gun Rating damage points, distributed among ships in Alexandria as the Axis chooses."
+ ],
+ "rows": [
+  {
+   "die": 1,
+   "damage_dice": 3
+  },
+  {
+   "die": 2,
+   "damage_dice": 2
+  },
+  {
+   "die": 3,
+   "damage_dice": 2
+  },
+  {
+   "die": 4,
+   "damage_dice": 1
+  },
+  {
+   "die": 5,
+   "damage_dice": 1
+  },
+  {
+   "die": 6,
+   "damage_dice": 0
+  }
+ ]
+}

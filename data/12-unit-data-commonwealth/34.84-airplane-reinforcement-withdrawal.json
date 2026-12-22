@@ -1,0 +1,1566 @@
+{
+ "case": "34.84",
+ "title": "Commonwealth Airplane Reinforcement and Squadron Withdrawal Chart",
+ "source": "1979 scan p142 (0-based)",
+ "notes": [
+  "Planes for a month are divided as evenly as possible among its four weeks unless one Game-Turn is named.",
+  "Withdrawn squadrons leave at the beginning of the month (except Nov II 1940), hold at least 12 planes, and may come from anywhere on the maps, Malta or the Allied off-map airfields. fighter = able to fly CAP, bomber = able to bomb, reconnaissance = able to fly recon.",
+  "Qualifiers: * one squadron must have at least 12 Beaufighters of either model. ** two squadrons must each have at least 12 planes with a possible bombload of at least 9 Bomb Points. ‡ one squadron must have at least 9 Bomb Points.",
+  "The legend also defines a dagger (both squadrons at least 12 Beaufighters each) that no entry visibly uses.",
+  "March 1941 prints Wellington with no mark number, and March 1941 and January 1942 print Lysander with none; kept as printed."
+ ],
+ "rows": [
+  {
+   "month": "1940 Sep IV",
+   "gt_from": 2,
+   "gt_to": 2,
+   "planes": [
+    {
+     "type": "Fulmar",
+     "number": 3
+    },
+    {
+     "type": "Hurricane I",
+     "number": 2
+    }
+   ],
+   "squadron_withdrawals": null
+  },
+  {
+   "month": "1940 Oct I",
+   "gt_from": 3,
+   "gt_to": 3,
+   "planes": [
+    {
+     "type": "Blenheim I",
+     "number": 30
+    },
+    {
+     "type": "Skua II",
+     "number": 6
+    }
+   ],
+   "squadron_withdrawals": [
+    {
+     "squadrons": 1,
+     "role": "fighter",
+     "qualifier": null
+    }
+   ]
+  },
+  {
+   "month": "1940 Nov II",
+   "gt_from": 8,
+   "gt_to": 8,
+   "planes": [
+    {
+     "type": "B17D",
+     "number": 4
+    }
+   ],
+   "squadron_withdrawals": [
+    {
+     "squadrons": 2,
+     "role": "fighter",
+     "qualifier": null
+    },
+    {
+     "squadrons": 2,
+     "role": "bomber",
+     "qualifier": "**"
+    }
+   ]
+  },
+  {
+   "month": "1940 Dec I",
+   "gt_from": 11,
+   "gt_to": 11,
+   "planes": [
+    {
+     "type": "Blenheim IV",
+     "number": 12
+    },
+    {
+     "type": "Wellington I",
+     "number": 40
+    }
+   ],
+   "squadron_withdrawals": [
+    {
+     "squadrons": 1,
+     "role": "bomber",
+     "qualifier": null
+    }
+   ]
+  },
+  {
+   "month": "1941 Jan",
+   "gt_from": 15,
+   "gt_to": 18,
+   "planes": [
+    {
+     "type": "Hurricane I",
+     "number": 44
+    },
+    {
+     "type": "Blenheim I",
+     "number": 12
+    },
+    {
+     "type": "Wellington I",
+     "number": 1
+    }
+   ],
+   "squadron_withdrawals": [
+    {
+     "squadrons": 1,
+     "role": "fighter",
+     "qualifier": null
+    },
+    {
+     "squadrons": 2,
+     "role": "bomber",
+     "qualifier": "**"
+    }
+   ]
+  },
+  {
+   "month": "1941 Feb",
+   "gt_from": 19,
+   "gt_to": 22,
+   "planes": [
+    {
+     "type": "Hurricane I",
+     "number": 30
+    },
+    {
+     "type": "Blenheim I",
+     "number": 24
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 14
+    },
+    {
+     "type": "Maryland",
+     "number": 2
+    },
+    {
+     "type": "Wellington I",
+     "number": 2
+    }
+   ],
+   "squadron_withdrawals": [
+    {
+     "squadrons": 1,
+     "role": "fighter",
+     "qualifier": null
+    }
+   ]
+  },
+  {
+   "month": "1941 Mar",
+   "gt_from": 23,
+   "gt_to": 26,
+   "planes": [
+    {
+     "type": "Blenheim IVF",
+     "number": 14
+    },
+    {
+     "type": "Hurricane I",
+     "number": 13
+    },
+    {
+     "type": "Tomahawk",
+     "number": 2
+    },
+    {
+     "type": "Blenheim I",
+     "number": 21
+    },
+    {
+     "type": "Maryland",
+     "number": 6
+    },
+    {
+     "type": "Lysander",
+     "number": 6
+    },
+    {
+     "type": "Wellington",
+     "number": 16
+    }
+   ],
+   "squadron_withdrawals": [
+    {
+     "squadrons": 1,
+     "role": "bomber",
+     "qualifier": null
+    }
+   ]
+  },
+  {
+   "month": "1941 Apr",
+   "gt_from": 27,
+   "gt_to": 30,
+   "planes": [
+    {
+     "type": "Hurricane I",
+     "number": 66
+    },
+    {
+     "type": "Tomahawk",
+     "number": 25
+    },
+    {
+     "type": "Blenheim I",
+     "number": 18
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 10
+    },
+    {
+     "type": "Maryland",
+     "number": 6
+    },
+    {
+     "type": "Lysander I",
+     "number": 6
+    },
+    {
+     "type": "Wellington I",
+     "number": 13
+    },
+    {
+     "type": "Wellington IV",
+     "number": 14
+    }
+   ],
+   "squadron_withdrawals": [
+    {
+     "squadrons": 1,
+     "role": "fighter",
+     "qualifier": null
+    }
+   ]
+  },
+  {
+   "month": "1941 May",
+   "gt_from": 31,
+   "gt_to": 34,
+   "planes": [
+    {
+     "type": "Beaufighter IF",
+     "number": 16
+    },
+    {
+     "type": "Hurricane I",
+     "number": 65
+    },
+    {
+     "type": "Tomahawk",
+     "number": 21
+    },
+    {
+     "type": "Blenheim I",
+     "number": 20
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 9
+    },
+    {
+     "type": "Maryland",
+     "number": 7
+    },
+    {
+     "type": "Wellington IV",
+     "number": 15
+    }
+   ],
+   "squadron_withdrawals": null
+  },
+  {
+   "month": "1941 Jun",
+   "gt_from": 35,
+   "gt_to": 38,
+   "planes": [
+    {
+     "type": "Beaufighter IF",
+     "number": 5
+    },
+    {
+     "type": "Blenheim IVF",
+     "number": 15
+    },
+    {
+     "type": "Gladiator II",
+     "number": 5
+    },
+    {
+     "type": "Hurricane I",
+     "number": 136
+    },
+    {
+     "type": "Tomahawk",
+     "number": 41
+    },
+    {
+     "type": "Blenheim I",
+     "number": 10
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 10
+    },
+    {
+     "type": "Maryland",
+     "number": 6
+    },
+    {
+     "type": "Lysander I",
+     "number": 12
+    },
+    {
+     "type": "Wellington I",
+     "number": 6
+    }
+   ],
+   "squadron_withdrawals": [
+    {
+     "squadrons": 1,
+     "role": "fighter",
+     "qualifier": null
+    },
+    {
+     "squadrons": 1,
+     "role": "bomber",
+     "qualifier": null
+    }
+   ]
+  },
+  {
+   "month": "1941 Jul",
+   "gt_from": 39,
+   "gt_to": 42,
+   "planes": [
+    {
+     "type": "Gladiator II",
+     "number": 3
+    },
+    {
+     "type": "Hurricane I",
+     "number": 32
+    },
+    {
+     "type": "Tomahawk",
+     "number": 20
+    },
+    {
+     "type": "Wildcat",
+     "number": 15
+    },
+    {
+     "type": "Albacore",
+     "number": 12
+    },
+    {
+     "type": "Blenheim I",
+     "number": 35
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 50
+    },
+    {
+     "type": "Maryland",
+     "number": 12
+    },
+    {
+     "type": "Wellington I",
+     "number": 10
+    },
+    {
+     "type": "Wellington IV",
+     "number": 16
+    }
+   ],
+   "squadron_withdrawals": [
+    {
+     "squadrons": 1,
+     "role": "reconnaissance",
+     "qualifier": null
+    }
+   ]
+  },
+  {
+   "month": "1941 Aug",
+   "gt_from": 43,
+   "gt_to": 46,
+   "planes": [
+    {
+     "type": "Beaufighter IF",
+     "number": 4
+    },
+    {
+     "type": "Gladiator II",
+     "number": 2
+    },
+    {
+     "type": "Hurricane I",
+     "number": 27
+    },
+    {
+     "type": "Tomahawk",
+     "number": 67
+    },
+    {
+     "type": "Beaufort I",
+     "number": 7
+    },
+    {
+     "type": "Blenheim I",
+     "number": 22
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 44
+    },
+    {
+     "type": "Maryland",
+     "number": 30
+    },
+    {
+     "type": "Wellington IV",
+     "number": 14
+    }
+   ],
+   "squadron_withdrawals": [
+    {
+     "squadrons": 1,
+     "role": "bomber",
+     "qualifier": null
+    }
+   ]
+  },
+  {
+   "month": "1941 Sep",
+   "gt_from": 47,
+   "gt_to": 50,
+   "planes": [
+    {
+     "type": "Beaufighter IF",
+     "number": 3
+    },
+    {
+     "type": "Blenheim IVF",
+     "number": 13
+    },
+    {
+     "type": "Hurricane I",
+     "number": 140
+    },
+    {
+     "type": "Hurricane IIA",
+     "number": 20
+    },
+    {
+     "type": "Tomahawk",
+     "number": 23
+    },
+    {
+     "type": "Beaufort I",
+     "number": 2
+    },
+    {
+     "type": "Blenheim I",
+     "number": 15
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 10
+    },
+    {
+     "type": "Maryland",
+     "number": 3
+    },
+    {
+     "type": "Wellington IV",
+     "number": 13
+    }
+   ],
+   "squadron_withdrawals": [
+    {
+     "squadrons": 1,
+     "role": "fighter",
+     "qualifier": "*"
+    }
+   ]
+  },
+  {
+   "month": "1941 Oct",
+   "gt_from": 51,
+   "gt_to": 54,
+   "planes": [
+    {
+     "type": "Beaufighter IF",
+     "number": 8
+    },
+    {
+     "type": "Fulmar",
+     "number": 15
+    },
+    {
+     "type": "Hurricane I",
+     "number": 81
+    },
+    {
+     "type": "Tomahawk",
+     "number": 16
+    },
+    {
+     "type": "B17D",
+     "number": 3
+    },
+    {
+     "type": "Beaufort I",
+     "number": 3
+    },
+    {
+     "type": "Blenheim I",
+     "number": 10
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 26
+    },
+    {
+     "type": "Boston III",
+     "number": 7
+    },
+    {
+     "type": "Maryland",
+     "number": 2
+    },
+    {
+     "type": "Wellington I",
+     "number": 15
+    }
+   ],
+   "squadron_withdrawals": null
+  },
+  {
+   "month": "1941 Nov",
+   "gt_from": 55,
+   "gt_to": 58,
+   "planes": [
+    {
+     "type": "Beaufighter IF",
+     "number": 1
+    },
+    {
+     "type": "Hurricane I",
+     "number": 40
+    },
+    {
+     "type": "Hurricane IIA",
+     "number": 20
+    },
+    {
+     "type": "Kittyhawk I",
+     "number": 62
+    },
+    {
+     "type": "B17D",
+     "number": 1
+    },
+    {
+     "type": "Baltimore I",
+     "number": 4
+    },
+    {
+     "type": "Beaufort I",
+     "number": 4
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 16
+    },
+    {
+     "type": "Bombay",
+     "number": 1
+    },
+    {
+     "type": "Boston III",
+     "number": 23
+    },
+    {
+     "type": "Maryland",
+     "number": 2
+    },
+    {
+     "type": "Wellington I",
+     "number": 17
+    }
+   ],
+   "squadron_withdrawals": null
+  },
+  {
+   "month": "1941 Dec",
+   "gt_from": 59,
+   "gt_to": 62,
+   "planes": [
+    {
+     "type": "Beaufighter IF",
+     "number": 32
+    },
+    {
+     "type": "Hurricane I",
+     "number": 61
+    },
+    {
+     "type": "Hurricane IIA",
+     "number": 32
+    },
+    {
+     "type": "Kittyhawk I",
+     "number": 90
+    },
+    {
+     "type": "Kittyhawk II",
+     "number": 45
+    },
+    {
+     "type": "Baltimore I",
+     "number": 9
+    },
+    {
+     "type": "Beaufort I",
+     "number": 1
+    },
+    {
+     "type": "Blenheim I",
+     "number": 40
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 20
+    },
+    {
+     "type": "Boston III",
+     "number": 32
+    },
+    {
+     "type": "Maryland",
+     "number": 3
+    },
+    {
+     "type": "Tiger Moth II",
+     "number": 1
+    },
+    {
+     "type": "Wellington I",
+     "number": 10
+    },
+    {
+     "type": "Wellington IV",
+     "number": 9
+    }
+   ],
+   "squadron_withdrawals": [
+    {
+     "squadrons": 2,
+     "role": "fighter",
+     "qualifier": null
+    },
+    {
+     "squadrons": 1,
+     "role": "bomber",
+     "qualifier": null
+    }
+   ]
+  },
+  {
+   "month": "1942 Jan",
+   "gt_from": 63,
+   "gt_to": 66,
+   "planes": [
+    {
+     "type": "Beaufighter IF",
+     "number": 3
+    },
+    {
+     "type": "Blenheim IVF",
+     "number": 15
+    },
+    {
+     "type": "Hurricane I",
+     "number": 96
+    },
+    {
+     "type": "Hurricane IIA",
+     "number": 54
+    },
+    {
+     "type": "Hurricane IIB",
+     "number": 36
+    },
+    {
+     "type": "Kittyhawk I",
+     "number": 56
+    },
+    {
+     "type": "Kittyhawk II",
+     "number": 45
+    },
+    {
+     "type": "Kittyhawk III",
+     "number": 15
+    },
+    {
+     "type": "Tomahawk",
+     "number": 4
+    },
+    {
+     "type": "Caudron",
+     "number": 1
+    },
+    {
+     "type": "B17D",
+     "number": 4
+    },
+    {
+     "type": "B24",
+     "number": 4
+    },
+    {
+     "type": "Baltimore I",
+     "number": 15
+    },
+    {
+     "type": "Beaufort I",
+     "number": 2
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 37
+    },
+    {
+     "type": "Boston III",
+     "number": 7
+    },
+    {
+     "type": "Hudson",
+     "number": 3
+    },
+    {
+     "type": "Lysander",
+     "number": 3
+    },
+    {
+     "type": "Wellington IV",
+     "number": 18
+    }
+   ],
+   "squadron_withdrawals": [
+    {
+     "squadrons": 4,
+     "role": "bomber",
+     "qualifier": "**"
+    }
+   ]
+  },
+  {
+   "month": "1942 Feb",
+   "gt_from": 67,
+   "gt_to": 70,
+   "planes": [
+    {
+     "type": "Beaufighter IF",
+     "number": 21
+    },
+    {
+     "type": "Blenheim IVF",
+     "number": 7
+    },
+    {
+     "type": "Hurricane I",
+     "number": 15
+    },
+    {
+     "type": "Hurricane IIA",
+     "number": 36
+    },
+    {
+     "type": "Hurricane IIB",
+     "number": 21
+    },
+    {
+     "type": "Hurricane IIC",
+     "number": 16
+    },
+    {
+     "type": "Kittyhawk II",
+     "number": 30
+    },
+    {
+     "type": "Kittyhawk III",
+     "number": 12
+    },
+    {
+     "type": "Baltimore I",
+     "number": 30
+    },
+    {
+     "type": "Beaufort I",
+     "number": 6
+    },
+    {
+     "type": "Boston III",
+     "number": 4
+    },
+    {
+     "type": "Maryland",
+     "number": 2
+    },
+    {
+     "type": "Wellington I",
+     "number": 2
+    },
+    {
+     "type": "Wellington IV",
+     "number": 30
+    }
+   ],
+   "squadron_withdrawals": [
+    {
+     "squadrons": 2,
+     "role": "fighter",
+     "qualifier": null
+    },
+    {
+     "squadrons": 2,
+     "role": "bomber",
+     "qualifier": "‡"
+    }
+   ]
+  },
+  {
+   "month": "1942 Mar",
+   "gt_from": 71,
+   "gt_to": 74,
+   "planes": [
+    {
+     "type": "Beaufighter IF",
+     "number": 25
+    },
+    {
+     "type": "Hurricane I",
+     "number": 18
+    },
+    {
+     "type": "Hurricane IIA",
+     "number": 3
+    },
+    {
+     "type": "Hurricane IIB",
+     "number": 38
+    },
+    {
+     "type": "Hurricane IIC",
+     "number": 22
+    },
+    {
+     "type": "Kittyhawk I",
+     "number": 30
+    },
+    {
+     "type": "Kittyhawk II",
+     "number": 48
+    },
+    {
+     "type": "Kittyhawk III",
+     "number": 30
+    },
+    {
+     "type": "Spitfire VB",
+     "number": 35
+    },
+    {
+     "type": "Anson I",
+     "number": 12
+    },
+    {
+     "type": "Baltimore I",
+     "number": 46
+    },
+    {
+     "type": "Beaufort I",
+     "number": 12
+    },
+    {
+     "type": "Boston III",
+     "number": 10
+    },
+    {
+     "type": "Hudson",
+     "number": 10
+    },
+    {
+     "type": "Sunderland",
+     "number": 1
+    },
+    {
+     "type": "Wellington I",
+     "number": 30
+    },
+    {
+     "type": "Wellington IV",
+     "number": 60
+    }
+   ],
+   "squadron_withdrawals": null
+  },
+  {
+   "month": "1942 Apr",
+   "gt_from": 75,
+   "gt_to": 78,
+   "planes": [
+    {
+     "type": "Beaufighter IF",
+     "number": 13
+    },
+    {
+     "type": "Beaufighter VI",
+     "number": 5
+    },
+    {
+     "type": "Hurricane IIA",
+     "number": 15
+    },
+    {
+     "type": "Hurricane IIB",
+     "number": 60
+    },
+    {
+     "type": "Hurricane IIC",
+     "number": 36
+    },
+    {
+     "type": "Kittyhawk II",
+     "number": 11
+    },
+    {
+     "type": "Spitfire VB",
+     "number": 61
+    },
+    {
+     "type": "Caudron",
+     "number": 2
+    },
+    {
+     "type": "Anson I",
+     "number": 4
+    },
+    {
+     "type": "Baltimore I",
+     "number": 50
+    },
+    {
+     "type": "Beaufort I",
+     "number": 5
+    },
+    {
+     "type": "Boston III",
+     "number": 2
+    },
+    {
+     "type": "Hudson",
+     "number": 13
+    },
+    {
+     "type": "Potez",
+     "number": 2
+    },
+    {
+     "type": "Wellington I",
+     "number": 16
+    },
+    {
+     "type": "Wellington IV",
+     "number": 45
+    }
+   ],
+   "squadron_withdrawals": null
+  },
+  {
+   "month": "1942 May",
+   "gt_from": 79,
+   "gt_to": 82,
+   "planes": [
+    {
+     "type": "Beaufighter IF",
+     "number": 3
+    },
+    {
+     "type": "Beaufighter VI",
+     "number": 17
+    },
+    {
+     "type": "Hurricane IID",
+     "number": 13
+    },
+    {
+     "type": "Kittyhawk I",
+     "number": 16
+    },
+    {
+     "type": "Kittyhawk III",
+     "number": 40
+    },
+    {
+     "type": "Spitfire VB",
+     "number": 96
+    },
+    {
+     "type": "Tomahawk",
+     "number": 3
+    },
+    {
+     "type": "Dewoitine",
+     "number": 2
+    },
+    {
+     "type": "Anson I",
+     "number": 22
+    },
+    {
+     "type": "B17D",
+     "number": 25
+    },
+    {
+     "type": "B24",
+     "number": 25
+    },
+    {
+     "type": "Baltimore I",
+     "number": 42
+    },
+    {
+     "type": "Beaufort I",
+     "number": 10
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 23
+    },
+    {
+     "type": "Hudson",
+     "number": 42
+    },
+    {
+     "type": "Maryland",
+     "number": 1
+    },
+    {
+     "type": "Wellington IV",
+     "number": 57
+    }
+   ],
+   "squadron_withdrawals": [
+    {
+     "squadrons": 1,
+     "role": "fighter",
+     "qualifier": null
+    }
+   ]
+  },
+  {
+   "month": "1942 Jun",
+   "gt_from": 83,
+   "gt_to": 86,
+   "planes": [
+    {
+     "type": "Beaufighter VI",
+     "number": 31
+    },
+    {
+     "type": "Hurricane IIA",
+     "number": 18
+    },
+    {
+     "type": "Hurricane IIB",
+     "number": 36
+    },
+    {
+     "type": "Hurricane IIC",
+     "number": 50
+    },
+    {
+     "type": "Kittyhawk II",
+     "number": 16
+    },
+    {
+     "type": "Kittyhawk III",
+     "number": 35
+    },
+    {
+     "type": "Spitfire VB",
+     "number": 59
+    },
+    {
+     "type": "Spitfire VC",
+     "number": 14
+    },
+    {
+     "type": "Baltimore I",
+     "number": 26
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 42
+    },
+    {
+     "type": "Beaufort I",
+     "number": 4
+    },
+    {
+     "type": "Boston III",
+     "number": 5
+    },
+    {
+     "type": "Hudson",
+     "number": 4
+    }
+   ],
+   "squadron_withdrawals": null
+  },
+  {
+   "month": "1942 Jul",
+   "gt_from": 87,
+   "gt_to": 90,
+   "planes": [
+    {
+     "type": "Beaufighter IF",
+     "number": 4
+    },
+    {
+     "type": "Beaufighter VI",
+     "number": 28
+    },
+    {
+     "type": "Hurricane IIA",
+     "number": 18
+    },
+    {
+     "type": "Hurricane IIB",
+     "number": 30
+    },
+    {
+     "type": "Hurricane IIC",
+     "number": 30
+    },
+    {
+     "type": "Kittyhawk I",
+     "number": 23
+    },
+    {
+     "type": "Spitfire VB",
+     "number": 22
+    },
+    {
+     "type": "Spitfire VC",
+     "number": 59
+    },
+    {
+     "type": "Anson I",
+     "number": 4
+    },
+    {
+     "type": "B24",
+     "number": 2
+    },
+    {
+     "type": "Baltimore I",
+     "number": 8
+    },
+    {
+     "type": "Beaufort I",
+     "number": 12
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 136
+    },
+    {
+     "type": "Halifax II",
+     "number": 24
+    },
+    {
+     "type": "Hudson",
+     "number": 42
+    },
+    {
+     "type": "Wellington I",
+     "number": 6
+    },
+    {
+     "type": "Wellington IV",
+     "number": 18
+    }
+   ],
+   "squadron_withdrawals": null
+  },
+  {
+   "month": "1942 Aug",
+   "gt_from": 91,
+   "gt_to": 94,
+   "planes": [
+    {
+     "type": "Beaufighter VI",
+     "number": 49
+    },
+    {
+     "type": "Hurricane IIA",
+     "number": 35
+    },
+    {
+     "type": "Hurricane IIB",
+     "number": 12
+    },
+    {
+     "type": "Hurricane IIC",
+     "number": 36
+    },
+    {
+     "type": "Kittyhawk II",
+     "number": 36
+    },
+    {
+     "type": "Kittyhawk III",
+     "number": 43
+    },
+    {
+     "type": "Spitfire VB",
+     "number": 30
+    },
+    {
+     "type": "Spitfire VC",
+     "number": 42
+    },
+    {
+     "type": "Dewoitine",
+     "number": 1
+    },
+    {
+     "type": "Anson I",
+     "number": 10
+    },
+    {
+     "type": "B24",
+     "number": 15
+    },
+    {
+     "type": "B25",
+     "number": 57
+    },
+    {
+     "type": "B26",
+     "number": 19
+    },
+    {
+     "type": "Beaufort I",
+     "number": 22
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 101
+    },
+    {
+     "type": "Halifax II",
+     "number": 2
+    },
+    {
+     "type": "Hudson",
+     "number": 83
+    },
+    {
+     "type": "Tiger Moth II",
+     "number": 1
+    },
+    {
+     "type": "Wellington IV",
+     "number": 35
+    }
+   ],
+   "squadron_withdrawals": [
+    {
+     "squadrons": 2,
+     "role": "fighter",
+     "qualifier": "*"
+    },
+    {
+     "squadrons": 1,
+     "role": "bomber",
+     "qualifier": null
+    }
+   ]
+  },
+  {
+   "month": "1942 Sep",
+   "gt_from": 95,
+   "gt_to": 98,
+   "planes": [
+    {
+     "type": "Beaufighter IF",
+     "number": 1
+    },
+    {
+     "type": "Beaufighter VI",
+     "number": 51
+    },
+    {
+     "type": "Hurricane I",
+     "number": 20
+    },
+    {
+     "type": "Hurricane IIA",
+     "number": 45
+    },
+    {
+     "type": "Hurricane IIB",
+     "number": 40
+    },
+    {
+     "type": "Hurricane IIC",
+     "number": 58
+    },
+    {
+     "type": "Kittyhawk I",
+     "number": 30
+    },
+    {
+     "type": "Kittyhawk II",
+     "number": 67
+    },
+    {
+     "type": "Kittyhawk III",
+     "number": 50
+    },
+    {
+     "type": "Spitfire VB",
+     "number": 15
+    },
+    {
+     "type": "Spitfire VC",
+     "number": 35
+    },
+    {
+     "type": "Caudron",
+     "number": 2
+    },
+    {
+     "type": "Anson I",
+     "number": 12
+    },
+    {
+     "type": "B24",
+     "number": 1
+    },
+    {
+     "type": "B26",
+     "number": 30
+    },
+    {
+     "type": "Baltimore I",
+     "number": 9
+    },
+    {
+     "type": "Beaufort I",
+     "number": 11
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 51
+    },
+    {
+     "type": "Hudson",
+     "number": 40
+    },
+    {
+     "type": "Maryland",
+     "number": 1
+    },
+    {
+     "type": "Wellington I",
+     "number": 2
+    },
+    {
+     "type": "Wellington IV",
+     "number": 30
+    }
+   ],
+   "squadron_withdrawals": null
+  },
+  {
+   "month": "1942 Oct",
+   "gt_from": 99,
+   "gt_to": 102,
+   "planes": [
+    {
+     "type": "Beaufighter VI",
+     "number": 36
+    },
+    {
+     "type": "Hurricane IIB",
+     "number": 30
+    },
+    {
+     "type": "Hurricane IIC",
+     "number": 18
+    },
+    {
+     "type": "Hurricane IID",
+     "number": 15
+    },
+    {
+     "type": "Kittyhawk II",
+     "number": 18
+    },
+    {
+     "type": "Kittyhawk III",
+     "number": 40
+    },
+    {
+     "type": "Spitfire VB",
+     "number": 15
+    },
+    {
+     "type": "Spitfire VC",
+     "number": 15
+    },
+    {
+     "type": "Anson I",
+     "number": 6
+    },
+    {
+     "type": "B25",
+     "number": 26
+    },
+    {
+     "type": "Beaufort I",
+     "number": 3
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 15
+    },
+    {
+     "type": "Hudson",
+     "number": 12
+    },
+    {
+     "type": "Wellington IV",
+     "number": 18
+    }
+   ],
+   "squadron_withdrawals": null
+  },
+  {
+   "month": "1942 Nov",
+   "gt_from": 103,
+   "gt_to": 106,
+   "planes": [
+    {
+     "type": "Beaufighter VI",
+     "number": 21
+    },
+    {
+     "type": "Hurricane IIB",
+     "number": 6
+    },
+    {
+     "type": "Hurricane IIC",
+     "number": 12
+    },
+    {
+     "type": "Hurricane IID",
+     "number": 15
+    },
+    {
+     "type": "Kittyhawk III",
+     "number": 12
+    },
+    {
+     "type": "Spitfire VC",
+     "number": 30
+    },
+    {
+     "type": "Anson I",
+     "number": 6
+    },
+    {
+     "type": "B25",
+     "number": 10
+    },
+    {
+     "type": "B26",
+     "number": 18
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 15
+    },
+    {
+     "type": "Hudson",
+     "number": 5
+    }
+   ],
+   "squadron_withdrawals": [
+    {
+     "squadrons": 2,
+     "role": "fighter",
+     "qualifier": "*"
+    }
+   ]
+  },
+  {
+   "month": "1942 Dec",
+   "gt_from": 107,
+   "gt_to": 110,
+   "planes": [
+    {
+     "type": "Beaufighter VI",
+     "number": 2
+    },
+    {
+     "type": "Hurricane IIB",
+     "number": 24
+    },
+    {
+     "type": "Hurricane IIC",
+     "number": 18
+    },
+    {
+     "type": "Kittyhawk III",
+     "number": 12
+    },
+    {
+     "type": "Spitfire VC",
+     "number": 15
+    },
+    {
+     "type": "Blenheim IV",
+     "number": 15
+    },
+    {
+     "type": "Wellington IV",
+     "number": 8
+    }
+   ],
+   "squadron_withdrawals": null
+  }
+ ]
+}

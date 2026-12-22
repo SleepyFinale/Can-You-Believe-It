@@ -1,0 +1,66 @@
+{
+ "case": "55.22-55.27",
+ "title": "Blocking and clearing harbors",
+ "source": "July 2021 Air & Logistics rulebook p.25; mines also 24.18 Demolition Chart, 1979 scan Common Charts p.10 (scan index 104)",
+ "notes": [
+  "One level per port per Operations Stage, in the Construction Segment; supplies must be in the port hex.",
+  "Unit: engineer battalion or Commonwealth HQ with engineering capability.",
+  "Mines: the 24.18 chart instead charges the normal 'unblock' cost for mines, with no die roll. The rulebook case is used here."
+ ],
+ "rows": [
+  {
+   "action": "block",
+   "port": "other",
+   "ammo": 25,
+   "stores": 10,
+   "engineer_units": 1,
+   "levels": -1,
+   "die_success_max": null
+  },
+  {
+   "action": "block",
+   "port": "Tobruk",
+   "ammo": 50,
+   "stores": 25,
+   "engineer_units": 1,
+   "levels": -1,
+   "die_success_max": null
+  },
+  {
+   "action": "unblock",
+   "port": "other",
+   "ammo": 50,
+   "stores": 25,
+   "engineer_units": 1,
+   "levels": 1,
+   "die_success_max": null
+  },
+  {
+   "action": "unblock",
+   "port": "Tobruk",
+   "ammo": 25,
+   "stores": 10,
+   "engineer_units": 1,
+   "levels": 1,
+   "die_success_max": null
+  },
+  {
+   "action": "unblock",
+   "port": "Benghazi",
+   "ammo": 100,
+   "stores": 50,
+   "engineer_units": 2,
+   "levels": 1,
+   "die_success_max": null
+  },
+  {
+   "action": "clear_mine",
+   "port": "any",
+   "ammo": 0,
+   "stores": 0,
+   "engineer_units": 1,
+   "levels": 1,
+   "die_success_max": 3
+  }
+ ]
+}

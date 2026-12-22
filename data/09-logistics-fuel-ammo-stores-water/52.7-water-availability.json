@@ -1,0 +1,120 @@
+{
+ "case": "52.7",
+ "title": "Water Availability Table",
+ "source": "1979 scan, Charts & Tables common to both players, p.14 (scan index 108); Air & Logistics rulebook (July 2021, integrated errata), p.22 (52.13 important correction)",
+ "notes": [
+  "The printed row label is 'Town'; rule 52.13 calls the column 'village'.",
+  "On starred results roll a second die in secret; a 1 depletes the well. The correction in 52.13 confirms the table over the case.",
+  "From a city or oasis draw as much as can be carried."
+ ],
+ "rows": [
+  {
+   "source_type": "village",
+   "die": 1,
+   "water_points": 100,
+   "depletion_check": false,
+   "depleted_on_second_die": []
+  },
+  {
+   "source_type": "village",
+   "die": 2,
+   "water_points": 150,
+   "depletion_check": false,
+   "depleted_on_second_die": []
+  },
+  {
+   "source_type": "village",
+   "die": 3,
+   "water_points": 200,
+   "depletion_check": false,
+   "depleted_on_second_die": []
+  },
+  {
+   "source_type": "village",
+   "die": 4,
+   "water_points": 300,
+   "depletion_check": false,
+   "depleted_on_second_die": []
+  },
+  {
+   "source_type": "village",
+   "die": 5,
+   "water_points": 350,
+   "depletion_check": true,
+   "depleted_on_second_die": [
+    1
+   ]
+  },
+  {
+   "source_type": "village",
+   "die": 6,
+   "water_points": 500,
+   "depletion_check": true,
+   "depleted_on_second_die": [
+    1
+   ]
+  },
+  {
+   "source_type": "bir",
+   "die": 1,
+   "water_points": 50,
+   "depletion_check": false,
+   "depleted_on_second_die": []
+  },
+  {
+   "source_type": "bir",
+   "die": 2,
+   "water_points": 100,
+   "depletion_check": false,
+   "depleted_on_second_die": []
+  },
+  {
+   "source_type": "bir",
+   "die": 3,
+   "water_points": 150,
+   "depletion_check": false,
+   "depleted_on_second_die": []
+  },
+  {
+   "source_type": "bir",
+   "die": 4,
+   "water_points": 200,
+   "depletion_check": true,
+   "depleted_on_second_die": [
+    1
+   ]
+  },
+  {
+   "source_type": "bir",
+   "die": 5,
+   "water_points": 300,
+   "depletion_check": true,
+   "depleted_on_second_die": [
+    1
+   ]
+  },
+  {
+   "source_type": "bir",
+   "die": 6,
+   "water_points": 400,
+   "depletion_check": true,
+   "depleted_on_second_die": [
+    1
+   ]
+  },
+  {
+   "source_type": "major_city",
+   "die": null,
+   "water_points": "unlimited",
+   "depletion_check": false,
+   "depleted_on_second_die": []
+  },
+  {
+   "source_type": "oasis",
+   "die": null,
+   "water_points": "unlimited",
+   "depletion_check": false,
+   "depleted_on_second_die": []
+  }
+ ]
+}

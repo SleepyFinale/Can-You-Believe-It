@@ -1,0 +1,75 @@
+{
+ "case": "6.2 (various)",
+ "title": "Events that change Cohesion Level",
+ "source": "July 2021 Land and Air & Logistics rulebooks at the cited cases",
+ "notes": [
+  "Negative change = Disorganization Points (DP), positive = Reorganization Points (RP). Both are applied at once, not at the end of the stage (6.22, 6.23).",
+  "Cohesion never rises above +10 (6.23). There is no stated minimum."
+ ],
+ "rows": [
+  {
+   "id": "exceed_cpa",
+   "case": "6.21",
+   "change_per": -1,
+   "unit": "each CP spent beyond the unit's CPA in one Operations Stage",
+   "condition": "Counted over both players' parts of the stage (6.14)",
+   "cap": null
+  },
+  {
+   "id": "heavy_loss",
+   "case": "6.21, 15.87",
+   "change_per": -3,
+   "unit": "per Close Assault",
+   "condition": "Losses of 30% or more in one Close Assault. 15.87 measures them against the TOE points that player committed to the assault, and all that player's units involved take the DP.",
+   "cap": null
+  },
+  {
+   "id": "no_defenders_assigned",
+   "case": "15.29",
+   "change_per": -3,
+   "unit": "per occurrence",
+   "condition": "Non-phasing player allocates no units to an Assault: automatic 3-hex retreat, 3 DP plus any from the CP of the move.",
+   "cap": null
+  },
+  {
+   "id": "cannot_assault_or_hold_off",
+   "case": "10.36",
+   "change_per": -3,
+   "unit": "per occurrence",
+   "condition": "Unit must assault or hold off but can do neither: retreats 3 hexes, 3 DP plus any from the retreat.",
+   "cap": null
+  },
+  {
+   "id": "reserve_ii_attack",
+   "case": "18.24",
+   "change_per": -1,
+   "unit": "per Operations Stage",
+   "condition": "Unit released from Reserve II that voluntarily engages in Close Assault, Anti-Armor or Barrage in that stage.",
+   "cap": null
+  },
+  {
+   "id": "no_stores",
+   "case": "51.21",
+   "change_per": -1,
+   "unit": "per Game-Turn without required Stores",
+   "condition": "Logistics Game. Any TOE point of the unit or formation went without.",
+   "cap": null
+  },
+  {
+   "id": "rest",
+   "case": "6.24(1)",
+   "change_per": 5,
+   "unit": "per Operations Stage",
+   "condition": "Unit spent no CP at all in the stage and is not undergoing or conducting Training. Not earned when moved by rail that stage (8.73).",
+   "cap": 0
+  },
+  {
+   "id": "assault_victory",
+   "case": "6.24(2)",
+   "change_per": 3,
+   "unit": "per Close Assault",
+   "condition": "Unit participated and the defenders completely vacated the hex as a direct result of the Close Assault, not by Reaction or Retreat Before Assault.",
+   "cap": 10
+  }
+ ]
+}

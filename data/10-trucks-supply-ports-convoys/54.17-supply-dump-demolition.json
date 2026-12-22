@@ -1,0 +1,68 @@
+{
+ "case": "54.17",
+ "title": "Supply Dump Demolition Table",
+ "source": "1979 scan, Common Charts & Tables p.14 (scan index 108); corrected by July 2021 Air & Logistics rulebook p.24",
+ "notes": [
+  "One die plus modifiers (54.17-demolition-modifiers.json).",
+  "Correction applied: -1 is 0 (scan printed 33); 7 is 100 (scan printed 33).",
+  "Clamp results below -2 to -2 and above 8 to 8.",
+  "Percentage applies to each type of supply in the dump."
+ ],
+ "rows": [
+  {
+   "modified_die": -2,
+   "percent_destroyed": 0,
+   "scan_percent": 0
+  },
+  {
+   "modified_die": -1,
+   "percent_destroyed": 0,
+   "scan_percent": 33
+  },
+  {
+   "modified_die": 0,
+   "percent_destroyed": 0,
+   "scan_percent": 0
+  },
+  {
+   "modified_die": 1,
+   "percent_destroyed": 10,
+   "scan_percent": 10
+  },
+  {
+   "modified_die": 2,
+   "percent_destroyed": 20,
+   "scan_percent": 20
+  },
+  {
+   "modified_die": 3,
+   "percent_destroyed": 33,
+   "scan_percent": 33
+  },
+  {
+   "modified_die": 4,
+   "percent_destroyed": 50,
+   "scan_percent": 50
+  },
+  {
+   "modified_die": 5,
+   "percent_destroyed": 75,
+   "scan_percent": 75
+  },
+  {
+   "modified_die": 6,
+   "percent_destroyed": 100,
+   "scan_percent": 100
+  },
+  {
+   "modified_die": 7,
+   "percent_destroyed": 100,
+   "scan_percent": 33
+  },
+  {
+   "modified_die": 8,
+   "percent_destroyed": 100,
+   "scan_percent": 100
+  }
+ ]
+}

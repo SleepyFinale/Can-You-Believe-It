@@ -1,0 +1,1288 @@
+{
+ "case": "60.31, 60.41",
+ "title": "Scenario Group One (The Italians) and the full campaign: land deployment, GT 1 OpStage 1",
+ "source": "July 2021 Scenarios book p.4 (printed p.27); scan index 77",
+ "notes": [
+  "ref links a printed unit to its OA data: Commonwealth = unit_key in 12-unit-data-commonwealth/4.45-oa-units.json; Axis = 'sheet|name' in 13-unit-data-axis/4.45-italian-oa-sheets.json, 4.45-german-oa-sheets.json or 4.45-missing-italian-divisions.json. ref null = no safe match, see note.",
+  "scope: unit = this counter only; formation = this headquarters plus everything assigned to it on the OA sheet, then apply less/detached/assigned/attached; hq_only = the headquarters counter alone; sheet = every unit on the OA sheet of ref. If consists_of is present it replaces the OA roster.",
+  "less = OA subordinates not present in this scenario group at this hex and no longer assigned; detached = still assigned but set up elsewhere; assigned = extra units assigned; attached = attached, not assigned.",
+  "hexes + within_hexes: the player may use any hex within that many hexes of a listed hex (0 = exactly those). area is used when no hex list is possible. With several hexes the player divides the units freely inside stacking limits (59.2).",
+  "first_line_trucks are Truck Points, to be split freely among the units of that row (59.42). null = none listed.",
+  "toe_override replaces the OA strength; anything not overridden starts as on the OA sheet, except tank rosters in tank-compositions.json.",
+  "Also the start of the full campaign (64.3).",
+  "1st RTR and other 7th Armored tank units start with OA tanks. Broken-down tanks in Alexandria are in tank-compositions.json."
+ ],
+ "rows": [
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4218"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "1 CCNN Div",
+     "ref": "1st CCNN (\"23rd March\") Division|1st CCNN Div HQ",
+     "scope": "formation",
+     "attached": [
+      {
+       "name": "I(M)",
+       "ref": "The Libyan Tank Command (Babini Gruppo Corazzato)|I(M) Tank Bn",
+       "scope": "unit"
+      }
+     ]
+    }
+   ],
+   "first_line_trucks": {
+    "light": 10,
+    "medium": 25,
+    "heavy": 10
+   },
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4120"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "63 Cirene Div",
+     "ref": "4.45-missing-italian-divisions|63 Cirene Div HQ",
+     "scope": "formation",
+     "attached": [
+      {
+       "name": "LXIII(L)",
+       "ref": "The Libyan Tank Command (Babini Gruppo Corazzato)|LXIII(L) Tank Bn",
+       "scope": "unit"
+      }
+     ],
+     "note": "The OA sheet is missing from both sources."
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 45,
+    "heavy": 5
+   },
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4020"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "1 Libyan Div",
+     "ref": "1st Libyan Infantry Division (Sibille)|1st Libyan Infantry HQ",
+     "scope": "formation"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 10,
+    "medium": 15,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C3920"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "2 Libyan Div",
+     "ref": "2nd Libyan (Pescatori) Infantry Division|2nd Libyan Infantry HQ",
+     "scope": "formation",
+     "attached": [
+      {
+       "name": "IX(L)",
+       "ref": "The Libyan Tank Command (Babini Gruppo Corazzato)|IX(L) Tank Bn",
+       "scope": "unit"
+      }
+     ]
+    }
+   ],
+   "first_line_trucks": {
+    "light": 15,
+    "medium": 15,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C3919"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "Aresca Regt",
+     "ref": "The Libyan Tank Command (Babini Gruppo Corazzato)|Aresca (1st) Regt HQ",
+     "scope": "formation",
+     "parent_as_printed": "LTC",
+     "detached": [
+      {
+       "name": "LXII(L)",
+       "ref": "The Libyan Tank Command (Babini Gruppo Corazzato)|LXII(L) Tank Bn",
+       "scope": "unit"
+      },
+      {
+       "name": "LXIII(L)",
+       "ref": "The Libyan Tank Command (Babini Gruppo Corazzato)|LXIII(L) Tank Bn",
+       "scope": "unit"
+      },
+      {
+       "name": "I(M)",
+       "ref": "The Libyan Tank Command (Babini Gruppo Corazzato)|I(M) Tank Bn",
+       "scope": "unit"
+      }
+     ],
+     "note": "Printed \"Det: all except XXI\", so the headquarters and XXI(L) are here."
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 5,
+    "heavy": 5
+   },
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C3918"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "62 Marmarica Div",
+     "ref": "4.45-missing-italian-divisions|62 Marmarica Div HQ",
+     "scope": "formation",
+     "attached": [
+      {
+       "name": "LXII(L)",
+       "ref": "The Libyan Tank Command (Babini Gruppo Corazzato)|LXII(L) Tank Bn",
+       "scope": "unit"
+      }
+     ],
+     "note": "Printed \"Marmarcia\". The OA sheet is missing from both sources."
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 40,
+    "heavy": 5
+   },
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C3617"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "Maletti Div",
+     "ref": "Gruppo Maletti|Maletti Div HQ",
+     "scope": "formation",
+     "attached": [
+      {
+       "name": "II(M)",
+       "ref": "The Libyan Tank Command (Babini Gruppo Corazzato)|II(M) Tank Bn",
+       "scope": "unit"
+      }
+     ]
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 30,
+    "heavy": 5
+   },
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4707"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "64 Catanzaro Div",
+     "ref": "64th \"Catanzaro\" Division (Semi-motorized)|64th Catanzaro Div HQ",
+     "scope": "formation"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 30,
+    "heavy": 5
+   },
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C4507"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "4 CCNN Div",
+     "ref": "4th CCNN (\"3 January\") Division|4th CCNN Div HQ",
+     "scope": "formation"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 10,
+    "medium": 25,
+    "heavy": 10
+   },
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": "Bardia",
+   "hexes": [
+    "C4321"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "Trivoli Regt",
+     "ref": "The Libyan Tank Command (Babini Gruppo Corazzato)|Trivioli (2nd) Regt HQ",
+     "scope": "formation",
+     "parent_as_printed": "LTC",
+     "detached": [
+      {
+       "name": "II(M)",
+       "ref": "The Libyan Tank Command (Babini Gruppo Corazzato)|II(M) Tank Bn",
+       "scope": "unit"
+      },
+      {
+       "name": "IX(L)",
+       "ref": "The Libyan Tank Command (Babini Gruppo Corazzato)|IX(L) Tank Bn",
+       "scope": "unit"
+      }
+     ]
+    },
+    {
+     "name": "Bardia Garrison",
+     "ref": "Bardia Garrison|30th Gaf. S. di C. HQ",
+     "scope": "sheet"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 20,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": "Tobruk",
+   "hexes": [
+    "C4807"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "HQ: Libyan Tank Command",
+     "ref": "The Libyan Tank Command (Babini Gruppo Corazzato)|Libyan Tank Command HQ",
+     "scope": "hq_only"
+    },
+    {
+     "name": "Tobruk Garrison",
+     "ref": "The Tobruk Garrison|31st Gaf S di C HQ",
+     "scope": "sheet"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 5,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": "Benghazi",
+   "hexes": [
+    "A4827"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "Benghazi Garrison",
+     "ref": "Benghazi Garrison|II Libyan Coastal Defense Bn",
+     "scope": "sheet"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": "Printed hex is B4827. Every other table and the garrison sheet have A4827."
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": "Barce",
+   "hexes": [
+    "B5504"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "Libyan Parachute Regt",
+     "ref": "Unassigned Infantry and Reconnaissance Units (Italian)|Libyan Parachute Regt HQ",
+     "scope": "formation"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 5,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": "Derna",
+   "hexes": [
+    "B5925"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "Derna Garrison",
+     "ref": "Derna Garrison|54th Territorial Inf. Regt",
+     "scope": "sheet"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": "Mechili",
+   "hexes": [
+    "B4921"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "Mechili Garrison",
+     "ref": "Minor Garrison Units|Mechili Garrison Bn",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": "Giarabub",
+   "hexes": [
+    "C1014"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "Giarabub Garrison",
+     "ref": "Giariabub Oasis Complex Garrison|Giariabub Oasis MG Bn",
+     "scope": "sheet"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": "Bir Scheferzen",
+   "hexes": [
+    "C3419"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "Scheferzen Garrison",
+     "ref": "Minor Garrison Units|Sceferzen Oasis Garrison Bn",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": "Fort Maddalena",
+   "hexes": [
+    "C3019"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "Fort Maddalena Garrison",
+     "ref": "Minor Garrison Units|Fort Maddalenna Garrison Bn",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": "el Grein",
+   "hexes": [
+    "C1715"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "el Grein Garrison",
+     "ref": "Minor Garrison Units|EGUG Garrison Bn",
+     "scope": "unit",
+     "note": "The OA sheet calls it EGUG."
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": "Benina",
+   "hexes": [
+    "A4829"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "Benina Garrison",
+     "ref": "Minor Garrison Units|Benina AA Battery",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": "Soluch",
+   "hexes": [
+    "A4130"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "Soluch Garrison (anti-tank)",
+     "ref": "Minor Garrison Units|Soluch Garrison AT Coy",
+     "scope": "unit"
+    },
+    {
+     "name": "Soluch Garrison (artillery)",
+     "ref": "Minor Garrison Units|Soluch Garrison Arty Regt",
+     "scope": "unit"
+    },
+    {
+     "name": "X Cp",
+     "ref": "Unassigned Gun Units (Italian)|X Corps Artillery Regt",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": null,
+   "hexes": [],
+   "within_hexes": 0,
+   "area": "Anywhere in Libya",
+   "units": [
+    {
+     "name": "1/1AR",
+     "ref": "Unassigned Gun Units (Italian)|1st Bn, 1 Arty Rgppmnto",
+     "scope": "unit"
+    },
+    {
+     "name": "2/1AR",
+     "ref": "Unassigned Gun Units (Italian)|2nd Bn, 1 Arty Rgppmnto",
+     "scope": "unit"
+    },
+    {
+     "name": "3/1AR",
+     "ref": "Unassigned Gun Units (Italian)|3rd Bn, 1 Arty Rgppmnto",
+     "scope": "unit"
+    },
+    {
+     "name": "4/1AR",
+     "ref": "Unassigned Gun Units (Italian)|4th Bn, 1 Arty Rgppmnto",
+     "scope": "unit"
+    },
+    {
+     "name": "XXI Cp",
+     "ref": "Unassigned Gun Units (Italian)|XXI Corps Artillery Regt",
+     "scope": "unit"
+    },
+    {
+     "name": "XXVI Cp",
+     "ref": "Unassigned Gun Units (Italian)|XXVI Corps Artillery Regt",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": "4/1AR is printed twice; there is one counter. The second \"XXI Cp (Ar)\" of the 1979 list is struck out in 2021."
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": null,
+   "hexes": [
+    "C0716"
+   ],
+   "within_hexes": 3,
+   "area": null,
+   "units": [
+    {
+     "name": "Saharan Det",
+     "ref": "The Saharan Detachment|Saharan Detachment HQ",
+     "scope": "formation"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 0,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": null,
+   "hexes": [],
+   "within_hexes": 0,
+   "area": "Anywhere on map A or B",
+   "units": [
+    {
+     "name": "XVIII Lib",
+     "ref": "Assigned Units without a Parent Formation (Italian)|XVIII Libyan Bn",
+     "scope": "unit"
+    },
+    {
+     "name": "XXXII Lib",
+     "ref": "Assigned Units without a Parent Formation (Italian)|XXXII Libyan Bn",
+     "scope": "unit"
+    },
+    {
+     "name": "147",
+     "ref": "Unassigned Gun Units (Italian)|147th Artiglieri Bn",
+     "scope": "unit"
+    },
+    {
+     "name": "131",
+     "ref": "Unassigned Gun Units (Italian)|131st Artiglieri Bn",
+     "scope": "unit"
+    },
+    {
+     "name": "2/24",
+     "ref": "Unassigned Gun Units (Italian)|2nd Bn, 24th Artiglieri",
+     "scope": "unit"
+    },
+    {
+     "name": "5/1",
+     "ref": "Unassigned Gun Units (Italian)|5th Bn, 1st Artiglieri",
+     "scope": "unit"
+    },
+    {
+     "name": "6 GaF",
+     "ref": "Unassigned Gun Units (Italian)|6th Gaf S di C Arty Regt",
+     "scope": "unit"
+    },
+    {
+     "name": "16 GaF",
+     "ref": "Unassigned Gun Units (Italian)|16th Gaf S di C Arty Regt",
+     "scope": "unit"
+    },
+    {
+     "name": "22 GaF",
+     "ref": "Unassigned Gun Units (Italian)|22nd Gaf S di C Arty Regt",
+     "scope": "unit"
+    },
+    {
+     "name": "42 GaF",
+     "ref": "Unassigned Gun Units (Italian)|42nd Gaf S di C Arty Regt",
+     "scope": "unit"
+    },
+    {
+     "name": "350 GaF",
+     "ref": "Unassigned Gun Units (Italian)|350th Gaf S di C Arty Regt",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": "Tripoli",
+   "hexes": [],
+   "within_hexes": 0,
+   "area": "Tripoli box",
+   "units": [
+    {
+     "name": "2 CCNN Div",
+     "ref": "2nd CCNN (\"28th October\") Division|2nd CCNN Div HQ",
+     "scope": "formation"
+    },
+    {
+     "name": "3 CCNN Div",
+     "ref": "3rd CCNN (\"21st April\") Division|250th Legion HQ",
+     "scope": "sheet",
+     "note": "The OA sheet has no divisional headquarters row."
+    },
+    {
+     "name": "XXII Cp",
+     "ref": "Unassigned Gun Units (Italian)|XXII Corps Artillery Regt",
+     "scope": "unit"
+    },
+    {
+     "name": "XXIII Cp",
+     "ref": "Unassigned Gun Units (Italian)|XXIII Corps Artillery Regt",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": "Tripolitania",
+   "hexes": [],
+   "within_hexes": 0,
+   "area": "Tripolitania box",
+   "units": [
+    {
+     "name": "4/10 Army",
+     "ref": "Unassigned Infantry and Reconnaissance Units (Italian)|4th Fanterie Mtr Regt",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "60.31",
+   "side": "Axis",
+   "place": null,
+   "hexes": [],
+   "within_hexes": 0,
+   "area": "With any two units, or Tobruk (C4807)",
+   "units": [
+    {
+     "name": "Autoblinda 40 (ID Code WW)",
+     "ref": null,
+     "scope": "unit",
+     "toe_override": {
+      "total": 2,
+      "id_code": "WW"
+     },
+     "note": "2 TOE points. Attach each to a different unit, ignoring unit composition limits, or hold them in Tobruk as trained and fueled replacement points."
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "60.41",
+   "side": "Commonwealth",
+   "place": "Sidi Barrani",
+   "hexes": [
+    "C4131"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "2nd Scots Guards",
+     "ref": "unassigned-british-infantry-type-units/2 SctGds",
+     "scope": "unit"
+    },
+    {
+     "name": "31st Field Arty Regt",
+     "ref": "4th-indian-division/31 Fld",
+     "scope": "unit",
+     "parent_as_printed": "4 In"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 10,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "60.41",
+   "side": "Commonwealth",
+   "place": "Buq Buq",
+   "hexes": [
+    "C3926"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "1st Coy French Motor Marines",
+     "ref": "unassigned-allied-units/\"1\"",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 2,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "60.41",
+   "side": "Commonwealth",
+   "place": "Halfaya Pass",
+   "hexes": [
+    "C3922"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "3rd Coldstream Gds",
+     "ref": "unassigned-british-infantry-type-units/3 CldGds",
+     "scope": "unit"
+    },
+    {
+     "name": "1st Kings Royal Rifle Corps",
+     "ref": "7th-armored-division/1 KRRC",
+     "scope": "unit",
+     "parent_as_printed": "7Spt/7"
+    },
+    {
+     "name": "4th RHA",
+     "ref": "7th-armored-division/4 RHA",
+     "scope": "unit",
+     "parent_as_printed": "7Spt/7"
+    },
+    {
+     "name": "7th Medium Arty Regt",
+     "ref": "unassigned-artillery-units/7 Med",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 15,
+    "heavy": 5
+   },
+   "note": null
+  },
+  {
+   "case": "60.41",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3721"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "1st Royal Northumberland Fusiliers",
+     "ref": "unassigned-british-infantry-type-units/1 RNF",
+     "scope": "unit"
+    },
+    {
+     "name": "3rd RHA",
+     "ref": "7th-armored-division/3 RHA",
+     "scope": "unit",
+     "parent_as_printed": "7Spt/7"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 5,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "60.41",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3520"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "1st RTR",
+     "ref": "7th-armored-division/1 RTR",
+     "scope": "unit",
+     "parent_as_printed": "7/7"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 5,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "60.41",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3320"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "2nd Rifle Bde",
+     "ref": "7th-armored-division/2 RflBde",
+     "scope": "unit",
+     "parent_as_printed": "7Spt/7"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 10,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "60.41",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "C3020"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "11th Hus",
+     "ref": "7th-armored-division/11 Hus",
+     "scope": "unit",
+     "parent_as_printed": "7Spt/7"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 3,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "60.41",
+   "side": "Commonwealth",
+   "place": "Mersa Matruh",
+   "hexes": [
+    "D3714"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "Matruh Garrison",
+     "ref": "selby-force-the-matruh-garrison/Selby Force / The Matruh Garrison HQ",
+     "scope": "formation",
+     "attached": [
+      {
+       "name": "1 Essex",
+       "ref": "70th-infantry-division/1 Essex",
+       "scope": "unit"
+      },
+      {
+       "name": "1st Durham Lt Inf",
+       "ref": "70th-infantry-division/1 Dur Lt",
+       "scope": "unit"
+      },
+      {
+       "name": "1st South Staffordshires",
+       "ref": "unassigned-british-infantry-type-units/1 SoStff",
+       "scope": "unit"
+      },
+      {
+       "name": "1st Buffs",
+       "ref": "unassigned-british-infantry-type-units/1 Buffs",
+       "scope": "unit"
+      },
+      {
+       "name": "1st Hampshires",
+       "ref": "unassigned-british-infantry-type-units/1 Hamp",
+       "scope": "unit"
+      }
+     ],
+     "note": "1st Buffs and 1st Hampshires are added by errata (July 2021 Land p.10); the scenario text omits them."
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 15,
+    "heavy": 5
+   },
+   "note": null
+  },
+  {
+   "case": "60.41",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "D3612"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "7th Armored Division",
+     "ref": "7th-armored-division/7#hq-div",
+     "scope": "formation",
+     "detached": [
+      {
+       "name": "1 KRRC",
+       "ref": "7th-armored-division/1 KRRC",
+       "scope": "unit"
+      },
+      {
+       "name": "4 RHA",
+       "ref": "7th-armored-division/4 RHA",
+       "scope": "unit"
+      },
+      {
+       "name": "3 RHA",
+       "ref": "7th-armored-division/3 RHA",
+       "scope": "unit"
+      },
+      {
+       "name": "1 RTR",
+       "ref": "7th-armored-division/1 RTR",
+       "scope": "unit"
+      },
+      {
+       "name": "2 RflBde",
+       "ref": "7th-armored-division/2 RflBde",
+       "scope": "unit"
+      },
+      {
+       "name": "11 Hus",
+       "ref": "7th-armored-division/11 Hus",
+       "scope": "unit"
+      }
+     ]
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 5,
+    "heavy": 5
+   },
+   "note": null
+  },
+  {
+   "case": "60.41",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "D3615"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "4th Indian Division",
+     "ref": "4th-indian-division/4 In",
+     "scope": "formation",
+     "detached": [
+      {
+       "name": "31 Fld",
+       "ref": "4th-indian-division/31 Fld",
+       "scope": "unit"
+      },
+      {
+       "name": "7th In Bde",
+       "ref": "4th-indian-division/7 In",
+       "scope": "formation"
+      }
+     ],
+     "note": "7th Indian Brigade is not set up anywhere: it arrives later on the reinforcement schedule."
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 20,
+    "heavy": 2
+   },
+   "note": null
+  },
+  {
+   "case": "60.41",
+   "side": "Commonwealth",
+   "place": "Cairo",
+   "hexes": [
+    "E1829"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "16th Inf Bde",
+     "ref": "70th-infantry-division/16#hq-bde",
+     "scope": "formation",
+     "parent_as_printed": "70"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 20,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "60.41",
+   "side": "Commonwealth",
+   "place": "Alexandria",
+   "hexes": [
+    "E3613",
+    "E3714"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "HQ: 2nd New Zealand Division",
+     "ref": "2nd-new-zealand-division/2 NZ",
+     "scope": "hq_only"
+    },
+    {
+     "name": "4th NZ Bde",
+     "ref": "2nd-new-zealand-division/4 NZ",
+     "scope": "formation",
+     "parent_as_printed": "2 NZ"
+    },
+    {
+     "name": "27th NZ MG Bn",
+     "ref": "2nd-new-zealand-division/27 NZ",
+     "scope": "unit",
+     "parent_as_printed": "2 NZ"
+    },
+    {
+     "name": "2nd NZ Cavalry",
+     "ref": "2nd-new-zealand-division/2 NZ Cv",
+     "scope": "unit",
+     "parent_as_printed": "2 NZ"
+    },
+    {
+     "name": "4th NZ Field Arty Regt",
+     "ref": "2nd-new-zealand-division/4 NZ Fld",
+     "scope": "unit",
+     "parent_as_printed": "2 NZ"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 10,
+    "medium": 15,
+    "heavy": 5
+   },
+   "note": null
+  },
+  {
+   "case": "60.41",
+   "side": "Commonwealth",
+   "place": "Cairo and/or Helwan",
+   "hexes": [
+    "E1730",
+    "E1829",
+    "E1830",
+    "E1930",
+    "E1931",
+    "E1430"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "6th Australian Division",
+     "ref": "6th-australian-division/6 Aus",
+     "scope": "formation",
+     "less": [
+      {
+       "name": "19 Aus Bde",
+       "ref": "6th-australian-division/19 Aus",
+       "scope": "formation"
+      },
+      {
+       "name": "2/1 AFld Arty",
+       "ref": "6th-australian-division/2/1 AFld",
+       "scope": "unit"
+      },
+      {
+       "name": "2/2 AFld Arty",
+       "ref": "6th-australian-division/2/2 AFld",
+       "scope": "unit"
+      }
+     ],
+     "note": "In training."
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "60.41",
+   "side": "Commonwealth",
+   "place": "Cairo",
+   "hexes": [
+    "E1730",
+    "E1829",
+    "E1830",
+    "E1930",
+    "E1931"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "8th Field Arty Regt",
+     "ref": "unassigned-artillery-units/8 Fld",
+     "scope": "unit"
+    },
+    {
+     "name": "1st Welch",
+     "ref": "unassigned-indian-units/1 Wlch",
+     "scope": "unit",
+     "note": "Counter has Indian coloration."
+    },
+    {
+     "name": "1st Cheshire MG Bn",
+     "ref": "unassigned-british-infantry-type-units/1 Ches",
+     "scope": "unit"
+    },
+    {
+     "name": "2nd King's Own Ryl Regt",
+     "ref": "unassigned-british-infantry-type-units/2 KOR",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "60.41",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [],
+   "within_hexes": 0,
+   "area": "Anywhere on map D or E",
+   "units": [
+    {
+     "name": "8th Medium Arty Regt",
+     "ref": "unassigned-artillery-units/8 Med",
+     "scope": "unit"
+    },
+    {
+     "name": "65th Anti-tank Regt",
+     "ref": "unassigned-anti-tank-regiments/65",
+     "scope": "unit"
+    },
+    {
+     "name": "149th Anti-tank Regt",
+     "ref": "unassigned-anti-tank-regiments/149",
+     "scope": "unit"
+    },
+    {
+     "name": "9th Heavy AA",
+     "ref": "unassigned-anti-aircraft-units/9 HAA",
+     "scope": "unit"
+    },
+    {
+     "name": "15th Light AA",
+     "ref": "unassigned-anti-aircraft-units/15 LAA",
+     "scope": "unit"
+    },
+    {
+     "name": "57th Light AA",
+     "ref": "unassigned-anti-aircraft-units/57 LAA",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  }
+ ]
+}

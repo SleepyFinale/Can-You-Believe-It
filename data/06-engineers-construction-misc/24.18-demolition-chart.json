@@ -1,0 +1,220 @@
+{
+ "case": "24.18",
+ "title": "Demolition Chart",
+ "source": "1979 scan index 104 (Common Charts p.10)",
+ "notes": [
+  "unit_options null = not possible by units. Same unit names as 24.17-construction-chart.json."
+ ],
+ "rows": [
+  {
+   "item": "fortification",
+   "action": "reduce 1 level",
+   "unit_options": null,
+   "operations_stages": null,
+   "ammo": 0,
+   "stores": 0,
+   "also_by": [
+    "air bombardment",
+    "barrage"
+   ],
+   "note": null
+  },
+  {
+   "item": "dummy minefield",
+   "action": "clear",
+   "unit_options": [
+    [
+     "any_unit"
+    ]
+   ],
+   "operations_stages": null,
+   "ammo": 0,
+   "stores": 0,
+   "also_by": [],
+   "note": "Printed as 1 stage; removed at the end of the Movement Segment in which it is entered (26.14)."
+  },
+  {
+   "item": "real minefield",
+   "action": "clear",
+   "unit_options": [
+    [
+     "any_engineer"
+    ],
+    [
+     "tank_battalion_6plus_scorpion_toe"
+    ]
+   ],
+   "operations_stages": 1,
+   "ammo": 0,
+   "stores": 0,
+   "also_by": [],
+   "note": "Full stage in the hex with no CP spent on movement (26.13)."
+  },
+  {
+   "item": "railroad hex",
+   "action": "destroy",
+   "unit_options": [
+    [
+     "any_engineer"
+    ],
+    [
+     "infantry_battalion_3plus_toe"
+    ]
+   ],
+   "operations_stages": 1,
+   "ammo": 0,
+   "stores": 0,
+   "also_by": [
+    "air bombardment",
+    "barrage"
+   ],
+   "note": "No CP spent during the stage (24.66)."
+  },
+  {
+   "item": "road hex",
+   "action": "destroy",
+   "unit_options": null,
+   "operations_stages": null,
+   "ammo": 0,
+   "stores": 0,
+   "also_by": [
+    "air bombardment",
+    "barrage"
+   ],
+   "note": "Chart prints 1 stage although not allowed by units."
+  },
+  {
+   "item": "temporary repair facility",
+   "action": "dismantle",
+   "unit_options": [
+    [
+     "any_engineer"
+    ]
+   ],
+   "operations_stages": 1,
+   "ammo": 0,
+   "stores": 0,
+   "also_by": [
+    "barrage (reduce)",
+    "air bombardment (reduce)"
+   ],
+   "note": "Recovers 120 Stores and 25 Fuel in the hex (24.86)."
+  },
+  {
+   "item": "water pipeline",
+   "action": "destroy",
+   "unit_options": [
+    [
+     "hq_with_engineering"
+    ],
+    [
+     "any_unit_1plus_toe"
+    ]
+   ],
+   "operations_stages": 1,
+   "ammo": 0,
+   "stores": 0,
+   "also_by": [
+    "barrage",
+    "strafing",
+    "desert raider"
+   ],
+   "note": "52.25: presence of an enemy unit in the hex destroys it."
+  },
+  {
+   "item": "air facility",
+   "action": "reduce 1 level",
+   "unit_options": null,
+   "operations_stages": null,
+   "ammo": 0,
+   "stores": 0,
+   "also_by": [
+    "air bombardment",
+    "desert raider"
+   ],
+   "note": "Desert raiders may reduce but not destroy airfields."
+  },
+  {
+   "item": "port Tobruk",
+   "action": "unblock 1 level",
+   "unit_options": [
+    [
+     "engineer_battalion"
+    ],
+    [
+     "commonwealth_hq_with_engineering"
+    ]
+   ],
+   "operations_stages": 1,
+   "ammo": 25,
+   "stores": 10,
+   "also_by": [],
+   "note": null
+  },
+  {
+   "item": "port Benghazi",
+   "action": "unblock 1 level",
+   "unit_options": [
+    [
+     "two of engineer_battalion and/or commonwealth_hq_with_engineering"
+    ]
+   ],
+   "operations_stages": 1,
+   "ammo": 100,
+   "stores": 50,
+   "also_by": [],
+   "note": null
+  },
+  {
+   "item": "port other",
+   "action": "unblock 1 level",
+   "unit_options": [
+    [
+     "engineer_battalion"
+    ],
+    [
+     "commonwealth_hq_with_engineering"
+    ]
+   ],
+   "operations_stages": 1,
+   "ammo": 50,
+   "stores": 25,
+   "also_by": [],
+   "note": "Chart applies this to mines also; 55.27 instead rolls a die per mine, 1-3 removes it, no supplies. Air bombardment damage repairs automatically."
+  },
+  {
+   "item": "dummy supply dump",
+   "action": "destroy",
+   "unit_options": [
+    [
+     "any_unit"
+    ]
+   ],
+   "operations_stages": 0,
+   "ammo": 0,
+   "stores": 0,
+   "also_by": [
+    "desert raider"
+   ],
+   "note": "Upon entry."
+  },
+  {
+   "item": "real supply dump",
+   "action": "blow",
+   "unit_options": [
+    [
+     "any_unit"
+    ]
+   ],
+   "operations_stages": null,
+   "ammo": 0,
+   "stores": 0,
+   "also_by": [
+    "desert raider",
+    "air bombardment",
+    "barrage"
+   ],
+   "note": "Costs a fraction of CPA; see 54.14 and table 54.17 in domain 10."
+  }
+ ]
+}

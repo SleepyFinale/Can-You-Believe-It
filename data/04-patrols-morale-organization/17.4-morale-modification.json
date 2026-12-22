@@ -1,0 +1,775 @@
+{
+ "case": "17.4",
+ "title": "Morale Modification (Modifier) Table",
+ "source": "1979 scan p099 (0-based; Common Charts p.5); examples in land p025, p027, p029 agree",
+ "notes": [
+  "Dice are read 11 to 66 (first die tens, second units), 36 equally likely results.",
+  "result = number added to Basic Morale; 0 = printed NO (no change); surrender = SURR, see 17.25 and 17.26.",
+  "The scan heads the left column Disorganization Level; it is the Cohesion Level (17.22).",
+  "Row -4 as printed skips dice 56 (42...55 then 61...66). Every other row is complete. It is left unassigned here; treating 56 as -2 would match the pattern of the other rows, but that is our reading.",
+  "Rows -12 and -13 both print 11 for -2, as shown."
+ ],
+ "dice": "d66",
+ "rows": [
+  {
+   "cohesion": 8,
+   "cohesion_match": "or higher",
+   "results": [
+    {
+     "result": 4,
+     "dice_from": 11,
+     "dice_to": 26,
+     "chances_in_36": 12
+    },
+    {
+     "result": 3,
+     "dice_from": 31,
+     "dice_to": 46,
+     "chances_in_36": 12
+    },
+    {
+     "result": 2,
+     "dice_from": 51,
+     "dice_to": 65,
+     "chances_in_36": 11
+    },
+    {
+     "result": 1,
+     "dice_from": 66,
+     "dice_to": 66,
+     "chances_in_36": 1
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": 7,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": 4,
+     "dice_from": 11,
+     "dice_to": 16,
+     "chances_in_36": 6
+    },
+    {
+     "result": 3,
+     "dice_from": 21,
+     "dice_to": 36,
+     "chances_in_36": 12
+    },
+    {
+     "result": 2,
+     "dice_from": 41,
+     "dice_to": 56,
+     "chances_in_36": 12
+    },
+    {
+     "result": 1,
+     "dice_from": 61,
+     "dice_to": 66,
+     "chances_in_36": 6
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": 6,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": 4,
+     "dice_from": 11,
+     "dice_to": 12,
+     "chances_in_36": 2
+    },
+    {
+     "result": 3,
+     "dice_from": 13,
+     "dice_to": 25,
+     "chances_in_36": 9
+    },
+    {
+     "result": 2,
+     "dice_from": 26,
+     "dice_to": 36,
+     "chances_in_36": 7
+    },
+    {
+     "result": 1,
+     "dice_from": 41,
+     "dice_to": 66,
+     "chances_in_36": 18
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": 5,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": 4,
+     "dice_from": 11,
+     "dice_to": 11,
+     "chances_in_36": 1
+    },
+    {
+     "result": 3,
+     "dice_from": 12,
+     "dice_to": 21,
+     "chances_in_36": 6
+    },
+    {
+     "result": 2,
+     "dice_from": 22,
+     "dice_to": 33,
+     "chances_in_36": 8
+    },
+    {
+     "result": 1,
+     "dice_from": 34,
+     "dice_to": 65,
+     "chances_in_36": 20
+    },
+    {
+     "result": 0,
+     "dice_from": 66,
+     "dice_to": 66,
+     "chances_in_36": 1
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": 4,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": 3,
+     "dice_from": 11,
+     "dice_to": 14,
+     "chances_in_36": 4
+    },
+    {
+     "result": 2,
+     "dice_from": 15,
+     "dice_to": 31,
+     "chances_in_36": 9
+    },
+    {
+     "result": 1,
+     "dice_from": 32,
+     "dice_to": 56,
+     "chances_in_36": 17
+    },
+    {
+     "result": 0,
+     "dice_from": 61,
+     "dice_to": 66,
+     "chances_in_36": 6
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": 3,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": 3,
+     "dice_from": 11,
+     "dice_to": 13,
+     "chances_in_36": 3
+    },
+    {
+     "result": 2,
+     "dice_from": 14,
+     "dice_to": 21,
+     "chances_in_36": 4
+    },
+    {
+     "result": 1,
+     "dice_from": 22,
+     "dice_to": 44,
+     "chances_in_36": 15
+    },
+    {
+     "result": 0,
+     "dice_from": 45,
+     "dice_to": 66,
+     "chances_in_36": 14
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": 2,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": 2,
+     "dice_from": 11,
+     "dice_to": 12,
+     "chances_in_36": 2
+    },
+    {
+     "result": 1,
+     "dice_from": 13,
+     "dice_to": 36,
+     "chances_in_36": 16
+    },
+    {
+     "result": 0,
+     "dice_from": 41,
+     "dice_to": 66,
+     "chances_in_36": 18
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": 1,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": 1,
+     "dice_from": 11,
+     "dice_to": 26,
+     "chances_in_36": 12
+    },
+    {
+     "result": 0,
+     "dice_from": 31,
+     "dice_to": 66,
+     "chances_in_36": 24
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": 0,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": 1,
+     "dice_from": 11,
+     "dice_to": 11,
+     "chances_in_36": 1
+    },
+    {
+     "result": 0,
+     "dice_from": 12,
+     "dice_to": 65,
+     "chances_in_36": 34
+    },
+    {
+     "result": -1,
+     "dice_from": 66,
+     "dice_to": 66,
+     "chances_in_36": 1
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": -1,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": 0,
+     "dice_from": 11,
+     "dice_to": 54,
+     "chances_in_36": 28
+    },
+    {
+     "result": -1,
+     "dice_from": 55,
+     "dice_to": 65,
+     "chances_in_36": 7
+    },
+    {
+     "result": -2,
+     "dice_from": 66,
+     "dice_to": 66,
+     "chances_in_36": 1
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": -2,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": 0,
+     "dice_from": 11,
+     "dice_to": 46,
+     "chances_in_36": 24
+    },
+    {
+     "result": -1,
+     "dice_from": 51,
+     "dice_to": 56,
+     "chances_in_36": 6
+    },
+    {
+     "result": -2,
+     "dice_from": 61,
+     "dice_to": 66,
+     "chances_in_36": 6
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": -3,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": 0,
+     "dice_from": 11,
+     "dice_to": 42,
+     "chances_in_36": 20
+    },
+    {
+     "result": -1,
+     "dice_from": 43,
+     "dice_to": 46,
+     "chances_in_36": 4
+    },
+    {
+     "result": -2,
+     "dice_from": 51,
+     "dice_to": 66,
+     "chances_in_36": 12
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": -4,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": 0,
+     "dice_from": 11,
+     "dice_to": 33,
+     "chances_in_36": 15
+    },
+    {
+     "result": -1,
+     "dice_from": 34,
+     "dice_to": 41,
+     "chances_in_36": 4
+    },
+    {
+     "result": -2,
+     "dice_from": 42,
+     "dice_to": 55,
+     "chances_in_36": 10
+    },
+    {
+     "result": -3,
+     "dice_from": 61,
+     "dice_to": 66,
+     "chances_in_36": 6
+    }
+   ],
+   "unassigned_dice": [
+    56
+   ]
+  },
+  {
+   "cohesion": -5,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": 0,
+     "dice_from": 11,
+     "dice_to": 23,
+     "chances_in_36": 9
+    },
+    {
+     "result": -1,
+     "dice_from": 24,
+     "dice_to": 32,
+     "chances_in_36": 5
+    },
+    {
+     "result": -2,
+     "dice_from": 33,
+     "dice_to": 46,
+     "chances_in_36": 10
+    },
+    {
+     "result": -3,
+     "dice_from": 51,
+     "dice_to": 66,
+     "chances_in_36": 12
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": -6,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": 0,
+     "dice_from": 11,
+     "dice_to": 12,
+     "chances_in_36": 2
+    },
+    {
+     "result": -1,
+     "dice_from": 13,
+     "dice_to": 25,
+     "chances_in_36": 9
+    },
+    {
+     "result": -2,
+     "dice_from": 26,
+     "dice_to": 36,
+     "chances_in_36": 7
+    },
+    {
+     "result": -3,
+     "dice_from": 41,
+     "dice_to": 63,
+     "chances_in_36": 15
+    },
+    {
+     "result": -4,
+     "dice_from": 64,
+     "dice_to": 66,
+     "chances_in_36": 3
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": -7,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": 0,
+     "dice_from": 11,
+     "dice_to": 11,
+     "chances_in_36": 1
+    },
+    {
+     "result": -1,
+     "dice_from": 12,
+     "dice_to": 16,
+     "chances_in_36": 5
+    },
+    {
+     "result": -2,
+     "dice_from": 21,
+     "dice_to": 33,
+     "chances_in_36": 9
+    },
+    {
+     "result": -3,
+     "dice_from": 34,
+     "dice_to": 51,
+     "chances_in_36": 10
+    },
+    {
+     "result": -4,
+     "dice_from": 52,
+     "dice_to": 63,
+     "chances_in_36": 8
+    },
+    {
+     "result": "surrender",
+     "dice_from": 64,
+     "dice_to": 66,
+     "chances_in_36": 3
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": -8,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": -1,
+     "dice_from": 11,
+     "dice_to": 13,
+     "chances_in_36": 3
+    },
+    {
+     "result": -2,
+     "dice_from": 14,
+     "dice_to": 31,
+     "chances_in_36": 10
+    },
+    {
+     "result": -3,
+     "dice_from": 32,
+     "dice_to": 44,
+     "chances_in_36": 9
+    },
+    {
+     "result": -4,
+     "dice_from": 45,
+     "dice_to": 61,
+     "chances_in_36": 9
+    },
+    {
+     "result": "surrender",
+     "dice_from": 62,
+     "dice_to": 66,
+     "chances_in_36": 5
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": -9,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": -1,
+     "dice_from": 11,
+     "dice_to": 11,
+     "chances_in_36": 1
+    },
+    {
+     "result": -2,
+     "dice_from": 12,
+     "dice_to": 26,
+     "chances_in_36": 11
+    },
+    {
+     "result": -3,
+     "dice_from": 31,
+     "dice_to": 41,
+     "chances_in_36": 7
+    },
+    {
+     "result": -4,
+     "dice_from": 42,
+     "dice_to": 55,
+     "chances_in_36": 10
+    },
+    {
+     "result": "surrender",
+     "dice_from": 56,
+     "dice_to": 66,
+     "chances_in_36": 7
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": -10,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": -2,
+     "dice_from": 11,
+     "dice_to": 21,
+     "chances_in_36": 7
+    },
+    {
+     "result": -3,
+     "dice_from": 22,
+     "dice_to": 34,
+     "chances_in_36": 9
+    },
+    {
+     "result": -4,
+     "dice_from": 35,
+     "dice_to": 53,
+     "chances_in_36": 11
+    },
+    {
+     "result": "surrender",
+     "dice_from": 54,
+     "dice_to": 66,
+     "chances_in_36": 9
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": -11,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": -2,
+     "dice_from": 11,
+     "dice_to": 14,
+     "chances_in_36": 4
+    },
+    {
+     "result": -3,
+     "dice_from": 15,
+     "dice_to": 33,
+     "chances_in_36": 11
+    },
+    {
+     "result": -4,
+     "dice_from": 34,
+     "dice_to": 46,
+     "chances_in_36": 9
+    },
+    {
+     "result": "surrender",
+     "dice_from": 51,
+     "dice_to": 66,
+     "chances_in_36": 12
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": -12,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": -2,
+     "dice_from": 11,
+     "dice_to": 11,
+     "chances_in_36": 1
+    },
+    {
+     "result": -3,
+     "dice_from": 12,
+     "dice_to": 26,
+     "chances_in_36": 11
+    },
+    {
+     "result": -4,
+     "dice_from": 31,
+     "dice_to": 44,
+     "chances_in_36": 10
+    },
+    {
+     "result": "surrender",
+     "dice_from": 45,
+     "dice_to": 66,
+     "chances_in_36": 14
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": -13,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": -2,
+     "dice_from": 11,
+     "dice_to": 11,
+     "chances_in_36": 1
+    },
+    {
+     "result": -3,
+     "dice_from": 12,
+     "dice_to": 21,
+     "chances_in_36": 6
+    },
+    {
+     "result": -4,
+     "dice_from": 22,
+     "dice_to": 36,
+     "chances_in_36": 11
+    },
+    {
+     "result": "surrender",
+     "dice_from": 41,
+     "dice_to": 66,
+     "chances_in_36": 18
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": -14,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": -3,
+     "dice_from": 11,
+     "dice_to": 16,
+     "chances_in_36": 6
+    },
+    {
+     "result": -4,
+     "dice_from": 21,
+     "dice_to": 33,
+     "chances_in_36": 9
+    },
+    {
+     "result": "surrender",
+     "dice_from": 34,
+     "dice_to": 66,
+     "chances_in_36": 21
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": -15,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": -3,
+     "dice_from": 11,
+     "dice_to": 11,
+     "chances_in_36": 1
+    },
+    {
+     "result": -4,
+     "dice_from": 12,
+     "dice_to": 26,
+     "chances_in_36": 11
+    },
+    {
+     "result": "surrender",
+     "dice_from": 31,
+     "dice_to": 66,
+     "chances_in_36": 24
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": -16,
+   "cohesion_match": "exact",
+   "results": [
+    {
+     "result": -4,
+     "dice_from": 11,
+     "dice_to": 21,
+     "chances_in_36": 7
+    },
+    {
+     "result": "surrender",
+     "dice_from": 22,
+     "dice_to": 66,
+     "chances_in_36": 29
+    }
+   ],
+   "unassigned_dice": []
+  },
+  {
+   "cohesion": -17,
+   "cohesion_match": "or lower",
+   "results": [
+    {
+     "result": "surrender",
+     "dice_from": 11,
+     "dice_to": 66,
+     "chances_in_36": 36
+    }
+   ],
+   "unassigned_dice": []
+  }
+ ]
+}

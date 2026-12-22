@@ -1,0 +1,55 @@
+{
+ "case": "29.7",
+ "title": "Foul Weather Location Table",
+ "source": "1979 scan index 102 (Common Charts p.8)",
+ "notes": [
+  "One die, for sandstorm or rainstorm only. Other map sections have normal weather.",
+  "A sandstorm on a Nile Delta hex counts as normal weather. Sandstorms stop at coastal hexes; rainstorms extend to the northern map edge.",
+  "Never affects Malta, Italy, Sicily, Crete or Tunisia/Tripoli. Weather on Map E affects Commonwealth off-map airfields (29.1)."
+ ],
+ "rows": [
+  {
+   "die": 1,
+   "map_sections": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "die": 2,
+   "map_sections": [
+    "C",
+    "D"
+   ]
+  },
+  {
+   "die": 3,
+   "map_sections": [
+    "D",
+    "E"
+   ]
+  },
+  {
+   "die": 4,
+   "map_sections": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "die": 5,
+   "map_sections": [
+    "B",
+    "D"
+   ]
+  },
+  {
+   "die": 6,
+   "map_sections": [
+    "B",
+    "C",
+    "D"
+   ]
+  }
+ ]
+}

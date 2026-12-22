@@ -1,0 +1,67 @@
+{
+ "case": "54.2",
+ "title": "Truck Characteristics Chart",
+ "source": "1979 scan, Common Charts & Tables p.14 (scan index 108); supply capacities confirmed on the Truck and Major End Items Control Sheet footer (scan index 179)",
+ "notes": [
+  "All values are per one Truck Point (10 trucks). null = printed 'na', not allowed.",
+  "Same values as data/02-movement-stacking-zoc/54.2-truck-characteristics.json.",
+  "cpa_convoy applies only to trucks in convoy (53.22: light 40, medium and heavy 30).",
+  "fuel_capacity is the truck's own tank, not cargo. It equals cpa_convoy / 5.",
+  "breakdown_adjustment_columns -2 = printed 2L (two columns left).",
+  "Light trucks: two Truck Points motorize one infantry TOE Strength Point. When not on a road they gain 1 extra Breakdown Point per hex entered or hexside crossed. The printed example says 18, but its own terms (4 + 4 + 1 + 1) give 10.",
+  "Mixed loads: capacities are maxima for a single type; no rule states how one Truck Point splits between types."
+ ],
+ "rows": [
+  {
+   "type": "light",
+   "cpa_infantry": 25,
+   "cpa_guns": null,
+   "cpa_convoy": 40,
+   "cap_infantry_toe": 0.5,
+   "cap_artillery_toe": null,
+   "cap_aa_toe": 1,
+   "cap_ammo": 2,
+   "cap_fuel": 50,
+   "cap_stores": 6,
+   "cap_water": 40,
+   "fuel_capacity": 8,
+   "fuel_consumption_factor": 1,
+   "breakdown_adjustment_columns": -2,
+   "off_road_extra_bp": 1
+  },
+  {
+   "type": "medium",
+   "cpa_infantry": 20,
+   "cpa_guns": 15,
+   "cpa_convoy": 30,
+   "cap_infantry_toe": 1,
+   "cap_artillery_toe": 1,
+   "cap_aa_toe": 2,
+   "cap_ammo": 4,
+   "cap_fuel": 120,
+   "cap_stores": 15,
+   "cap_water": 100,
+   "fuel_capacity": 6,
+   "fuel_consumption_factor": 1,
+   "breakdown_adjustment_columns": -2,
+   "off_road_extra_bp": 0
+  },
+  {
+   "type": "heavy",
+   "cpa_infantry": 20,
+   "cpa_guns": 15,
+   "cpa_convoy": 30,
+   "cap_infantry_toe": 2,
+   "cap_artillery_toe": 1,
+   "cap_aa_toe": 4,
+   "cap_ammo": 8,
+   "cap_fuel": 250,
+   "cap_stores": 30,
+   "cap_water": 200,
+   "fuel_capacity": 6,
+   "fuel_consumption_factor": 1,
+   "breakdown_adjustment_columns": -2,
+   "off_road_extra_bp": 0
+  }
+ ]
+}

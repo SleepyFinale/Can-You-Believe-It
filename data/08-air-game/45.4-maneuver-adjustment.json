@@ -1,0 +1,41 @@
+{
+ "case": "45.4",
+ "title": "Air-Air Combat Maneuver Adjustment Chart",
+ "source": "1979 scan, Charts & Tables common to both players, p.11 (scan index 105)",
+ "notes": [
+  "Index = absolute difference of the two Maneuver Ratings. Add the adjustment to the higher plane's TacAir differential, subtract it from the lower's.",
+  "The chart's key says 'the plane with the higher (lower) Maneuver Rating'."
+ ],
+ "rows": [
+  {
+   "diff_min": 0,
+   "diff_max": 0,
+   "adjustment": 0
+  },
+  {
+   "diff_min": 1,
+   "diff_max": 3,
+   "adjustment": 1
+  },
+  {
+   "diff_min": 4,
+   "diff_max": 7,
+   "adjustment": 2
+  },
+  {
+   "diff_min": 8,
+   "diff_max": 14,
+   "adjustment": 3
+  },
+  {
+   "diff_min": 15,
+   "diff_max": 20,
+   "adjustment": 4
+  },
+  {
+   "diff_min": 21,
+   "diff_max": null,
+   "adjustment": 5
+  }
+ ]
+}

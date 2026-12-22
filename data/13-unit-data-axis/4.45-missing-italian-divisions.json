@@ -1,0 +1,548 @@
+{
+ "case": "4.45",
+ "title": "Italian divisions with no printed OA sheet (Sirte, Marmarica, Cirene)",
+ "source": "Units and stacking: 1979 scan p181 counter sheet 1 (0-based). Omission: land p010 [4.44b] item 1. Sirte date: scan p144",
+ "notes": [
+  "The errata book says the three sheets were omitted and adds \"See below\", but no such sheets follow in either source.",
+  "Only the counters show which units exist. id_code, basic_morale and toe are null because no source prints them; do not infer them from the sister divisions without the owner's agreement.",
+  "Structure matches the other semi-motorized divisions (for example 60 Sabratha, scan p148), which an owner may choose as a house-rule template.",
+  "Marmarica and Cirene are not in the 4.43b schedule, so they start deployed. LXII(L) starts attached to Marmarica and LXIII(L) to Cirene (scan p148, note b).",
+  "The errata say the divisions were gone by February 1941, so scenarios starting later can ignore them."
+ ],
+ "rows": [
+  {
+   "division": "61 Sirte",
+   "name": "61 Sirte Div HQ",
+   "counter": "61 Srt",
+   "counter_parent": null,
+   "unit_type_from_symbol": "infantry division HQ",
+   "stacking_points": 5,
+   "arrival": {
+    "gt": 10,
+    "ops": 3
+   },
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "61 Sirte",
+   "name": "69 Infantry Regt HQ",
+   "counter": "69",
+   "counter_parent": "61 Srt",
+   "unit_type_from_symbol": "infantry regiment HQ",
+   "stacking_points": 2,
+   "arrival": {
+    "gt": 10,
+    "ops": 3
+   },
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "61 Sirte",
+   "name": "70 Infantry Regt HQ",
+   "counter": "70",
+   "counter_parent": "61 Srt",
+   "unit_type_from_symbol": "infantry regiment HQ",
+   "stacking_points": 2,
+   "arrival": {
+    "gt": 10,
+    "ops": 3
+   },
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "61 Sirte",
+   "name": "I/69 Infantry Bn",
+   "counter": "I/69",
+   "counter_parent": "61 Srt",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": {
+    "gt": 10,
+    "ops": 3
+   },
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "61 Sirte",
+   "name": "II/69 Infantry Bn",
+   "counter": "II/69",
+   "counter_parent": "61 Srt",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": {
+    "gt": 10,
+    "ops": 3
+   },
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "61 Sirte",
+   "name": "III/69 Infantry Bn",
+   "counter": "III/69",
+   "counter_parent": "61 Srt",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": {
+    "gt": 10,
+    "ops": 3
+   },
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "61 Sirte",
+   "name": "I/70 Infantry Bn",
+   "counter": "I/70",
+   "counter_parent": "61 Srt",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": {
+    "gt": 10,
+    "ops": 3
+   },
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "61 Sirte",
+   "name": "II/70 Infantry Bn",
+   "counter": "II/70",
+   "counter_parent": "61 Srt",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": {
+    "gt": 10,
+    "ops": 3
+   },
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "61 Sirte",
+   "name": "III/70 Infantry Bn",
+   "counter": "III/70",
+   "counter_parent": "61 Srt",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": {
+    "gt": 10,
+    "ops": 3
+   },
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "61 Sirte",
+   "name": "61 Machinegun Bn",
+   "counter": "61",
+   "counter_parent": "61 Srt",
+   "unit_type_from_symbol": "machinegun battalion",
+   "stacking_points": 1,
+   "arrival": {
+    "gt": 10,
+    "ops": 3
+   },
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "61 Sirte",
+   "name": "61 Anti-tank Coy",
+   "counter": "61",
+   "counter_parent": "61 Srt",
+   "unit_type_from_symbol": "anti-tank company",
+   "stacking_points": 0,
+   "arrival": {
+    "gt": 10,
+    "ops": 3
+   },
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "61 Sirte",
+   "name": "43 Artillery Regt",
+   "counter": "43",
+   "counter_parent": "61 Srt",
+   "unit_type_from_symbol": "artillery regiment",
+   "stacking_points": 1,
+   "arrival": {
+    "gt": 10,
+    "ops": 3
+   },
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "61 Sirte",
+   "name": "61 Engineer Bn",
+   "counter": "61",
+   "counter_parent": "61 Srt",
+   "unit_type_from_symbol": "engineer battalion",
+   "stacking_points": 1,
+   "arrival": {
+    "gt": 10,
+    "ops": 3
+   },
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "61 Sirte",
+   "name": "61 Bersaglieri Coy",
+   "counter": "61 Brs",
+   "counter_parent": "61 Srt",
+   "unit_type_from_symbol": "motorcycle reconnaissance company",
+   "stacking_points": 0,
+   "arrival": {
+    "gt": 10,
+    "ops": 3
+   },
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "62 Marmarica",
+   "name": "62 Marmarica Div HQ",
+   "counter": "62 Mrm",
+   "counter_parent": null,
+   "unit_type_from_symbol": "infantry division HQ",
+   "stacking_points": 5,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "62 Marmarica",
+   "name": "115 Infantry Regt HQ",
+   "counter": "115",
+   "counter_parent": "62 Mrm",
+   "unit_type_from_symbol": "infantry regiment HQ",
+   "stacking_points": 2,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "62 Marmarica",
+   "name": "116 Infantry Regt HQ",
+   "counter": "116",
+   "counter_parent": "62 Mrm",
+   "unit_type_from_symbol": "infantry regiment HQ",
+   "stacking_points": 2,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "62 Marmarica",
+   "name": "I/115 Infantry Bn",
+   "counter": "I/115",
+   "counter_parent": "62 Mrm",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "62 Marmarica",
+   "name": "II/115 Infantry Bn",
+   "counter": "II/115",
+   "counter_parent": "62 Mrm",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "62 Marmarica",
+   "name": "III/115 Infantry Bn",
+   "counter": "III/115",
+   "counter_parent": "62 Mrm",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "62 Marmarica",
+   "name": "I/116 Infantry Bn",
+   "counter": "I/116",
+   "counter_parent": "62 Mrm",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "62 Marmarica",
+   "name": "II/116 Infantry Bn",
+   "counter": "II/116",
+   "counter_parent": "62 Mrm",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "62 Marmarica",
+   "name": "III/116 Infantry Bn",
+   "counter": "III/116",
+   "counter_parent": "62 Mrm",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "62 Marmarica",
+   "name": "62 Machinegun Bn",
+   "counter": "62",
+   "counter_parent": "62 Mrm",
+   "unit_type_from_symbol": "machinegun battalion",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "62 Marmarica",
+   "name": "62 Anti-tank Coy",
+   "counter": "62",
+   "counter_parent": "62 Mrm",
+   "unit_type_from_symbol": "anti-tank company",
+   "stacking_points": 0,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "62 Marmarica",
+   "name": "44 Artillery Regt",
+   "counter": "44",
+   "counter_parent": "62 Mrm",
+   "unit_type_from_symbol": "artillery regiment",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "62 Marmarica",
+   "name": "62 Engineer Bn",
+   "counter": "62",
+   "counter_parent": "62 Mrm",
+   "unit_type_from_symbol": "engineer battalion",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "63 Cirene",
+   "name": "63 Cirene Div HQ",
+   "counter": "63 Cir",
+   "counter_parent": null,
+   "unit_type_from_symbol": "infantry division HQ",
+   "stacking_points": 5,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "63 Cirene",
+   "name": "157 Infantry Regt HQ",
+   "counter": "157",
+   "counter_parent": "63 Cir",
+   "unit_type_from_symbol": "infantry regiment HQ",
+   "stacking_points": 2,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "63 Cirene",
+   "name": "158 Infantry Regt HQ",
+   "counter": "158",
+   "counter_parent": "63 Cir",
+   "unit_type_from_symbol": "infantry regiment HQ",
+   "stacking_points": 2,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "63 Cirene",
+   "name": "I/157 Infantry Bn",
+   "counter": "I/157",
+   "counter_parent": "63 Cir",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "63 Cirene",
+   "name": "II/157 Infantry Bn",
+   "counter": "II/157",
+   "counter_parent": "63 Cir",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "63 Cirene",
+   "name": "III/157 Infantry Bn",
+   "counter": "III/157",
+   "counter_parent": "63 Cir",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "63 Cirene",
+   "name": "I/158 Infantry Bn",
+   "counter": "I/158",
+   "counter_parent": "63 Cir",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "63 Cirene",
+   "name": "II/158 Infantry Bn",
+   "counter": "II/158",
+   "counter_parent": "63 Cir",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "63 Cirene",
+   "name": "III/158 Infantry Bn",
+   "counter": "III/158",
+   "counter_parent": "63 Cir",
+   "unit_type_from_symbol": "infantry battalion",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "63 Cirene",
+   "name": "63 Machinegun Bn",
+   "counter": "63",
+   "counter_parent": "63 Cir",
+   "unit_type_from_symbol": "machinegun battalion",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "63 Cirene",
+   "name": "63 Anti-tank Coy",
+   "counter": "63",
+   "counter_parent": "63 Cir",
+   "unit_type_from_symbol": "anti-tank company",
+   "stacking_points": 0,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "63 Cirene",
+   "name": "45 Artillery Regt",
+   "counter": "45",
+   "counter_parent": "63 Cir",
+   "unit_type_from_symbol": "artillery regiment",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "63 Cirene",
+   "name": "63 Engineer Bn",
+   "counter": "63",
+   "counter_parent": "63 Cir",
+   "unit_type_from_symbol": "engineer battalion",
+   "stacking_points": 1,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  },
+  {
+   "division": "63 Cirene",
+   "name": "63 Bersaglieri Coy",
+   "counter": "63 Brs",
+   "counter_parent": "63 Cir",
+   "unit_type_from_symbol": "motorcycle reconnaissance company",
+   "stacking_points": 0,
+   "arrival": "D",
+   "id_code": null,
+   "basic_morale": null,
+   "toe": null
+  }
+ ]
+}

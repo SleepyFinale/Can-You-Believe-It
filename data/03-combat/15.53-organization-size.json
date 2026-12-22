@@ -1,0 +1,63 @@
+{
+ "case": "15.53",
+ "title": "Organization Size Close Assault Modifications",
+ "source": "1979 scan p095 (chart sheet page 1); land p025 agrees after its correction",
+ "notes": [
+  "shift is the number of differential columns in favour of the side with the larger largest-unit. Equal sizes: 0.",
+  "Size is the Stacking Point value of the largest unit equivalent taking part (5 division, 3 super brigade or division shell, 2 brigade, 1 battalion or brigade shell, 0 company or battalion shell).",
+  "Chart text: only TOE Strength Points taking part in that combat in that hex count; a battalion contributing under 50% of its maximum TOE is a shell.",
+  "The 3 versus 2 row appears only on the chart."
+ ],
+ "rows": [
+  {
+   "largerSP": 5,
+   "smallerSP": 3,
+   "shift": 1
+  },
+  {
+   "largerSP": 5,
+   "smallerSP": 2,
+   "shift": 2
+  },
+  {
+   "largerSP": 5,
+   "smallerSP": 1,
+   "shift": 4
+  },
+  {
+   "largerSP": 5,
+   "smallerSP": 0,
+   "shift": 8
+  },
+  {
+   "largerSP": 3,
+   "smallerSP": 2,
+   "shift": 0
+  },
+  {
+   "largerSP": 3,
+   "smallerSP": 1,
+   "shift": 2
+  },
+  {
+   "largerSP": 2,
+   "smallerSP": 1,
+   "shift": 2
+  },
+  {
+   "largerSP": 3,
+   "smallerSP": 0,
+   "shift": 4
+  },
+  {
+   "largerSP": 2,
+   "smallerSP": 0,
+   "shift": 4
+  },
+  {
+   "largerSP": 1,
+   "smallerSP": 0,
+   "shift": 2
+  }
+ ]
+}

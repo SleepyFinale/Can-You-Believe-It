@@ -1,0 +1,111 @@
+{
+ "case": "41.5",
+ "title": "Air Bombardment table: column headings by weapon type",
+ "source": "1979 scan, Charts & Tables common to both players, p.12 (scan index 106); Barrage row per correction, airlog p012 [41.5]",
+ "notes": [
+  "Torpedo row: only against the Commonwealth Fleet. Torpedoes against ports and Axis convoys use the Bomb row.",
+  "Barrage row: Actual Barrage Points. The scan runs 7-10 into one column and ends 1+; corrected so each column holds two numbers and the last is 21+.",
+  "max null = open-ended."
+ ],
+ "rows": [
+  {
+   "column": 1,
+   "bomb_min": 1,
+   "bomb_max": 20,
+   "torpedo_min": 1,
+   "torpedo_max": 5,
+   "barrage_min": 1,
+   "barrage_max": 2
+  },
+  {
+   "column": 2,
+   "bomb_min": 21,
+   "bomb_max": 40,
+   "torpedo_min": 6,
+   "torpedo_max": 12,
+   "barrage_min": 3,
+   "barrage_max": 4
+  },
+  {
+   "column": 3,
+   "bomb_min": 41,
+   "bomb_max": 80,
+   "torpedo_min": 13,
+   "torpedo_max": 24,
+   "barrage_min": 5,
+   "barrage_max": 6
+  },
+  {
+   "column": 4,
+   "bomb_min": 81,
+   "bomb_max": 120,
+   "torpedo_min": 25,
+   "torpedo_max": 50,
+   "barrage_min": 7,
+   "barrage_max": 8
+  },
+  {
+   "column": 5,
+   "bomb_min": 121,
+   "bomb_max": 160,
+   "torpedo_min": 51,
+   "torpedo_max": 80,
+   "barrage_min": 9,
+   "barrage_max": 10
+  },
+  {
+   "column": 6,
+   "bomb_min": 161,
+   "bomb_max": 200,
+   "torpedo_min": 81,
+   "torpedo_max": 120,
+   "barrage_min": 11,
+   "barrage_max": 12
+  },
+  {
+   "column": 7,
+   "bomb_min": 201,
+   "bomb_max": 260,
+   "torpedo_min": 121,
+   "torpedo_max": 160,
+   "barrage_min": 13,
+   "barrage_max": 14
+  },
+  {
+   "column": 8,
+   "bomb_min": 261,
+   "bomb_max": 320,
+   "torpedo_min": 161,
+   "torpedo_max": 210,
+   "barrage_min": 15,
+   "barrage_max": 16
+  },
+  {
+   "column": 9,
+   "bomb_min": 321,
+   "bomb_max": 390,
+   "torpedo_min": 211,
+   "torpedo_max": 270,
+   "barrage_min": 17,
+   "barrage_max": 18
+  },
+  {
+   "column": 10,
+   "bomb_min": 391,
+   "bomb_max": 470,
+   "torpedo_min": 271,
+   "torpedo_max": 340,
+   "barrage_min": 19,
+   "barrage_max": 20
+  },
+  {
+   "column": 11,
+   "bomb_min": 471,
+   "bomb_max": null,
+   "torpedo_min": 341,
+   "torpedo_max": null,
+   "barrage_min": 21,
+   "barrage_max": null
+  }
+ ]
+}

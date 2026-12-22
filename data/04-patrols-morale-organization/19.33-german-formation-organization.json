@@ -1,0 +1,535 @@
+{
+ "case": "19.33",
+ "title": "German Formation Organization Chart",
+ "source": "1979 scan p174 (0-based)",
+ "notes": [
+  "Slots are maximum ASSIGNED units (19.2, 19.21). More units can be attached under 19.5.",
+  "A slot with several types holds one of them. printed_stacking_points null = none printed.",
+  "size = marks drawn on the symbol: battalion, regiment, company, brigade; null = none drawn.",
+  "The key labels an anti-aircraft-looking symbol \"Anti-tank battalion\"; read as the anti-tank battalion used in the rows.",
+  "No Battle Group may be assigned to a division.",
+  "The chart prints \"28th Sonderverband\" in a note; the row is the 288th."
+ ],
+ "type_key": {
+  "artillery_group_2sp": "Any artillery headquarters except the ArKo with all its units, or any three artillery units whose counters show 1 Stacking Point",
+  "artillery_unit_1sp": "Any artillery unit whose counter shows 1 Stacking Point",
+  "infantry_battalion": "Any infantry-type battalion except heavy weapons parachute",
+  "tank_destroyer_or_anti_tank_battalion": "A tank destroyer battalion or an anti-tank battalion"
+ },
+ "rows": [
+  {
+   "formation": "5th_light_division",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 5,
+   "slots": [
+    {
+     "max": 1,
+     "types": [
+      "armored_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 2
+    },
+    {
+     "max": 2,
+     "types": [
+      "infantry_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "tank_destroyer_or_anti_tank_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_unit_1sp"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "heavy_aa_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "light_aa_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_recce_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "engineer_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": "Becomes the 21st Panzer Division."
+  },
+  {
+   "formation": "21st_panzer_division",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 5,
+   "slots": [
+    {
+     "max": 1,
+     "types": [
+      "armored_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 2
+    },
+    {
+     "max": 1,
+     "types": [
+      "infantry_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 2
+    },
+    {
+     "max": 1,
+     "types": [
+      "tank_destroyer_or_anti_tank_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 2,
+     "types": [
+      "artillery_unit_1sp"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "heavy_aa_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "light_aa_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_recce_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "engineer_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "15th_panzer_division",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 5,
+   "slots": [
+    {
+     "max": 1,
+     "types": [
+      "armored_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 2
+    },
+    {
+     "max": 1,
+     "types": [
+      "15th_infantry_brigade"
+     ],
+     "size": "brigade",
+     "printed_stacking_points": 3
+    },
+    {
+     "max": 1,
+     "types": [
+      "tank_destroyer_or_anti_tank_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_group_2sp"
+     ],
+     "size": null,
+     "printed_stacking_points": 2
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_recce_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "engineer_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "90th_light_division",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 5,
+   "slots": [
+    {
+     "max": 2,
+     "types": [
+      "infantry_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 2
+    },
+    {
+     "max": 2,
+     "types": [
+      "infantry_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_unit_1sp"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_recce_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "engineer_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "164th_light_division",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 5,
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "infantry_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 2
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_group_2sp"
+     ],
+     "size": null,
+     "printed_stacking_points": 2
+    },
+    {
+     "max": 1,
+     "types": [
+      "light_aa_unit"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "armored_recce_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "engineer_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "armored_regiment",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 2,
+     "types": [
+      "tank_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "15th_infantry_brigade",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 3,
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "infantry_regiment"
+     ],
+     "size": "regiment",
+     "printed_stacking_points": 2
+    }
+   ],
+   "note": "Never more than six infantry battalions."
+  },
+  {
+   "formation": "ramcke_brigade",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 3,
+   "slots": [
+    {
+     "max": 5,
+     "types": [
+      "heavy_weapons_parachute_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "infantry_regiment",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "infantry_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": "The 288th Sonderverband and 361st Afrika Regiments may replace any normal infantry regiment."
+  },
+  {
+   "formation": "288th_sonderverband",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 3,
+     "types": [
+      "infantry_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "anti_tank_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "engineer_company"
+     ],
+     "size": "company",
+     "printed_stacking_points": 0
+    }
+   ],
+   "note": null
+  },
+  {
+   "formation": "361st_afrika_regiment",
+   "organization_type": null,
+   "gt_ranges": [
+    [
+     1,
+     null
+    ]
+   ],
+   "stacking_points": 2,
+   "slots": [
+    {
+     "max": 2,
+     "types": [
+      "infantry_battalion"
+     ],
+     "size": "battalion",
+     "printed_stacking_points": 1
+    },
+    {
+     "max": 1,
+     "types": [
+      "artillery_unit_1sp"
+     ],
+     "size": null,
+     "printed_stacking_points": 1
+    }
+   ],
+   "note": null
+  }
+ ]
+}

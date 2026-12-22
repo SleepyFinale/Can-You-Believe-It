@@ -1,0 +1,71 @@
+{
+ "case": "29.2-29.5",
+ "title": "Weather effects by weather type",
+ "source": "July 2021 Land p.43; airlog pp.7-8 (37.22, 38.37), p.14 (42.45)",
+ "notes": [
+  "Movement detail is also in domain 02's 29-weather-movement-effects.json."
+ ],
+ "rows": [
+  {
+   "weather": "normal",
+   "area": "all",
+   "construction": true,
+   "flight": true,
+   "movement_multiplier": 1,
+   "breakdown_column_shift": 0,
+   "unit_water_multiplier": 1,
+   "fuel_and_water_loss_percent": 0,
+   "construction_site_water": 0,
+   "other": []
+  },
+  {
+   "weather": "hot",
+   "area": "all map sections",
+   "construction": true,
+   "flight": true,
+   "movement_multiplier": 1,
+   "breakdown_column_shift": 1,
+   "unit_water_multiplier": 2,
+   "fuel_and_water_loss_percent": 5,
+   "construction_site_water": 10,
+   "other": [
+    "Loss applies to dumps and trucks, not to wells, oases, fuel tanks or radiators; taken in the Weather Determination Phase."
+   ]
+  },
+  {
+   "weather": "sandstorm",
+   "area": "map sections from 29.7, except delta and sea hexes",
+   "construction": false,
+   "flight": false,
+   "movement_multiplier": 2,
+   "breakdown_column_shift": 1,
+   "unit_water_multiplier": 1,
+   "fuel_and_water_loss_percent": 0,
+   "construction_site_water": 0,
+   "other": [
+    "Breakdown shift only if 50% or more of the CP spent in that Movement Phase were in sandstorm hexes.",
+    "20% (rounded up) of refitted planes on the ground in a sandstorm hex must be refitted again (airlog 38.37).",
+    "No airdrops (42.45)."
+   ]
+  },
+  {
+   "weather": "rainstorm",
+   "area": "map sections from 29.7, including sea to the north edge",
+   "construction": false,
+   "flight": false,
+   "movement_multiplier": 1,
+   "breakdown_column_shift": 0,
+   "unit_water_multiplier": 1,
+   "fuel_and_water_loss_percent": 0,
+   "construction_site_water": 0,
+   "other": [
+    "Depleted wells refill.",
+    "Wadis uncrossable except by road, and give no water.",
+    "Roads cost and break down as tracks.",
+    "River hexsides impassable except by road or railroad.",
+    "Vehicles and motorized units may not enter or leave delta hexes except on road or railroad.",
+    "No airdrops (42.45)."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "case": "42.53",
+ "title": "Air Reconnaissance of Axis Naval Convoys",
+ "source": "1979 scan, Commonwealth charts (scan index 141)",
+ "notes": [
+  "Two dice read sequentially; success on roll <= respond_max.",
+  "On success the Axis says whether a convoy is in the lane and, if so, a size: Small 5,000 tons or less, Medium 3,000-10,000, Large 7,000 or more. Overlaps are the Axis Player's choice."
+ ],
+ "rows": [
+  {
+   "planes_min": 1,
+   "planes_max": 1,
+   "respond_max": 12,
+   "chance_36ths": 2
+  },
+  {
+   "planes_min": 2,
+   "planes_max": 2,
+   "respond_max": 14,
+   "chance_36ths": 4
+  },
+  {
+   "planes_min": 3,
+   "planes_max": 3,
+   "respond_max": 22,
+   "chance_36ths": 8
+  },
+  {
+   "planes_min": 4,
+   "planes_max": 4,
+   "respond_max": 32,
+   "chance_36ths": 14
+  },
+  {
+   "planes_min": 5,
+   "planes_max": 5,
+   "respond_max": 43,
+   "chance_36ths": 21
+  },
+  {
+   "planes_min": 6,
+   "planes_max": 6,
+   "respond_max": 53,
+   "chance_36ths": 27
+  },
+  {
+   "planes_min": 7,
+   "planes_max": 7,
+   "respond_max": 62,
+   "chance_36ths": 32
+  },
+  {
+   "planes_min": 8,
+   "planes_max": null,
+   "respond_max": 66,
+   "chance_36ths": 36
+  }
+ ]
+}

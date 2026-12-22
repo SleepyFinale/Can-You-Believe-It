@@ -1,0 +1,29 @@
+{
+ "case": "4.48",
+ "title": "French 149mm gun, used by the 1st Free French artillery",
+ "source": "1979 scan p138 (0-based), Italian Tank and Gun Characteristics Chart",
+ "notes": [
+  "Same fields as 4.47-tank-gun-characteristics.json. The whole Italian chart belongs to the Axis unit data."
+ ],
+ "rows": [
+  {
+   "category": "artillery",
+   "type": "149mm Vichy French",
+   "us_tank": false,
+   "mine_clearing": false,
+   "self_propelled": false,
+   "cpa": 15,
+   "anti_air": null,
+   "barrage": 10,
+   "anti_armor": 1,
+   "vulnerability": 5,
+   "armor_protection": null,
+   "close_assault_off": 0,
+   "close_assault_def": 1,
+   "parenthesized": [],
+   "fuel_rate": 1,
+   "bar": null,
+   "bar_column_shift": null
+  }
+ ]
+}

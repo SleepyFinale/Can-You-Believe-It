@@ -1,0 +1,103 @@
+{
+ "case": "50.2",
+ "title": "Ammunition Consumption Rates (Logistics Game Played)",
+ "source": "1979 scan, Charts & Tables common to both players, p.13 (scan index 107); Air & Logistics rulebook (July 2021, integrated errata), p.21 (50.2 addition)",
+ "notes": [
+  "The table's second half, for the abstracted Logistics Game, is omitted as out of scope.",
+  "Default unit is one TOE Strength Point performing the action (table key and 50.14).",
+  "The basic infantry rate is absent from the 1979 table and comes from the July 2021 addition."
+ ],
+ "rows": [
+  {
+   "id": "barrage",
+   "action": "Barrage",
+   "unit_classes": [
+    "any with barrage"
+   ],
+   "ammo_points": 4,
+   "per": "TOE Strength Point firing",
+   "source": "1979 scan, Charts & Tables common to both players, p.13",
+   "note": null
+  },
+  {
+   "id": "anti_armor",
+   "action": "Anti-armor fire",
+   "unit_classes": [
+    "any with anti-armor"
+   ],
+   "ammo_points": 3,
+   "per": "TOE Strength Point firing",
+   "source": "1979 scan, Charts & Tables common to both players, p.13",
+   "note": null
+  },
+  {
+   "id": "close_assault_heavy",
+   "action": "Close Assault, offensive or defensive",
+   "unit_classes": [
+    "Armor-class",
+    "Gun-class",
+    "MG infantry",
+    "Heavy Weapons infantry"
+   ],
+   "ammo_points": 2,
+   "per": "TOE Strength Point assaulting or defending",
+   "source": "1979 scan, Charts & Tables common to both players, p.13",
+   "note": null
+  },
+  {
+   "id": "close_assault_infantry",
+   "action": "Infantry TOE point used",
+   "unit_classes": [
+    "other infantry"
+   ],
+   "ammo_points": 1,
+   "per": "TOE Strength Point used",
+   "source": "Air & Logistics rulebook (July 2021, integrated errata), p.21, 50.2 (addition)",
+   "note": "Printed as 'Infantry units consume one Ammo point per TOE point used', with no function named."
+  },
+  {
+   "id": "anti_air",
+   "action": "Anti-air fire at a single target group",
+   "unit_classes": [
+    "any with AA"
+   ],
+   "ammo_points": 2,
+   "per": "TOE Strength Point per target group",
+   "source": "1979 scan, Charts & Tables common to both players, p.13",
+   "note": null
+  },
+  {
+   "id": "rearm_squadron_tacair",
+   "action": "Rearm any portion of a squadron's planes' TacAir rating",
+   "unit_classes": [
+    "squadron"
+   ],
+   "ammo_points": 1,
+   "per": "squadron",
+   "source": "1979 scan, Charts & Tables common to both players, p.13",
+   "note": "Same as 38.43"
+  },
+  {
+   "id": "rearm_plane_bombs",
+   "action": "Rearm one plane with bombs, torpedoes or mines",
+   "unit_classes": [
+    "plane"
+   ],
+   "ammo_points": 1,
+   "per": "plane",
+   "source": "1979 scan, Charts & Tables common to both players, p.13",
+   "note": "Same as 38.44 and 38.47"
+  },
+  {
+   "id": "air_combat_or_strafe",
+   "action": "Engage in air-to-air combat and/or strafe",
+   "unit_classes": [
+    "plane"
+   ],
+   "ammo_points": null,
+   "per": "plane",
+   "source": "1979 scan, Charts & Tables common to both players, p.13",
+   "note": "The printed entry is the words 'TacAir' and, on the next line, 'Bombload', not a number. It appears to mean the loaded TacAir and bombload armament is used up; no further Ammo Points are named."
+  }
+ ]
+}

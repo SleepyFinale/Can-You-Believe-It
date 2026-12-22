@@ -1,0 +1,45 @@
+{
+ "case": "60.46, 61.34, 62.36, 63.37",
+ "title": "Malta: air facility capacity and anti-aircraft",
+ "source": "July 2021 Scenarios book pp.5, 6, 9, 12; scan indexes 78, 79, 82, 85",
+ "notes": [
+  "Planes and pilots are in air-strengths.json and pilots-and-sgsu.json, based = Malta.",
+  "capacity is in squadrons (SGSUs), spread over the Malta facilities as wished."
+ ],
+ "rows": [
+  {
+   "scenario_group": 60,
+   "capacity": 5,
+   "aa_points": 17,
+   "construction_from": {
+    "gt": 3,
+    "ops": 1
+   },
+   "note": "\"October 1940\": GT 3 is the first October turn. Axis strategic attacks are limited to Availability Level I (60.36)."
+  },
+  {
+   "scenario_group": 61,
+   "capacity": 8,
+   "aa_points": 26,
+   "construction_from": {
+    "gt": 27,
+    "ops": 1
+   },
+   "note": "No construction or repair until the scenario's second Game-Turn."
+  },
+  {
+   "scenario_group": 62,
+   "capacity": 14,
+   "aa_points": 24,
+   "construction_from": null,
+   "note": "No restriction printed."
+  },
+  {
+   "scenario_group": 63,
+   "capacity": "full",
+   "aa_points": 48,
+   "construction_from": null,
+   "note": "All facilities at full capacity. Axis strategic attacks only in The Long Retreat (63.46)."
+  }
+ ]
+}

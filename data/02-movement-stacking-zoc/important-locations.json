@@ -1,0 +1,358 @@
+{
+ "case": "(unnumbered)",
+ "title": "Summary of Important Locations",
+ "source": "1979 scan p072",
+ "notes": [
+  "Bizerta is off map (Tunis box); hexes is empty.",
+  "fortification_level is added from footnote 4 of 8.37 for Major Cities; it is not a column of this table.",
+  "assigned_garrison marks hexes where an assigned garrison unit has zero Stacking Points (9.16a).",
+  "Not a complete list of villages, birs or oases."
+ ],
+ "rows": [
+  {
+   "place": "Aboukir",
+   "hexes": [
+    "E3815"
+   ],
+   "major_city": false,
+   "port": true,
+   "assigned_garrison": false,
+   "victory_condition": false,
+   "fortification_level": null
+  },
+  {
+   "place": "Agadabia",
+   "hexes": [
+    "A2629"
+   ],
+   "major_city": false,
+   "port": false,
+   "assigned_garrison": false,
+   "victory_condition": true,
+   "fortification_level": null
+  },
+  {
+   "place": "Alexandria",
+   "hexes": [
+    "E3613",
+    "E3714"
+   ],
+   "major_city": true,
+   "port": true,
+   "assigned_garrison": false,
+   "victory_condition": true,
+   "fortification_level": 3
+  },
+  {
+   "place": "Bardia",
+   "hexes": [
+    "C4321"
+   ],
+   "major_city": true,
+   "port": true,
+   "assigned_garrison": true,
+   "victory_condition": true,
+   "fortification_level": 2
+  },
+  {
+   "place": "Benghazi",
+   "hexes": [
+    "A4827"
+   ],
+   "major_city": true,
+   "port": true,
+   "assigned_garrison": false,
+   "victory_condition": true,
+   "fortification_level": 2
+  },
+  {
+   "place": "Benina",
+   "hexes": [
+    "A4829"
+   ],
+   "major_city": false,
+   "port": false,
+   "assigned_garrison": true,
+   "victory_condition": false,
+   "fortification_level": null
+  },
+  {
+   "place": "Bir Scheferzen",
+   "hexes": [
+    "C3419"
+   ],
+   "major_city": false,
+   "port": false,
+   "assigned_garrison": true,
+   "victory_condition": false,
+   "fortification_level": null
+  },
+  {
+   "place": "Bizerta",
+   "hexes": [],
+   "major_city": false,
+   "port": true,
+   "assigned_garrison": false,
+   "victory_condition": false,
+   "fortification_level": null
+  },
+  {
+   "place": "Cairo",
+   "hexes": [
+    "E1730",
+    "E1829",
+    "E1830",
+    "E1930",
+    "E1931"
+   ],
+   "major_city": true,
+   "port": false,
+   "assigned_garrison": false,
+   "victory_condition": true,
+   "fortification_level": 3
+  },
+  {
+   "place": "Derna",
+   "hexes": [
+    "B5925"
+   ],
+   "major_city": false,
+   "port": true,
+   "assigned_garrison": true,
+   "victory_condition": true,
+   "fortification_level": null
+  },
+  {
+   "place": "el Agheila",
+   "hexes": [
+    "A1816"
+   ],
+   "major_city": false,
+   "port": false,
+   "assigned_garrison": false,
+   "victory_condition": true,
+   "fortification_level": null
+  },
+  {
+   "place": "el Grein",
+   "hexes": [
+    "C1715"
+   ],
+   "major_city": false,
+   "port": false,
+   "assigned_garrison": true,
+   "victory_condition": false,
+   "fortification_level": null
+  },
+  {
+   "place": "Fort Maddalena",
+   "hexes": [
+    "C3019"
+   ],
+   "major_city": false,
+   "port": false,
+   "assigned_garrison": true,
+   "victory_condition": true,
+   "fortification_level": null
+  },
+  {
+   "place": "Giarabub",
+   "hexes": [
+    "C1014"
+   ],
+   "major_city": false,
+   "port": false,
+   "assigned_garrison": true,
+   "victory_condition": true,
+   "fortification_level": null
+  },
+  {
+   "place": "Halfaya Pass",
+   "hexes": [
+    "C3922",
+    "C3821"
+   ],
+   "major_city": false,
+   "port": false,
+   "assigned_garrison": false,
+   "victory_condition": true,
+   "fortification_level": null
+  },
+  {
+   "place": "Helwan",
+   "hexes": [
+    "E1430"
+   ],
+   "major_city": true,
+   "port": false,
+   "assigned_garrison": false,
+   "victory_condition": false,
+   "fortification_level": 2
+  },
+  {
+   "place": "Jalo",
+   "hexes": [
+    "B0513"
+   ],
+   "major_city": false,
+   "port": false,
+   "assigned_garrison": false,
+   "victory_condition": true,
+   "fortification_level": null
+  },
+  {
+   "place": "Marble Arch",
+   "hexes": [
+    "A2109"
+   ],
+   "major_city": false,
+   "port": false,
+   "assigned_garrison": false,
+   "victory_condition": true,
+   "fortification_level": null
+  },
+  {
+   "place": "Mechili",
+   "hexes": [
+    "B4921"
+   ],
+   "major_city": false,
+   "port": false,
+   "assigned_garrison": true,
+   "victory_condition": false,
+   "fortification_level": null
+  },
+  {
+   "place": "Mersa Brega",
+   "hexes": [
+    "A2021"
+   ],
+   "major_city": false,
+   "port": false,
+   "assigned_garrison": false,
+   "victory_condition": true,
+   "fortification_level": null
+  },
+  {
+   "place": "Mersa Matruh",
+   "hexes": [
+    "D3714"
+   ],
+   "major_city": false,
+   "port": true,
+   "assigned_garrison": true,
+   "victory_condition": true,
+   "fortification_level": null
+  },
+  {
+   "place": "Nofilia",
+   "hexes": [
+    "A2703"
+   ],
+   "major_city": false,
+   "port": true,
+   "assigned_garrison": false,
+   "victory_condition": false,
+   "fortification_level": null
+  },
+  {
+   "place": "Ras el Ali",
+   "hexes": [
+    "A2010"
+   ],
+   "major_city": false,
+   "port": true,
+   "assigned_garrison": false,
+   "victory_condition": false,
+   "fortification_level": null
+  },
+  {
+   "place": "Rosetta",
+   "hexes": [
+    "E4019"
+   ],
+   "major_city": false,
+   "port": true,
+   "assigned_garrison": false,
+   "victory_condition": false,
+   "fortification_level": null
+  },
+  {
+   "place": "Sidi Barrani",
+   "hexes": [
+    "C4131"
+   ],
+   "major_city": false,
+   "port": false,
+   "assigned_garrison": false,
+   "victory_condition": true,
+   "fortification_level": null
+  },
+  {
+   "place": "Sidi Omar",
+   "hexes": [
+    "C3618"
+   ],
+   "major_city": false,
+   "port": false,
+   "assigned_garrison": false,
+   "victory_condition": true,
+   "fortification_level": null
+  },
+  {
+   "place": "Siwa",
+   "hexes": [
+    "C0127"
+   ],
+   "major_city": false,
+   "port": false,
+   "assigned_garrison": false,
+   "victory_condition": true,
+   "fortification_level": null
+  },
+  {
+   "place": "Sollum",
+   "hexes": [
+    "C4021"
+   ],
+   "major_city": false,
+   "port": true,
+   "assigned_garrison": false,
+   "victory_condition": true,
+   "fortification_level": null
+  },
+  {
+   "place": "Soluch",
+   "hexes": [
+    "A4130"
+   ],
+   "major_city": false,
+   "port": false,
+   "assigned_garrison": true,
+   "victory_condition": false,
+   "fortification_level": null
+  },
+  {
+   "place": "Tobruk",
+   "hexes": [
+    "C4807"
+   ],
+   "major_city": true,
+   "port": true,
+   "assigned_garrison": true,
+   "victory_condition": true,
+   "fortification_level": 2
+  },
+  {
+   "place": "Zuetina",
+   "hexes": [
+    "A2928"
+   ],
+   "major_city": false,
+   "port": true,
+   "assigned_garrison": false,
+   "victory_condition": false,
+   "fortification_level": null
+  }
+ ]
+}

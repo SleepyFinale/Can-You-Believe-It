@@ -1,0 +1,34 @@
+{
+ "case": "44.5",
+ "title": "Maltese Air Facility Construction Table",
+ "source": "1979 scan index 177",
+ "notes": [
+  "One die. No supplies are spent. Also used for Commonwealth off-map facilities (36.5c), one roll giving the total for all of them each Game-Turn."
+ ],
+ "rows": [
+  {
+   "die": 1,
+   "levels": 0
+  },
+  {
+   "die": 2,
+   "levels": 1
+  },
+  {
+   "die": 3,
+   "levels": 1
+  },
+  {
+   "die": 4,
+   "levels": 1
+  },
+  {
+   "die": 5,
+   "levels": 1
+  },
+  {
+   "die": 6,
+   "levels": 2
+  }
+ ]
+}

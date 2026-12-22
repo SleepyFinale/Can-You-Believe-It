@@ -1,0 +1,113 @@
+{
+ "case": "45.5",
+ "title": "TacAir Kill Table",
+ "source": "1979 scan, Charts & Tables common to both players, p.11 (scan index 105)",
+ "notes": [
+  "Two dice read sequentially; kill if the roll is <= kill_max. null = no kill possible.",
+  "The rulebook's worked example a (airlog p017) needs 11-22 at +2; this table gives 11-16 at +2 and 11-22 at +3. Example b (+5, 11-26) agrees with the table."
+ ],
+ "rows": [
+  {
+   "differential_min": null,
+   "differential_max": -13,
+   "kill_max": null,
+   "kill_chance_36ths": 0
+  },
+  {
+   "differential_min": -12,
+   "differential_max": -5,
+   "kill_max": 11,
+   "kill_chance_36ths": 1
+  },
+  {
+   "differential_min": -4,
+   "differential_max": -2,
+   "kill_max": 12,
+   "kill_chance_36ths": 2
+  },
+  {
+   "differential_min": -1,
+   "differential_max": -1,
+   "kill_max": 13,
+   "kill_chance_36ths": 3
+  },
+  {
+   "differential_min": 0,
+   "differential_max": 0,
+   "kill_max": 14,
+   "kill_chance_36ths": 4
+  },
+  {
+   "differential_min": 1,
+   "differential_max": 1,
+   "kill_max": 15,
+   "kill_chance_36ths": 5
+  },
+  {
+   "differential_min": 2,
+   "differential_max": 2,
+   "kill_max": 16,
+   "kill_chance_36ths": 6
+  },
+  {
+   "differential_min": 3,
+   "differential_max": 3,
+   "kill_max": 22,
+   "kill_chance_36ths": 8
+  },
+  {
+   "differential_min": 4,
+   "differential_max": 4,
+   "kill_max": 24,
+   "kill_chance_36ths": 10
+  },
+  {
+   "differential_min": 5,
+   "differential_max": 5,
+   "kill_max": 26,
+   "kill_chance_36ths": 12
+  },
+  {
+   "differential_min": 6,
+   "differential_max": 6,
+   "kill_max": 32,
+   "kill_chance_36ths": 14
+  },
+  {
+   "differential_min": 7,
+   "differential_max": 7,
+   "kill_max": 34,
+   "kill_chance_36ths": 16
+  },
+  {
+   "differential_min": 8,
+   "differential_max": 8,
+   "kill_max": 36,
+   "kill_chance_36ths": 18
+  },
+  {
+   "differential_min": 9,
+   "differential_max": 9,
+   "kill_max": 43,
+   "kill_chance_36ths": 21
+  },
+  {
+   "differential_min": 10,
+   "differential_max": 10,
+   "kill_max": 46,
+   "kill_chance_36ths": 24
+  },
+  {
+   "differential_min": 11,
+   "differential_max": 11,
+   "kill_max": 53,
+   "kill_chance_36ths": 27
+  },
+  {
+   "differential_min": 12,
+   "differential_max": null,
+   "kill_max": 56,
+   "kill_chance_36ths": 30
+  }
+ ]
+}

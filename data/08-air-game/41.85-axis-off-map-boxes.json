@@ -1,0 +1,35 @@
+{
+ "case": "41.85",
+ "title": "Tripoli/Tunisia boxes: flak and ports",
+ "source": "1979 scan index 187 (Map A)",
+ "notes": [
+  "AA Points are constant and cannot be destroyed.",
+  "No squadron capacity is printed for the boxes."
+ ],
+ "rows": [
+  {
+   "box": "Tripolitania",
+   "aa_points": 10,
+   "port": null,
+   "squadron_capacity": null
+  },
+  {
+   "box": "Tripoli",
+   "aa_points": 26,
+   "port": "Tripoli",
+   "squadron_capacity": null
+  },
+  {
+   "box": "Gabes",
+   "aa_points": 10,
+   "port": null,
+   "squadron_capacity": null
+  },
+  {
+   "box": "Tunis",
+   "aa_points": 15,
+   "port": "Bizerta",
+   "squadron_capacity": null
+  }
+ ]
+}

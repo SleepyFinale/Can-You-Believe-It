@@ -1,0 +1,78 @@
+{
+ "case": "11.2",
+ "title": "Capability Point costs of combat",
+ "source": "1979 scan p095 [6.3] and land p020 Cases 11.21-11.27, 15.96",
+ "notes": [
+  "Costs are per Combat Segment and apply to every unit in the hex, participating or not (11.25). A Phasing unit pays at most 5 and a non-Phasing unit at most 3 per Combat Segment, so take the maximum, not the sum.",
+  "Reduced defence costs apply only if the units were neither barraged nor barraging (chart footnote).",
+  "final adjusted differential of -4 or worse = columnIndex 0..3 in 15.79."
+ ],
+ "rows": [
+  {
+   "role": "phasing",
+   "action": "barrage",
+   "cp": 5,
+   "case": "11.22"
+  },
+  {
+   "role": "phasing",
+   "action": "anti_armor_or_close_assault",
+   "cp": 5,
+   "case": "11.22"
+  },
+  {
+   "role": "phasing",
+   "action": "probe",
+   "cp": 2,
+   "case": "11.23"
+  },
+  {
+   "role": "phasing",
+   "action": "probe_with_barrage_from_same_hex",
+   "cp": 5,
+   "case": "11.26"
+  },
+  {
+   "role": "phasing",
+   "action": "undergo_barrage_only",
+   "cp": 3,
+   "case": "11.23"
+  },
+  {
+   "role": "non_phasing",
+   "action": "barrage",
+   "cp": 3,
+   "case": "11.21a"
+  },
+  {
+   "role": "non_phasing",
+   "action": "undergo_barrage_including_holding_off",
+   "cp": 3,
+   "case": "11.21c, 6.3"
+  },
+  {
+   "role": "non_phasing",
+   "action": "defend_vs_assault",
+   "cp": 3,
+   "case": "11.21b"
+  },
+  {
+   "role": "non_phasing",
+   "action": "defend_vs_probe",
+   "cp": 2,
+   "case": "11.21b"
+  },
+  {
+   "role": "non_phasing",
+   "action": "defend_vs_assault_final_minus4_or_worse",
+   "cp": 1,
+   "case": "11.27, 6.3"
+  },
+  {
+   "role": "non_phasing",
+   "action": "defend_vs_probe_final_minus4_or_worse",
+   "cp": 0,
+   "case": "15.96, 6.3"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "case": "8.37",
+ "title": "Terrain Effects Chart footnotes (paraphrased)",
+ "source": "1979 scan p069; footnotes 4 and 8 per land rulebook 2021 p015",
+ "notes": [
+  "Footnote 2 is misprinted '3.' in the OCR text only; the image shows 2."
+ ],
+ "rows": [
+  {
+   "footnote": 1,
+   "applies_to": "Stacking Limit column",
+   "text": "A garrison unit in its assigned hex uses zero stacking space. Any number of anti-aircraft units may occupy a Major City hex at zero space; three may occupy an Airfield hex and one an Air Landing Strip hex at zero space."
+  },
+  {
+   "footnote": 2,
+   "applies_to": "Salt Marsh",
+   "text": "Vehicles other than Light Trucks, Recce-type units and motorcycle infantry may enter or leave only on a track. Motorized units may not fight into or out of a Salt Marsh (8.44)."
+  },
+  {
+   "footnote": 3,
+   "applies_to": "Desert (motorized)",
+   "text": "Light Trucks, motorcycle recce and motorcycle infantry may not enter, even by track."
+  },
+  {
+   "footnote": 4,
+   "applies_to": "Major City (corrected; printed on Swamp)",
+   "text": "Alexandria and Cairo hexes are Level Three Fortifications; all others are Level Two."
+  },
+  {
+   "footnote": 5,
+   "applies_to": "Railroad",
+   "text": "Commonwealth units may be able to use Rail Movement (8.7)."
+  },
+  {
+   "footnote": 6,
+   "applies_to": "Road",
+   "text": "Negates all hexside entry costs and Breakdown Point Values."
+  },
+  {
+   "footnote": 7,
+   "applies_to": "Road and Track stacking limit",
+   "text": "Applies only to the units/Truck Points in that hex at that time."
+  },
+  {
+   "footnote": 8,
+   "applies_to": "Track",
+   "text": "Halves all terrain entry costs and all hex and hexside Breakdown Point values, except the CP and Breakdown for a vehicle moving down an escarpment."
+  },
+  {
+   "footnote": 9,
+   "applies_to": "Down Escarpment (motorized)",
+   "text": "Motorized units and trucks may cross only on a track."
+  },
+  {
+   "footnote": 10,
+   "applies_to": "Wadi",
+   "text": "In a Rainstorm, crossable only where a road or railroad (treated as a road here) crosses the hexside, at 2 additional CP."
+  },
+  {
+   "footnote": 11,
+   "applies_to": "Major River (motorized)",
+   "text": "Crossable only where a road or railroad crosses the hexside; a motorized unit then pays no additional CP or Breakdown."
+  },
+  {
+   "footnote": 12,
+   "applies_to": "Fortifications, Barrage column",
+   "text": "Armor targets get the defensive benefit only in a Major City hex."
+  },
+  {
+   "footnote": 13,
+   "applies_to": "Friendly and Enemy Minefield",
+   "text": "Engineers reduce the entry cost (26.2). If the assaulting force is in an Enemy minefield, the non-Phasing force gets L1 for Anti-Armor and Close Assault unless it already has them for occupying a Friendly minefield."
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "case": "6.11, 6.17 (various)",
+ "title": "CPA values set by rule rather than by a unit chart",
+ "source": "July 2021 Land and Air & Logistics rulebooks at the cited cases; truck values also 1979 scan, Common Charts p.14 (scan index 108)",
+ "notes": [
+  "Printed CPAs of individual units and weapons are on the Unit and Tank/Gun Characteristics Charts, not here."
+ ],
+ "rows": [
+  {
+   "subject": "Gun with CPA '0' (emplaced)",
+   "case": "6.11, 3.4",
+   "cpa": 10,
+   "movement_cpa": 0,
+   "note": "10 for everything except movement; may never move."
+  },
+  {
+   "subject": "Gun with CPA '0+' (sited)",
+   "case": "6.17, 3.4",
+   "cpa": 10,
+   "movement_cpa": 0,
+   "note": "May be motorized with 1 Medium or 1 Heavy Truck Point per TOE point; then uses the truck's CPA for guns, 15 (chart 54.2)."
+  },
+  {
+   "subject": "Coastal defense gun, combat purposes",
+   "case": "3.4",
+   "cpa": 10,
+   "movement_cpa": null,
+   "note": "Unless a CPA above 10 is printed (some print 15)."
+  },
+  {
+   "subject": "First Line heavy truck",
+   "case": "54.2, 53.22",
+   "cpa": 20,
+   "movement_cpa": 20,
+   "note": "15 when carrying guns."
+  },
+  {
+   "subject": "First Line medium truck",
+   "case": "54.2, 6.17, 53.22",
+   "cpa": 20,
+   "movement_cpa": 20,
+   "note": "15 when carrying guns."
+  },
+  {
+   "subject": "First Line light truck",
+   "case": "54.2, 53.22",
+   "cpa": 25,
+   "movement_cpa": 25,
+   "note": "May not carry artillery."
+  },
+  {
+   "subject": "Convoy heavy truck",
+   "case": "53.22",
+   "cpa": 30,
+   "movement_cpa": 30,
+   "note": "Extended CPA."
+  },
+  {
+   "subject": "Convoy medium truck",
+   "case": "53.22",
+   "cpa": 30,
+   "movement_cpa": 30,
+   "note": "Extended CPA."
+  },
+  {
+   "subject": "Convoy light truck",
+   "case": "53.22",
+   "cpa": 40,
+   "movement_cpa": 40,
+   "note": "Extended CPA."
+  },
+  {
+   "subject": "Motorized infantry",
+   "case": "6.17, 8.92",
+   "cpa": null,
+   "movement_cpa": null,
+   "note": "CPA of the truck type carrying it; with mixed trucks, the slowest (6.15 principle)."
+  },
+  {
+   "subject": "Parent formation",
+   "case": "6.15, 3.32",
+   "cpa": null,
+   "movement_cpa": null,
+   "note": "Lowest CPA of the units attached."
+  },
+  {
+   "subject": "Unit with several weapons systems",
+   "case": "4.46",
+   "cpa": null,
+   "movement_cpa": null,
+   "note": "Normally the CPA of its slowest TOE point."
+  },
+  {
+   "subject": "Units with Rommel for a whole Operations Stage",
+   "case": "31.0(4)",
+   "cpa": null,
+   "movement_cpa": null,
+   "note": "CPA +5 if he starts and stays with them all stage."
+  },
+  {
+   "subject": "Rommel counter",
+   "case": "31.0(1)",
+   "cpa": 60,
+   "movement_cpa": 60,
+   "note": "Treated as a vehicle; no combat ratings."
+  },
+  {
+   "subject": "LRDG desert raider",
+   "case": "27.14",
+   "cpa": 50,
+   "movement_cpa": 50,
+   "note": ""
+  },
+  {
+   "subject": "SAS Brigade",
+   "case": "27.81",
+   "cpa": 15,
+   "movement_cpa": 15,
+   "note": "30 while escorted by an LRDG unit."
+  },
+  {
+   "subject": "Tank Delivery Squadron",
+   "case": "22.63",
+   "cpa": 25,
+   "movement_cpa": 25,
+   "note": "Tows at 20."
+  },
+  {
+   "subject": "Towed vehicle marker",
+   "case": "21.63",
+   "cpa": 10,
+   "movement_cpa": 10,
+   "note": "Per Repair Phase; moves as a medium truck."
+  },
+  {
+   "subject": "Prisoner Points",
+   "case": "28.13",
+   "cpa": 8,
+   "movement_cpa": 8,
+   "note": "Movement only."
+  },
+  {
+   "subject": "Prison Guards",
+   "case": "28.22",
+   "cpa": 10,
+   "movement_cpa": 10,
+   "note": ""
+  },
+  {
+   "subject": "Axis coastal ship",
+   "case": "56.31",
+   "cpa": 50,
+   "movement_cpa": 50,
+   "note": "1 per sea hex; loading and unloading 5 each."
+  },
+  {
+   "subject": "US Army Air Force SGSU",
+   "case": "34.8 (Air book)",
+   "cpa": 30,
+   "movement_cpa": 30,
+   "note": "Other SGSUs: printed on the counter."
+  }
+ ]
+}

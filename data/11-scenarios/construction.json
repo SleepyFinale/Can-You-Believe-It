@@ -1,0 +1,526 @@
+{
+ "case": "60.7, 61.6, 62.5, 63.7",
+ "title": "Fortifications, minefields, roads, rail, pipeline, ports and repair facilities at the start",
+ "source": "July 2021 Scenarios book pp.4-7, 10-13; scan indexes 77-86",
+ "notes": [
+  "side null = applies to the map in general. side for ports is the holder at the start."
+ ],
+ "rows": [
+  {
+   "scenario_group": 60,
+   "case": "60.7",
+   "side": null,
+   "kind": "minefield",
+   "what": "none",
+   "where": "map",
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.7",
+   "side": null,
+   "kind": "fortification",
+   "what": "none",
+   "where": "map",
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.7",
+   "side": null,
+   "kind": "pipeline",
+   "what": "only along the railroad",
+   "where": "map",
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.7",
+   "side": "Commonwealth",
+   "kind": "railroad",
+   "what": "built",
+   "where": "to Mersa Matruh (D3714)",
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.7",
+   "side": null,
+   "kind": "port",
+   "what": "full efficiency",
+   "where": "all others",
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.7",
+   "side": "Axis",
+   "kind": "port",
+   "what": "efficiency 7",
+   "where": "Tobruk",
+   "note": "San Giorgio blocks the harbor. 7 exceeds the chart maximum of 5; see 55-port-starting-efficiency.json."
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.33",
+   "side": "Axis",
+   "kind": "repair_facility",
+   "what": "major",
+   "where": "Tripoli",
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.33",
+   "side": "Axis",
+   "kind": "repair_facility",
+   "what": "temporary",
+   "where": "Tobruk",
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.33",
+   "side": "Axis",
+   "kind": "repair_facility",
+   "what": "temporary",
+   "where": "Benghazi",
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.44",
+   "side": "Commonwealth",
+   "kind": "repair_facility",
+   "what": "major",
+   "where": "Alexandria",
+   "note": null
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.44",
+   "side": "Commonwealth",
+   "kind": "repair_facility",
+   "what": "temporary",
+   "where": "Mersa Matruh",
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.6",
+   "side": null,
+   "kind": "minefield",
+   "what": "none",
+   "where": "map",
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.6",
+   "side": null,
+   "kind": "pipeline",
+   "what": "only along the railroad",
+   "where": "map",
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.6",
+   "side": "Commonwealth",
+   "kind": "railroad",
+   "what": "built",
+   "where": "to Mersa Matruh (D3714)",
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.6",
+   "side": null,
+   "kind": "port",
+   "what": "full efficiency",
+   "where": "all others",
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.6",
+   "side": "Commonwealth",
+   "kind": "port",
+   "what": "efficiency 0",
+   "where": "Benghazi",
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.6",
+   "side": "Commonwealth",
+   "kind": "port",
+   "what": "efficiency 7",
+   "where": "Tobruk",
+   "note": "San Giorgio still there. See group 60."
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.6",
+   "side": "Commonwealth",
+   "kind": "fortification",
+   "what": "up to four Level 1",
+   "where": "within two hexes of Tobruk",
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.6",
+   "side": null,
+   "kind": "road",
+   "what": "unfinished roads built",
+   "where": "Sollum (C4021) to Sidi Barrani (C4131), and the whole network around Tobruk",
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.36",
+   "side": "Commonwealth",
+   "kind": "repair_facility",
+   "what": "temporary",
+   "where": "Tobruk",
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.36",
+   "side": "Commonwealth",
+   "kind": "repair_facility",
+   "what": "temporary",
+   "where": "Mersa Matruh",
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.36",
+   "side": "Commonwealth",
+   "kind": "repair_facility",
+   "what": "major",
+   "where": "Alexandria (either hex)",
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.36",
+   "side": "Commonwealth",
+   "kind": "repair_facility",
+   "what": "major",
+   "where": "Cairo",
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.5",
+   "side": null,
+   "kind": "minefield",
+   "what": "none",
+   "where": "map",
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.5",
+   "side": null,
+   "kind": "port",
+   "what": "full efficiency",
+   "where": "all",
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.5",
+   "side": "Axis",
+   "kind": "fortification",
+   "what": "Level 1",
+   "where": "every hex adjacent to Bardia",
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.5",
+   "side": "Commonwealth",
+   "kind": "fortification",
+   "what": "Level 2",
+   "where": "every hex adjacent to Tobruk",
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.5",
+   "side": "Commonwealth",
+   "kind": "railroad",
+   "what": "built",
+   "where": "past Mersa Matruh to C3430",
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.5",
+   "side": "Commonwealth",
+   "kind": "pipeline",
+   "what": "built",
+   "where": "straight line from C3430 to Bir Khamsa (C3029)",
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.5",
+   "side": null,
+   "kind": "road",
+   "what": "all unfinished roads built",
+   "where": "map",
+   "note": "Except the Siwa Track, finished only twenty hexes from Mersa Matruh, to D2001."
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.5",
+   "side": "Commonwealth",
+   "kind": "repair_facility",
+   "what": "temporary",
+   "where": "Tobruk",
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.5",
+   "side": "Commonwealth",
+   "kind": "repair_facility",
+   "what": "temporary",
+   "where": "any village or city, player's choice",
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.5",
+   "side": "Commonwealth",
+   "kind": "repair_facility",
+   "what": "major",
+   "where": "Alexandria",
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.5",
+   "side": "Commonwealth",
+   "kind": "repair_facility",
+   "what": "major",
+   "where": "Cairo",
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.5",
+   "side": "Axis",
+   "kind": "repair_facility",
+   "what": "temporary",
+   "where": "Derna",
+   "note": "Side not printed for the last paragraph; Benghazi and Derna are Axis held."
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.5",
+   "side": "Axis",
+   "kind": "repair_facility",
+   "what": "temporary",
+   "where": "any other village or city, player's choice",
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.5",
+   "side": "Axis",
+   "kind": "repair_facility",
+   "what": "major",
+   "where": "Benghazi",
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.71",
+   "side": null,
+   "kind": "road",
+   "what": "all unfinished roads built",
+   "where": "map",
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.72",
+   "side": null,
+   "kind": "railroad",
+   "what": "all unfinished railroad built",
+   "where": "map",
+   "note": "Destroyed in the three hexes immediately west of el Alamein."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.73",
+   "side": null,
+   "kind": "pipeline",
+   "what": "only along the railroad",
+   "where": "map",
+   "note": "Axis draws water through it from Tobruk, Commonwealth from Alexandria."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.74",
+   "side": null,
+   "kind": "port",
+   "what": "full efficiency",
+   "where": "all others",
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.74",
+   "side": "Axis",
+   "kind": "port",
+   "what": "efficiency 1",
+   "where": "Benghazi",
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.74",
+   "side": "Axis",
+   "kind": "port",
+   "what": "efficiency 5",
+   "where": "Tobruk",
+   "note": "Printed as an exception to full efficiency, though the chart maximum for Tobruk is 5."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.75",
+   "side": "Axis",
+   "kind": "fortification",
+   "what": "Level 1",
+   "where": "the four hexes adjacent to Tobruk",
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.75",
+   "side": "Axis",
+   "kind": "fortification",
+   "what": "up to three Level 1",
+   "where": "among the four hexes adjacent to Bardia",
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.76",
+   "side": "Commonwealth",
+   "kind": "minefield",
+   "what": "10 real and 5 dummy",
+   "where": "the listed hexes plus five more on map E",
+   "note": "All start at unknown status (face-up). The player chooses which are real.",
+   "hexes": [
+    "D3033",
+    "E3101",
+    "E2901",
+    "E2801",
+    "E2701",
+    "E2702",
+    "E2601",
+    "E2501",
+    "E2401",
+    "E2302"
+   ],
+   "free_choice": 5
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.77",
+   "side": "Axis",
+   "kind": "minefield",
+   "what": "11 real and 3 dummy",
+   "where": "the listed hexes",
+   "note": "All start at unknown status (face-up).",
+   "hexes": [
+    "D3233",
+    "D3133",
+    "D3032",
+    "D2933",
+    "D2833",
+    "D2733",
+    "D2632",
+    "D2633",
+    "D2533",
+    "D2429",
+    "D2433",
+    "D2831",
+    "D2832",
+    "D2731"
+   ],
+   "free_choice": 0
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.77",
+   "side": "Axis",
+   "kind": "minefield",
+   "what": "up to 5 real and 2 dummy",
+   "where": "eligible hexes within three hexes of Tobruk",
+   "note": "Eligible = the player could normally build a minefield there."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.77",
+   "side": "Axis",
+   "kind": "minefield",
+   "what": "up to 2 real and 2 dummy",
+   "where": "eligible hexes on maps A through C not within five hexes of Tobruk",
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.35",
+   "side": "Commonwealth",
+   "kind": "repair_facility",
+   "what": "major",
+   "where": "Alexandria",
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.35",
+   "side": "Commonwealth",
+   "kind": "repair_facility",
+   "what": "major",
+   "where": "Cairo",
+   "note": "The Commonwealth has no temporary facility."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.45",
+   "side": "Axis",
+   "kind": "repair_facility",
+   "what": "major",
+   "where": "Tobruk",
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.45",
+   "side": "Axis",
+   "kind": "repair_facility",
+   "what": "temporary",
+   "where": "Bardia",
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.45",
+   "side": "Axis",
+   "kind": "repair_facility",
+   "what": "temporary",
+   "where": "Mersa Matruh",
+   "note": null
+  }
+ ]
+}

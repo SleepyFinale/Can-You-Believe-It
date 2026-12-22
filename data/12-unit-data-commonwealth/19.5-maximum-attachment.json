@@ -1,0 +1,113 @@
+{
+ "case": "19.5",
+ "title": "Maximum Attachment Chart, Allied section",
+ "source": "1979 scan p100 (0-based); clarification land p031",
+ "notes": [
+  "Attachments allowed over and above assigned units, whether or not assigned units are present. null limit = no separate limit printed.",
+  "Unit = a full-strength battalion- or company-equivalent counter. Tank = battalion-equivalents of tank points. Infantry = all infantry types except machinegun and heavy weapons.",
+  "Any division or brigade may also attach two non-Shell company-equivalents free. Three company-equivalents count as one battalion-equivalent. Companies must still obey type limits.",
+  "The date break here is GT 68, but the formation chart (19.31) changes at GT 71. The OA sheet turns the Matruh Garrison into Selby Force at GT 12 OpS 2; this chart says GT 1-12 and 13+.",
+  "German and Italian rows are on the same page and are left to the Axis unit data."
+ ],
+ "rows": [
+  {
+   "unit_type": "Armor Division",
+   "gt_from": 1,
+   "gt_to": 67,
+   "max_units": 2,
+   "max_infantry": 1,
+   "max_tank": 0,
+   "max_gun_class": null,
+   "max_recce": null,
+   "company_only": false
+  },
+  {
+   "unit_type": "Armor Division",
+   "gt_from": 68,
+   "gt_to": null,
+   "max_units": 3,
+   "max_infantry": 1,
+   "max_tank": 1,
+   "max_gun_class": null,
+   "max_recce": null,
+   "company_only": false
+  },
+  {
+   "unit_type": "Infantry Division",
+   "gt_from": 1,
+   "gt_to": null,
+   "max_units": 2,
+   "max_infantry": 1,
+   "max_tank": 0,
+   "max_gun_class": null,
+   "max_recce": null,
+   "company_only": false
+  },
+  {
+   "unit_type": "Tank Brigade",
+   "gt_from": 1,
+   "gt_to": 67,
+   "max_units": 2,
+   "max_infantry": 1,
+   "max_tank": 0,
+   "max_gun_class": null,
+   "max_recce": null,
+   "company_only": false
+  },
+  {
+   "unit_type": "Tank Brigade",
+   "gt_from": 68,
+   "gt_to": null,
+   "max_units": 1,
+   "max_infantry": null,
+   "max_tank": 0,
+   "max_gun_class": null,
+   "max_recce": null,
+   "company_only": false
+  },
+  {
+   "unit_type": "other Brigade",
+   "gt_from": 1,
+   "gt_to": null,
+   "max_units": 1,
+   "max_infantry": null,
+   "max_tank": null,
+   "max_gun_class": null,
+   "max_recce": null,
+   "company_only": false
+  },
+  {
+   "unit_type": "any Battalion",
+   "gt_from": 1,
+   "gt_to": null,
+   "max_units": 1,
+   "max_infantry": null,
+   "max_tank": null,
+   "max_gun_class": null,
+   "max_recce": null,
+   "company_only": true
+  },
+  {
+   "unit_type": "Matruh Garrison",
+   "gt_from": 1,
+   "gt_to": 12,
+   "max_units": 6,
+   "max_infantry": null,
+   "max_tank": 0,
+   "max_gun_class": 1,
+   "max_recce": null,
+   "company_only": false
+  },
+  {
+   "unit_type": "Selby Force",
+   "gt_from": 13,
+   "gt_to": null,
+   "max_units": 5,
+   "max_infantry": 3,
+   "max_tank": 0,
+   "max_gun_class": null,
+   "max_recce": 0,
+   "company_only": false
+  }
+ ]
+}

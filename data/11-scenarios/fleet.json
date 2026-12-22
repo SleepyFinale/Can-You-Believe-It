@@ -1,0 +1,52 @@
+{
+ "case": "60.45, 61.37, 62.37, 63.36",
+ "title": "Commonwealth fleet at the start",
+ "source": "July 2021 Scenarios book pp.5, 7, 9, 12; scan indexes 78, 80, 82, 85",
+ "notes": [
+  "The Fleet Reinforcement Schedule is case 30.6."
+ ],
+ "rows": [
+  {
+   "scenario_group": 60,
+   "ships": {
+    "battleship": 1,
+    "cruiser": 3,
+    "destroyer": 7
+   },
+   "where": "As the Commonwealth Fleet Schedule (30.6) says",
+   "may_move_from": {
+    "gt": 2,
+    "ops": 1
+   },
+   "note": "Undamaged and may fire. The 1979 list (2 battleships, 2 cruisers, 4 AA cruisers, 6 destroyers at Alexandria; 1, 1 and 2 at Valetta) is struck out in 2021."
+  },
+  {
+   "scenario_group": 61,
+   "ships": "all counters",
+   "where": "Alexandria",
+   "may_move_from": {
+    "gt": 27,
+    "ops": 1
+   },
+   "note": "Armed and undamaged."
+  },
+  {
+   "scenario_group": 62,
+   "ships": "all counters",
+   "where": "Alexandria",
+   "may_move_from": null,
+   "note": "The Italian 10th Light Flotilla is active but may not raid Alexandria until December (GT 59). 30.45 limits the raid to a campaign game; this case is the specific exception."
+  },
+  {
+   "scenario_group": 63,
+   "ships": {
+    "heavy_cruiser": 2,
+    "light_cruiser": 3,
+    "destroyer": 4
+   },
+   "where": "Alexandria",
+   "may_move_from": null,
+   "note": "The 10th Light Flotilla may not be used (63.5)."
+  }
+ ]
+}

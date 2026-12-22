@@ -1,0 +1,75 @@
+{
+ "case": "19.7, 19.8, 19.9",
+ "title": "Battle Groups and anti-tank augmentation",
+ "source": "land p032",
+ "notes": [
+  "Extra Battle Group limits and names from the unit sheets are in data/13-unit-data-axis/19.7-battle-groups.json.",
+  "null = no limit stated in these cases."
+ ],
+ "rows": [
+  {
+   "id": "german_battle_group",
+   "case": "19.71, 19.72",
+   "when": "Organization Phase",
+   "max_battalions": 4,
+   "max_tank_battalions": 1,
+   "max_infantry_battalions": 2,
+   "extra_companies": 2,
+   "max_groups": null
+  },
+  {
+   "id": "italian_battle_group",
+   "case": "19.71, 19.73",
+   "when": "Organization Phase",
+   "max_battalions": 3,
+   "max_tank_battalions": 1,
+   "max_infantry_battalions": 2,
+   "extra_companies": 1,
+   "max_groups": 2
+  },
+  {
+   "id": "axis_hq_anti_tank",
+   "case": "19.81-19.87",
+   "first_gt": null,
+   "min_initial_at_points": 3,
+   "max_at_points": 6,
+   "single_gun_type": true,
+   "captured_guns_allowed": false,
+   "required_strength_of_every_on_map_anti_tank_unit": 0.67,
+   "training_ops_stages": 1,
+   "stacking_points": 0,
+   "cpa": "that of the anti-tank points",
+   "note": "First GT not stated in 19.82; the 1979 charts say GT 75."
+  },
+  {
+   "id": "cw_infantry_anti_tank_motorized",
+   "case": "19.91-19.98",
+   "first_gt": 75,
+   "infantry_cpa": "10+",
+   "offense_defense_close_assault": [
+    "1/2",
+    "2/2"
+   ],
+   "max_at_points": 2,
+   "required_strength_of_parents_anti_tank_regiments": 1.0,
+   "training_ops_stages": 1,
+   "affects_shell_status": false,
+   "cpa": "that of the infantry (10, or 20/25 when motorized)"
+  },
+  {
+   "id": "cw_infantry_anti_tank_non_motorized",
+   "case": "19.91-19.98",
+   "first_gt": 75,
+   "infantry_cpa": "10",
+   "offense_defense_close_assault": [
+    "1/2",
+    "2/2"
+   ],
+   "max_at_points": 1,
+   "required_strength_of_parents_anti_tank_regiments": 1.0,
+   "training_ops_stages": 1,
+   "affects_shell_status": false,
+   "cpa": "that of the infantry (10, or 20/25 when motorized)"
+  }
+ ]
+}

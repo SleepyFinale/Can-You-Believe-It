@@ -1,0 +1,41 @@
+{
+ "case": "17.6 / 20.43",
+ "title": "Training times",
+ "source": "1979 scan, Common Charts & Tables p.5 (scan index 99); same replacement figures in 20.43, 1979 rulebook p.31 (scan index 30)",
+ "notes": [
+  "OpStages may include the Stage of arrival (20.43).",
+  "The commonwealth_unit row is morale training of whole units (17.34), per point of Basic Morale, not Replacement Points."
+ ],
+ "rows": [
+  {
+   "type": "infantry",
+   "op_stages": 3,
+   "note": "Except Commando"
+  },
+  {
+   "type": "tank",
+   "op_stages": 6,
+   "note": null
+  },
+  {
+   "type": "armored_recce_or_armored_car",
+   "op_stages": 6,
+   "note": null
+  },
+  {
+   "type": "gun",
+   "op_stages": 1,
+   "note": "Uncrating; includes 19.95 anti-tank augmentation"
+  },
+  {
+   "type": "commando",
+   "op_stages": 12,
+   "note": "Must be trained by its assigned unit"
+  },
+  {
+   "type": "commonwealth_unit",
+   "op_stages": 6,
+   "note": "Per +1 Basic Morale, up to the unit maximum"
+  }
+ ]
+}

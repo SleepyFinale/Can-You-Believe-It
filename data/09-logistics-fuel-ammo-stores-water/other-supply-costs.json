@@ -1,0 +1,264 @@
+{
+ "case": "various",
+ "title": "Supply Costs Stated in Other Sections",
+ "source": "Rule text of the Land and Air & Logistics rulebooks (July 2021)",
+ "notes": [
+  "Convenience index for this domain's calculators; the owning section's file is authoritative. Railroads, air facilities and flying boat basins are not included; see data/06-engineers-construction-misc/24.17-construction-chart.json.",
+  "The 1979 Construction Chart disagrees with the July 2021 rule text on: temporary repair facility 50 fuel (rule 24.83: 150); repair facility rebuild 10 fuel (rule 24.84: 30); real supply dump 10 stores (rule 24.9: 20); fake supply dump 2 CP (rule 24.9: 3). The rule text is used here."
+ ],
+ "rows": [
+  {
+   "action": "Patrol",
+   "per": "Patrol Point sent",
+   "ammo": 1,
+   "fuel": 2,
+   "stores": 0,
+   "water": 0,
+   "case": "16.16",
+   "source": "Land rulebook p.28",
+   "note": "Must be in the originating hex"
+  },
+  {
+   "action": "Desert raider weekly resupply",
+   "per": "raider unit per Game-Turn",
+   "ammo": 1,
+   "fuel": 2,
+   "stores": 0,
+   "water": null,
+   "case": "27.35",
+   "source": "Land rulebook p.41",
+   "note": "Water taken from any oasis or bir, amount not stated; eliminated if none drawn by end of Game-Turn"
+  },
+  {
+   "action": "Dummy tank battalion",
+   "per": "battalion",
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 10,
+   "water": 0,
+   "case": "16.42",
+   "source": "Land rulebook p.28",
+   "note": null
+  },
+  {
+   "action": "Field repair",
+   "per": "tank TOE Strength Point attempted",
+   "ammo": 0,
+   "fuel": 1,
+   "stores": 0,
+   "water": 0,
+   "case": "22.26",
+   "source": "Land rulebook p.37",
+   "note": null
+  },
+  {
+   "action": "Facility repair of broken-down vehicles",
+   "per": "Truck Point, Gun or Tank TOE Strength Point attempted",
+   "ammo": 0,
+   "fuel": 1,
+   "stores": 1,
+   "water": 0,
+   "case": "22.35",
+   "source": "Land rulebook p.37",
+   "note": null
+  },
+  {
+   "action": "Repair of destroyed tank",
+   "per": "tank TOE Strength Point attempted",
+   "ammo": 0,
+   "fuel": 2,
+   "stores": 2,
+   "water": 0,
+   "case": "22.42",
+   "source": "Land rulebook p.37",
+   "note": null
+  },
+  {
+   "action": "Regular minefield",
+   "per": "minefield",
+   "ammo": 15,
+   "fuel": 0,
+   "stores": 15,
+   "water": 0,
+   "case": "24.33",
+   "source": "Land rulebook p.38",
+   "note": null
+  },
+  {
+   "action": "Dummy minefield",
+   "per": "minefield",
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 3,
+   "water": 0,
+   "case": "24.34",
+   "source": "Land rulebook p.38",
+   "note": null
+  },
+  {
+   "action": "Fortification level",
+   "per": "construction",
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 30,
+   "water": 0,
+   "case": "24.43",
+   "source": "Land rulebook p.38",
+   "note": null
+  },
+  {
+   "action": "Road",
+   "per": "hex",
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 2,
+   "water": 0,
+   "case": "24.54",
+   "source": "Land rulebook p.39",
+   "note": null
+  },
+  {
+   "action": "Temporary repair facility",
+   "per": "facility",
+   "ammo": 0,
+   "fuel": 150,
+   "stores": 250,
+   "water": 0,
+   "case": "24.83",
+   "source": "Land rulebook p.39",
+   "note": "Dismantling returns 120 stores and 25 fuel (24.86)"
+  },
+  {
+   "action": "Rebuild major repair facility",
+   "per": "facility",
+   "ammo": 0,
+   "fuel": 30,
+   "stores": 50,
+   "water": 0,
+   "case": "24.84",
+   "source": "Land rulebook p.39-40",
+   "note": null
+  },
+  {
+   "action": "Supply dump",
+   "per": "dump",
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 20,
+   "water": 0,
+   "case": "24.9",
+   "source": "Land rulebook p.40",
+   "note": "Also 3 CP; a dummy costs 3 CP only"
+  },
+  {
+   "action": "Water pipeline",
+   "per": "hex built or repaired",
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 10,
+   "water": 0,
+   "case": "52.24, 52.25",
+   "source": "Air & Logistics rulebook (July 2021, integrated errata), p.22",
+   "note": null
+  },
+  {
+   "action": "Block a port",
+   "per": "level",
+   "ammo": 25,
+   "fuel": 0,
+   "stores": 10,
+   "water": 0,
+   "case": "55.22",
+   "source": "Air & Logistics rulebook (July 2021, integrated errata), p.25",
+   "note": null
+  },
+  {
+   "action": "Block Tobruk",
+   "per": "level",
+   "ammo": 50,
+   "fuel": 0,
+   "stores": 25,
+   "water": 0,
+   "case": "55.23",
+   "source": "Air & Logistics rulebook (July 2021, integrated errata), p.25",
+   "note": null
+  },
+  {
+   "action": "Unblock a port",
+   "per": "level",
+   "ammo": 50,
+   "fuel": 0,
+   "stores": 25,
+   "water": 0,
+   "case": "55.26",
+   "source": "Air & Logistics rulebook (July 2021, integrated errata), p.25",
+   "note": null
+  },
+  {
+   "action": "Unblock Tobruk",
+   "per": "level",
+   "ammo": 25,
+   "fuel": 0,
+   "stores": 10,
+   "water": 0,
+   "case": "55.26",
+   "source": "Air & Logistics rulebook (July 2021, integrated errata), p.25",
+   "note": "As printed: the reverse of its blocking cost"
+  },
+  {
+   "action": "Unblock Benghazi",
+   "per": "level",
+   "ammo": 100,
+   "fuel": 0,
+   "stores": 50,
+   "water": 0,
+   "case": "55.26",
+   "source": "Air & Logistics rulebook (July 2021, integrated errata), p.25",
+   "note": "Needs two engineer units"
+  },
+  {
+   "action": "Aircraft refit attempt",
+   "per": "squadron",
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 1,
+   "water": 0,
+   "case": "38.36",
+   "source": "Air & Logistics rulebook (July 2021, integrated errata), p.8",
+   "note": null
+  },
+  {
+   "action": "SGSU upkeep",
+   "per": "SGSU per OpStage",
+   "ammo": 0,
+   "fuel": 1,
+   "stores": 0,
+   "water": 1,
+   "case": "35.14",
+   "source": "Air & Logistics rulebook (July 2021, integrated errata), p.6",
+   "note": "Plus 1 stores per Game-Turn"
+  },
+  {
+   "action": "Repair plane strafed on ground",
+   "per": "plane attempted",
+   "ammo": 0,
+   "fuel": 1,
+   "stores": 1,
+   "water": 0,
+   "case": "45.62",
+   "source": "Air & Logistics rulebook (July 2021, integrated errata), p.17",
+   "note": "Charged only if the repair succeeds"
+  },
+  {
+   "action": "Axis rolling stock for 300 tons per OpStage",
+   "per": "increment",
+   "ammo": 0,
+   "fuel": 100,
+   "stores": 250,
+   "water": 0,
+   "case": "54.43",
+   "source": "Air & Logistics rulebook (July 2021, integrated errata), p.24",
+   "note": null
+  }
+ ]
+}

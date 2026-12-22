@@ -1,0 +1,44 @@
+{
+ "case": "55.25, 60.7, 61.6",
+ "title": "Starting port efficiency given in scenarios",
+ "source": "July 2021 Scenarios book, 60.7 (scen/p005), 61.6 (scen/p007), 62.5 (1979 scan index 83), 63.74 (scen/p013), 64.3; July 2021 Air & Logistics rulebook p.25 (55.25)",
+ "notes": [
+  "Ports not listed start at full efficiency in every scenario group.",
+  "efficiency is as printed. In groups 60 and 61 Tobruk's 7 exceeds its maximum of 5 (55.12, 55.3). 55.25 says San Giorgio lowers it by 3, which gives efficiency_by_rule 2. The 7 looks like 10 minus 3.",
+  "Group 62: all ports at full efficiency (62.5), so there is no row.",
+  "Group 63 prints Tobruk at 5 as an exception to full efficiency (63.74), although 5 is its chart maximum. This also hints that the scenarios assumed a maximum of 10.",
+  "Group 64: the full campaign uses the group 60 set-up, the shorter campaign that of group 61."
+ ],
+ "rows": [
+  {
+   "scenario_group": "60",
+   "port": "Tobruk",
+   "efficiency": 7,
+   "efficiency_by_rule": 2
+  },
+  {
+   "scenario_group": "61",
+   "port": "Tobruk",
+   "efficiency": 7,
+   "efficiency_by_rule": 2
+  },
+  {
+   "scenario_group": "61",
+   "port": "Benghazi",
+   "efficiency": 0,
+   "efficiency_by_rule": 0
+  },
+  {
+   "scenario_group": 63,
+   "port": "Benghazi",
+   "efficiency": 1,
+   "efficiency_by_rule": 1
+  },
+  {
+   "scenario_group": 63,
+   "port": "Tobruk",
+   "efficiency": 5,
+   "efficiency_by_rule": 5
+  }
+ ]
+}

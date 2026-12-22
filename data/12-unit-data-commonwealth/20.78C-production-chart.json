@@ -1,0 +1,204 @@
+{
+ "case": "20.78C",
+ "title": "Commonwealth Production Chart",
+ "source": "1979 scan p140 (0-based)",
+ "notes": [
+  "total = Replacement Points available in the whole game. first_gt/last_gt = Game-Turns on which the points may be planned.",
+  "period month = calendar months, not four-week cycles. two_weeks = weeks 1-2 or weeks 3-4 of a month.",
+  "The Tiger Convoy (GT 32) is extra. Item names are normalized to 4.47; the chart prints 5.5\" Howitzers."
+ ],
+ "rows": [
+  {
+   "item": "Armored Recce/Armored Car",
+   "total": 90,
+   "max_per_period": 2,
+   "period": "game_turn",
+   "first_gt": 3,
+   "last_gt": null
+  },
+  {
+   "item": "Light AA",
+   "total": 75,
+   "max_per_period": 1,
+   "period": "game_turn",
+   "first_gt": 7,
+   "last_gt": null
+  },
+  {
+   "item": "Heavy AA",
+   "total": 15,
+   "max_per_period": 1,
+   "period": "month",
+   "first_gt": 11,
+   "last_gt": null
+  },
+  {
+   "item": "25-pounder Gun",
+   "total": 250,
+   "max_per_period": 4,
+   "period": "game_turn",
+   "first_gt": 11,
+   "last_gt": null
+  },
+  {
+   "item": "4.5\" Gun",
+   "total": 25,
+   "max_per_period": 3,
+   "period": "game_turn",
+   "first_gt": 76,
+   "last_gt": null
+  },
+  {
+   "item": "5.5\" Gun/Howitzer",
+   "total": 12,
+   "max_per_period": 1,
+   "period": "game_turn",
+   "first_gt": 83,
+   "last_gt": null
+  },
+  {
+   "item": "155mm Howitzer",
+   "total": 6,
+   "max_per_period": 1,
+   "period": "game_turn",
+   "first_gt": 51,
+   "last_gt": 59
+  },
+  {
+   "item": "2-pounder",
+   "total": 60,
+   "max_per_period": 5,
+   "period": "month",
+   "first_gt": 5,
+   "last_gt": 86
+  },
+  {
+   "item": "6-pounder",
+   "total": 80,
+   "max_per_period": 5,
+   "period": "game_turn",
+   "first_gt": 75,
+   "last_gt": null
+  },
+  {
+   "item": "SP 6-pounder",
+   "total": 7,
+   "max_per_period": 3,
+   "period": "game_turn",
+   "first_gt": 76,
+   "last_gt": null
+  },
+  {
+   "item": "17-pounder",
+   "total": 6,
+   "max_per_period": 3,
+   "period": "game_turn",
+   "first_gt": 103,
+   "last_gt": null
+  },
+  {
+   "item": "Mark VI Light",
+   "total": 15,
+   "max_per_period": 3,
+   "period": "month",
+   "first_gt": 3,
+   "last_gt": 38
+  },
+  {
+   "item": "A9 Cruiser",
+   "total": 8,
+   "max_per_period": 2,
+   "period": "month",
+   "first_gt": 3,
+   "last_gt": 38
+  },
+  {
+   "item": "A10 Cruiser",
+   "total": 10,
+   "max_per_period": 3,
+   "period": "month",
+   "first_gt": 3,
+   "last_gt": 38
+  },
+  {
+   "item": "A13 Cruiser",
+   "total": 8,
+   "max_per_period": 2,
+   "period": "month",
+   "first_gt": 9,
+   "last_gt": 38
+  },
+  {
+   "item": "Crusader Mk.I",
+   "total": 35,
+   "max_per_period": 5,
+   "period": "month",
+   "first_gt": 31,
+   "last_gt": 76
+  },
+  {
+   "item": "Crusader Mk.II",
+   "total": 30,
+   "max_per_period": 5,
+   "period": "month",
+   "first_gt": 41,
+   "last_gt": 78
+  },
+  {
+   "item": "Crusader Mk.III",
+   "total": 18,
+   "max_per_period": 6,
+   "period": "two_weeks",
+   "first_gt": 88,
+   "last_gt": null
+  },
+  {
+   "item": "Matilda Mk.II",
+   "total": 25,
+   "max_per_period": 2,
+   "period": "month",
+   "first_gt": 9,
+   "last_gt": 74
+  },
+  {
+   "item": "Valentine Mk.II",
+   "total": 20,
+   "max_per_period": 3,
+   "period": "month",
+   "first_gt": 39,
+   "last_gt": null
+  },
+  {
+   "item": "Stuart M3",
+   "total": 44,
+   "max_per_period": 10,
+   "period": "month",
+   "first_gt": 35,
+   "last_gt": 54
+  },
+  {
+   "item": "Grant M3",
+   "total": 56,
+   "max_per_period": 8,
+   "period": "month",
+   "first_gt": 66,
+   "last_gt": null
+  },
+  {
+   "item": "Sherman",
+   "total": 62,
+   "max_per_period": 12,
+   "period": "game_turn",
+   "first_gt": 89,
+   "last_gt": null
+  },
+  {
+   "item": "Churchill II",
+   "total": 1,
+   "max_per_period": null,
+   "period": null,
+   "first_gt": 90,
+   "last_gt": null
+  }
+ ]
+}

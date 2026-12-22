@@ -1,0 +1,811 @@
+{
+ "case": "24.17",
+ "title": "Construction Chart, corrected to the 2021 rules",
+ "source": "1979 scan index 103 (Common Charts p.9); July 2021 Land pp.38-40; airlog pp.22, 25",
+ "notes": [
+  "Where chart and 2021 rule text disagree the rule text is loaded and the printed value is in chart_1979_differs.",
+  "unit_options: the outer list is alternatives, the inner list must all be present. any_engineer = engineer battalion, engineer company or HQ with engineering capability.",
+  "construction_segments counts the starting Operations Stage; work completes at the start of the Construction Segment that many stages later.",
+  "hot_weather_water: extra Water Points per site in hot weather (24.21; chart exempts supply dumps).",
+  "allowed_in_enemy_controlled_hex null = not stated. The chart's default is not allowed in an enemy ZOC. terrain.allowed null = no positive list given.",
+  "For all airfield, strip, basin and alighting area supplies the chart is the only source (24.75).",
+  "max_hexes_per_unit_option and construction_segments_per_unit_option, where present, line up with unit_options and override max_hexes_per_segment and construction_segments. A unit listed twice in an option means two such units in the same hex."
+ ],
+ "rows": [
+  {
+   "id": "fortification_level_build",
+   "item": "Fortification level",
+   "situation": "build",
+   "unit_options": [
+    [
+     "any_engineer",
+     "infantry_battalion_3plus_toe"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 3,
+   "cp_cost": null,
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 30,
+   "supplies_per": "level",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": null,
+    "prohibited": [
+     "mountain",
+     "salt_marsh",
+     "desert",
+     "major_city",
+     "delta"
+    ]
+   },
+   "allowed_in_enemy_controlled_hex": false,
+   "cases": "24.42-24.48",
+   "chart_1979_differs": {
+    "terrain": "prohibits only salt marsh, delta, major city"
+   },
+   "note": "One level at a time, maximum Level 2. No other construction in the hex (chart: except ports and flying boat facilities)."
+  },
+  {
+   "id": "fortification_level_rebuild",
+   "item": "Fortification level",
+   "situation": "rebuild",
+   "unit_options": [
+    [
+     "any_engineer",
+     "infantry_battalion_3plus_toe"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 3,
+   "cp_cost": null,
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 30,
+   "supplies_per": "level",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": null,
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": true,
+   "cases": "24.45, 24.48",
+   "chart_1979_differs": {
+    "enemy_zoc": "says rebuilding in enemy ZOC is allowed in a Major City hex; rule allows any fortification"
+   },
+   "note": "One level at a time, up to the original level: Major City 2, Alexandria and Cairo 3, constructed fortification 2."
+  },
+  {
+   "id": "real_minefield_build",
+   "item": "Real minefield",
+   "situation": "build",
+   "unit_options": [
+    [
+     "engineer_battalion"
+    ],
+    [
+     "engineer_company"
+    ],
+    [
+     "commonwealth_hq_with_engineering"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 1,
+   "cp_cost": null,
+   "ammo": 15,
+   "fuel": 0,
+   "stores": 15,
+   "supplies_per": "minefield",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": [
+     "clear",
+     "sand_gravel",
+     "rough"
+    ],
+    "prohibited": [
+     "major_city"
+    ]
+   },
+   "allowed_in_enemy_controlled_hex": false,
+   "cases": "24.31-24.36",
+   "chart_1979_differs": {
+    "terrain": "clear, sand/gravel, salt marsh"
+   },
+   "note": "One minefield, real or dummy, per hex."
+  },
+  {
+   "id": "dummy_minefield_build",
+   "item": "Dummy minefield",
+   "situation": "build",
+   "unit_options": [
+    [
+     "engineer_battalion"
+    ],
+    [
+     "engineer_company"
+    ],
+    [
+     "commonwealth_hq_with_engineering"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 1,
+   "cp_cost": null,
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 3,
+   "supplies_per": "minefield",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": [
+     "clear",
+     "sand_gravel",
+     "rough"
+    ],
+    "prohibited": [
+     "major_city"
+    ]
+   },
+   "allowed_in_enemy_controlled_hex": false,
+   "cases": "24.32, 24.34-24.36",
+   "chart_1979_differs": {
+    "terrain": "clear, sand/gravel, salt marsh"
+   },
+   "note": "One minefield, real or dummy, per hex."
+  },
+  {
+   "id": "railroad_build",
+   "item": "Railroad",
+   "situation": "build",
+   "unit_options": [
+    [
+     "nzrrc_company"
+    ],
+    [
+     "nzrrc_company",
+     "nzrrc_company"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 2,
+   "construction_segments_per_unit_option": [
+    2,
+    1
+   ],
+   "cp_cost": null,
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 1,
+   "supplies_per": "hex",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": [
+     "unbuilt_railroad"
+    ],
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": false,
+   "cases": "24.61, 24.62, 24.64, 24.65, 24.67",
+   "chart_1979_differs": {
+    "construction_segments": 1
+   },
+   "note": "One NZRRC company: 2 segments per hex. Both companies in the same hex: 1 segment. Only westward from the railhead (Mersa Matruh towards Tobruk), no skipping."
+  },
+  {
+   "id": "railroad_rebuild",
+   "item": "Railroad",
+   "situation": "rebuild",
+   "unit_options": [
+    [
+     "engineer_battalion"
+    ],
+    [
+     "engineer_company"
+    ],
+    [
+     "commonwealth_hq_with_engineering"
+    ],
+    [
+     "nzrrc_company"
+    ]
+   ],
+   "max_hexes_per_segment": 3,
+   "construction_segments": 1,
+   "cp_cost": null,
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 1,
+   "supplies_per": "hex",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": [
+     "destroyed_railroad"
+    ],
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": false,
+   "cases": "24.61, 24.63-24.65",
+   "chart_1979_differs": {
+    "unit_options": "any engineer; 24.61 allows Commonwealth HQs only"
+   },
+   "note": "Hex occupied plus any two adjacent hexes, per engineer unit. Axis HQs excluded: 24.61 says Commonwealth HQs only. NZRRC may do this too."
+  },
+  {
+   "id": "road_build",
+   "item": "Road",
+   "situation": "build",
+   "unit_options": [
+    [
+     "infantry_battalion_3plus_toe"
+    ],
+    [
+     "engineer_company"
+    ],
+    [
+     "hq_with_engineering"
+    ],
+    [
+     "engineer_battalion"
+    ],
+    [
+     "engineer_company",
+     "infantry_battalion_3plus_toe"
+    ],
+    [
+     "hq_with_engineering",
+     "infantry_battalion_3plus_toe"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "max_hexes_per_unit_option": [
+    1,
+    1,
+    1,
+    3,
+    3,
+    3
+   ],
+   "construction_segments": 1,
+   "cp_cost": null,
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 2,
+   "supplies_per": "hex",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": [
+     "unfinished_road"
+    ],
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": false,
+   "cases": "24.51-24.55",
+   "chart_1979_differs": null,
+   "note": "Three hexes (own plus any two adjacent road hexes) if done by an engineer battalion alone, or by an engineer company or HQ together with an infantry battalion of 3+ TOE. Building and rebuilding may be mixed."
+  },
+  {
+   "id": "road_rebuild",
+   "item": "Road",
+   "situation": "rebuild",
+   "unit_options": [
+    [
+     "infantry_battalion_3plus_toe"
+    ],
+    [
+     "engineer_company"
+    ],
+    [
+     "hq_with_engineering"
+    ],
+    [
+     "engineer_battalion"
+    ],
+    [
+     "engineer_company",
+     "infantry_battalion_3plus_toe"
+    ],
+    [
+     "hq_with_engineering",
+     "infantry_battalion_3plus_toe"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "max_hexes_per_unit_option": [
+    1,
+    1,
+    1,
+    3,
+    3,
+    3
+   ],
+   "construction_segments": 1,
+   "cp_cost": null,
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 2,
+   "supplies_per": "hex",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": [
+     "destroyed_road"
+    ],
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": false,
+   "cases": "24.51-24.55",
+   "chart_1979_differs": null,
+   "note": "Three hexes under the same conditions as building."
+  },
+  {
+   "id": "temporary_repair_facility_build",
+   "item": "Temporary repair facility",
+   "situation": "build",
+   "unit_options": [
+    [
+     "engineer_battalion"
+    ],
+    [
+     "engineer_company"
+    ],
+    [
+     "hq_with_engineering"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 3,
+   "cp_cost": null,
+   "ammo": 0,
+   "fuel": 150,
+   "stores": 250,
+   "supplies_per": "facility",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": [
+     "major_city",
+     "village"
+    ],
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": false,
+   "cases": "24.83, 24.85, 24.87",
+   "chart_1979_differs": {
+    "fuel": 50,
+    "construction_segments": 1
+   },
+   "note": "Maximum two temporary facilities per player at any time."
+  },
+  {
+   "id": "repair_facility_rebuild",
+   "item": "Repair facility",
+   "situation": "rebuild",
+   "unit_options": [
+    [
+     "engineer_battalion"
+    ],
+    [
+     "engineer_company"
+    ],
+    [
+     "hq_with_engineering"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 1,
+   "cp_cost": null,
+   "ammo": 0,
+   "fuel": 30,
+   "stores": 50,
+   "supplies_per": "facility",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": null,
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": true,
+   "cases": "24.82, 24.84, 24.87",
+   "chart_1979_differs": {
+    "fuel": 10
+   },
+   "note": "In a Major City, first rebuild the reduced city level (30 Stores, 3 segments)."
+  },
+  {
+   "id": "water_pipeline_build",
+   "item": "Water pipeline",
+   "situation": "build",
+   "unit_options": [
+    [
+     "engineer_battalion"
+    ],
+    [
+     "commonwealth_hq_with_engineering"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 1,
+   "cp_cost": null,
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 10,
+   "supplies_per": "hex",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": null,
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": false,
+   "cases": "52.22, 52.24",
+   "chart_1979_differs": null,
+   "note": "Extends from a Major City well (Commonwealth: also from an operating railroad hex), at the head of the pipe. One hex per Operations Stage."
+  },
+  {
+   "id": "water_pipeline_rebuild",
+   "item": "Water pipeline",
+   "situation": "rebuild",
+   "unit_options": [
+    [
+     "engineer_battalion"
+    ],
+    [
+     "commonwealth_hq_with_engineering"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 1,
+   "cp_cost": null,
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 10,
+   "supplies_per": "hex",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": null,
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": false,
+   "cases": "52.25",
+   "chart_1979_differs": null,
+   "note": "Same cost as building."
+  },
+  {
+   "id": "airfield_build",
+   "item": "Airfield",
+   "situation": "build",
+   "unit_options": [
+    [
+     "engineer_battalion"
+    ],
+    [
+     "commonwealth_sgsu"
+    ],
+    [
+     "commonwealth_hq_with_engineering"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 3,
+   "cp_cost": null,
+   "ammo": 0,
+   "fuel": 50,
+   "stores": 100,
+   "supplies_per": "facility",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": [
+     "clear",
+     "rough",
+     "major_city",
+     "desert",
+     "sand_gravel"
+    ],
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": false,
+   "cases": "24.72-24.75, 24.79",
+   "chart_1979_differs": {
+    "terrain": "omits rough"
+   },
+   "note": "Capacity 6. One non-flying-boat facility per hex. A strip may be upgraded at full cost and is unusable meanwhile."
+  },
+  {
+   "id": "airfield_level_rebuild",
+   "item": "Airfield level",
+   "situation": "rebuild",
+   "unit_options": [
+    [
+     "engineer_battalion"
+    ],
+    [
+     "engineer_company"
+    ],
+    [
+     "sgsu"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 1,
+   "cp_cost": null,
+   "ammo": 0,
+   "fuel": 10,
+   "stores": 20,
+   "supplies_per": "capacity level",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": [
+     "clear",
+     "rough",
+     "major_city",
+     "desert",
+     "sand_gravel"
+    ],
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": false,
+   "cases": "24.76",
+   "chart_1979_differs": null,
+   "note": "One capacity level at a time."
+  },
+  {
+   "id": "air_landing_strip_build",
+   "item": "Air landing strip",
+   "situation": "build",
+   "unit_options": [
+    [
+     "engineer_battalion"
+    ],
+    [
+     "engineer_company"
+    ],
+    [
+     "sgsu"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 1,
+   "cp_cost": null,
+   "ammo": 0,
+   "fuel": 10,
+   "stores": 20,
+   "supplies_per": "facility",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": [
+     "clear",
+     "rough",
+     "major_city",
+     "desert",
+     "sand_gravel"
+    ],
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": false,
+   "cases": "24.72-24.76",
+   "chart_1979_differs": {
+    "terrain": "omits rough"
+   },
+   "note": "Capacity 1. Rebuilt from scratch if destroyed."
+  },
+  {
+   "id": "flying_boat_basin_build",
+   "item": "Flying boat basin",
+   "situation": "build",
+   "unit_options": [
+    [
+     "engineer_battalion"
+    ],
+    [
+     "commonwealth_sgsu"
+    ],
+    [
+     "commonwealth_hq_with_engineering"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 3,
+   "cp_cost": null,
+   "ammo": 0,
+   "fuel": 25,
+   "stores": 50,
+   "supplies_per": "facility",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": [
+     "coastal"
+    ],
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": false,
+   "cases": "24.72-24.75, 24.79",
+   "chart_1979_differs": null,
+   "note": "Capacity 3. Any terrain in a coastal hex. One flying boat facility per hex. An alighting area may be upgraded at full cost."
+  },
+  {
+   "id": "flying_boat_basin_level_rebuild",
+   "item": "Flying boat basin level",
+   "situation": "rebuild",
+   "unit_options": [
+    [
+     "engineer_battalion"
+    ],
+    [
+     "engineer_company"
+    ],
+    [
+     "sgsu"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 1,
+   "cp_cost": null,
+   "ammo": 0,
+   "fuel": 10,
+   "stores": 10,
+   "supplies_per": "capacity level",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": [
+     "coastal"
+    ],
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": false,
+   "cases": "24.76",
+   "chart_1979_differs": null,
+   "note": "Level rebuild appears only on the chart; 24.76 says a destroyed flying boat facility is built from scratch."
+  },
+  {
+   "id": "flying_boat_alighting_area_build",
+   "item": "Flying boat alighting area",
+   "situation": "build",
+   "unit_options": [
+    [
+     "engineer_battalion"
+    ],
+    [
+     "engineer_company"
+    ],
+    [
+     "sgsu"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 1,
+   "cp_cost": null,
+   "ammo": 0,
+   "fuel": 10,
+   "stores": 10,
+   "supplies_per": "facility",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": [
+     "coastal"
+    ],
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": false,
+   "cases": "24.72-24.76",
+   "chart_1979_differs": null,
+   "note": "Capacity 1."
+  },
+  {
+   "id": "port_tobruk_block",
+   "item": "Port Tobruk",
+   "situation": "block",
+   "unit_options": [
+    [
+     "engineer_battalion"
+    ],
+    [
+     "commonwealth_hq_with_engineering"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 1,
+   "cp_cost": null,
+   "ammo": 50,
+   "fuel": 0,
+   "stores": 25,
+   "supplies_per": "efficiency level",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": [
+     "port"
+    ],
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": null,
+   "cases": "55.22-55.24",
+   "chart_1979_differs": null,
+   "note": "One level per Operations Stage."
+  },
+  {
+   "id": "port_other_block",
+   "item": "Port other",
+   "situation": "block",
+   "unit_options": [
+    [
+     "engineer_battalion"
+    ],
+    [
+     "commonwealth_hq_with_engineering"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 1,
+   "cp_cost": null,
+   "ammo": 25,
+   "fuel": 0,
+   "stores": 10,
+   "supplies_per": "efficiency level",
+   "hot_weather_water": 10,
+   "terrain": {
+    "allowed": [
+     "port"
+    ],
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": null,
+   "cases": "55.21, 55.22, 55.24",
+   "chart_1979_differs": null,
+   "note": "Tripoli, Bizerta, Alexandria, Aboukir (E3815) and Rosetta (E4019) may not be blocked."
+  },
+  {
+   "id": "supply_dump_build",
+   "item": "Supply dump",
+   "situation": "build",
+   "unit_options": [
+    [
+     "any_unit_1plus_toe"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 0,
+   "cp_cost": 3,
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 20,
+   "supplies_per": "dump",
+   "hot_weather_water": 0,
+   "terrain": {
+    "allowed": null,
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": null,
+   "cases": "24.9",
+   "chart_1979_differs": {
+    "stores": 10
+   },
+   "note": "Paid in Capability Points, not Construction Segments."
+  },
+  {
+   "id": "dummy_supply_dump_build",
+   "item": "Dummy supply dump",
+   "situation": "build",
+   "unit_options": [
+    [
+     "any_unit_1plus_toe"
+    ]
+   ],
+   "max_hexes_per_segment": 1,
+   "construction_segments": 0,
+   "cp_cost": 3,
+   "ammo": 0,
+   "fuel": 0,
+   "stores": 0,
+   "supplies_per": "dump",
+   "hot_weather_water": 0,
+   "terrain": {
+    "allowed": null,
+    "prohibited": []
+   },
+   "allowed_in_enemy_controlled_hex": null,
+   "cases": "24.9",
+   "chart_1979_differs": {
+    "cp_cost": 2
+   },
+   "note": "Chart only: not allowed if dummies are, or would exceed, 50% of real dumps in play."
+  }
+ ]
+}

@@ -1,0 +1,728 @@
+{
+ "case": "8.37",
+ "title": "Terrain Effects Chart",
+ "source": "1979 scan p069 (0-based), corrected by land rulebook 2021 p015 (case 8.37)",
+ "notes": [
+  "CP costs are per hex entered (kind hex/path) or per hexside crossed (additive true).",
+  "Shifts are signed columns: L is negative (favours defender), R is positive (favours attacker); 0 is a printed dash; null means not a number (prohibited or see comment).",
+  "stacking_limit null means no limit is printed.",
+  "Fractions are decimals: 0.5 is the printed 1/2."
+ ],
+ "rows": [
+  {
+   "id": "clear",
+   "terrain": "Clear",
+   "kind": "hex",
+   "cp_non_motorized": 2,
+   "cp_motorized": 2,
+   "breakdown_points": 4,
+   "additive": false,
+   "barrage_shift": 0,
+   "anti_armor_shift": 0,
+   "close_assault_shift": 0,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "-",
+    "close_assault": "-"
+   },
+   "stacking_limit": 6,
+   "footnotes": [
+    1
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": null
+  },
+  {
+   "id": "gravel",
+   "terrain": "Gravel",
+   "kind": "hex",
+   "cp_non_motorized": 2,
+   "cp_motorized": 2,
+   "breakdown_points": 6,
+   "additive": false,
+   "barrage_shift": 0,
+   "anti_armor_shift": 0,
+   "close_assault_shift": 0,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "-",
+    "close_assault": "-"
+   },
+   "stacking_limit": 6,
+   "footnotes": [
+    1
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": null
+  },
+  {
+   "id": "salt_marsh",
+   "terrain": "Salt Marsh",
+   "kind": "hex",
+   "cp_non_motorized": 3,
+   "cp_motorized": 2,
+   "breakdown_points": 6,
+   "additive": false,
+   "barrage_shift": 0,
+   "anti_armor_shift": 0,
+   "close_assault_shift": 1,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "-",
+    "close_assault": "R1"
+   },
+   "stacking_limit": 6,
+   "footnotes": [
+    1,
+    2
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": "Motorized entry/exit off a road or track only by Light Trucks, Recce-type units and motorcycle infantry (8.44). Wadi Natrun counts as Salt Marsh (8.41)."
+  },
+  {
+   "id": "heavy_vegetation",
+   "terrain": "Heavy Vegetation",
+   "kind": "hex",
+   "cp_non_motorized": 3,
+   "cp_motorized": 3,
+   "breakdown_points": 3,
+   "additive": false,
+   "barrage_shift": 0,
+   "anti_armor_shift": -1,
+   "close_assault_shift": -1,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "L1",
+    "close_assault": "L1"
+   },
+   "stacking_limit": 6,
+   "footnotes": [
+    1
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": null
+  },
+  {
+   "id": "rough",
+   "terrain": "Rough",
+   "kind": "hex",
+   "cp_non_motorized": 3,
+   "cp_motorized": 4,
+   "breakdown_points": 8,
+   "additive": false,
+   "barrage_shift": -1,
+   "anti_armor_shift": -1,
+   "close_assault_shift": -2,
+   "printed_combat": {
+    "barrage": "L1",
+    "anti_armor": "L1",
+    "close_assault": "L2"
+   },
+   "stacking_limit": 6,
+   "footnotes": [
+    1
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": null
+  },
+  {
+   "id": "mountain",
+   "terrain": "Mountain",
+   "kind": "hex",
+   "cp_non_motorized": 4,
+   "cp_motorized": 6,
+   "breakdown_points": 12,
+   "additive": false,
+   "barrage_shift": -2,
+   "anti_armor_shift": -2,
+   "close_assault_shift": -3,
+   "printed_combat": {
+    "barrage": "L2",
+    "anti_armor": "L2",
+    "close_assault": "L3"
+   },
+   "stacking_limit": 3,
+   "footnotes": [
+    1
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": null
+  },
+  {
+   "id": "delta",
+   "terrain": "Delta",
+   "kind": "hex",
+   "cp_non_motorized": 2,
+   "cp_motorized": 4,
+   "breakdown_points": 2,
+   "additive": false,
+   "barrage_shift": 0,
+   "anti_armor_shift": 0,
+   "close_assault_shift": 0,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "-",
+    "close_assault": "-"
+   },
+   "stacking_limit": 6,
+   "footnotes": [
+    1
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": "Rainstorm: vehicles and motorized units may not enter except on a road or railroad (29.58)."
+  },
+  {
+   "id": "desert",
+   "terrain": "Desert",
+   "kind": "hex",
+   "cp_non_motorized": 3,
+   "cp_motorized": 4,
+   "breakdown_points": 24,
+   "additive": false,
+   "barrage_shift": 0,
+   "anti_armor_shift": 0,
+   "close_assault_shift": 0,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "-",
+    "close_assault": "-"
+   },
+   "stacking_limit": 6,
+   "footnotes": [
+    1,
+    3
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": "Forbidden to Light Trucks, motorcycle infantry and motorcycle Recce, even on a track."
+  },
+  {
+   "id": "major_city",
+   "terrain": "Major City",
+   "kind": "hex",
+   "cp_non_motorized": 1,
+   "cp_motorized": 0.5,
+   "breakdown_points": 0.5,
+   "additive": false,
+   "barrage_shift": null,
+   "anti_armor_shift": null,
+   "close_assault_shift": null,
+   "printed_combat": "See Fortifications",
+   "stacking_limit": 8,
+   "footnotes": [
+    1,
+    4
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": "Combat shifts come from the fortification level: Alexandria and Cairo Level Three, all others Level Two. Footnote 4 belongs here (2021 correction); the 1979 chart printed it on Swamp."
+  },
+  {
+   "id": "swamp",
+   "terrain": "Swamp",
+   "kind": "hex",
+   "cp_non_motorized": null,
+   "cp_motorized": null,
+   "breakdown_points": null,
+   "additive": false,
+   "barrage_shift": 0,
+   "anti_armor_shift": 0,
+   "close_assault_shift": 0,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "-",
+    "close_assault": "-"
+   },
+   "stacking_limit": 6,
+   "footnotes": [
+    1
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": "May be entered only on a road or railroad. No off-road cost is printed. 1979 chart printed footnote 4 here in error."
+  },
+  {
+   "id": "village_bir_oasis",
+   "terrain": "Village/Bir/Oasis",
+   "kind": "hex",
+   "cp_non_motorized": null,
+   "cp_motorized": null,
+   "breakdown_points": null,
+   "additive": false,
+   "barrage_shift": null,
+   "anti_armor_shift": null,
+   "close_assault_shift": null,
+   "printed_combat": "Same as terrain in hex for all purposes",
+   "stacking_limit": null,
+   "footnotes": [
+    1
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": true,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": null
+  },
+  {
+   "id": "railroad",
+   "terrain": "Railroad",
+   "kind": "path",
+   "cp_non_motorized": null,
+   "cp_motorized": null,
+   "breakdown_points": null,
+   "additive": false,
+   "barrage_shift": null,
+   "anti_armor_shift": null,
+   "close_assault_shift": null,
+   "printed_combat": "Same as terrain in hex for all purposes",
+   "stacking_limit": null,
+   "footnotes": [
+    1,
+    5
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": true,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": null
+  },
+  {
+   "id": "road",
+   "terrain": "Road",
+   "kind": "path",
+   "cp_non_motorized": 1,
+   "cp_motorized": 0.5,
+   "breakdown_points": 0.5,
+   "additive": false,
+   "barrage_shift": 0,
+   "anti_armor_shift": 0,
+   "close_assault_shift": 0,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "-",
+    "close_assault": "-"
+   },
+   "stacking_limit": 5,
+   "footnotes": [
+    1,
+    6,
+    7
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": "Replaces the hex terrain cost and negates hexside costs (footnote 6). See 8.33/8.42 for vehicles at escarpments."
+  },
+  {
+   "id": "track",
+   "terrain": "Track",
+   "kind": "path",
+   "cp_non_motorized": null,
+   "cp_motorized": null,
+   "breakdown_points": null,
+   "additive": false,
+   "barrage_shift": 0,
+   "anti_armor_shift": 0,
+   "close_assault_shift": 0,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "-",
+    "close_assault": "-"
+   },
+   "stacking_limit": 5,
+   "footnotes": [
+    1,
+    7,
+    8
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": 0.5,
+   "breakdown_multiplier": 0.5,
+   "anti_armor_prohibited": false,
+   "comment": "Chart prints CP cost 1/1 and breakdown '-'. 2021 'important correction': tracks do not cost 1 CP; they halve the cost of the terrain they are in (footnote 8). Vehicle moving down an escarpment is not halved (+8 CP, +6 BP)."
+  },
+  {
+   "id": "ridge",
+   "terrain": "Ridge",
+   "kind": "hexside",
+   "cp_non_motorized": 2,
+   "cp_motorized": 4,
+   "breakdown_points": 2,
+   "additive": true,
+   "barrage_shift": 0,
+   "anti_armor_shift": -2,
+   "close_assault_shift": -2,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "L2",
+    "close_assault": "L2"
+   },
+   "stacking_limit": null,
+   "footnotes": [],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": "Breakdown printed '2' without a plus sign; it is added (21.23 example adds 2 for a ridge hexside)."
+  },
+  {
+   "id": "up_slope",
+   "terrain": "Up Slope",
+   "kind": "hexside",
+   "cp_non_motorized": 2,
+   "cp_motorized": 4,
+   "breakdown_points": 2,
+   "additive": true,
+   "barrage_shift": 0,
+   "anti_armor_shift": -1,
+   "close_assault_shift": -2,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "L1",
+    "close_assault": "L2"
+   },
+   "stacking_limit": null,
+   "footnotes": [],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": "Breakdown printed '2' without a plus sign."
+  },
+  {
+   "id": "down_slope",
+   "terrain": "Down Slope",
+   "kind": "hexside",
+   "cp_non_motorized": 1,
+   "cp_motorized": 2,
+   "breakdown_points": 2,
+   "additive": true,
+   "barrage_shift": 0,
+   "anti_armor_shift": -1,
+   "close_assault_shift": 1,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "L1",
+    "close_assault": "R1"
+   },
+   "stacking_limit": null,
+   "footnotes": [],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": "Breakdown printed '2' without a plus sign."
+  },
+  {
+   "id": "up_escarpment",
+   "terrain": "Up Escarpment",
+   "kind": "hexside",
+   "cp_non_motorized": 6,
+   "cp_motorized": null,
+   "breakdown_points": null,
+   "additive": true,
+   "barrage_shift": 0,
+   "anti_armor_shift": null,
+   "close_assault_shift": -3,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "P",
+    "close_assault": "L3"
+   },
+   "stacking_limit": null,
+   "footnotes": [],
+   "motorized_prohibited": true,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": true,
+   "comment": "No vehicle may ever move up an escarpment, even by track (8.42)."
+  },
+  {
+   "id": "down_escarpment",
+   "terrain": "Down Escarpment",
+   "kind": "hexside",
+   "cp_non_motorized": 4,
+   "cp_motorized": 8,
+   "breakdown_points": 6,
+   "additive": true,
+   "barrage_shift": 0,
+   "anti_armor_shift": -2,
+   "close_assault_shift": 1,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "L2",
+    "close_assault": "R1"
+   },
+   "stacking_limit": null,
+   "footnotes": [
+    9
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": "Motorized only on a track (footnote 9)."
+  },
+  {
+   "id": "wadi",
+   "terrain": "Wadi",
+   "kind": "hexside",
+   "cp_non_motorized": 1,
+   "cp_motorized": 4,
+   "breakdown_points": 8,
+   "additive": true,
+   "barrage_shift": 0,
+   "anti_armor_shift": 0,
+   "close_assault_shift": -1,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "-",
+    "close_assault": "L1"
+   },
+   "stacking_limit": null,
+   "footnotes": [
+    10
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": null
+  },
+  {
+   "id": "major_river",
+   "terrain": "Major River",
+   "kind": "hexside",
+   "cp_non_motorized": 8,
+   "cp_motorized": null,
+   "breakdown_points": null,
+   "additive": true,
+   "barrage_shift": 0,
+   "anti_armor_shift": 0,
+   "close_assault_shift": -6,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "-",
+    "close_assault": "L6"
+   },
+   "stacking_limit": null,
+   "footnotes": [
+    11
+   ],
+   "motorized_prohibited": true,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": "Motorized may cross only on a road or railroad, at no added CP or BP."
+  },
+  {
+   "id": "minor_river",
+   "terrain": "Minor River",
+   "kind": "hexside",
+   "cp_non_motorized": 3,
+   "cp_motorized": 6,
+   "breakdown_points": 1,
+   "additive": true,
+   "barrage_shift": 0,
+   "anti_armor_shift": 0,
+   "close_assault_shift": -2,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "-",
+    "close_assault": "L2"
+   },
+   "stacking_limit": null,
+   "footnotes": [],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": null
+  },
+  {
+   "id": "fortification_1",
+   "terrain": "Fortifications: Level One",
+   "kind": "fortification",
+   "cp_non_motorized": null,
+   "cp_motorized": null,
+   "breakdown_points": null,
+   "additive": false,
+   "barrage_shift": -1,
+   "anti_armor_shift": -1,
+   "close_assault_shift": -2,
+   "printed_combat": {
+    "barrage": "L1",
+    "anti_armor": "L1",
+    "close_assault": "L2"
+   },
+   "stacking_limit": null,
+   "footnotes": [
+    12
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": true,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": "Movement and breakdown follow the terrain in the hex (breakdown cell is blank). Footnote 12 qualifies the Barrage shift."
+  },
+  {
+   "id": "fortification_2",
+   "terrain": "Fortifications: Level Two",
+   "kind": "fortification",
+   "cp_non_motorized": null,
+   "cp_motorized": null,
+   "breakdown_points": null,
+   "additive": false,
+   "barrage_shift": -2,
+   "anti_armor_shift": -2,
+   "close_assault_shift": -3,
+   "printed_combat": {
+    "barrage": "L2",
+    "anti_armor": "L2",
+    "close_assault": "L3"
+   },
+   "stacking_limit": null,
+   "footnotes": [
+    12
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": true,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": "Movement and breakdown follow the terrain in the hex (breakdown cell is blank). Footnote 12 qualifies the Barrage shift."
+  },
+  {
+   "id": "fortification_3",
+   "terrain": "Fortifications: Level Three",
+   "kind": "fortification",
+   "cp_non_motorized": null,
+   "cp_motorized": null,
+   "breakdown_points": null,
+   "additive": false,
+   "barrage_shift": -2,
+   "anti_armor_shift": -2,
+   "close_assault_shift": -4,
+   "printed_combat": {
+    "barrage": "L2",
+    "anti_armor": "L2",
+    "close_assault": "L4"
+   },
+   "stacking_limit": null,
+   "footnotes": [
+    12
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": true,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": "Movement and breakdown follow the terrain in the hex (breakdown cell is blank). Footnote 12 qualifies the Barrage shift."
+  },
+  {
+   "id": "friendly_minefield",
+   "terrain": "Friendly Minefield",
+   "kind": "minefield",
+   "cp_non_motorized": 1,
+   "cp_motorized": 4,
+   "breakdown_points": 0,
+   "additive": true,
+   "barrage_shift": 0,
+   "anti_armor_shift": -1,
+   "close_assault_shift": -1,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "L1",
+    "close_assault": "L1"
+   },
+   "stacking_limit": null,
+   "footnotes": [
+    13
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": null
+  },
+  {
+   "id": "enemy_minefield",
+   "terrain": "Enemy Minefield",
+   "kind": "minefield",
+   "cp_non_motorized": 4,
+   "cp_motorized": "CPA",
+   "breakdown_points": 2,
+   "additive": true,
+   "barrage_shift": 0,
+   "anti_armor_shift": 0,
+   "close_assault_shift": 0,
+   "printed_combat": {
+    "barrage": "-",
+    "anti_armor": "-",
+    "close_assault": "-"
+   },
+   "stacking_limit": null,
+   "footnotes": [
+    13
+   ],
+   "motorized_prohibited": false,
+   "same_as_hex_terrain": false,
+   "cp_multiplier": null,
+   "breakdown_multiplier": null,
+   "anti_armor_prohibited": false,
+   "comment": "Motorized units add their own CPA to the terrain cost (26.21)."
+  }
+ ]
+}

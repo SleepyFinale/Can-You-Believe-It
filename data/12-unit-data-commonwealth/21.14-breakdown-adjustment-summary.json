@@ -1,0 +1,37 @@
+{
+ "case": "21.14",
+ "title": "Breakdown Adjustment Summary",
+ "source": "1979 scan p032 (0-based); errata text land p035",
+ "notes": [
+  "Negative = columns left. Tanks and SP guns use their own BAR in the gun charts; the summary gives only their range (1 Left to 2 Right).",
+  "Applies to both sides. TOE points in a headquarters never break down (21.11 addition)."
+ ],
+ "rows": [
+  {
+   "type": "All Trucks",
+   "bar_column_shift": -2
+  },
+  {
+   "type": "All Armored Car and Armored Recce",
+   "bar_column_shift": -1
+  },
+  {
+   "type": "SP Guns",
+   "bar_column_shift": null,
+   "individual": true,
+   "range": [
+    -1,
+    2
+   ]
+  },
+  {
+   "type": "Tanks",
+   "bar_column_shift": null,
+   "individual": true,
+   "range": [
+    -1,
+    2
+   ]
+  }
+ ]
+}

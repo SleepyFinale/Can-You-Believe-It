@@ -1,0 +1,1319 @@
+{
+ "case": "60.41, 61.32, 62.32, 62.42, 63.32, 63.42",
+ "title": "Tank TOE points at the start of each scenario group",
+ "source": "July 2021 Scenarios book pp.4, 6, 8, 9, 11, 12; scan indexes 77, 79, 81, 82, 84, 85",
+ "notes": [
+  "tanks are TOE Strength Points. Units not listed start as on their OA sheet.",
+  "type matches the type field in 4.47-tank-gun-characteristics.json, 4.48-italian-tank-gun-characteristics.json and 4.49-german-tank-gun-characteristics.json. Exceptions: null (misprint) and the ID Code 11 points of the 9th Australian cavalry.",
+  "62.42: over 100 more light tanks are already counted inside the strengths of other Italian units.",
+  "62.32 does not list 2nd RTR (7th Armored Bde) or 3rd CLY (22nd Armored Bde), so they use the OA sheet. The 5th RTR and 3rd RTR lines are as printed."
+ ],
+ "rows": [
+  {
+   "scenario_group": 60,
+   "case": "60.41",
+   "side": "Commonwealth",
+   "unit": null,
+   "ref": null,
+   "parent_as_printed": null,
+   "status": "broken_down",
+   "location": "Alexandria",
+   "tanks": [
+    {
+     "type": "A9 Cruiser",
+     "toe": 2
+    },
+    {
+     "type": "A10 Cruiser",
+     "toe": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.32",
+   "side": "Commonwealth",
+   "unit": "3rd Hussars",
+   "ref": "unassigned-armor-class-units/3 Hus",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Mark VI Light",
+     "toe": 3
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.32",
+   "side": "Commonwealth",
+   "unit": "5 RTR",
+   "ref": "2nd-armored-division/5 RTR",
+   "parent_as_printed": "3 Arm Bde",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "A9 Cruiser",
+     "toe": 1
+    },
+    {
+     "type": "A13 Cruiser",
+     "toe": 4
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.32",
+   "side": "Commonwealth",
+   "unit": "6 RTR",
+   "ref": "7th-armored-division/6 RTR",
+   "parent_as_printed": "3 Arm Bde",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "M13/40",
+     "toe": 5
+    }
+   ],
+   "note": "Captured Italian tanks."
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.32",
+   "side": "Commonwealth",
+   "unit": "All tank units of 7th Armored Division",
+   "ref": null,
+   "parent_as_printed": null,
+   "status": "broken_down",
+   "location": "Alexandria",
+   "tanks": [],
+   "note": "At maximum TOE, all broken down. Release limits: 61.38."
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.32",
+   "side": "Commonwealth",
+   "unit": "1 RTR",
+   "ref": "7th-armored-division/1 RTR",
+   "parent_as_printed": "32 Army Bde",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Mark VI Light",
+     "toe": 4
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.32",
+   "side": "Commonwealth",
+   "unit": "4 RTR",
+   "ref": "unassigned-armor-class-units/4 RTR",
+   "parent_as_printed": "32 Army Bde",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Matilda Mk.II",
+     "toe": 10
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.32",
+   "side": "Commonwealth",
+   "unit": "7 RTR",
+   "ref": "unassigned-armor-class-units/7 RTR",
+   "parent_as_printed": "32 Army Bde",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Matilda Mk.II",
+     "toe": 4
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.32",
+   "side": "Commonwealth",
+   "unit": "8 RTR",
+   "ref": "1st-army-tank-brigade/8 RTR",
+   "parent_as_printed": "1st Army Tank Bde",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Valentine Mk.II",
+     "toe": 10
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.32",
+   "side": "Commonwealth",
+   "unit": "42 RTR",
+   "ref": "1st-army-tank-brigade/42 RTR",
+   "parent_as_printed": "1st Army Tank Bde",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Matilda Mk.II",
+     "toe": 3
+    }
+   ],
+   "note": "Gains 7 more Matilda in GT 58 OpStage 1 if it does not move; if it moves, in GT 58 OpStage 2."
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.32",
+   "side": "Commonwealth",
+   "unit": "8 Hussars",
+   "ref": "7th-armored-division/8 Hus",
+   "parent_as_printed": "4/7",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Stuart M3",
+     "toe": 10
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.32",
+   "side": "Commonwealth",
+   "unit": "3 RTR",
+   "ref": "2nd-armored-division/3 RTR",
+   "parent_as_printed": "4/7",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Stuart M3",
+     "toe": 10
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.32",
+   "side": "Commonwealth",
+   "unit": "5 RTR",
+   "ref": "2nd-armored-division/5 RTR",
+   "parent_as_printed": "4/7",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Stuart M3",
+     "toe": 10
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.32",
+   "side": "Commonwealth",
+   "unit": "7 Hussars",
+   "ref": "7th-armored-division/7 Hus",
+   "parent_as_printed": "7/7",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Crusader Mk.I",
+     "toe": 4
+    },
+    {
+     "type": "A13 Cruiser",
+     "toe": 3
+    },
+    {
+     "type": "A10 Cruiser",
+     "toe": 4
+    }
+   ],
+   "note": "Total 11 as printed in both editions, against a maximum TOE of 10 on the OA sheet: confirm."
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.32",
+   "side": "Commonwealth",
+   "unit": "6 RTR",
+   "ref": "7th-armored-division/6 RTR",
+   "parent_as_printed": "7/7",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Crusader Mk.I",
+     "toe": 10
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.32",
+   "side": "Commonwealth",
+   "unit": "2 Hussars",
+   "ref": "22nd-armored-brigade/2 Hus",
+   "parent_as_printed": "22 Arm Bde",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Crusader Mk.I",
+     "toe": 9
+    },
+    {
+     "type": "A10 Cruiser",
+     "toe": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.32",
+   "side": "Commonwealth",
+   "unit": "4 CLY",
+   "ref": "22nd-armored-brigade/4 CLY",
+   "parent_as_printed": "22 Arm Bde",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Crusader Mk.I",
+     "toe": 9
+    },
+    {
+     "type": "A10 Cruiser",
+     "toe": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.32",
+   "side": "Commonwealth",
+   "unit": null,
+   "ref": null,
+   "parent_as_printed": null,
+   "status": "broken_down",
+   "location": "Alexandria",
+   "tanks": [
+    {
+     "type": "Crusader Mk.I",
+     "toe": 3
+    },
+    {
+     "type": "Crusader Mk.II",
+     "toe": 15
+    },
+    {
+     "type": "Stuart M3",
+     "toe": 18
+    },
+    {
+     "type": "Matilda Mk.II",
+     "toe": 7
+    },
+    {
+     "type": "Valentine Mk.II",
+     "toe": 8
+    }
+   ],
+   "note": "Repair may not start until the scenario's second OpStage (GT 58 OpStage 1)."
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.42",
+   "side": "Axis",
+   "unit": "I/8",
+   "ref": "15th Panzer Division|I/8 Panzer Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "PzII",
+     "toe": 4
+    },
+    {
+     "type": "PzIIIE",
+     "toe": 2
+    },
+    {
+     "type": "PzIIIH",
+     "toe": 5
+    },
+    {
+     "type": "PzIVD",
+     "toe": 2
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.42",
+   "side": "Axis",
+   "unit": "II/8",
+   "ref": "15th Panzer Division|II/8 Panzer Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "PzII",
+     "toe": 4
+    },
+    {
+     "type": "PzIIIE",
+     "toe": 3
+    },
+    {
+     "type": "PzIIIH",
+     "toe": 5
+    },
+    {
+     "type": "PzIVE",
+     "toe": 4
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.42",
+   "side": "Axis",
+   "unit": "I/5",
+   "ref": "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|I/5 Panzer Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "PzII",
+     "toe": 3
+    },
+    {
+     "type": "PzIIIH",
+     "toe": 7
+    },
+    {
+     "type": "PzIVD",
+     "toe": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.42",
+   "side": "Axis",
+   "unit": "II/5",
+   "ref": "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|II/5 Panzer Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "PzII",
+     "toe": 3
+    },
+    {
+     "type": "PzIIIH",
+     "toe": 6
+    },
+    {
+     "type": "PzIVE",
+     "toe": 2
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.42",
+   "side": "Axis",
+   "unit": "VII(M)",
+   "ref": "132nd \"Ariete\" Divisione Corazzata (Armored)|VII(M) Tank Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "M13/40",
+     "toe": 6
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.42",
+   "side": "Axis",
+   "unit": "VIII(M)",
+   "ref": "132nd \"Ariete\" Divisione Corazzata (Armored)|VIII(M) Tank Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "M13/40",
+     "toe": 6
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.42",
+   "side": "Axis",
+   "unit": "IX(M)",
+   "ref": "132nd \"Ariete\" Divisione Corazzata (Armored)|IX(M) Tank Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "M13/40",
+     "toe": 6
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.42",
+   "side": "Axis",
+   "unit": "LII(M)",
+   "ref": "Unassigned Armored Units (Italian)|LII(M) Tank Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "M13/40",
+     "toe": 6
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.42",
+   "side": "Axis",
+   "unit": "III(M)",
+   "ref": "Unassigned Armored Units (Italian)|III(M) Tank Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "M13/40",
+     "toe": 5
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.42",
+   "side": "Axis",
+   "unit": "I(L)",
+   "ref": "Unassigned Armored Units (Italian)|I(L) Tank Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "CV33 (L3/35)",
+     "toe": 5
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.42",
+   "side": "Axis",
+   "unit": "II(L)",
+   "ref": "Unassigned Armored Units (Italian)|II(L) Tank Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "CV33 (L3/35)",
+     "toe": 5
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "40 RTR",
+   "ref": "8th-armored-division/40 RTR",
+   "parent_as_printed": "23/8",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Valentine Mk.II",
+     "toe": 8
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "46 RTR",
+   "ref": "8th-armored-division/46 RTR",
+   "parent_as_printed": "23/8",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Valentine Mk.II",
+     "toe": 10
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "50 RTR",
+   "ref": "8th-armored-division/50 RTR",
+   "parent_as_printed": "23/8",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Valentine Mk.II",
+     "toe": 9
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "8 RTR",
+   "ref": "1st-army-tank-brigade/8 RTR",
+   "parent_as_printed": "1 Army",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Valentine Mk.II",
+     "toe": 10
+    }
+   ],
+   "note": "Starts attached to the 1st SA Division."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "3rd Hussars",
+   "ref": "unassigned-armor-class-units/3 Hus",
+   "parent_as_printed": "-",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Grant M3",
+     "toe": 2
+    },
+    {
+     "type": "Sherman",
+     "toe": 2
+    },
+    {
+     "type": "Crusader Mk.I",
+     "toe": 3
+    }
+   ],
+   "note": "Starts attached to the 2nd NZ Division."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "Royal Wiltshire Yeomanry",
+   "ref": "10th-armored-division/RWiYeo",
+   "parent_as_printed": "9/-",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Grant M3",
+     "toe": 3
+    },
+    {
+     "type": "Sherman",
+     "toe": 2
+    },
+    {
+     "type": "Crusader Mk.I",
+     "toe": 3
+    }
+   ],
+   "note": "Counts as a tank battalion in these scenarios."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "Warwick Yeomanry",
+   "ref": "10th-armored-division/WkYeo",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Grant M3",
+     "toe": 3
+    },
+    {
+     "type": "Sherman",
+     "toe": 3
+    },
+    {
+     "type": "Crusader Mk.II",
+     "toe": 3
+    }
+   ],
+   "note": "Parent left blank in print; OA parent is the 9th Armored Bde."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "9th Aus Div Cavalry",
+   "ref": "9th-australian-division/9 AusCav",
+   "parent_as_printed": "9 Aus",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Crusader Mk.II",
+     "toe": 3
+    },
+    {
+     "type": "Stuart M3",
+     "toe": 1
+    },
+    {
+     "type": "ID Code 11 points",
+     "toe": 6
+    }
+   ],
+   "note": "Printed \"3 Crusader II's, 1 Stuart 6 ID Code '11'\"; read as 6 more points of ID Code 11. The total of 10 is above the OA maximum of 8, so confirm. Counts as a tank battalion in these scenarios."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "Royal Scots Greys",
+   "ref": "10th-armored-division/SctsGry",
+   "parent_as_printed": "4/7",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Stuart M3",
+     "toe": 4
+    },
+    {
+     "type": "Grant M3",
+     "toe": 3
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "4/8 Hussars",
+   "ref": "7th-armored-division/8 Hus",
+   "parent_as_printed": "4/7",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Stuart M3",
+     "toe": 9
+    }
+   ],
+   "note": "Combined unit on the 8 Hus counter."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "1 RTR",
+   "ref": "7th-armored-division/1 RTR",
+   "parent_as_printed": "22/7",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Stuart M3",
+     "toe": 4
+    },
+    {
+     "type": "Grant M3",
+     "toe": 5
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "5 RTR",
+   "ref": "2nd-armored-division/5 RTR",
+   "parent_as_printed": "22/7",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Crusader Mk.II",
+     "toe": 4
+    },
+    {
+     "type": "Grant M3",
+     "toe": 5
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "4 CLY",
+   "ref": "22nd-armored-brigade/4 CLY",
+   "parent_as_printed": "22/7",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Crusader Mk.II",
+     "toe": 6
+    },
+    {
+     "type": "Grant M3",
+     "toe": 2
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "Queens Bays",
+   "ref": "1st-armored-division/2 Bays",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Sherman",
+     "toe": 7
+    },
+    {
+     "type": "Crusader Mk.II",
+     "toe": 3
+    }
+   ],
+   "note": "Parent left blank in print; OA parent is 2/1."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "9th Lancers",
+   "ref": "1st-armored-division/9 Lancr",
+   "parent_as_printed": "2/1",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Sherman",
+     "toe": 6
+    },
+    {
+     "type": "Crusader Mk.II",
+     "toe": 4
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "10th Hussars",
+   "ref": "1st-armored-division/10 Hus",
+   "parent_as_printed": "2/1",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Sherman",
+     "toe": 5
+    },
+    {
+     "type": "Crusader Mk.II",
+     "toe": 5
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "7th Motor Bde HQ",
+   "ref": "7th-armored-division/7 Mtr",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Churchill II",
+     "toe": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "3 RTR",
+   "ref": "2nd-armored-division/3 RTR",
+   "parent_as_printed": "8/10",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Crusader Mk.III",
+     "toe": 3
+    },
+    {
+     "type": "Sherman",
+     "toe": 2
+    },
+    {
+     "type": "Grant M3",
+     "toe": 3
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "Nottinghamshire Yeomanry",
+   "ref": "10th-armored-division/NottYeo",
+   "parent_as_printed": "8/10",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Crusader Mk.III",
+     "toe": 3
+    },
+    {
+     "type": "Sherman",
+     "toe": 2
+    },
+    {
+     "type": "Grant M3",
+     "toe": 4
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "Staffordshire Yeomanry",
+   "ref": "10th-armored-division/StffYeo",
+   "parent_as_printed": "8/10",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Crusader Mk.III",
+     "toe": 3
+    },
+    {
+     "type": "Sherman",
+     "toe": 2
+    },
+    {
+     "type": "Grant M3",
+     "toe": 4
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "41 RTR",
+   "ref": "8th-armored-division/41 RTR",
+   "parent_as_printed": "24/10",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Crusader Mk.III",
+     "toe": 3
+    },
+    {
+     "type": "Sherman",
+     "toe": 6
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "45 RTR",
+   "ref": "8th-armored-division/45 RTR",
+   "parent_as_printed": "24/10",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Crusader Mk.III",
+     "toe": 3
+    },
+    {
+     "type": "Sherman",
+     "toe": 6
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "47 RTR",
+   "ref": "8th-armored-division/47 RTR",
+   "parent_as_printed": "24/10",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Crusader Mk.III",
+     "toe": 3
+    },
+    {
+     "type": "Sherman",
+     "toe": 7
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "42 RTR",
+   "ref": "1st-army-tank-brigade/42 RTR",
+   "parent_as_printed": "1 Army",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Scorpion",
+     "toe": 10
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.32",
+   "side": "Commonwealth",
+   "unit": "44 RTR",
+   "ref": "1st-army-tank-brigade/44 RTR",
+   "parent_as_printed": "1 Army",
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "Scorpion",
+     "toe": 10
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.42",
+   "side": "Axis",
+   "unit": "I/5 Panzer",
+   "ref": "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|I/5 Panzer Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "PzII",
+     "toe": 2
+    },
+    {
+     "type": "PzIIIH",
+     "toe": 4
+    },
+    {
+     "type": "PzIIIE",
+     "toe": 1
+    },
+    {
+     "type": "PzIIIJ Special",
+     "toe": 4
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.42",
+   "side": "Axis",
+   "unit": "II/5 Panzer",
+   "ref": "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|II/5 Panzer Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "PzII",
+     "toe": 2
+    },
+    {
+     "type": "PzIIIE",
+     "toe": 2
+    },
+    {
+     "type": "PzIIIH",
+     "toe": 4
+    },
+    {
+     "type": "PzIIIJ Special",
+     "toe": 4
+    },
+    {
+     "type": "PzIVE",
+     "toe": 1
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.42",
+   "side": "Axis",
+   "unit": "I/8 Panzer",
+   "ref": "15th Panzer Division|I/8 Panzer Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "PzII",
+     "toe": 1
+    },
+    {
+     "type": "PzIIIH",
+     "toe": 4
+    },
+    {
+     "type": "PzIIIJ Special",
+     "toe": 5
+    },
+    {
+     "type": "PzIVF2 Special",
+     "toe": 3
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.42",
+   "side": "Axis",
+   "unit": "II/8 Panzer",
+   "ref": "15th Panzer Division|II/8 Panzer Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "PzII",
+     "toe": 1
+    },
+    {
+     "type": "PzIIIH",
+     "toe": 3
+    },
+    {
+     "type": null,
+     "toe": 1
+    },
+    {
+     "type": "PzIIIJ Special",
+     "toe": 5
+    },
+    {
+     "type": null,
+     "toe": 1
+    },
+    {
+     "type": "PzIVF2 Special",
+     "toe": 3
+    }
+   ],
+   "note": "Two types are misprinted in both editions: \"1PzIII6\" and \"1PzIV6\". The model letters are unknown (null)."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.42",
+   "side": "Axis",
+   "unit": "LII(M)",
+   "ref": "Unassigned Armored Units (Italian)|LII(M) Tank Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "M13/40",
+     "toe": 6
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.42",
+   "side": "Axis",
+   "unit": "VIII(M)",
+   "ref": "132nd \"Ariete\" Divisione Corazzata (Armored)|VIII(M) Tank Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "M13/40",
+     "toe": 6
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.42",
+   "side": "Axis",
+   "unit": "I(L)",
+   "ref": "Unassigned Armored Units (Italian)|I(L) Tank Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "L6/40",
+     "toe": 6
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.42",
+   "side": "Axis",
+   "unit": "II(L)",
+   "ref": "Unassigned Armored Units (Italian)|II(L) Tank Bn",
+   "parent_as_printed": null,
+   "status": "ready",
+   "location": null,
+   "tanks": [
+    {
+     "type": "L6/40",
+     "toe": 4
+    }
+   ],
+   "note": null
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.42",
+   "side": "Axis",
+   "unit": null,
+   "ref": null,
+   "parent_as_printed": null,
+   "status": "broken_down",
+   "location": "Tobruk repair facility",
+   "tanks": [
+    {
+     "type": "PzIIIH",
+     "toe": 3
+    },
+    {
+     "type": "PzIVD",
+     "toe": 1
+    }
+   ],
+   "note": null
+  }
+ ]
+}

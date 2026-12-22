@@ -1,0 +1,74 @@
+{
+ "case": "35.14, 38.2-38.4, 45.62",
+ "title": "Supply costs of the air game",
+ "source": "airlog p006 [35.14], p008 [38.21-38.47], p017 [45.62]; 1979 scan, Charts & Tables common to both players, p.13 (scan index 107) [50.2]",
+ "notes": [
+  "No costs for planes on Malta (44.16), German bombers in Italy/Sicily/Crete (43.21) or off-map facilities (36.5a), except that refitting is still required."
+ ],
+ "rows": [
+  {
+   "item": "SGSU upkeep, stores",
+   "fuel": 0,
+   "ammo": 0,
+   "stores": 1,
+   "water": 0,
+   "per": "SGSU per Game-Turn"
+  },
+  {
+   "item": "SGSU upkeep, fuel and water",
+   "fuel": 1,
+   "ammo": 0,
+   "stores": 0,
+   "water": 1,
+   "per": "SGSU per OpStage"
+  },
+  {
+   "item": "Refuel plane",
+   "fuel": "plane fuel rating",
+   "ammo": 0,
+   "stores": 0,
+   "water": 0,
+   "per": "plane per mission"
+  },
+  {
+   "item": "Refit attempt, successful or not",
+   "fuel": 0,
+   "ammo": 0,
+   "stores": 1,
+   "water": 0,
+   "per": "squadron attempting"
+  },
+  {
+   "item": "Arm TacAir",
+   "fuel": 0,
+   "ammo": 1,
+   "stores": 0,
+   "water": 0,
+   "per": "squadron, any number of its planes"
+  },
+  {
+   "item": "Load bombs, torpedoes or mines",
+   "fuel": 0,
+   "ammo": 1,
+   "stores": 0,
+   "water": 0,
+   "per": "plane"
+  },
+  {
+   "item": "Repair strafed or recovered plane",
+   "fuel": 1,
+   "ammo": 0,
+   "stores": 1,
+   "water": 0,
+   "per": "plane; for strafed planes spent only if the repair succeeds"
+  },
+  {
+   "item": "Anti-aircraft fire",
+   "fuel": 0,
+   "ammo": 2,
+   "stores": 0,
+   "water": 0,
+   "per": "TOE Strength Point per target group"
+  }
+ ]
+}

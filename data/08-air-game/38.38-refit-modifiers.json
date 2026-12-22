@@ -1,0 +1,23 @@
+{
+ "case": "38.35",
+ "title": "Refit die modifiers, squadron method",
+ "source": "airlog p008 [38.35]; 1979 scan, Charts & Tables common to both players, p.10 (scan index 104)",
+ "notes": [
+  "Cumulative.",
+  "The rulebook keys the nationality modifier to the PLANES, whoever refits them; the 1979 chart keys it to the SGSU. Rulebook used."
+ ],
+ "rows": [
+  {
+   "condition": "planes are German",
+   "modifier": 1
+  },
+  {
+   "condition": "planes are Italian",
+   "modifier": 2
+  },
+  {
+   "condition": "planes not assigned to the refitting SGSU",
+   "modifier": 1
+  }
+ ]
+}

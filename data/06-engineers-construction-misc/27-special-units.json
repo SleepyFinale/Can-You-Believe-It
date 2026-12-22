@@ -1,0 +1,96 @@
+{
+ "case": "27.1-27.8, 28.2, 31.0",
+ "title": "Raiders, commandos, guards, prisoners and Rommel",
+ "source": "July 2021 Land pp.41-45; 1979 scan index 132 for commando ratings",
+ "notes": [
+  "Combat ratings are off/def Close Assault."
+ ],
+ "rows": [
+  {
+   "id": "lrdg",
+   "side": "Commonwealth",
+   "max_in_play": 2,
+   "cpa": 50,
+   "raid_cp": 5,
+   "formation": "1 TOE point from a Recce or Armored Car unit at its maximum morale through training; Organization Phase; 0 CP",
+   "replacement": "Four Game-Turns after elimination, same Operations Stage, formed again as above",
+   "supply": "Each Game-Turn: 1 Ammo and 2 Fuel from a friendly dump, and water from an oasis or bir",
+   "case": "27.1, 27.3",
+   "close_assault": null
+  },
+  {
+   "id": "dsa",
+   "side": "Axis",
+   "max_in_play": 1,
+   "cpa": 50,
+   "raid_cp": 5,
+   "formation": "As LRDG, but from German Recce or Armored Car units only",
+   "replacement": "As LRDG",
+   "supply": "As LRDG",
+   "case": "27.2",
+   "close_assault": null
+  },
+  {
+   "id": "layforce_a_battalion",
+   "side": "Commonwealth",
+   "max_in_play": 1,
+   "cpa": 15,
+   "raid_cp": null,
+   "formation": "Arrives GT 19 stage 2 at Alexandria",
+   "replacement": "3 Infantry Replacement Points trained 12 Operations Stages per TOE point, at Alexandria",
+   "supply": "None needed for 3 Operations Stages including the landing stage",
+   "case": "27.7",
+   "close_assault": "2/2",
+   "max_toe": 5
+  },
+  {
+   "id": "sas_brigade",
+   "side": "Commonwealth",
+   "max_in_play": 1,
+   "cpa": 15,
+   "raid_cp": 3,
+   "formation": "Arrives GT 47 stage 2",
+   "replacement": "3 Infantry Replacement Points trained 12 Operations Stages per TOE point; none if the whole unit is eliminated",
+   "supply": "In supply for 3 Operations Stages including the transport stage if moved by sea or airdropped",
+   "case": "27.8",
+   "close_assault": "2/2",
+   "max_toe": 4
+  },
+  {
+   "id": "prisoner_guard_point",
+   "side": "both",
+   "max_in_play": null,
+   "cpa": 10,
+   "raid_cp": null,
+   "formation": "1 TOE point from any infantry-type unit; may return to it",
+   "replacement": null,
+   "supply": null,
+   "case": "28.2",
+   "close_assault": "0/1"
+  },
+  {
+   "id": "prisoner_point",
+   "side": "both",
+   "max_in_play": null,
+   "cpa": 8,
+   "raid_cp": null,
+   "formation": "1 surrendered infantry TOE point",
+   "replacement": null,
+   "supply": "1 Stores per 5 Prisoner Points per Operations Stage",
+   "case": "28.1",
+   "close_assault": null
+  },
+  {
+   "id": "rommel",
+   "side": "Axis",
+   "max_in_play": 1,
+   "cpa": 60,
+   "raid_cp": null,
+   "formation": "Counter; moves as a 4-wheel-drive medium truck",
+   "replacement": null,
+   "supply": null,
+   "case": "31.0",
+   "close_assault": null
+  }
+ ]
+}

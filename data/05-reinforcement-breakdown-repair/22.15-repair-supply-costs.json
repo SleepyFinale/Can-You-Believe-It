@@ -1,0 +1,65 @@
+{
+ "case": "22.15",
+ "title": "Vehicle Repair Supply Costs Chart",
+ "source": "1979 scan, Common Charts & Tables p.7 (scan index 101)",
+ "notes": [
+  "Per Truck Point or TOE point attempted, spent before rolling, whether or not it works.",
+  "A combination not listed cannot be repaired."
+ ],
+ "rows": [
+  {
+   "location": "field",
+   "state": "broken_down",
+   "vehicles": [
+    "truck",
+    "armored_car",
+    "recce"
+   ],
+   "fuel": 0,
+   "stores": 0,
+   "note": null
+  },
+  {
+   "location": "field",
+   "state": "broken_down",
+   "vehicles": [
+    "tank",
+    "sp_artillery",
+    "tank_destroyer"
+   ],
+   "fuel": 1,
+   "stores": 0,
+   "note": null
+  },
+  {
+   "location": "facility",
+   "state": "broken_down",
+   "vehicles": [
+    "all"
+   ],
+   "fuel": 1,
+   "stores": 1,
+   "note": null
+  },
+  {
+   "location": "field",
+   "state": "destroyed",
+   "vehicles": [
+    "tank"
+   ],
+   "fuel": 2,
+   "stores": 2,
+   "note": "Tank Delivery Squadron on Commonwealth tanks or Mobile Tank Repair Squad on German tanks only"
+  },
+  {
+   "location": "facility",
+   "state": "destroyed",
+   "vehicles": [
+    "tank"
+   ],
+   "fuel": 2,
+   "stores": 2,
+   "note": null
+  }
+ ]
+}

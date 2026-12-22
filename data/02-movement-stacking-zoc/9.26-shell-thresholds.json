@@ -1,0 +1,50 @@
+{
+ "case": "9.26",
+ "title": "Shell thresholds and effects",
+ "source": "Land rulebook 2021 p018 (9.26-9.28); values from 1979 scan p096 (9.4)",
+ "notes": [
+  "Sub-units that are themselves shells do not count toward the parent's total (9.27)."
+ ],
+ "rows": [
+  {
+   "unit": "Division",
+   "measure": "attached non-shell brigade-equivalents / maximum assignable",
+   "shell_when": "<=",
+   "threshold": 0.5,
+   "full_sp": 5,
+   "shell_sp": 3,
+   "shell_counts_as": "Brigade equivalent",
+   "exception": null
+  },
+  {
+   "unit": "Brigade",
+   "measure": "attached non-shell battalions / maximum assignable",
+   "shell_when": "<",
+   "threshold": "2/3",
+   "full_sp": 2,
+   "shell_sp": 1,
+   "shell_counts_as": "Battalion equivalent",
+   "exception": "If the maximum is two battalions: not a shell when two are attached and at least one is not itself a shell. A Super Brigade has full_sp 3."
+  },
+  {
+   "unit": "Battalion (non-artillery)",
+   "measure": "current TOE Strength / maximum TOE Strength",
+   "shell_when": "<",
+   "threshold": 0.5,
+   "full_sp": 1,
+   "shell_sp": 0,
+   "shell_counts_as": "Company equivalent",
+   "exception": null
+  },
+  {
+   "unit": "Artillery battalion or regiment",
+   "measure": "current TOE Strength / maximum TOE Strength",
+   "shell_when": "<",
+   "threshold": 0.25,
+   "full_sp": 1,
+   "shell_sp": 0,
+   "shell_counts_as": "Company equivalent",
+   "exception": null
+  }
+ ]
+}

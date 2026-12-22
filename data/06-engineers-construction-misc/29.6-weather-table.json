@@ -1,0 +1,216 @@
+{
+ "case": "29.6 / 29.61",
+ "title": "Weather Table with corrected seasons",
+ "source": "1979 scan index 100 (Common Charts p.6) for dice ranges; July 2021 Land p.43 (29.1) for seasons; p.44 (29.61) erratum",
+ "notes": [
+  "Two dice read in sequence (11-66), not summed.",
+  "The printed Game-Turn columns are wrong (29.61). game_turns here is derived from the season dates of 29.1 and the Game-Turn track (GT 1 = September week 3, 1940). The printed columns are kept in printed_game_turns_wrong.",
+  "The 29.61 erratum gives Spring as March week 4 to June week 3, one week later than 29.1. The 29.1 dates are used.",
+  "Sandstorm and rainstorm: roll on 29.7. Each cell is [low, high] or null; chance is out of 36."
+ ],
+ "rows": [
+  {
+   "season": "Spring",
+   "starts_month": "March",
+   "starts_week": 3,
+   "ends_month": "June",
+   "ends_week": 2,
+   "game_turns": [
+    [
+     25,
+     36
+    ],
+    [
+     73,
+     84
+    ]
+   ],
+   "printed_game_turns_wrong": [
+    [
+     1,
+     12
+    ],
+    [
+     49,
+     60
+    ],
+    [
+     97,
+     108
+    ]
+   ],
+   "normal": [
+    11,
+    42
+   ],
+   "hot": [
+    43,
+    55
+   ],
+   "sandstorm": [
+    56,
+    64
+   ],
+   "rainstorm": [
+    65,
+    66
+   ],
+   "chance_in_36": {
+    "normal": 20,
+    "hot": 9,
+    "sandstorm": 5,
+    "rainstorm": 2
+   }
+  },
+  {
+   "season": "Summer",
+   "starts_month": "June",
+   "starts_week": 3,
+   "ends_month": "September",
+   "ends_week": 2,
+   "game_turns": [
+    [
+     37,
+     48
+    ],
+    [
+     85,
+     96
+    ]
+   ],
+   "printed_game_turns_wrong": [
+    [
+     13,
+     24
+    ],
+    [
+     61,
+     72
+    ],
+    [
+     109,
+     110
+    ]
+   ],
+   "normal": [
+    11,
+    23
+   ],
+   "hot": [
+    24,
+    55
+   ],
+   "sandstorm": [
+    56,
+    66
+   ],
+   "rainstorm": null,
+   "chance_in_36": {
+    "normal": 9,
+    "hot": 20,
+    "sandstorm": 7,
+    "rainstorm": 0
+   }
+  },
+  {
+   "season": "Fall",
+   "starts_month": "September",
+   "starts_week": 3,
+   "ends_month": "December",
+   "ends_week": 2,
+   "game_turns": [
+    [
+     1,
+     12
+    ],
+    [
+     49,
+     60
+    ],
+    [
+     97,
+     108
+    ]
+   ],
+   "printed_game_turns_wrong": [
+    [
+     25,
+     36
+    ],
+    [
+     73,
+     84
+    ]
+   ],
+   "normal": [
+    11,
+    35
+   ],
+   "hot": [
+    36,
+    54
+   ],
+   "sandstorm": [
+    55,
+    61
+   ],
+   "rainstorm": [
+    62,
+    66
+   ],
+   "chance_in_36": {
+    "normal": 17,
+    "hot": 11,
+    "sandstorm": 3,
+    "rainstorm": 5
+   }
+  },
+  {
+   "season": "Winter",
+   "starts_month": "December",
+   "starts_week": 3,
+   "ends_month": "March",
+   "ends_week": 2,
+   "game_turns": [
+    [
+     13,
+     24
+    ],
+    [
+     61,
+     72
+    ],
+    [
+     109,
+     111
+    ]
+   ],
+   "printed_game_turns_wrong": [
+    [
+     37,
+     48
+    ],
+    [
+     85,
+     96
+    ]
+   ],
+   "normal": [
+    11,
+    52
+   ],
+   "hot": null,
+   "sandstorm": null,
+   "rainstorm": [
+    53,
+    66
+   ],
+   "chance_in_36": {
+    "normal": 26,
+    "hot": 0,
+    "sandstorm": 0,
+    "rainstorm": 10
+   }
+  }
+ ]
+}

@@ -1,0 +1,1532 @@
+{
+ "case": "37.42",
+ "title": "Land Distance Chart",
+ "source": "1979 scan p071",
+ "notes": [
+  "Shortest distance in hexes, one end exclusive and the other inclusive; symmetrical. Straight-line, cutting across sea where shorter; not a road or movement distance.",
+  "Alexandria and Cairo use one of their hexes (E3613, E1829).",
+  "computed_distance is NOT printed: it comes from the hex formula in docs/rules/02-movement-stacking-zoc.md. 179 of 190 pairs agree; the 11 that differ are kept as printed."
+ ],
+ "rows": [
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "El Agheila",
+   "to_hex": "A1816",
+   "distance": 18,
+   "computed_distance": 18
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "Benghazi",
+   "to_hex": "A4827",
+   "distance": 35,
+   "computed_distance": 35
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "Benghazi",
+   "to_hex": "A4827",
+   "distance": 30,
+   "computed_distance": 30
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "Agedabia",
+   "to_hex": "A2629",
+   "distance": 27,
+   "computed_distance": 27
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "Agedabia",
+   "to_hex": "A2629",
+   "distance": 17,
+   "computed_distance": 17
+  },
+  {
+   "from": "Benghazi",
+   "from_hex": "A4827",
+   "to": "Agedabia",
+   "to_hex": "A2629",
+   "distance": 22,
+   "computed_distance": 22
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "Soluch",
+   "to_hex": "A4130",
+   "distance": 34,
+   "computed_distance": 34
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "Soluch",
+   "to_hex": "A4130",
+   "distance": 25,
+   "computed_distance": 25
+  },
+  {
+   "from": "Benghazi",
+   "from_hex": "A4827",
+   "to": "Soluch",
+   "to_hex": "A4130",
+   "distance": 7,
+   "computed_distance": 7
+  },
+  {
+   "from": "Agedabia",
+   "from_hex": "A2629",
+   "to": "Soluch",
+   "to_hex": "A4130",
+   "distance": 15,
+   "computed_distance": 15
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "Barce",
+   "to_hex": "B5504",
+   "distance": 48,
+   "computed_distance": 48
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "Barce",
+   "to_hex": "B5504",
+   "distance": 39,
+   "computed_distance": 39
+  },
+  {
+   "from": "Benghazi",
+   "from_hex": "A4827",
+   "to": "Barce",
+   "to_hex": "B5504",
+   "distance": 13,
+   "computed_distance": 13
+  },
+  {
+   "from": "Agedabia",
+   "from_hex": "A2629",
+   "to": "Barce",
+   "to_hex": "B5504",
+   "distance": 29,
+   "computed_distance": 29
+  },
+  {
+   "from": "Soluch",
+   "from_hex": "A4130",
+   "to": "Barce",
+   "to_hex": "B5504",
+   "distance": 14,
+   "computed_distance": 14
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "Ben Gania",
+   "to_hex": "B3715",
+   "distance": 50,
+   "computed_distance": 50
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "Ben Gania",
+   "to_hex": "B3715",
+   "distance": 41,
+   "computed_distance": 41
+  },
+  {
+   "from": "Benghazi",
+   "from_hex": "A4827",
+   "to": "Ben Gania",
+   "to_hex": "B3715",
+   "distance": 26,
+   "computed_distance": 26
+  },
+  {
+   "from": "Agedabia",
+   "from_hex": "A2629",
+   "to": "Ben Gania",
+   "to_hex": "B3715",
+   "distance": 24,
+   "computed_distance": 24
+  },
+  {
+   "from": "Soluch",
+   "from_hex": "A4130",
+   "to": "Ben Gania",
+   "to_hex": "B3715",
+   "distance": 20,
+   "computed_distance": 20
+  },
+  {
+   "from": "Barce",
+   "from_hex": "B5504",
+   "to": "Ben Gania",
+   "to_hex": "B3715",
+   "distance": 20,
+   "computed_distance": 20
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "Mechili",
+   "to_hex": "B4921",
+   "distance": 62,
+   "computed_distance": 62
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "Mechili",
+   "to_hex": "B4921",
+   "distance": 53,
+   "computed_distance": 53
+  },
+  {
+   "from": "Benghazi",
+   "from_hex": "A4827",
+   "to": "Mechili",
+   "to_hex": "B4921",
+   "distance": 27,
+   "computed_distance": 27
+  },
+  {
+   "from": "Agedabia",
+   "from_hex": "A2629",
+   "to": "Mechili",
+   "to_hex": "B4921",
+   "distance": 36,
+   "computed_distance": 36
+  },
+  {
+   "from": "Soluch",
+   "from_hex": "A4130",
+   "to": "Mechili",
+   "to_hex": "B4921",
+   "distance": 28,
+   "computed_distance": 28
+  },
+  {
+   "from": "Barce",
+   "from_hex": "B5504",
+   "to": "Mechili",
+   "to_hex": "B4921",
+   "distance": 20,
+   "computed_distance": 20
+  },
+  {
+   "from": "Ben Gania",
+   "from_hex": "B3715",
+   "to": "Mechili",
+   "to_hex": "B4921",
+   "distance": 12,
+   "computed_distance": 12
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "Derna",
+   "to_hex": "B5925",
+   "distance": 71,
+   "computed_distance": 71
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "Derna",
+   "to_hex": "B5925",
+   "distance": 61,
+   "computed_distance": 62
+  },
+  {
+   "from": "Benghazi",
+   "from_hex": "A4827",
+   "to": "Derna",
+   "to_hex": "B5925",
+   "distance": 36,
+   "computed_distance": 36
+  },
+  {
+   "from": "Agedabia",
+   "from_hex": "A2629",
+   "to": "Derna",
+   "to_hex": "B5925",
+   "distance": 45,
+   "computed_distance": 45
+  },
+  {
+   "from": "Soluch",
+   "from_hex": "A4130",
+   "to": "Derna",
+   "to_hex": "B5925",
+   "distance": 37,
+   "computed_distance": 37
+  },
+  {
+   "from": "Barce",
+   "from_hex": "B5504",
+   "to": "Derna",
+   "to_hex": "B5925",
+   "distance": 23,
+   "computed_distance": 23
+  },
+  {
+   "from": "Ben Gania",
+   "from_hex": "B3715",
+   "to": "Derna",
+   "to_hex": "B5925",
+   "distance": 22,
+   "computed_distance": 22
+  },
+  {
+   "from": "Mechili",
+   "from_hex": "B4921",
+   "to": "Derna",
+   "to_hex": "B5925",
+   "distance": 10,
+   "computed_distance": 10
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "C2803",
+   "to_hex": "C2803",
+   "distance": 67,
+   "computed_distance": 67
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "C2803",
+   "to_hex": "C2803",
+   "distance": 57,
+   "computed_distance": 58
+  },
+  {
+   "from": "Benghazi",
+   "from_hex": "A4827",
+   "to": "C2803",
+   "to_hex": "C2803",
+   "distance": 52,
+   "computed_distance": 52
+  },
+  {
+   "from": "Agedabia",
+   "from_hex": "A2629",
+   "to": "C2803",
+   "to_hex": "C2803",
+   "distance": 41,
+   "computed_distance": 41
+  },
+  {
+   "from": "Soluch",
+   "from_hex": "A4130",
+   "to": "C2803",
+   "to_hex": "C2803",
+   "distance": 46,
+   "computed_distance": 46
+  },
+  {
+   "from": "Barce",
+   "from_hex": "B5504",
+   "to": "C2803",
+   "to_hex": "C2803",
+   "distance": 46,
+   "computed_distance": 46
+  },
+  {
+   "from": "Ben Gania",
+   "from_hex": "B3715",
+   "to": "C2803",
+   "to_hex": "C2803",
+   "distance": 26,
+   "computed_distance": 26
+  },
+  {
+   "from": "Mechili",
+   "from_hex": "B4921",
+   "to": "C2803",
+   "to_hex": "C2803",
+   "distance": 26,
+   "computed_distance": 26
+  },
+  {
+   "from": "Derna",
+   "from_hex": "B5925",
+   "to": "C2803",
+   "to_hex": "C2803",
+   "distance": 31,
+   "computed_distance": 31
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "Tobruk",
+   "to_hex": "C4807",
+   "distance": 81,
+   "computed_distance": 81
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "Tobruk",
+   "to_hex": "C4807",
+   "distance": 71,
+   "computed_distance": 72
+  },
+  {
+   "from": "Benghazi",
+   "from_hex": "A4827",
+   "to": "Tobruk",
+   "to_hex": "C4807",
+   "distance": 46,
+   "computed_distance": 46
+  },
+  {
+   "from": "Agedabia",
+   "from_hex": "A2629",
+   "to": "Tobruk",
+   "to_hex": "C4807",
+   "distance": 55,
+   "computed_distance": 55
+  },
+  {
+   "from": "Soluch",
+   "from_hex": "A4130",
+   "to": "Tobruk",
+   "to_hex": "C4807",
+   "distance": 47,
+   "computed_distance": 47
+  },
+  {
+   "from": "Barce",
+   "from_hex": "B5504",
+   "to": "Tobruk",
+   "to_hex": "C4807",
+   "distance": 40,
+   "computed_distance": 40
+  },
+  {
+   "from": "Ben Gania",
+   "from_hex": "B3715",
+   "to": "Tobruk",
+   "to_hex": "C4807",
+   "distance": 31,
+   "computed_distance": 31
+  },
+  {
+   "from": "Mechili",
+   "from_hex": "B4921",
+   "to": "Tobruk",
+   "to_hex": "C4807",
+   "distance": 20,
+   "computed_distance": 20
+  },
+  {
+   "from": "Derna",
+   "from_hex": "B5925",
+   "to": "Tobruk",
+   "to_hex": "C4807",
+   "distance": 21,
+   "computed_distance": 21
+  },
+  {
+   "from": "C2803",
+   "from_hex": "C2803",
+   "to": "Tobruk",
+   "to_hex": "C4807",
+   "distance": 20,
+   "computed_distance": 20
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "Giarabub",
+   "to_hex": "C1014",
+   "distance": 86,
+   "computed_distance": 86
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "Giarabub",
+   "to_hex": "C1014",
+   "distance": 68,
+   "computed_distance": 68
+  },
+  {
+   "from": "Benghazi",
+   "from_hex": "A4827",
+   "to": "Giarabub",
+   "to_hex": "C1014",
+   "distance": 72,
+   "computed_distance": 72
+  },
+  {
+   "from": "Agedabia",
+   "from_hex": "A2629",
+   "to": "Giarabub",
+   "to_hex": "C1014",
+   "distance": 59,
+   "computed_distance": 59
+  },
+  {
+   "from": "Soluch",
+   "from_hex": "A4130",
+   "to": "Giarabub",
+   "to_hex": "C1014",
+   "distance": 66,
+   "computed_distance": 66
+  },
+  {
+   "from": "Barce",
+   "from_hex": "B5504",
+   "to": "Giarabub",
+   "to_hex": "C1014",
+   "distance": 66,
+   "computed_distance": 66
+  },
+  {
+   "from": "Ben Gania",
+   "from_hex": "B3715",
+   "to": "Giarabub",
+   "to_hex": "C1014",
+   "distance": 46,
+   "computed_distance": 46
+  },
+  {
+   "from": "Mechili",
+   "from_hex": "B4921",
+   "to": "Giarabub",
+   "to_hex": "C1014",
+   "distance": 46,
+   "computed_distance": 46
+  },
+  {
+   "from": "Derna",
+   "from_hex": "B5925",
+   "to": "Giarabub",
+   "to_hex": "C1014",
+   "distance": 49,
+   "computed_distance": 49
+  },
+  {
+   "from": "C2803",
+   "from_hex": "C2803",
+   "to": "Giarabub",
+   "to_hex": "C1014",
+   "distance": 20,
+   "computed_distance": 20
+  },
+  {
+   "from": "Tobruk",
+   "from_hex": "C4807",
+   "to": "Giarabub",
+   "to_hex": "C1014",
+   "distance": 38,
+   "computed_distance": 38
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "Ft. Maddalena",
+   "to_hex": "C3019",
+   "distance": 84,
+   "computed_distance": 84
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "Ft. Maddalena",
+   "to_hex": "C3019",
+   "distance": 75,
+   "computed_distance": 75
+  },
+  {
+   "from": "Benghazi",
+   "from_hex": "A4827",
+   "to": "Ft. Maddalena",
+   "to_hex": "C3019",
+   "distance": 67,
+   "computed_distance": 67
+  },
+  {
+   "from": "Agedabia",
+   "from_hex": "A2629",
+   "to": "Ft. Maddalena",
+   "to_hex": "C3019",
+   "distance": 58,
+   "computed_distance": 58
+  },
+  {
+   "from": "Soluch",
+   "from_hex": "A4130",
+   "to": "Ft. Maddalena",
+   "to_hex": "C3019",
+   "distance": 61,
+   "computed_distance": 61
+  },
+  {
+   "from": "Barce",
+   "from_hex": "B5504",
+   "to": "Ft. Maddalena",
+   "to_hex": "C3019",
+   "distance": 61,
+   "computed_distance": 61
+  },
+  {
+   "from": "Ben Gania",
+   "from_hex": "B3715",
+   "to": "Ft. Maddalena",
+   "to_hex": "C3019",
+   "distance": 41,
+   "computed_distance": 41
+  },
+  {
+   "from": "Mechili",
+   "from_hex": "B4921",
+   "to": "Ft. Maddalena",
+   "to_hex": "C3019",
+   "distance": 41,
+   "computed_distance": 41
+  },
+  {
+   "from": "Derna",
+   "from_hex": "B5925",
+   "to": "Ft. Maddalena",
+   "to_hex": "C3019",
+   "distance": 42,
+   "computed_distance": 42
+  },
+  {
+   "from": "C2803",
+   "from_hex": "C2803",
+   "to": "Ft. Maddalena",
+   "to_hex": "C3019",
+   "distance": 17,
+   "computed_distance": 17
+  },
+  {
+   "from": "Tobruk",
+   "from_hex": "C4807",
+   "to": "Ft. Maddalena",
+   "to_hex": "C3019",
+   "distance": 21,
+   "computed_distance": 21
+  },
+  {
+   "from": "Giarabub",
+   "from_hex": "C1014",
+   "to": "Ft. Maddalena",
+   "to_hex": "C3019",
+   "distance": 20,
+   "computed_distance": 20
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "Bardia",
+   "to_hex": "C4321",
+   "distance": 92,
+   "computed_distance": 92
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "Bardia",
+   "to_hex": "C4321",
+   "distance": 83,
+   "computed_distance": 83
+  },
+  {
+   "from": "Benghazi",
+   "from_hex": "A4827",
+   "to": "Bardia",
+   "to_hex": "C4321",
+   "distance": 62,
+   "computed_distance": 62
+  },
+  {
+   "from": "Agedabia",
+   "from_hex": "A2629",
+   "to": "Bardia",
+   "to_hex": "C4321",
+   "distance": 67,
+   "computed_distance": 66
+  },
+  {
+   "from": "Soluch",
+   "from_hex": "A4130",
+   "to": "Bardia",
+   "to_hex": "C4321",
+   "distance": 59,
+   "computed_distance": 58
+  },
+  {
+   "from": "Barce",
+   "from_hex": "B5504",
+   "to": "Bardia",
+   "to_hex": "C4321",
+   "distance": 56,
+   "computed_distance": 56
+  },
+  {
+   "from": "Ben Gania",
+   "from_hex": "B3715",
+   "to": "Bardia",
+   "to_hex": "C4321",
+   "distance": 42,
+   "computed_distance": 42
+  },
+  {
+   "from": "Mechili",
+   "from_hex": "B4921",
+   "to": "Bardia",
+   "to_hex": "C4321",
+   "distance": 36,
+   "computed_distance": 36
+  },
+  {
+   "from": "Derna",
+   "from_hex": "B5925",
+   "to": "Bardia",
+   "to_hex": "C4321",
+   "distance": 37,
+   "computed_distance": 37
+  },
+  {
+   "from": "C2803",
+   "from_hex": "C2803",
+   "to": "Bardia",
+   "to_hex": "C4321",
+   "distance": 25,
+   "computed_distance": 25
+  },
+  {
+   "from": "Tobruk",
+   "from_hex": "C4807",
+   "to": "Bardia",
+   "to_hex": "C4321",
+   "distance": 16,
+   "computed_distance": 16
+  },
+  {
+   "from": "Giarabub",
+   "from_hex": "C1014",
+   "to": "Bardia",
+   "to_hex": "C4321",
+   "distance": 33,
+   "computed_distance": 33
+  },
+  {
+   "from": "Ft. Maddalena",
+   "from_hex": "C3019",
+   "to": "Bardia",
+   "to_hex": "C4321",
+   "distance": 13,
+   "computed_distance": 13
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "Bir-el-Qatrani",
+   "to_hex": "D2903",
+   "distance": 100,
+   "computed_distance": 100
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "Bir-el-Qatrani",
+   "to_hex": "D2903",
+   "distance": 91,
+   "computed_distance": 91
+  },
+  {
+   "from": "Benghazi",
+   "from_hex": "A4827",
+   "to": "Bir-el-Qatrani",
+   "to_hex": "D2903",
+   "distance": 84,
+   "computed_distance": 84
+  },
+  {
+   "from": "Agedabia",
+   "from_hex": "A2629",
+   "to": "Bir-el-Qatrani",
+   "to_hex": "D2903",
+   "distance": 74,
+   "computed_distance": 74
+  },
+  {
+   "from": "Soluch",
+   "from_hex": "A4130",
+   "to": "Bir-el-Qatrani",
+   "to_hex": "D2903",
+   "distance": 77,
+   "computed_distance": 78
+  },
+  {
+   "from": "Barce",
+   "from_hex": "B5504",
+   "to": "Bir-el-Qatrani",
+   "to_hex": "D2903",
+   "distance": 80,
+   "computed_distance": 78
+  },
+  {
+   "from": "Ben Gania",
+   "from_hex": "B3715",
+   "to": "Bir-el-Qatrani",
+   "to_hex": "D2903",
+   "distance": 58,
+   "computed_distance": 58
+  },
+  {
+   "from": "Mechili",
+   "from_hex": "B4921",
+   "to": "Bir-el-Qatrani",
+   "to_hex": "D2903",
+   "distance": 58,
+   "computed_distance": 58
+  },
+  {
+   "from": "Derna",
+   "from_hex": "B5925",
+   "to": "Bir-el-Qatrani",
+   "to_hex": "D2903",
+   "distance": 59,
+   "computed_distance": 59
+  },
+  {
+   "from": "C2803",
+   "from_hex": "C2803",
+   "to": "Bir-el-Qatrani",
+   "to_hex": "D2903",
+   "distance": 33,
+   "computed_distance": 33
+  },
+  {
+   "from": "Tobruk",
+   "from_hex": "C4807",
+   "to": "Bir-el-Qatrani",
+   "to_hex": "D2903",
+   "distance": 38,
+   "computed_distance": 38
+  },
+  {
+   "from": "Giarabub",
+   "from_hex": "C1014",
+   "to": "Bir-el-Qatrani",
+   "to_hex": "D2903",
+   "distance": 31,
+   "computed_distance": 31
+  },
+  {
+   "from": "Ft. Maddalena",
+   "from_hex": "C3019",
+   "to": "Bir-el-Qatrani",
+   "to_hex": "D2903",
+   "distance": 17,
+   "computed_distance": 17
+  },
+  {
+   "from": "Bardia",
+   "from_hex": "C4321",
+   "to": "Bir-el-Qatrani",
+   "to_hex": "D2903",
+   "distance": 22,
+   "computed_distance": 22
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "Mersa Matruh",
+   "to_hex": "D3714",
+   "distance": 115,
+   "computed_distance": 115
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "Mersa Matruh",
+   "to_hex": "D3714",
+   "distance": 106,
+   "computed_distance": 106
+  },
+  {
+   "from": "Benghazi",
+   "from_hex": "A4827",
+   "to": "Mersa Matruh",
+   "to_hex": "D3714",
+   "distance": 91,
+   "computed_distance": 91
+  },
+  {
+   "from": "Agedabia",
+   "from_hex": "A2629",
+   "to": "Mersa Matruh",
+   "to_hex": "D3714",
+   "distance": 89,
+   "computed_distance": 89
+  },
+  {
+   "from": "Soluch",
+   "from_hex": "A4130",
+   "to": "Mersa Matruh",
+   "to_hex": "D3714",
+   "distance": 85,
+   "computed_distance": 85
+  },
+  {
+   "from": "Barce",
+   "from_hex": "B5504",
+   "to": "Mersa Matruh",
+   "to_hex": "D3714",
+   "distance": 85,
+   "computed_distance": 85
+  },
+  {
+   "from": "Ben Gania",
+   "from_hex": "B3715",
+   "to": "Mersa Matruh",
+   "to_hex": "D3714",
+   "distance": 65,
+   "computed_distance": 65
+  },
+  {
+   "from": "Mechili",
+   "from_hex": "B4921",
+   "to": "Mersa Matruh",
+   "to_hex": "D3714",
+   "distance": 65,
+   "computed_distance": 65
+  },
+  {
+   "from": "Derna",
+   "from_hex": "B5925",
+   "to": "Mersa Matruh",
+   "to_hex": "D3714",
+   "distance": 66,
+   "computed_distance": 66
+  },
+  {
+   "from": "C2803",
+   "from_hex": "C2803",
+   "to": "Mersa Matruh",
+   "to_hex": "D3714",
+   "distance": 48,
+   "computed_distance": 48
+  },
+  {
+   "from": "Tobruk",
+   "from_hex": "C4807",
+   "to": "Mersa Matruh",
+   "to_hex": "D3714",
+   "distance": 45,
+   "computed_distance": 45
+  },
+  {
+   "from": "Giarabub",
+   "from_hex": "C1014",
+   "to": "Mersa Matruh",
+   "to_hex": "D3714",
+   "distance": 46,
+   "computed_distance": 46
+  },
+  {
+   "from": "Ft. Maddalena",
+   "from_hex": "C3019",
+   "to": "Mersa Matruh",
+   "to_hex": "D3714",
+   "distance": 31,
+   "computed_distance": 31
+  },
+  {
+   "from": "Bardia",
+   "from_hex": "C4321",
+   "to": "Mersa Matruh",
+   "to_hex": "D3714",
+   "distance": 29,
+   "computed_distance": 29
+  },
+  {
+   "from": "Bir-el-Qatrani",
+   "from_hex": "D2903",
+   "to": "Mersa Matruh",
+   "to_hex": "D3714",
+   "distance": 15,
+   "computed_distance": 15
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "Gerawla",
+   "to_hex": "D3516",
+   "distance": 116,
+   "computed_distance": 116
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "Gerawla",
+   "to_hex": "D3516",
+   "distance": 107,
+   "computed_distance": 107
+  },
+  {
+   "from": "Benghazi",
+   "from_hex": "A4827",
+   "to": "Gerawla",
+   "to_hex": "D3516",
+   "distance": 94,
+   "computed_distance": 94
+  },
+  {
+   "from": "Agedabia",
+   "from_hex": "A2629",
+   "to": "Gerawla",
+   "to_hex": "D3516",
+   "distance": 90,
+   "computed_distance": 90
+  },
+  {
+   "from": "Soluch",
+   "from_hex": "A4130",
+   "to": "Gerawla",
+   "to_hex": "D3516",
+   "distance": 88,
+   "computed_distance": 88
+  },
+  {
+   "from": "Barce",
+   "from_hex": "B5504",
+   "to": "Gerawla",
+   "to_hex": "D3516",
+   "distance": 88,
+   "computed_distance": 88
+  },
+  {
+   "from": "Ben Gania",
+   "from_hex": "B3715",
+   "to": "Gerawla",
+   "to_hex": "D3516",
+   "distance": 68,
+   "computed_distance": 68
+  },
+  {
+   "from": "Mechili",
+   "from_hex": "B4921",
+   "to": "Gerawla",
+   "to_hex": "D3516",
+   "distance": 68,
+   "computed_distance": 68
+  },
+  {
+   "from": "Derna",
+   "from_hex": "B5925",
+   "to": "Gerawla",
+   "to_hex": "D3516",
+   "distance": 69,
+   "computed_distance": 69
+  },
+  {
+   "from": "C2803",
+   "from_hex": "C2803",
+   "to": "Gerawla",
+   "to_hex": "D3516",
+   "distance": 49,
+   "computed_distance": 49
+  },
+  {
+   "from": "Tobruk",
+   "from_hex": "C4807",
+   "to": "Gerawla",
+   "to_hex": "D3516",
+   "distance": 48,
+   "computed_distance": 48
+  },
+  {
+   "from": "Giarabub",
+   "from_hex": "C1014",
+   "to": "Gerawla",
+   "to_hex": "D3516",
+   "distance": 47,
+   "computed_distance": 47
+  },
+  {
+   "from": "Ft. Maddalena",
+   "from_hex": "C3019",
+   "to": "Gerawla",
+   "to_hex": "D3516",
+   "distance": 32,
+   "computed_distance": 32
+  },
+  {
+   "from": "Bardia",
+   "from_hex": "C4321",
+   "to": "Gerawla",
+   "to_hex": "D3516",
+   "distance": 32,
+   "computed_distance": 32
+  },
+  {
+   "from": "Bir-el-Qatrani",
+   "from_hex": "D2903",
+   "to": "Gerawla",
+   "to_hex": "D3516",
+   "distance": 16,
+   "computed_distance": 16
+  },
+  {
+   "from": "Mersa Matruh",
+   "from_hex": "D3714",
+   "to": "Gerawla",
+   "to_hex": "D3516",
+   "distance": 3,
+   "computed_distance": 3
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "Alexandria",
+   "to_hex": "E3613",
+   "distance": 147,
+   "computed_distance": 147
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "Alexandria",
+   "to_hex": "E3613",
+   "distance": 138,
+   "computed_distance": 138
+  },
+  {
+   "from": "Benghazi",
+   "from_hex": "A4827",
+   "to": "Alexandria",
+   "to_hex": "E3613",
+   "distance": 124,
+   "computed_distance": 124
+  },
+  {
+   "from": "Agedabia",
+   "from_hex": "A2629",
+   "to": "Alexandria",
+   "to_hex": "E3613",
+   "distance": 121,
+   "computed_distance": 121
+  },
+  {
+   "from": "Soluch",
+   "from_hex": "A4130",
+   "to": "Alexandria",
+   "to_hex": "E3613",
+   "distance": 118,
+   "computed_distance": 118
+  },
+  {
+   "from": "Barce",
+   "from_hex": "B5504",
+   "to": "Alexandria",
+   "to_hex": "E3613",
+   "distance": 118,
+   "computed_distance": 118
+  },
+  {
+   "from": "Ben Gania",
+   "from_hex": "B3715",
+   "to": "Alexandria",
+   "to_hex": "E3613",
+   "distance": 98,
+   "computed_distance": 98
+  },
+  {
+   "from": "Mechili",
+   "from_hex": "B4921",
+   "to": "Alexandria",
+   "to_hex": "E3613",
+   "distance": 98,
+   "computed_distance": 98
+  },
+  {
+   "from": "Derna",
+   "from_hex": "B5925",
+   "to": "Alexandria",
+   "to_hex": "E3613",
+   "distance": 99,
+   "computed_distance": 99
+  },
+  {
+   "from": "C2803",
+   "from_hex": "C2803",
+   "to": "Alexandria",
+   "to_hex": "E3613",
+   "distance": 79,
+   "computed_distance": 80
+  },
+  {
+   "from": "Tobruk",
+   "from_hex": "C4807",
+   "to": "Alexandria",
+   "to_hex": "E3613",
+   "distance": 78,
+   "computed_distance": 78
+  },
+  {
+   "from": "Giarabub",
+   "from_hex": "C1014",
+   "to": "Alexandria",
+   "to_hex": "E3613",
+   "distance": 78,
+   "computed_distance": 78
+  },
+  {
+   "from": "Ft. Maddalena",
+   "from_hex": "C3019",
+   "to": "Alexandria",
+   "to_hex": "E3613",
+   "distance": 63,
+   "computed_distance": 63
+  },
+  {
+   "from": "Bardia",
+   "from_hex": "C4321",
+   "to": "Alexandria",
+   "to_hex": "E3613",
+   "distance": 62,
+   "computed_distance": 62
+  },
+  {
+   "from": "Bir-el-Qatrani",
+   "from_hex": "D2903",
+   "to": "Alexandria",
+   "to_hex": "E3613",
+   "distance": 47,
+   "computed_distance": 47
+  },
+  {
+   "from": "Mersa Matruh",
+   "from_hex": "D3714",
+   "to": "Alexandria",
+   "to_hex": "E3613",
+   "distance": 33,
+   "computed_distance": 33
+  },
+  {
+   "from": "Gerawla",
+   "from_hex": "D3516",
+   "to": "Alexandria",
+   "to_hex": "E3613",
+   "distance": 31,
+   "computed_distance": 31
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 149,
+   "computed_distance": 149
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 137,
+   "computed_distance": 137
+  },
+  {
+   "from": "Benghazi",
+   "from_hex": "A4827",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 135,
+   "computed_distance": 135
+  },
+  {
+   "from": "Agedabia",
+   "from_hex": "A2629",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 122,
+   "computed_distance": 122
+  },
+  {
+   "from": "Soluch",
+   "from_hex": "A4130",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 130,
+   "computed_distance": 129
+  },
+  {
+   "from": "Barce",
+   "from_hex": "B5504",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 129,
+   "computed_distance": 129
+  },
+  {
+   "from": "Ben Gania",
+   "from_hex": "B3715",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 109,
+   "computed_distance": 109
+  },
+  {
+   "from": "Mechili",
+   "from_hex": "B4921",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 109,
+   "computed_distance": 109
+  },
+  {
+   "from": "Derna",
+   "from_hex": "B5925",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 110,
+   "computed_distance": 110
+  },
+  {
+   "from": "C2803",
+   "from_hex": "C2803",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 83,
+   "computed_distance": 83
+  },
+  {
+   "from": "Tobruk",
+   "from_hex": "C4807",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 89,
+   "computed_distance": 89
+  },
+  {
+   "from": "Giarabub",
+   "from_hex": "C1014",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 76,
+   "computed_distance": 77
+  },
+  {
+   "from": "Ft. Maddalena",
+   "from_hex": "C3019",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 68,
+   "computed_distance": 68
+  },
+  {
+   "from": "Bardia",
+   "from_hex": "C4321",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 73,
+   "computed_distance": 73
+  },
+  {
+   "from": "Bir-el-Qatrani",
+   "from_hex": "D2903",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 51,
+   "computed_distance": 51
+  },
+  {
+   "from": "Mersa Matruh",
+   "from_hex": "D3714",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 44,
+   "computed_distance": 44
+  },
+  {
+   "from": "Gerawla",
+   "from_hex": "D3516",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 41,
+   "computed_distance": 41
+  },
+  {
+   "from": "Alexandria",
+   "from_hex": "E3613",
+   "to": "Wadi Natrun",
+   "to_hex": "E2418",
+   "distance": 12,
+   "computed_distance": 12
+  },
+  {
+   "from": "Nofilia",
+   "from_hex": "A2703",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 163,
+   "computed_distance": 163
+  },
+  {
+   "from": "El Agheila",
+   "from_hex": "A1816",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 145,
+   "computed_distance": 145
+  },
+  {
+   "from": "Benghazi",
+   "from_hex": "A4827",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 149,
+   "computed_distance": 149
+  },
+  {
+   "from": "Agedabia",
+   "from_hex": "A2629",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 136,
+   "computed_distance": 136
+  },
+  {
+   "from": "Soluch",
+   "from_hex": "A4130",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 143,
+   "computed_distance": 143
+  },
+  {
+   "from": "Barce",
+   "from_hex": "B5504",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 143,
+   "computed_distance": 143
+  },
+  {
+   "from": "Ben Gania",
+   "from_hex": "B3715",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 123,
+   "computed_distance": 123
+  },
+  {
+   "from": "Mechili",
+   "from_hex": "B4921",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 123,
+   "computed_distance": 123
+  },
+  {
+   "from": "Derna",
+   "from_hex": "B5925",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 124,
+   "computed_distance": 124
+  },
+  {
+   "from": "C2803",
+   "from_hex": "C2803",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 98,
+   "computed_distance": 97
+  },
+  {
+   "from": "Tobruk",
+   "from_hex": "C4807",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 103,
+   "computed_distance": 103
+  },
+  {
+   "from": "Giarabub",
+   "from_hex": "C1014",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 85,
+   "computed_distance": 85
+  },
+  {
+   "from": "Ft. Maddalena",
+   "from_hex": "C3019",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 82,
+   "computed_distance": 82
+  },
+  {
+   "from": "Bardia",
+   "from_hex": "C4321",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 87,
+   "computed_distance": 87
+  },
+  {
+   "from": "Bir-el-Qatrani",
+   "from_hex": "D2903",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 65,
+   "computed_distance": 65
+  },
+  {
+   "from": "Mersa Matruh",
+   "from_hex": "D3714",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 58,
+   "computed_distance": 58
+  },
+  {
+   "from": "Gerawla",
+   "from_hex": "D3516",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 55,
+   "computed_distance": 55
+  },
+  {
+   "from": "Alexandria",
+   "from_hex": "E3613",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 25,
+   "computed_distance": 25
+  },
+  {
+   "from": "Wadi Natrun",
+   "from_hex": "E2418",
+   "to": "Cairo",
+   "to_hex": "E1829",
+   "distance": 14,
+   "computed_distance": 14
+  }
+ ]
+}

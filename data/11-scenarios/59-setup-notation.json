@@ -1,0 +1,130 @@
+{
+ "case": "59.2",
+ "title": "Set-up abbreviations",
+ "source": "July 2021 Scenarios book p.2; scan index 76 (the abbreviation list is missing from the 2021 page except the Cp correction)",
+ "notes": [
+  "Cp = Corps is a 2021 correction; the 1979 list says Corps in a garbled form."
+ ],
+ "rows": [
+  {
+   "abbreviation": "I",
+   "meaning": "infantry"
+  },
+  {
+   "abbreviation": "R",
+   "meaning": "reconnaissance (recce)"
+  },
+  {
+   "abbreviation": "T",
+   "meaning": "tank"
+  },
+  {
+   "abbreviation": "Ar",
+   "meaning": "artillery"
+  },
+  {
+   "abbreviation": "AT",
+   "meaning": "anti-tank"
+  },
+  {
+   "abbreviation": "AA",
+   "meaning": "anti-air"
+  },
+  {
+   "abbreviation": "HQ",
+   "meaning": "headquarters counter only"
+  },
+  {
+   "abbreviation": "Less",
+   "meaning": "OA subordinates removed"
+  },
+  {
+   "abbreviation": "Assg",
+   "meaning": "extra units assigned"
+  },
+  {
+   "abbreviation": "Det",
+   "meaning": "assigned units set up elsewhere"
+  },
+  {
+   "abbreviation": "Att",
+   "meaning": "attached, not assigned"
+  },
+  {
+   "abbreviation": "Consists of",
+   "meaning": "a wholly new roster"
+  },
+  {
+   "abbreviation": "Div",
+   "meaning": "division"
+  },
+  {
+   "abbreviation": "Bde",
+   "meaning": "brigade"
+  },
+  {
+   "abbreviation": "Regt",
+   "meaning": "regiment"
+  },
+  {
+   "abbreviation": "Bn",
+   "meaning": "battalion"
+  },
+  {
+   "abbreviation": "Coy",
+   "meaning": "company"
+  },
+  {
+   "abbreviation": "In",
+   "meaning": "Indian"
+  },
+  {
+   "abbreviation": "Gds",
+   "meaning": "Guards"
+  },
+  {
+   "abbreviation": "RTR",
+   "meaning": "Royal Tank Regiment"
+  },
+  {
+   "abbreviation": "RHA",
+   "meaning": "Royal Horse Artillery"
+  },
+  {
+   "abbreviation": "Hus",
+   "meaning": "Hussars"
+  },
+  {
+   "abbreviation": "SA",
+   "meaning": "South African"
+  },
+  {
+   "abbreviation": "NZ",
+   "meaning": "New Zealand"
+  },
+  {
+   "abbreviation": "Cp",
+   "meaning": "Corps"
+  },
+  {
+   "abbreviation": "CLY",
+   "meaning": "County of London Yeomanry"
+  },
+  {
+   "abbreviation": "GaF",
+   "meaning": "garrison troops"
+  },
+  {
+   "abbreviation": "CCNN",
+   "meaning": "Blackshirts"
+  },
+  {
+   "abbreviation": "*",
+   "meaning": "no parent organization"
+  },
+  {
+   "abbreviation": "TOE",
+   "meaning": "Table of Organization and Equipment"
+  }
+ ]
+}

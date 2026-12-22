@@ -1,0 +1,103 @@
+{
+ "case": "4.52",
+ "title": "Preprinted boxes on the Infantry Division Logsheet",
+ "source": "1979 scan, Log Sheets (scan index 179)",
+ "notes": [
+  "Layout only. Real limits come from the unit's OA sheet, 19.3 and 19.5.",
+  "Each maneuver row reads: brigade = battalion + battalion + battalion. The brigade symbols print no size mark.",
+  "symbol null = blank box. Symbols are named by shape against unit-type-symbols.json (domain 01): a box with a dot over a V-shaped mark is read as anti-aircraft artillery."
+ ],
+ "rows": [
+  {
+   "section": "headquarters",
+   "order": 1,
+   "symbol": "infantry",
+   "size": "division",
+   "count": 1
+  },
+  {
+   "section": "maneuver_elements",
+   "order": 1,
+   "symbol": "infantry",
+   "size": null,
+   "count": 3
+  },
+  {
+   "section": "maneuver_elements",
+   "order": 2,
+   "symbol": "infantry",
+   "size": "battalion",
+   "count": 9
+  },
+  {
+   "section": "support_upper_row",
+   "order": 1,
+   "symbol": "anti_aircraft_artillery",
+   "size": null,
+   "count": 1
+  },
+  {
+   "section": "support_upper_row",
+   "order": 2,
+   "symbol": "field_artillery",
+   "size": null,
+   "count": 1
+  },
+  {
+   "section": "support_upper_row",
+   "order": 3,
+   "symbol": "field_artillery",
+   "size": null,
+   "count": 1
+  },
+  {
+   "section": "support_upper_row",
+   "order": 4,
+   "symbol": "field_artillery",
+   "size": null,
+   "count": 1
+  },
+  {
+   "section": "support_upper_row",
+   "order": 5,
+   "symbol": "anti_tank",
+   "size": null,
+   "count": 1
+  },
+  {
+   "section": "support_upper_row",
+   "order": 6,
+   "symbol": "reconnaissance",
+   "size": null,
+   "count": 1
+  },
+  {
+   "section": "support_upper_row",
+   "order": 7,
+   "symbol": "engineer",
+   "size": null,
+   "count": 1
+  },
+  {
+   "section": "support_lower_row",
+   "order": 1,
+   "symbol": null,
+   "size": null,
+   "count": 3
+  },
+  {
+   "section": "support_lower_row",
+   "order": 2,
+   "symbol": "infantry",
+   "size": null,
+   "count": 1
+  },
+  {
+   "section": "augmentation",
+   "order": 1,
+   "symbol": null,
+   "size": null,
+   "count": 4
+  }
+ ]
+}

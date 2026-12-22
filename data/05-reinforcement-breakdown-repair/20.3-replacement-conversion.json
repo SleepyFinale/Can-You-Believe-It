@@ -1,0 +1,295 @@
+{
+ "case": "20.3",
+ "title": "Replacement Point Conversion Chart",
+ "source": "1979 scan, Common Charts & Tables p.7 (scan index 101)",
+ "notes": [
+  "Each row: Replacement Points needed to add ONE TOE Strength Point of that kind. 'options' are alternatives; all components inside an option are required.",
+  "Printed last row, Squadron Ground Support Unit (1 Inf & Supplies), is cancelled by the 2021 Land book p.33 (20.3 correction): SGSUs need no Replacement Points (34.82). It is omitted from rows.",
+  "infantry = Infantry points. gun = artillery, anti-tank or anti-air point of any rating. armored_recce = Armored Recce/Armored Car point; Italian ones are always Autoblinda 41 (ID vv) even where the unit cannot be upgraded.",
+  "light_tank = only the type named in 20.53 (CW Stuart; German PzII; Italian M11/39 or L6/40) and only when upgrading under 20.5.",
+  "light_at = Italian 47/32, German 2.8cm s.Pz.B.41 / 28/20 Pak only."
+ ],
+ "rows": [
+  {
+   "id": "hq",
+   "toe_point_of": "Any Headquarters unit",
+   "options": [
+    [
+     {
+      "class": "infantry",
+      "points": 2
+     }
+    ]
+   ],
+   "restriction": null,
+   "note": null
+  },
+  {
+   "id": "commando",
+   "toe_point_of": "Commando",
+   "options": [
+    [
+     {
+      "class": "infantry",
+      "points": 3
+     }
+    ]
+   ],
+   "restriction": "Layforce or Special Air Service Brigade only",
+   "note": null
+  },
+  {
+   "id": "paratroop",
+   "toe_point_of": "Paratroop Infantry",
+   "options": [
+    [
+     {
+      "class": "infantry",
+      "points": 2
+     }
+    ]
+   ],
+   "restriction": "Italian 185th Folgore or German Ramcke Brigade only",
+   "note": null
+  },
+  {
+   "id": "bersaglieri",
+   "toe_point_of": "Italian Bersaglieri Infantry",
+   "options": [
+    [
+     {
+      "class": "infantry",
+      "points": 2
+     }
+    ]
+   ],
+   "restriction": null,
+   "note": null
+  },
+  {
+   "id": "machinegun",
+   "toe_point_of": "Machinegun",
+   "options": [
+    [
+     {
+      "class": "infantry",
+      "points": 2
+     }
+    ]
+   ],
+   "restriction": null,
+   "note": "Whether or not it has a motorized symbol"
+  },
+  {
+   "id": "heavy_weapons",
+   "toe_point_of": "Heavy Weapons",
+   "options": [
+    [
+     {
+      "class": "infantry",
+      "points": 1
+     },
+     {
+      "class": "gun",
+      "points": 1
+     }
+    ]
+   ],
+   "restriction": "All except those of the Ramcke Brigade",
+   "note": null
+  },
+  {
+   "id": "other_infantry",
+   "toe_point_of": "Any other infantry",
+   "options": [
+    [
+     {
+      "class": "infantry",
+      "points": 1
+     }
+    ]
+   ],
+   "restriction": null,
+   "note": "See 20.77 for the 2/2 upgrade"
+  },
+  {
+   "id": "engineer_bn",
+   "toe_point_of": "Engineer Battalion",
+   "options": [
+    [
+     {
+      "class": "infantry",
+      "points": 2
+     }
+    ]
+   ],
+   "restriction": null,
+   "note": "Includes the Australian Pioneer unit"
+  },
+  {
+   "id": "engineer_coy",
+   "toe_point_of": "Engineer Company",
+   "options": [
+    [
+     {
+      "class": "infantry",
+      "points": 1
+     }
+    ]
+   ],
+   "restriction": null,
+   "note": null
+  },
+  {
+   "id": "construction",
+   "toe_point_of": "Road Construction or Railroad Construction",
+   "options": [],
+   "restriction": "South African Road Construction Bn and the two New Zealand Railroad Construction Bns",
+   "note": "Needs no points. If eliminated it returns as a reinforcement in the 6th Operations Stage after the one in which it was eliminated."
+  },
+  {
+   "id": "unarmored_recce",
+   "toe_point_of": "Motorcycle Reconnaissance, Camel Cavalry or Reconnaissance",
+   "options": [
+    [
+     {
+      "class": "infantry",
+      "points": 2
+     }
+    ]
+   ],
+   "restriction": null,
+   "note": null
+  },
+  {
+   "id": "armored_recce",
+   "toe_point_of": "Armored Reconnaissance",
+   "options": [
+    [
+     {
+      "class": "armored_recce",
+      "points": 1
+     }
+    ],
+    [
+     {
+      "class": "light_tank",
+      "points": 1
+     }
+    ]
+   ],
+   "restriction": null,
+   "note": "Light tank option only when upgrading"
+  },
+  {
+   "id": "armored_car",
+   "toe_point_of": "Armored Car",
+   "options": [
+    [
+     {
+      "class": "armored_recce",
+      "points": 2
+     }
+    ],
+    [
+     {
+      "class": "light_tank",
+      "points": 1
+     }
+    ]
+   ],
+   "restriction": null,
+   "note": "Light tank option only when upgrading"
+  },
+  {
+   "id": "tank",
+   "toe_point_of": "Tank",
+   "options": [
+    [
+     {
+      "class": "tank",
+      "points": 1
+     }
+    ]
+   ],
+   "restriction": null,
+   "note": null
+  },
+  {
+   "id": "artillery",
+   "toe_point_of": "Artillery",
+   "options": [
+    [
+     {
+      "class": "artillery",
+      "points": 1
+     }
+    ]
+   ],
+   "restriction": null,
+   "note": null
+  },
+  {
+   "id": "airdrop_artillery",
+   "toe_point_of": "Airdropable Artillery",
+   "options": [
+    [
+     {
+      "class": "italian_paraart",
+      "points": 1
+     }
+    ],
+    [
+     {
+      "class": "german_7.5cm_light_gun",
+      "points": 1
+     }
+    ]
+   ],
+   "restriction": null,
+   "note": null
+  },
+  {
+   "id": "anti_tank",
+   "toe_point_of": "Anti-tank",
+   "options": [
+    [
+     {
+      "class": "anti_tank",
+      "points": 1
+     }
+    ]
+   ],
+   "restriction": null,
+   "note": null
+  },
+  {
+   "id": "airdrop_anti_tank",
+   "toe_point_of": "Airdropable Anti-tank",
+   "options": [
+    [
+     {
+      "class": "light_at",
+      "points": 1
+     }
+    ]
+   ],
+   "restriction": "Only when assigning AT points to HQ of 185th Folgore Division and/or HQ of Ramcke Brigade",
+   "note": null
+  },
+  {
+   "id": "anti_air",
+   "toe_point_of": "Anti-air",
+   "options": [
+    [
+     {
+      "class": "anti_air",
+      "points": 1
+     }
+    ]
+   ],
+   "restriction": null,
+   "note": null
+  }
+ ]
+}

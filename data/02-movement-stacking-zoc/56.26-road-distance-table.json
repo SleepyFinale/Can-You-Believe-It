@@ -1,0 +1,236 @@
+{
+ "case": "56.26",
+ "title": "Road Distance Table",
+ "source": "1979 scan p070",
+ "notes": [
+  "Distance in road hexes; symmetrical.",
+  "Every pair is additive along the coast road except Alexandria-Cairo: printed 31, while all rows through Alexandria imply 26. Printed value kept."
+ ],
+ "rows": [
+  {
+   "from": "Nofilia",
+   "to": "Marble Arch",
+   "distance": 9
+  },
+  {
+   "from": "Nofilia",
+   "to": "El Agheila",
+   "distance": 19
+  },
+  {
+   "from": "Marble Arch",
+   "to": "El Agheila",
+   "distance": 10
+  },
+  {
+   "from": "Nofilia",
+   "to": "Benghazi",
+   "distance": 61
+  },
+  {
+   "from": "Marble Arch",
+   "to": "Benghazi",
+   "distance": 52
+  },
+  {
+   "from": "El Agheila",
+   "to": "Benghazi",
+   "distance": 42
+  },
+  {
+   "from": "Nofilia",
+   "to": "Derna",
+   "distance": 98
+  },
+  {
+   "from": "Marble Arch",
+   "to": "Derna",
+   "distance": 89
+  },
+  {
+   "from": "El Agheila",
+   "to": "Derna",
+   "distance": 79
+  },
+  {
+   "from": "Benghazi",
+   "to": "Derna",
+   "distance": 37
+  },
+  {
+   "from": "Nofilia",
+   "to": "Tobruk",
+   "distance": 121
+  },
+  {
+   "from": "Marble Arch",
+   "to": "Tobruk",
+   "distance": 112
+  },
+  {
+   "from": "El Agheila",
+   "to": "Tobruk",
+   "distance": 102
+  },
+  {
+   "from": "Benghazi",
+   "to": "Tobruk",
+   "distance": 60
+  },
+  {
+   "from": "Derna",
+   "to": "Tobruk",
+   "distance": 23
+  },
+  {
+   "from": "Nofilia",
+   "to": "Bardia",
+   "distance": 138
+  },
+  {
+   "from": "Marble Arch",
+   "to": "Bardia",
+   "distance": 129
+  },
+  {
+   "from": "El Agheila",
+   "to": "Bardia",
+   "distance": 119
+  },
+  {
+   "from": "Benghazi",
+   "to": "Bardia",
+   "distance": 77
+  },
+  {
+   "from": "Derna",
+   "to": "Bardia",
+   "distance": 40
+  },
+  {
+   "from": "Tobruk",
+   "to": "Bardia",
+   "distance": 17
+  },
+  {
+   "from": "Nofilia",
+   "to": "Mersa Matruh",
+   "distance": 174
+  },
+  {
+   "from": "Marble Arch",
+   "to": "Mersa Matruh",
+   "distance": 165
+  },
+  {
+   "from": "El Agheila",
+   "to": "Mersa Matruh",
+   "distance": 155
+  },
+  {
+   "from": "Benghazi",
+   "to": "Mersa Matruh",
+   "distance": 113
+  },
+  {
+   "from": "Derna",
+   "to": "Mersa Matruh",
+   "distance": 76
+  },
+  {
+   "from": "Tobruk",
+   "to": "Mersa Matruh",
+   "distance": 53
+  },
+  {
+   "from": "Bardia",
+   "to": "Mersa Matruh",
+   "distance": 36
+  },
+  {
+   "from": "Nofilia",
+   "to": "Alexandria",
+   "distance": 213
+  },
+  {
+   "from": "Marble Arch",
+   "to": "Alexandria",
+   "distance": 204
+  },
+  {
+   "from": "El Agheila",
+   "to": "Alexandria",
+   "distance": 194
+  },
+  {
+   "from": "Benghazi",
+   "to": "Alexandria",
+   "distance": 152
+  },
+  {
+   "from": "Derna",
+   "to": "Alexandria",
+   "distance": 115
+  },
+  {
+   "from": "Tobruk",
+   "to": "Alexandria",
+   "distance": 92
+  },
+  {
+   "from": "Bardia",
+   "to": "Alexandria",
+   "distance": 75
+  },
+  {
+   "from": "Mersa Matruh",
+   "to": "Alexandria",
+   "distance": 39
+  },
+  {
+   "from": "Nofilia",
+   "to": "Cairo",
+   "distance": 239
+  },
+  {
+   "from": "Marble Arch",
+   "to": "Cairo",
+   "distance": 230
+  },
+  {
+   "from": "El Agheila",
+   "to": "Cairo",
+   "distance": 220
+  },
+  {
+   "from": "Benghazi",
+   "to": "Cairo",
+   "distance": 178
+  },
+  {
+   "from": "Derna",
+   "to": "Cairo",
+   "distance": 141
+  },
+  {
+   "from": "Tobruk",
+   "to": "Cairo",
+   "distance": 118
+  },
+  {
+   "from": "Bardia",
+   "to": "Cairo",
+   "distance": 101
+  },
+  {
+   "from": "Mersa Matruh",
+   "to": "Cairo",
+   "distance": 65
+  },
+  {
+   "from": "Alexandria",
+   "to": "Cairo",
+   "distance": 31
+  }
+ ]
+}

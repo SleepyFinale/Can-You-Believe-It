@@ -1,0 +1,53 @@
+{
+ "case": "54.13",
+ "title": "Supply Dump Capacity Chart",
+ "source": "1979 scan, Common Charts & Tables p.14 (scan index 108), printed there as [54.12]",
+ "notes": [
+  "Points of each type one location can hold. unlimited true = printed U; the numeric fields are then null.",
+  "Off-map: the four large boxes Tripolitania, Tripoli, Gabes, Tunis (8.81). The chart's last note says 'the Tunis/Tripoli/In Transit boxes may not be used as supply dumps', which contradicts its own first row and 8.88 (July 2021 Land p.17: unlimited dumps). Rule 8.88 wins; read the note as covering the In Transit boxes only.",
+  "Non-dump = supplies in a hex with no constructed dump. Trucks in convoy may not load them (24.9).",
+  "Water may be drawn as well as stored in a village, major city or off-map box."
+ ],
+ "rows": [
+  {
+   "location": "off_map_box",
+   "unlimited": true,
+   "ammo": null,
+   "fuel": null,
+   "stores": null,
+   "water": null
+  },
+  {
+   "location": "major_city",
+   "unlimited": true,
+   "ammo": null,
+   "fuel": null,
+   "stores": null,
+   "water": null
+  },
+  {
+   "location": "village",
+   "unlimited": false,
+   "ammo": 2500,
+   "fuel": 8000,
+   "stores": 3000,
+   "water": 1000
+  },
+  {
+   "location": "other_terrain",
+   "unlimited": false,
+   "ammo": 1500,
+   "fuel": 5000,
+   "stores": 1000,
+   "water": 1000
+  },
+  {
+   "location": "non_dump",
+   "unlimited": false,
+   "ammo": 50,
+   "fuel": 0,
+   "stores": 50,
+   "water": 0
+  }
+ ]
+}

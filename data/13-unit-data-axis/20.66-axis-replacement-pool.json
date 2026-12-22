@@ -1,0 +1,848 @@
+{
+ "case": "20.66",
+ "title": "Axis Replacement Pool (truck, German and Italian production)",
+ "source": "1979 scan p175 (0-based); correction land p034",
+ "notes": [
+  "Dates are planning Game-Turns; points arrive two Game-Turns later. last_planning_gt null = open ended.",
+  "number null = shares the number of the previous period. Two numbers add up over the game, but no more than the first may be planned in the first period.",
+  "max_per calendar_month: by month, not four-week cycles. two_weeks: weeks 1-2 and weeks 3-4 of a month.",
+  "Required convoy tonnage = points x tonnage_per_point.",
+  "There are no M11/39 replacements (the chart misprints 13/39; land p034). Item names match the 4.48/4.49 type names except Infantry and the recce lines."
+ ],
+ "rows": [
+  {
+   "item": "Light Truck",
+   "tonnage_per_point": 45,
+   "total_number": 835,
+   "periods": [
+    {
+     "number": 835,
+     "max": 4,
+     "max_per": "game_turn",
+     "first_planning_gt": 4,
+     "last_planning_gt": 12
+    },
+    {
+     "number": null,
+     "max": 15,
+     "max_per": "game_turn",
+     "first_planning_gt": 13,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66a trucks (either Axis nationality)"
+  },
+  {
+   "item": "Medium Truck",
+   "tonnage_per_point": 80,
+   "total_number": 2890,
+   "periods": [
+    {
+     "number": 2890,
+     "max": 20,
+     "max_per": "game_turn",
+     "first_planning_gt": 6,
+     "last_planning_gt": 12
+    },
+    {
+     "number": null,
+     "max": 50,
+     "max_per": "game_turn",
+     "first_planning_gt": 13,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66a trucks (either Axis nationality)"
+  },
+  {
+   "item": "Heavy Truck",
+   "tonnage_per_point": 150,
+   "total_number": 525,
+   "periods": [
+    {
+     "number": 525,
+     "max": 3,
+     "max_per": "game_turn",
+     "first_planning_gt": 5,
+     "last_planning_gt": 12
+    },
+    {
+     "number": null,
+     "max": 8,
+     "max_per": "game_turn",
+     "first_planning_gt": 13,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66a trucks (either Axis nationality)"
+  },
+  {
+   "item": "Infantry",
+   "tonnage_per_point": 30,
+   "total_number": 400,
+   "periods": [
+    {
+     "number": 400,
+     "max": 12,
+     "max_per": "game_turn",
+     "first_planning_gt": 38,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "Armed Recce",
+   "tonnage_per_point": 80,
+   "total_number": 25,
+   "periods": [
+    {
+     "number": 25,
+     "max": 2,
+     "max_per": "two_weeks",
+     "first_planning_gt": 47,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "Light AA",
+   "tonnage_per_point": 13,
+   "total_number": 40,
+   "periods": [
+    {
+     "number": 40,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_planning_gt": 59,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "Heavy AA",
+   "tonnage_per_point": 65,
+   "total_number": 10,
+   "periods": [
+    {
+     "number": 10,
+     "max": 1,
+     "max_per": "calendar_month",
+     "first_planning_gt": 59,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "7.5cm (IG18) Light Infantry Gun",
+   "tonnage_per_point": 5,
+   "total_number": 20,
+   "periods": [
+    {
+     "number": 20,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 45,
+     "last_planning_gt": null
+    }
+   ],
+   "note": "Printed \"75.cm IG18\".",
+   "chart": "20.66 German"
+  },
+  {
+   "item": "10.5cm (K18) Medium Gun",
+   "tonnage_per_point": 66,
+   "total_number": 40,
+   "periods": [
+    {
+     "number": 40,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 45,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "15cm (sFH18) Medium Field Howitzer",
+   "tonnage_per_point": 65,
+   "total_number": 10,
+   "periods": [
+    {
+     "number": 10,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 45,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "15cm (sIG33) Medium Infantry Gun",
+   "tonnage_per_point": 18,
+   "total_number": 5,
+   "periods": [
+    {
+     "number": 5,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 45,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "15cm (K18) Gun",
+   "tonnage_per_point": 150,
+   "total_number": 18,
+   "periods": [
+    {
+     "number": 18,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 45,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "17cm (K18) Gun",
+   "tonnage_per_point": 206,
+   "total_number": 5,
+   "periods": [
+    {
+     "number": 5,
+     "max": 1,
+     "max_per": "calendar_month",
+     "first_planning_gt": 65,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "21cm (mrs18) Howitzer",
+   "tonnage_per_point": 197,
+   "total_number": 5,
+   "periods": [
+    {
+     "number": 5,
+     "max": 1,
+     "max_per": "calendar_month",
+     "first_planning_gt": 60,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "10.5cm SP K18 Gun",
+   "tonnage_per_point": 120,
+   "total_number": 3,
+   "periods": [
+    {
+     "number": 3,
+     "max": 3,
+     "max_per": "calendar_month",
+     "first_planning_gt": 63,
+     "last_planning_gt": null
+    }
+   ],
+   "note": "Printed \"SP 10.5cm\".",
+   "chart": "20.66 German"
+  },
+  {
+   "item": "5cm Pak 38",
+   "tonnage_per_point": 12,
+   "total_number": 25,
+   "periods": [
+    {
+     "number": 25,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 45,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "2.8cm s.Pz.B.41 28/20 Pak",
+   "tonnage_per_point": 5,
+   "total_number": 15,
+   "periods": [
+    {
+     "number": 15,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 45,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "7.62cm Pak(R)",
+   "tonnage_per_point": 15,
+   "total_number": 22,
+   "periods": [
+    {
+     "number": 22,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 64,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "Marder III (SP)",
+   "tonnage_per_point": 132,
+   "total_number": 9,
+   "periods": [
+    {
+     "number": 9,
+     "max": 1,
+     "max_per": "calendar_month",
+     "first_planning_gt": 64,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "PzII",
+   "tonnage_per_point": 135,
+   "total_number": 5,
+   "periods": [
+    {
+     "number": 5,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 41,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "PzIIIE",
+   "tonnage_per_point": 190,
+   "total_number": 38,
+   "periods": [
+    {
+     "number": 38,
+     "max": 5,
+     "max_per": "game_turn",
+     "first_planning_gt": 53,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "PzIIIH",
+   "tonnage_per_point": 200,
+   "total_number": 31,
+   "periods": [
+    {
+     "number": 31,
+     "max": 5,
+     "max_per": "game_turn",
+     "first_planning_gt": 53,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "PzIIIJ Special",
+   "tonnage_per_point": 220,
+   "total_number": 17,
+   "periods": [
+    {
+     "number": 17,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_planning_gt": 76,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "PzIVD",
+   "tonnage_per_point": 215,
+   "total_number": 18,
+   "periods": [
+    {
+     "number": 18,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 59,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "PzIVE",
+   "tonnage_per_point": 220,
+   "total_number": 15,
+   "periods": [
+    {
+     "number": 15,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 59,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "PzIVF2 Special",
+   "tonnage_per_point": 235,
+   "total_number": 7,
+   "periods": [
+    {
+     "number": 7,
+     "max": 1,
+     "max_per": "two_weeks",
+     "first_planning_gt": 81,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 German"
+  },
+  {
+   "item": "Infantry",
+   "tonnage_per_point": 30,
+   "total_number": 1200,
+   "periods": [
+    {
+     "number": 100,
+     "max": 5,
+     "max_per": "game_turn",
+     "first_planning_gt": 5,
+     "last_planning_gt": 8
+    },
+    {
+     "number": null,
+     "max": 10,
+     "max_per": "game_turn",
+     "first_planning_gt": 9,
+     "last_planning_gt": 24
+    },
+    {
+     "number": 1100,
+     "max": 25,
+     "max_per": "game_turn",
+     "first_planning_gt": 25,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "Armored Reconnaissance/Armored Car",
+   "tonnage_per_point": 59,
+   "total_number": 25,
+   "periods": [
+    {
+     "number": 25,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 31,
+     "last_planning_gt": null
+    }
+   ],
+   "note": "All Autoblinda 41 (ID Code vv).",
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "Light AA",
+   "tonnage_per_point": 6,
+   "total_number": 60,
+   "periods": [
+    {
+     "number": 15,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_planning_gt": 2,
+     "last_planning_gt": 24
+    },
+    {
+     "number": 45,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 25,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "Heavy AA",
+   "tonnage_per_point": 59,
+   "total_number": 30,
+   "periods": [
+    {
+     "number": 5,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 10,
+     "last_planning_gt": 24
+    },
+    {
+     "number": 25,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 25,
+     "last_planning_gt": null
+    }
+   ],
+   "note": "75/46.",
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "Heavy AA (90/53)",
+   "tonnage_per_point": 92,
+   "total_number": 10,
+   "periods": [
+    {
+     "number": 10,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 73,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "47/32 Mod. 37",
+   "tonnage_per_point": 9,
+   "total_number": 33,
+   "periods": [
+    {
+     "number": 8,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_planning_gt": 10,
+     "last_planning_gt": 24
+    },
+    {
+     "number": 25,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 25,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "65/17 Gun",
+   "tonnage_per_point": 3,
+   "total_number": 20,
+   "periods": [
+    {
+     "number": 5,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 9,
+     "last_planning_gt": 24
+    },
+    {
+     "number": 15,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 25,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "75/27 Gun",
+   "tonnage_per_point": 12,
+   "total_number": 38,
+   "periods": [
+    {
+     "number": 12,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_planning_gt": 9,
+     "last_planning_gt": 24
+    },
+    {
+     "number": 26,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_planning_gt": 25,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "75/18 Gun-Howitzer",
+   "tonnage_per_point": 12,
+   "total_number": 11,
+   "periods": [
+    {
+     "number": 6,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 9,
+     "last_planning_gt": 24
+    },
+    {
+     "number": 5,
+     "max": 1,
+     "max_per": "calendar_month",
+     "first_planning_gt": 25,
+     "last_planning_gt": null
+    }
+   ],
+   "note": "Printed \"75/18 Howitzer\".",
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "100/17 Howitzer",
+   "tonnage_per_point": 17,
+   "total_number": 32,
+   "periods": [
+    {
+     "number": 10,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_planning_gt": 9,
+     "last_planning_gt": 24
+    },
+    {
+     "number": 22,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_planning_gt": 25,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "105/28 Gun",
+   "tonnage_per_point": 48,
+   "total_number": 9,
+   "periods": [
+    {
+     "number": 3,
+     "max": 1,
+     "max_per": "calendar_month",
+     "first_planning_gt": 9,
+     "last_planning_gt": 24
+    },
+    {
+     "number": 6,
+     "max": 1,
+     "max_per": "calendar_month",
+     "first_planning_gt": 25,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "Semovente 75/18 SP Gun",
+   "tonnage_per_point": 60,
+   "total_number": 8,
+   "periods": [
+    {
+     "number": 8,
+     "max": 1,
+     "max_per": "calendar_month",
+     "first_planning_gt": 65,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "149/13 Howitzer",
+   "tonnage_per_point": 84,
+   "total_number": 6,
+   "periods": [
+    {
+     "number": 6,
+     "max": 1,
+     "max_per": "calendar_month",
+     "first_planning_gt": 25,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "ParaArt",
+   "tonnage_per_point": 3,
+   "total_number": 4,
+   "periods": [
+    {
+     "number": 4,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_planning_gt": 96,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "149mm Vichy French",
+   "tonnage_per_point": 50,
+   "total_number": 10,
+   "periods": [
+    {
+     "number": 10,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_planning_gt": 39,
+     "last_planning_gt": null
+    }
+   ],
+   "note": "In the Tunis box from GT 39: no two-turn delay, moves by land and/or Axis Coastal Shipping, needs no supplies until on Map A proper; max 2 called up per Game-Turn.",
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "155mm Rimhailo (Fr.)",
+   "tonnage_per_point": 53,
+   "total_number": 10,
+   "periods": [
+    {
+     "number": 10,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_planning_gt": 39,
+     "last_planning_gt": null
+    }
+   ],
+   "note": "In the Tunis box from GT 39: no two-turn delay, moves by land and/or Axis Coastal Shipping, needs no supplies until on Map A proper; max 2 called up per Game-Turn.",
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "CV33 (L3/35)",
+   "tonnage_per_point": 16,
+   "total_number": 68,
+   "periods": [
+    {
+     "number": 68,
+     "max": 5,
+     "max_per": "game_turn",
+     "first_planning_gt": 3,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "L6/40",
+   "tonnage_per_point": 28,
+   "total_number": 26,
+   "periods": [
+    {
+     "number": 5,
+     "max": 1,
+     "max_per": "calendar_month",
+     "first_planning_gt": 33,
+     "last_planning_gt": 68
+    },
+    {
+     "number": 21,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_planning_gt": 69,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "M13/40",
+   "tonnage_per_point": 70,
+   "total_number": 49,
+   "periods": [
+    {
+     "number": 49,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_planning_gt": 25,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 Italian"
+  },
+  {
+   "item": "M14/41",
+   "tonnage_per_point": 73,
+   "total_number": 61,
+   "periods": [
+    {
+     "number": 61,
+     "max": 3,
+     "max_per": "game_turn",
+     "first_planning_gt": 59,
+     "last_planning_gt": null
+    }
+   ],
+   "note": null,
+   "chart": "20.66 Italian"
+  }
+ ]
+}

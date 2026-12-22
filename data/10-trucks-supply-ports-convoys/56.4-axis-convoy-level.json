@@ -1,0 +1,366 @@
+{
+ "case": "56.4",
+ "title": "Axis Naval Convoy Level Chart",
+ "source": "1979 scan, Axis charts (scan index 178)",
+ "notes": [
+  "Use the level of the month in which the convoy sails, not the month of planning (56.21 example).",
+  "game_turns is derived from the Game-Turn track (4 per month, GT 1 = Sep III 1940).",
+  "The game ends on GT 111 (Jan I 1943); the chart has no 1943 row, so that turn has no printed level."
+ ],
+ "rows": [
+  {
+   "year": 1940,
+   "month": 1,
+   "level": null,
+   "game_turns": []
+  },
+  {
+   "year": 1940,
+   "month": 2,
+   "level": null,
+   "game_turns": []
+  },
+  {
+   "year": 1940,
+   "month": 3,
+   "level": null,
+   "game_turns": []
+  },
+  {
+   "year": 1940,
+   "month": 4,
+   "level": null,
+   "game_turns": []
+  },
+  {
+   "year": 1940,
+   "month": 5,
+   "level": null,
+   "game_turns": []
+  },
+  {
+   "year": 1940,
+   "month": 6,
+   "level": null,
+   "game_turns": []
+  },
+  {
+   "year": 1940,
+   "month": 7,
+   "level": null,
+   "game_turns": []
+  },
+  {
+   "year": 1940,
+   "month": 8,
+   "level": null,
+   "game_turns": []
+  },
+  {
+   "year": 1940,
+   "month": 9,
+   "level": "B",
+   "game_turns": [
+    1,
+    2
+   ]
+  },
+  {
+   "year": 1940,
+   "month": 10,
+   "level": "B",
+   "game_turns": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "year": 1940,
+   "month": 11,
+   "level": "B",
+   "game_turns": [
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "year": 1940,
+   "month": 12,
+   "level": "B",
+   "game_turns": [
+    11,
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "year": 1941,
+   "month": 1,
+   "level": "B",
+   "game_turns": [
+    15,
+    16,
+    17,
+    18
+   ]
+  },
+  {
+   "year": 1941,
+   "month": 2,
+   "level": "E",
+   "game_turns": [
+    19,
+    20,
+    21,
+    22
+   ]
+  },
+  {
+   "year": 1941,
+   "month": 3,
+   "level": "F",
+   "game_turns": [
+    23,
+    24,
+    25,
+    26
+   ]
+  },
+  {
+   "year": 1941,
+   "month": 4,
+   "level": "E",
+   "game_turns": [
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "year": 1941,
+   "month": 5,
+   "level": "D",
+   "game_turns": [
+    31,
+    32,
+    33,
+    34
+   ]
+  },
+  {
+   "year": 1941,
+   "month": 6,
+   "level": "G",
+   "game_turns": [
+    35,
+    36,
+    37,
+    38
+   ]
+  },
+  {
+   "year": 1941,
+   "month": 7,
+   "level": "C",
+   "game_turns": [
+    39,
+    40,
+    41,
+    42
+   ]
+  },
+  {
+   "year": 1941,
+   "month": 8,
+   "level": "E",
+   "game_turns": [
+    43,
+    44,
+    45,
+    46
+   ]
+  },
+  {
+   "year": 1941,
+   "month": 9,
+   "level": "C",
+   "game_turns": [
+    47,
+    48,
+    49,
+    50
+   ]
+  },
+  {
+   "year": 1941,
+   "month": 10,
+   "level": "D",
+   "game_turns": [
+    51,
+    52,
+    53,
+    54
+   ]
+  },
+  {
+   "year": 1941,
+   "month": 11,
+   "level": "E",
+   "game_turns": [
+    55,
+    56,
+    57,
+    58
+   ]
+  },
+  {
+   "year": 1941,
+   "month": 12,
+   "level": "A",
+   "game_turns": [
+    59,
+    60,
+    61,
+    62
+   ]
+  },
+  {
+   "year": 1942,
+   "month": 1,
+   "level": "C",
+   "game_turns": [
+    63,
+    64,
+    65,
+    66
+   ]
+  },
+  {
+   "year": 1942,
+   "month": 2,
+   "level": "B",
+   "game_turns": [
+    67,
+    68,
+    69,
+    70
+   ]
+  },
+  {
+   "year": 1942,
+   "month": 3,
+   "level": "B",
+   "game_turns": [
+    71,
+    72,
+    73,
+    74
+   ]
+  },
+  {
+   "year": 1942,
+   "month": 4,
+   "level": "G",
+   "game_turns": [
+    75,
+    76,
+    77,
+    78
+   ]
+  },
+  {
+   "year": 1942,
+   "month": 5,
+   "level": "F",
+   "game_turns": [
+    79,
+    80,
+    81,
+    82
+   ]
+  },
+  {
+   "year": 1942,
+   "month": 6,
+   "level": "A",
+   "game_turns": [
+    83,
+    84,
+    85,
+    86
+   ]
+  },
+  {
+   "year": 1942,
+   "month": 7,
+   "level": "F",
+   "game_turns": [
+    87,
+    88,
+    89,
+    90
+   ]
+  },
+  {
+   "year": 1942,
+   "month": 8,
+   "level": "B",
+   "game_turns": [
+    91,
+    92,
+    93,
+    94
+   ]
+  },
+  {
+   "year": 1942,
+   "month": 9,
+   "level": "D",
+   "game_turns": [
+    95,
+    96,
+    97,
+    98
+   ]
+  },
+  {
+   "year": 1942,
+   "month": 10,
+   "level": "A",
+   "game_turns": [
+    99,
+    100,
+    101,
+    102
+   ]
+  },
+  {
+   "year": 1942,
+   "month": 11,
+   "level": "G",
+   "game_turns": [
+    103,
+    104,
+    105,
+    106
+   ]
+  },
+  {
+   "year": 1942,
+   "month": 12,
+   "level": "C",
+   "game_turns": [
+    107,
+    108,
+    109,
+    110
+   ]
+  }
+ ]
+}

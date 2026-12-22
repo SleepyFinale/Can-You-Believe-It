@@ -1,0 +1,678 @@
+{
+ "case": "61.31, 61.41",
+ "title": "Scenario Group Two (The Desert Fox) and the short campaign: land deployment, GT 26 OpStage 3",
+ "source": "July 2021 Scenarios book pp.6-7 (printed pp.29-30); scan indexes 79-80",
+ "notes": [
+  "ref links a printed unit to its OA data: Commonwealth = unit_key in 12-unit-data-commonwealth/4.45-oa-units.json; Axis = 'sheet|name' in 13-unit-data-axis/4.45-italian-oa-sheets.json, 4.45-german-oa-sheets.json or 4.45-missing-italian-divisions.json. ref null = no safe match, see note.",
+  "scope: unit = this counter only; formation = this headquarters plus everything assigned to it on the OA sheet, then apply less/detached/assigned/attached; hq_only = the headquarters counter alone; sheet = every unit on the OA sheet of ref. If consists_of is present it replaces the OA roster.",
+  "less = OA subordinates not present in this scenario group at this hex and no longer assigned; detached = still assigned but set up elsewhere; assigned = extra units assigned; attached = attached, not assigned.",
+  "hexes + within_hexes: the player may use any hex within that many hexes of a listed hex (0 = exactly those). area is used when no hex list is possible. With several hexes the player divides the units freely inside stacking limits (59.2).",
+  "first_line_trucks are Truck Points, to be split freely among the units of that row (59.42). null = none listed.",
+  "toe_override replaces the OA strength; anything not overridden starts as on the OA sheet, except tank rosters in tank-compositions.json.",
+  "formation scope still leaves out any unit whose OA arrival (or 4.43 schedule) is later than the scenario start, and any unit withdrawn by then. The books do not say this outright; it is the only reading that fits the counters.",
+  "Not placed on purpose (61.31 note): 7th RTR, 1st Hampshires, 1st Welch, 1st Durham Light Infantry, all of 16th Brigade and others, sent to Crete or Syria.",
+  "Italian First Line trucks are a pool of 45 light, 220 medium, 50 heavy, assigned freely (61.43).",
+  "All Axis units except Sabratha are as on the OA sheets, tanks included."
+ ],
+ "rows": [
+  {
+   "case": "61.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [
+    "A2022"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "3rd Armored Bde",
+     "ref": "2nd-armored-division/3",
+     "scope": "formation",
+     "parent_as_printed": "2 Arm",
+     "assigned": [
+      {
+       "name": "6th RTR [4/7]",
+       "ref": "7th-armored-division/6 RTR",
+       "scope": "unit"
+      },
+      {
+       "name": "3rd Hus",
+       "ref": "unassigned-armor-class-units/3 Hus",
+       "scope": "unit"
+      }
+     ],
+     "note": "Tanks: tank-compositions.json. 5 RTR is part of it."
+    },
+    {
+     "name": "HQ: 2nd Armored Division",
+     "ref": "2nd-armored-division/2",
+     "scope": "hq_only"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 20,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "61.31",
+   "side": "Commonwealth",
+   "place": "Mersa Brega",
+   "hexes": [
+    "A2021"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "2nd Support Group",
+     "ref": "2nd-armored-division/2 Spt",
+     "scope": "formation",
+     "parent_as_printed": "2 Arm"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 25,
+    "heavy": 5
+   },
+   "note": null
+  },
+  {
+   "case": "61.31",
+   "side": "Commonwealth",
+   "place": "El Adem",
+   "hexes": [
+    "C4507"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "3rd In Motor Bde",
+     "ref": "3rd-indian-motorized-brigade-group/3 In",
+     "scope": "formation"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 25,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "61.31",
+   "side": "Commonwealth",
+   "place": "Msus",
+   "hexes": [
+    "B4004"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "1st Coy French Motor Marines",
+     "ref": "unassigned-allied-units/\"1\"",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 0,
+    "medium": 3,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "61.31",
+   "side": "Commonwealth",
+   "place": null,
+   "hexes": [],
+   "within_hexes": 0,
+   "area": "Any hex within the triangle Tocra (B5501) - Er Regima (A4830) - Benghazi (A4827)",
+   "units": [
+    {
+     "name": "24 Aus Bde",
+     "ref": "9th-australian-division/24 Aus",
+     "scope": "formation",
+     "parent_as_printed": "9 Aus",
+     "less": [
+      {
+       "name": "2/32 Bn",
+       "ref": "9th-australian-division/2/32 Aus",
+       "scope": "unit"
+      }
+     ]
+    },
+    {
+     "name": "20th Aus Bde",
+     "ref": "9th-australian-division/20 Aus",
+     "scope": "formation",
+     "parent_as_printed": "9 Aus"
+    },
+    {
+     "name": "2/3 Aus AT Regt",
+     "ref": "9th-australian-division/2/3 Aus",
+     "scope": "unit",
+     "parent_as_printed": "9 Aus"
+    },
+    {
+     "name": "51st Field Arty Regt",
+     "ref": "unassigned-artillery-units/51 Fld",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 35,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "61.31",
+   "side": "Commonwealth",
+   "place": "Jalo",
+   "hexes": [
+    "B0513"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "One unit of the LRDG",
+     "ref": null,
+     "scope": "unit",
+     "note": "LRDG has no OA row; see the LRDG rules."
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "61.31",
+   "side": "Commonwealth",
+   "place": "Tobruk",
+   "hexes": [
+    "C4807"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "HQ: 9 Aus Division",
+     "ref": "9th-australian-division/9 Aus",
+     "scope": "hq_only"
+    },
+    {
+     "name": "26th Aus Bde",
+     "ref": "9th-australian-division/26 Aus",
+     "scope": "formation",
+     "parent_as_printed": "9 Aus"
+    },
+    {
+     "name": "1st RHA",
+     "ref": "unassigned-artillery-units/1 RHA",
+     "scope": "unit"
+    },
+    {
+     "name": "8th Field Arty Regt",
+     "ref": "unassigned-artillery-units/8 Fld",
+     "scope": "unit"
+    },
+    {
+     "name": "104th RHA",
+     "ref": "unassigned-artillery-units/104 RHA",
+     "scope": "unit"
+    },
+    {
+     "name": "65th AT Regt",
+     "ref": "unassigned-anti-tank-regiments/65",
+     "scope": "unit"
+    },
+    {
+     "name": "2nd Heavy AA Regt",
+     "ref": "unassigned-anti-aircraft-units/2 HAA",
+     "scope": "unit"
+    },
+    {
+     "name": "9th Heavy AA Regt",
+     "ref": "unassigned-anti-aircraft-units/9 HAA",
+     "scope": "unit"
+    },
+    {
+     "name": "15th Light AA Regt",
+     "ref": "unassigned-anti-aircraft-units/15 LAA",
+     "scope": "unit"
+    },
+    {
+     "name": "57th Light AA Regt",
+     "ref": "unassigned-anti-aircraft-units/57 LAA",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": {
+    "light": 5,
+    "medium": 5,
+    "heavy": 0
+   },
+   "note": null
+  },
+  {
+   "case": "61.31",
+   "side": "Commonwealth",
+   "place": "Alexandria",
+   "hexes": [
+    "E3613",
+    "E3714"
+   ],
+   "within_hexes": 1,
+   "area": null,
+   "units": [
+    {
+     "name": "7th Armored Division",
+     "ref": "7th-armored-division/7#hq-div",
+     "scope": "formation",
+     "less": [
+      {
+       "name": "6 RTR",
+       "ref": "7th-armored-division/6 RTR",
+       "scope": "unit"
+      }
+     ],
+     "assigned": [
+      {
+       "name": "4 RTR",
+       "ref": "unassigned-armor-class-units/4 RTR",
+       "scope": "unit"
+      }
+     ],
+     "note": "Listed contents: 4th Armored Bde (6 RTR out, 4 RTR in), 7th Armored Bde, 7th Support Group. 4 RTR is a correction; the 1979 text reads ARTR. All tanks broken down; release limits in 61.38. 11 Hus is on the OA sheet but not in the contents list."
+    },
+    {
+     "name": "HQ: 70th Infantry Division",
+     "ref": "70th-infantry-division/70",
+     "scope": "hq_only"
+    },
+    {
+     "name": "22nd Gds Bde",
+     "ref": "22nd-guards-brigade/22 Gds",
+     "scope": "formation",
+     "attached": [
+      {
+       "name": "1st Buffs",
+       "ref": "unassigned-british-infantry-type-units/1 Buffs",
+       "scope": "unit"
+      },
+      {
+       "name": "2nd Scots Gds",
+       "ref": "unassigned-british-infantry-type-units/2 SctGds",
+       "scope": "unit"
+      },
+      {
+       "name": "3rd Coldstream Gds",
+       "ref": "unassigned-british-infantry-type-units/3 CldGds",
+       "scope": "unit"
+      }
+     ]
+    },
+    {
+     "name": "107th RHA",
+     "ref": "unassigned-artillery-units/107 RHA",
+     "scope": "unit"
+    },
+    {
+     "name": "149th AT Regt",
+     "ref": "unassigned-anti-tank-regiments/149",
+     "scope": "unit"
+    },
+    {
+     "name": "13th Light AA Regt",
+     "ref": "unassigned-anti-aircraft-units/13 LAA",
+     "scope": "unit"
+    },
+    {
+     "name": "Layforce",
+     "ref": "unassigned-british-infantry-type-units/\"A\"",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "61.31",
+   "side": "Commonwealth",
+   "place": "Mersa Matruh",
+   "hexes": [
+    "D3714"
+   ],
+   "within_hexes": 1,
+   "area": null,
+   "units": [
+    {
+     "name": "1st Royal Northumberland Fusiliers MG Bn",
+     "ref": "unassigned-british-infantry-type-units/1 RNF",
+     "scope": "unit"
+    },
+    {
+     "name": "7th Medium Arty Regt",
+     "ref": "unassigned-artillery-units/7 Med",
+     "scope": "unit"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": "The heading \"Anywhere within one hex of\" sits over the Alexandria entry; it reads as covering Alexandria and Mersa Matruh."
+  },
+  {
+   "case": "61.31",
+   "side": "Commonwealth",
+   "place": "Cairo",
+   "hexes": [
+    "E1730",
+    "E1829",
+    "E1830",
+    "E1930",
+    "E1931"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "Polish Bde",
+     "ref": "polish-brigade/Polish",
+     "scope": "formation"
+    },
+    {
+     "name": "11 Czech Bn",
+     "ref": "unassigned-allied-units/11 Czech",
+     "scope": "unit"
+    },
+    {
+     "name": "1st Cheshire MG Bn",
+     "ref": "unassigned-british-infantry-type-units/1 Ches",
+     "scope": "unit"
+    },
+    {
+     "name": "1st South Staffordshires",
+     "ref": "unassigned-british-infantry-type-units/1 SoStff",
+     "scope": "unit"
+    },
+    {
+     "name": "2nd Kings Own Royal Regt",
+     "ref": "unassigned-british-infantry-type-units/2 KOR",
+     "scope": "unit"
+    },
+    {
+     "name": "8th Medium Field Arty",
+     "ref": "unassigned-artillery-units/8 Med",
+     "scope": "unit"
+    },
+    {
+     "name": "64th Medium Field Arty",
+     "ref": "unassigned-artillery-units/64 Med",
+     "scope": "unit"
+    },
+    {
+     "name": "106th AT Regt",
+     "ref": "unassigned-anti-tank-regiments/106 RHA",
+     "scope": "unit",
+     "note": "OA name: 106th Royal Horse Arty Regt."
+    },
+    {
+     "name": "74th Heavy AA Regt",
+     "ref": "unassigned-anti-aircraft-units/74 HAA",
+     "scope": "unit"
+    },
+    {
+     "name": "52nd Light AA Regt",
+     "ref": "unassigned-anti-aircraft-units/52 LAA",
+     "scope": "unit"
+    },
+    {
+     "name": "1st Essex",
+     "ref": "70th-infantry-division/1 Essex",
+     "scope": "unit",
+     "parent_as_printed": "23/70"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": "No unit in Cairo or Alexandria may move in GT 26 OpStage 3; then release limits apply (61.38)."
+  },
+  {
+   "case": "61.41",
+   "side": "Axis",
+   "place": "El Agheila",
+   "hexes": [
+    "A1816"
+   ],
+   "within_hexes": 1,
+   "area": null,
+   "units": [
+    {
+     "name": "All German land units scheduled to arrive before GT 26 OpStage 3",
+     "ref": null,
+     "scope": "unit",
+     "note": "Build the list from the arrival field on the OA sheets and 4.43b-axis-reinforcements.json (GT 20 OpS 2 through GT 26 OpS 2). They come with the trucks shown on the schedule, freely divided (61.43)."
+    }
+   ],
+   "first_line_trucks": null,
+   "note": "Not east of El Agheila. Any formation is allowed, including Battle Groups. Tripolitania and the oases hold the exceptions listed below."
+  },
+  {
+   "case": "61.41",
+   "side": "Axis",
+   "place": "El Agheila",
+   "hexes": [
+    "A1816"
+   ],
+   "within_hexes": 2,
+   "area": null,
+   "units": [
+    {
+     "name": "132 Ariete Div",
+     "ref": "132nd \"Ariete\" Divisione Corazzata (Armored)|Ariete (132nd) Div HQ",
+     "scope": "formation",
+     "attached": [
+      {
+       "name": "I(L)",
+       "ref": "Unassigned Armored Units (Italian)|I(L) Tank Bn",
+       "scope": "unit"
+      },
+      {
+       "name": "II(L)",
+       "ref": "Unassigned Armored Units (Italian)|II(L) Tank Bn",
+       "scope": "unit"
+      }
+     ],
+     "note": "I(L) and II(L) are attached on the OA sheet; the scenario does not name them."
+    }
+   ],
+   "first_line_trucks": null,
+   "note": "Not east of El Agheila."
+  },
+  {
+   "case": "61.41",
+   "side": "Axis",
+   "place": null,
+   "hexes": [],
+   "within_hexes": 0,
+   "area": "Anywhere between Ras el Ali (A2010) and Nofilia (A2703)",
+   "units": [
+    {
+     "name": "Pavia Div",
+     "ref": "17th \"Pavia\" Division (Semi-motorized)|17th Pavia Div HQ",
+     "scope": "formation"
+    },
+    {
+     "name": "Bologna Div",
+     "ref": "25th \"Bologna\" Division (Semi-motorized)|25th Bologna Div HQ",
+     "scope": "formation"
+    },
+    {
+     "name": "Brescia Div",
+     "ref": "27th \"Brescia\" Division (Semi-motorized)|27 Brescia Div HQ",
+     "scope": "formation"
+    },
+    {
+     "name": "Savona Div",
+     "ref": "55th \"Savona\" Division (Semi-motorized)|55th Savona Div HQ",
+     "scope": "formation"
+    }
+   ],
+   "first_line_trucks": null,
+   "note": "No division less than two hexes from another."
+  },
+  {
+   "case": "61.41",
+   "side": "Axis",
+   "place": "Tripoli",
+   "hexes": [],
+   "within_hexes": 0,
+   "area": "Tripoli box",
+   "units": [
+    {
+     "name": "Trento Div",
+     "ref": "102nd \"Trento\" Divisione Fanteria Motorizzate|102nd Trento Div HQ",
+     "scope": "formation"
+    },
+    {
+     "name": "XXI Corps Artillery",
+     "ref": "Unassigned Gun Units (Italian)|XXI Corps Artillery Regt",
+     "scope": "unit"
+    },
+    {
+     "name": "350th GaF Artillery Regt",
+     "ref": "Unassigned Gun Units (Italian)|350th Gaf S di C Arty Regt",
+     "scope": "unit"
+    },
+    {
+     "name": "1/2AR",
+     "ref": "Unassigned Gun Units (Italian)|1st Bn, 2 Arty Rgppmnto",
+     "scope": "unit"
+    },
+    {
+     "name": "2/2AR",
+     "ref": "Unassigned Gun Units (Italian)|2nd Bn, 2 Arty Rgppmnto",
+     "scope": "unit"
+    },
+    {
+     "name": "3/2AR",
+     "ref": "Unassigned Gun Units (Italian)|3rd Bn, 2 Arty Rgppmnto",
+     "scope": "unit"
+    },
+    {
+     "name": "4/2AR",
+     "ref": "Unassigned Gun Units (Italian)|4th Bn, 2 Arty Rgppmnto",
+     "scope": "unit"
+    },
+    {
+     "name": "Sabratha Div",
+     "ref": "60th \"Sabratha\" Division (Semi-motorized)|60th Sabratha Div HQ",
+     "scope": "formation",
+     "less": [
+      {
+       "name": "I/85 Infantry Bn",
+       "ref": "60th \"Sabratha\" Division (Semi-motorized)|I/85 Infantry Bn",
+       "scope": "unit"
+      },
+      {
+       "name": "II/85 Infantry Bn",
+       "ref": "60th \"Sabratha\" Division (Semi-motorized)|II/85 Infantry Bn",
+       "scope": "unit"
+      },
+      {
+       "name": "III/85 Infantry Bn",
+       "ref": "60th \"Sabratha\" Division (Semi-motorized)|III/85 Infantry Bn",
+       "scope": "unit"
+      },
+      {
+       "name": "I/86 Infantry Bn",
+       "ref": "60th \"Sabratha\" Division (Semi-motorized)|I/86 Infantry Bn",
+       "scope": "unit"
+      },
+      {
+       "name": "II/86 Infantry Bn",
+       "ref": "60th \"Sabratha\" Division (Semi-motorized)|II/86 Infantry Bn",
+       "scope": "unit"
+      },
+      {
+       "name": "III/86 Infantry Bn",
+       "ref": "60th \"Sabratha\" Division (Semi-motorized)|III/86 Infantry Bn",
+       "scope": "unit"
+      }
+     ],
+     "toe_override": {
+      "60th Machinegun Bn": 1,
+      "42nd Artillery Regt": 1
+     },
+     "note": "The six infantry battalions are lost; both regimental headquarters remain. The battalions, the MG battalion and the artillery regiment may be rebuilt with replacements."
+    }
+   ],
+   "first_line_trucks": null,
+   "note": "1/2AR to 4/2AR are the \"2nd Artillery Ragruppament\"."
+  },
+  {
+   "case": "61.41",
+   "side": "Axis",
+   "place": "Tripolitania",
+   "hexes": [],
+   "within_hexes": 0,
+   "area": "Tripolitania box",
+   "units": [
+    {
+     "name": "German Mobile Tank Recovery Squadron",
+     "ref": null,
+     "scope": "unit",
+     "note": "Addition in July 2021. Not on an OA sheet; see repair rules (22)."
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "61.41",
+   "side": "Axis",
+   "place": "Maaten Groter",
+   "hexes": [
+    "A1318"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "One German Oasis Company",
+     "ref": null,
+     "scope": "unit",
+     "note": "1st or 2nd Oasis Company; see 4.43b."
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  },
+  {
+   "case": "61.41",
+   "side": "Axis",
+   "place": "Magadah",
+   "hexes": [
+    "A0817"
+   ],
+   "within_hexes": 0,
+   "area": null,
+   "units": [
+    {
+     "name": "One German Oasis Company",
+     "ref": null,
+     "scope": "unit",
+     "note": "1st, 2nd or 3rd Oasis Company; see 4.43b."
+    }
+   ],
+   "first_line_trucks": null,
+   "note": null
+  }
+ ]
+}

@@ -1,0 +1,333 @@
+{
+ "case": "21.14",
+ "title": "Breakdown Adjustment Ratings (BAR)",
+ "source": "1979 scan: charts 4.47-4.49 (indexes 137-139), 54.2 (108), 21.14 summary (32); errata 2021 Land pp.11, 35",
+ "notes": [
+  "bar is in columns: positive = right (worse), negative = left (better).",
+  "Summary 21.14: all trucks 2L, all armored car/armored recce 1L, SP guns and tanks as listed individually. Italian vv/ww and German ee/ff recon are also stated as 1L on their unit charts.",
+  "Not subject to breakdown: motorcycles, camels, towed guns with inherent transport, and TOE points making up a headquarters unit (21.11 addition).",
+  "The German footnote limits the pre-GT31 1R to tanks; SP guns are not mentioned."
+ ],
+ "rows": [
+  {
+   "side": "Commonwealth",
+   "type": "A9 Cruiser",
+   "category": "tank",
+   "bar": 1,
+   "source_index": 137,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "type": "A10 Cruiser",
+   "category": "tank",
+   "bar": 1,
+   "source_index": 137,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "type": "A13 Cruiser",
+   "category": "tank",
+   "bar": 1,
+   "source_index": 137,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "type": "Churchill II",
+   "category": "tank",
+   "bar": 0,
+   "source_index": 137,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "type": "Crusader Mk.I",
+   "category": "tank",
+   "bar": 1,
+   "source_index": 137,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "type": "Crusader Mk.II",
+   "category": "tank",
+   "bar": 1,
+   "source_index": 137,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "type": "Crusader Mk.III",
+   "category": "tank",
+   "bar": 1,
+   "source_index": 137,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "type": "Grant M3",
+   "category": "tank",
+   "bar": 0,
+   "source_index": 137,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "type": "Mark VI Light",
+   "category": "tank",
+   "bar": 0,
+   "source_index": 137,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "type": "Matilda Mk.II",
+   "category": "tank",
+   "bar": 1,
+   "source_index": 137,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "type": "Sherman",
+   "category": "tank",
+   "bar": 0,
+   "source_index": 137,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "type": "Stuart M3",
+   "category": "tank",
+   "bar": 0,
+   "source_index": 137,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "type": "Valentine Mk.II",
+   "category": "tank",
+   "bar": 0,
+   "source_index": 137,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "type": "Scorpion",
+   "category": "tank",
+   "bar": -1,
+   "source_index": 137,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "type": "SP 25-pounder Gun (Bishop)",
+   "category": "sp_gun",
+   "bar": 2,
+   "source_index": 137,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "type": "105mm SP Howitzer (Priest)",
+   "category": "sp_gun",
+   "bar": 0,
+   "source_index": 137,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "type": "SP 6-pounder (Deacon)",
+   "category": "sp_gun",
+   "bar": -1,
+   "source_index": 137,
+   "note": null
+  },
+  {
+   "side": "Italian",
+   "type": "CV 33 (L3/35)",
+   "category": "tank",
+   "bar": 2,
+   "source_index": 138,
+   "note": null
+  },
+  {
+   "side": "Italian",
+   "type": "L 6/40",
+   "category": "tank",
+   "bar": 0,
+   "source_index": 138,
+   "note": null
+  },
+  {
+   "side": "Italian",
+   "type": "M 11/39",
+   "category": "tank",
+   "bar": 1,
+   "source_index": 138,
+   "note": null
+  },
+  {
+   "side": "Italian",
+   "type": "M 13/40",
+   "category": "tank",
+   "bar": 1,
+   "source_index": 138,
+   "note": "2021 Land 21.12 confirms 1R (1979 text said 2R)"
+  },
+  {
+   "side": "Italian",
+   "type": "M14/41",
+   "category": "tank",
+   "bar": 0,
+   "source_index": 138,
+   "note": null
+  },
+  {
+   "side": "Italian",
+   "type": "75/18 Gun (Semovente SP)",
+   "category": "sp_gun",
+   "bar": 1,
+   "source_index": 138,
+   "note": null
+  },
+  {
+   "side": "German",
+   "type": "PZ I",
+   "category": "tank",
+   "bar": 0,
+   "source_index": 139,
+   "note": "1R before Game-Turn 31",
+   "bar_before_gt31": 1
+  },
+  {
+   "side": "German",
+   "type": "Pz II",
+   "category": "tank",
+   "bar": 0,
+   "source_index": 139,
+   "note": "1R before Game-Turn 31",
+   "bar_before_gt31": 1
+  },
+  {
+   "side": "German",
+   "type": "Pz III E",
+   "category": "tank",
+   "bar": 0,
+   "source_index": 139,
+   "note": "Printed row is misaligned; corrected values in 2021 Land p.11 give BAR 0. 1R before Game-Turn 31",
+   "bar_before_gt31": 1
+  },
+  {
+   "side": "German",
+   "type": "Pz III H",
+   "category": "tank",
+   "bar": 0,
+   "source_index": 139,
+   "note": "1R before Game-Turn 31",
+   "bar_before_gt31": 1
+  },
+  {
+   "side": "German",
+   "type": "Pz III J (Special)",
+   "category": "tank",
+   "bar": 0,
+   "source_index": 139,
+   "note": "1R before Game-Turn 31",
+   "bar_before_gt31": 1
+  },
+  {
+   "side": "German",
+   "type": "Pz IV D",
+   "category": "tank",
+   "bar": 0,
+   "source_index": 139,
+   "note": "1R before Game-Turn 31",
+   "bar_before_gt31": 1
+  },
+  {
+   "side": "German",
+   "type": "Pz IV E",
+   "category": "tank",
+   "bar": 0,
+   "source_index": 139,
+   "note": "1R before Game-Turn 31",
+   "bar_before_gt31": 1
+  },
+  {
+   "side": "German",
+   "type": "Pz IV F2 (Special)",
+   "category": "tank",
+   "bar": 0,
+   "source_index": 139,
+   "note": "1R before Game-Turn 31",
+   "bar_before_gt31": 1
+  },
+  {
+   "side": "German",
+   "type": "10.5cm SP K18 Gun",
+   "category": "sp_gun",
+   "bar": 0,
+   "source_index": 139,
+   "note": null
+  },
+  {
+   "side": "German",
+   "type": "15cm SP Gun",
+   "category": "sp_gun",
+   "bar": 0,
+   "source_index": 139,
+   "note": null
+  },
+  {
+   "side": "German",
+   "type": "Pzjg I (SP)",
+   "category": "sp_gun",
+   "bar": 0,
+   "source_index": 139,
+   "note": null
+  },
+  {
+   "side": "German",
+   "type": "Marder III (SP)",
+   "category": "sp_gun",
+   "bar": 0,
+   "source_index": 139,
+   "note": "Printed row lacks its CPA and is shifted left; with CPA 25 from the errata (2021 Land p.11) in front, the printed values fill the columns exactly and end in BAR 0. Derived, not stated by the errata."
+  },
+  {
+   "side": "All",
+   "type": "Light Truck",
+   "category": "truck",
+   "bar": -2,
+   "source_index": 108,
+   "note": "Off a Road also gains +1 BP per hex entered and per hexside crossed"
+  },
+  {
+   "side": "All",
+   "type": "Medium Truck",
+   "category": "truck",
+   "bar": -2,
+   "source_index": 108,
+   "note": null
+  },
+  {
+   "side": "All",
+   "type": "Heavy Truck",
+   "category": "truck",
+   "bar": -2,
+   "source_index": 108,
+   "note": null
+  },
+  {
+   "side": "All",
+   "type": "Armored Car / Armored Recce",
+   "category": "recce",
+   "bar": -1,
+   "source_index": 32,
+   "note": null
+  }
+ ]
+}

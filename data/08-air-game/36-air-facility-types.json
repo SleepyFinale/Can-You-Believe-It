@@ -1,0 +1,95 @@
+{
+ "case": "36.1-36.5, 24.7, 24.17",
+ "title": "Air facility types, capacity and construction",
+ "source": "airlog p006-p007; land p039-p040 [24.72-24.79]; 1979 scan index 103 [24.17]",
+ "notes": [
+  "intrinsic_aa: stated for airfields (36.18) and basins (36.3); inferred for strips and alighting areas, which work 'exactly as' airfields and basins apart from capacity (36.2, 36.4). Only usable against strafing or dive-bombing planes.",
+  "Levels = squadrons (SGSUs) that may ready planes. Build times are in Construction Segments (one per OpStage).",
+  "+10 Water Points per item under construction in a hot-weather hex (24.17).",
+  "24.72 (addition): Commonwealth SGSUs and HQs with Engineer capability may also build airfields and basins. The 1979 chart lists 'EBn or CSGSU' only.",
+  "Terrain: airfields/strips in clear, rough, major city, desert, sand/gravel (24.73; the 1979 chart omits rough). Flying boat facilities in coastal hexes only. Never in an enemy-controlled hex.",
+  "Strips and flying boat facilities must be rebuilt from scratch if destroyed (24.76)."
+ ],
+ "rows": [
+  {
+   "type": "airfield",
+   "planes": "land",
+   "max_level": 6,
+   "max_sgsu": 6,
+   "intrinsic_aa": 1,
+   "build_fuel": 50,
+   "build_stores": 100,
+   "build_stages": 3,
+   "builders": [
+    "engineer battalion",
+    "Commonwealth SGSU",
+    "HQ with engineer capability"
+   ],
+   "rebuild_level_fuel": 10,
+   "rebuild_level_stores": 20,
+   "rebuild_level_stages": 1,
+   "barrage_immune": false,
+   "zero_level": "destroyed (36.14); rebuilt level by level (24.76)"
+  },
+  {
+   "type": "air landing strip",
+   "planes": "land",
+   "max_level": 1,
+   "max_sgsu": 1,
+   "intrinsic_aa": 1,
+   "build_fuel": 10,
+   "build_stores": 20,
+   "build_stages": 1,
+   "builders": [
+    "engineer battalion",
+    "engineer company",
+    "any SGSU"
+   ],
+   "rebuild_level_fuel": null,
+   "rebuild_level_stores": null,
+   "rebuild_level_stages": null,
+   "barrage_immune": false,
+   "zero_level": "removed; build from scratch"
+  },
+  {
+   "type": "flying boat basin",
+   "planes": "flying boat",
+   "max_level": 3,
+   "max_sgsu": 3,
+   "intrinsic_aa": 1,
+   "build_fuel": 25,
+   "build_stores": 50,
+   "build_stages": 3,
+   "builders": [
+    "engineer battalion",
+    "Commonwealth SGSU",
+    "HQ with engineer capability"
+   ],
+   "rebuild_level_fuel": 10,
+   "rebuild_level_stores": 10,
+   "rebuild_level_stages": 1,
+   "barrage_immune": false,
+   "zero_level": "build from scratch (24.76)"
+  },
+  {
+   "type": "flying boat alighting area",
+   "planes": "flying boat",
+   "max_level": 1,
+   "max_sgsu": 1,
+   "intrinsic_aa": 1,
+   "build_fuel": 10,
+   "build_stores": 10,
+   "build_stages": 1,
+   "builders": [
+    "engineer battalion",
+    "engineer company",
+    "any SGSU"
+   ],
+   "rebuild_level_fuel": null,
+   "rebuild_level_stores": null,
+   "rebuild_level_stages": null,
+   "barrage_immune": true,
+   "zero_level": "build from scratch"
+  }
+ ]
+}

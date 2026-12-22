@@ -1,0 +1,33 @@
+{
+ "case": "57.0, 60.44",
+ "title": "Commonwealth unlimited supply sources",
+ "source": "July 2021 Air & Logistics rulebook p.26 (57.0); July 2021 Scenarios book 60.44 (scen/p005), 61.36 (scen/p006) and 63.35 (1979 scan indexes 84-85)",
+ "notes": [
+  "57.0 names Cairo only. Scenarios 60.44, 61.36 and 63.35 say unlimited supply is available in Cairo and Alexandria."
+ ],
+ "rows": [
+  {
+   "location": "Cairo",
+   "hexes": [
+    "E1730",
+    "E1829",
+    "E1830",
+    "E1930",
+    "E1931"
+   ],
+   "unlimited": true,
+   "scope": "always",
+   "case": "57.0"
+  },
+  {
+   "location": "Alexandria",
+   "hexes": [
+    "E3613",
+    "E3714"
+   ],
+   "unlimited": true,
+   "scope": "scenario groups 60, 61 and 63 as printed (and so both campaigns of group 64); 62.35 does not say",
+   "case": "60.44, 61.36, 63.35"
+  }
+ ]
+}

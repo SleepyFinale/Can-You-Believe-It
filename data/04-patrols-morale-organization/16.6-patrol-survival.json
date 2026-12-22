@@ -1,0 +1,50 @@
+{
+ "case": "16.6",
+ "title": "Patrol Survival Table",
+ "source": "1979 scan p095 (0-based; Common Charts p.1)",
+ "notes": [
+  "Losses in TOE Strength Points of the patrolling force.",
+  "die_modifier -1 applies only if ALL patrolling TOE points come from Recce units (16.33), so a modified die runs 0 to 5 and a Recce patrol never loses 2.",
+  "Not rolled if the hex holds no combat units; AA/Flak and Engineer units do not count as combat units here (16.32).",
+  "Total losses cannot exceed the Patrol Points sent. Which result applies when 1 point faces 1/1 is not stated."
+ ],
+ "die": "1d6",
+ "die_modifier_all_recce": -1,
+ "rows": [
+  {
+   "modified_die": 0,
+   "killed": 0,
+   "captured": 0
+  },
+  {
+   "modified_die": 1,
+   "killed": 0,
+   "captured": 0
+  },
+  {
+   "modified_die": 2,
+   "killed": 0,
+   "captured": 0
+  },
+  {
+   "modified_die": 3,
+   "killed": 0,
+   "captured": 0
+  },
+  {
+   "modified_die": 4,
+   "killed": 0,
+   "captured": 1
+  },
+  {
+   "modified_die": 5,
+   "killed": 1,
+   "captured": 0
+  },
+  {
+   "modified_die": 6,
+   "killed": 1,
+   "captured": 1
+  }
+ ]
+}

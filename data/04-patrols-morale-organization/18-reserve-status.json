@@ -1,0 +1,30 @@
+{
+ "case": "18.0",
+ "title": "Reserve status effects",
+ "source": "land p030 (18.1-18.2)",
+ "notes": [
+  "Placed only in the Reserve Designation Phase by the Phasing player, at 0 CP (18.15, 18.26)."
+ ],
+ "half_cpa_rounding": "down",
+ "released_unit_ignores_two_hex_rule_in_next_movement_segment": true,
+ "rows": [
+  {
+   "status": "reserve_1",
+   "move_while_held": "One hex per Movement Segment whatever its CP cost, not into an enemy-controlled hex",
+   "release_when": "First Reserve Release Segment of the phase; otherwise it becomes Reserve II",
+   "voluntary_cp_limit_fraction_of_cpa": 1.0,
+   "max_offensive_close_assaults_after_release": 1,
+   "extra_dp_if_voluntary_combat": 0,
+   "case": "18.22, 18.23"
+  },
+  {
+   "status": "reserve_2",
+   "move_while_held": "None",
+   "release_when": "Any later Reserve Release Segment of the same OpStage; status ends with the OpStage",
+   "voluntary_cp_limit_fraction_of_cpa": 0.5,
+   "max_offensive_close_assaults_after_release": 1,
+   "extra_dp_if_voluntary_combat": 1,
+   "case": "18.22, 18.24"
+  }
+ ]
+}

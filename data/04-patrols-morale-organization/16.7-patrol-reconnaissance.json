@@ -1,0 +1,48 @@
+{
+ "case": "16.7",
+ "title": "Patrol Reconnaissance Table",
+ "source": "1979 scan p097 (0-based; Common Charts p.3); example in land p028 (16.5) agrees",
+ "notes": [
+  "Columns are Net Patrol Points = points surviving table 16.6.",
+  "Value = number of battalion-size-equivalent units in the hex about which information must be given (16.51 to 16.55). \"all\" = every eligible unit."
+ ],
+ "die": "1d6",
+ "rows": [
+  {
+   "die": 1,
+   "net_points_1": 0,
+   "net_points_2": 0,
+   "net_points_3": 1
+  },
+  {
+   "die": 2,
+   "net_points_1": 0,
+   "net_points_2": 1,
+   "net_points_3": 1
+  },
+  {
+   "die": 3,
+   "net_points_1": 1,
+   "net_points_2": 1,
+   "net_points_3": 2
+  },
+  {
+   "die": 4,
+   "net_points_1": 1,
+   "net_points_2": 2,
+   "net_points_3": 3
+  },
+  {
+   "die": 5,
+   "net_points_1": 2,
+   "net_points_2": 3,
+   "net_points_3": 4
+  },
+  {
+   "die": 6,
+   "net_points_1": 3,
+   "net_points_2": 4,
+   "net_points_3": "all"
+  }
+ ]
+}

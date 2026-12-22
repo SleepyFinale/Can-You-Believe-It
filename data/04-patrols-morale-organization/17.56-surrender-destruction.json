@@ -1,0 +1,42 @@
+{
+ "case": "17.56",
+ "title": "Destroying equipment at voluntary surrender",
+ "source": "land p029 (17.56); no chart is printed, computed from the rule",
+ "notes": [
+  "Two separate rolls: one for tanks and guns, one for trucks and Motorization Points.",
+  "Apply to the TOE or truck points designated; round fractions down."
+ ],
+ "die": "1d6",
+ "rows": [
+  {
+   "die": 1,
+   "tanks_and_guns_percent": 0,
+   "trucks_percent": 0
+  },
+  {
+   "die": 2,
+   "tanks_and_guns_percent": 10,
+   "trucks_percent": 20
+  },
+  {
+   "die": 3,
+   "tanks_and_guns_percent": 20,
+   "trucks_percent": 40
+  },
+  {
+   "die": 4,
+   "tanks_and_guns_percent": 30,
+   "trucks_percent": 60
+  },
+  {
+   "die": 5,
+   "tanks_and_guns_percent": 40,
+   "trucks_percent": 80
+  },
+  {
+   "die": 6,
+   "tanks_and_guns_percent": 50,
+   "trucks_percent": 100
+  }
+ ]
+}

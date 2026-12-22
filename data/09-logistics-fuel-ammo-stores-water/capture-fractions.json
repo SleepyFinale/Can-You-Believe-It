@@ -1,0 +1,34 @@
+{
+ "case": "49.19 / 50.16 / 51.16",
+ "title": "Use of Captured Supplies",
+ "source": "Air & Logistics rulebook (July 2021, integrated errata), p.21-22",
+ "notes": [
+  "The remainder is lost. For ammunition, recapture applies the one-third again to what remains."
+ ],
+ "rows": [
+  {
+   "supply": "ammo",
+   "usable_fraction": "1/3",
+   "rounding": "up",
+   "case": "50.16"
+  },
+  {
+   "supply": "stores",
+   "usable_fraction": "1/2",
+   "rounding": null,
+   "case": "51.16"
+  },
+  {
+   "supply": "fuel",
+   "usable_fraction": "1",
+   "rounding": null,
+   "case": "49.19"
+  },
+  {
+   "supply": "water",
+   "usable_fraction": null,
+   "rounding": null,
+   "case": null
+  }
+ ]
+}

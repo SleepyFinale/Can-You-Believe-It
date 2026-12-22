@@ -1,0 +1,411 @@
+{
+ "case": "20.66",
+ "title": "Italian Production Chart",
+ "source": "1979 scan, Axis Charts & Tables (scan index 175)",
+ "notes": [
+  "first_plan_gt/last_plan_gt are Game-Turns in which the points may be planned; they arrive two Game-Turns later. null end = no end date.",
+  "Two numbers add up over the game, but no more than the first may be used during the first period. Infantry: the 100 is one cap shared by the 5-8 and 9-24 bands (number null on the second band).",
+  "month = calendar month, not four weeks from first availability.",
+  "The two French guns sit in the Tunis box from Game-Turn 39 with no two-week delay; at most two of each per Game-Turn. They move by land and/or Axis coastal shipping and need no supplies until they reach map section A.",
+  "There are no M 11/39 replacements (printed as 13/39; corrected in 2021 Land p.34)."
+ ],
+ "rows": [
+  {
+   "item": "Infantry",
+   "class": "infantry",
+   "tonnage_per_point": 30,
+   "periods": [
+    {
+     "number": 100,
+     "max": 5,
+     "max_per": "game_turn",
+     "first_plan_gt": 5,
+     "last_plan_gt": 8
+    },
+    {
+     "number": null,
+     "max": 10,
+     "max_per": "game_turn",
+     "first_plan_gt": 9,
+     "last_plan_gt": 24
+    },
+    {
+     "number": 1100,
+     "max": 25,
+     "max_per": "game_turn",
+     "first_plan_gt": 25,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  },
+  {
+   "item": "Armored Reconnaissance/Armored Car (Autoblinda 41)",
+   "class": "armored_recce",
+   "tonnage_per_point": 59,
+   "periods": [
+    {
+     "number": 25,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 31,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  },
+  {
+   "item": "Light AA",
+   "class": "anti_air",
+   "tonnage_per_point": 6,
+   "periods": [
+    {
+     "number": 15,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_plan_gt": 2,
+     "last_plan_gt": 24
+    },
+    {
+     "number": 45,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 25,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  },
+  {
+   "item": "Heavy AA (75/46)",
+   "class": "anti_air",
+   "tonnage_per_point": 59,
+   "periods": [
+    {
+     "number": 5,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 10,
+     "last_plan_gt": 24
+    },
+    {
+     "number": 25,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 25,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  },
+  {
+   "item": "Heavy AA (90/53)",
+   "class": "anti_air",
+   "tonnage_per_point": 92,
+   "periods": [
+    {
+     "number": 10,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 73,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  },
+  {
+   "item": "47/32 Mod. 37",
+   "class": "anti_tank",
+   "tonnage_per_point": 9,
+   "periods": [
+    {
+     "number": 8,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_plan_gt": 10,
+     "last_plan_gt": 24
+    },
+    {
+     "number": 25,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 25,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  },
+  {
+   "item": "65/17 Gun",
+   "class": "artillery",
+   "tonnage_per_point": 3,
+   "periods": [
+    {
+     "number": 5,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 9,
+     "last_plan_gt": 24
+    },
+    {
+     "number": 15,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 25,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  },
+  {
+   "item": "75/27 Gun",
+   "class": "artillery",
+   "tonnage_per_point": 12,
+   "periods": [
+    {
+     "number": 12,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_plan_gt": 9,
+     "last_plan_gt": 24
+    },
+    {
+     "number": 26,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_plan_gt": 25,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  },
+  {
+   "item": "75/18 Howitzer",
+   "class": "artillery",
+   "tonnage_per_point": 12,
+   "periods": [
+    {
+     "number": 6,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 9,
+     "last_plan_gt": 24
+    },
+    {
+     "number": 5,
+     "max": 1,
+     "max_per": "month",
+     "first_plan_gt": 25,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  },
+  {
+   "item": "100/17 Howitzer",
+   "class": "artillery",
+   "tonnage_per_point": 17,
+   "periods": [
+    {
+     "number": 10,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 9,
+     "last_plan_gt": 24
+    },
+    {
+     "number": 22,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_plan_gt": 25,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  },
+  {
+   "item": "105/28 Gun",
+   "class": "artillery",
+   "tonnage_per_point": 48,
+   "periods": [
+    {
+     "number": 3,
+     "max": 1,
+     "max_per": "month",
+     "first_plan_gt": 9,
+     "last_plan_gt": 24
+    },
+    {
+     "number": 6,
+     "max": 1,
+     "max_per": "month",
+     "first_plan_gt": 25,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  },
+  {
+   "item": "Semovente 75/18 SP Gun",
+   "class": "sp_artillery",
+   "tonnage_per_point": 60,
+   "periods": [
+    {
+     "number": 8,
+     "max": 1,
+     "max_per": "month",
+     "first_plan_gt": 65,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  },
+  {
+   "item": "149/13 Howitzer",
+   "class": "artillery",
+   "tonnage_per_point": 84,
+   "periods": [
+    {
+     "number": 6,
+     "max": 1,
+     "max_per": "month",
+     "first_plan_gt": 25,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  },
+  {
+   "item": "ParaArt",
+   "class": "artillery",
+   "tonnage_per_point": 3,
+   "periods": [
+    {
+     "number": 4,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_plan_gt": 96,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  },
+  {
+   "item": "149mm (Fr.)",
+   "class": "artillery",
+   "tonnage_per_point": 50,
+   "periods": [
+    {
+     "number": 10,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_plan_gt": 39,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": true,
+   "location": "Tunis box"
+  },
+  {
+   "item": "155mm Rimhailo (Fr.)",
+   "class": "artillery",
+   "tonnage_per_point": 53,
+   "periods": [
+    {
+     "number": 10,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_plan_gt": 39,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": true,
+   "location": "Tunis box"
+  },
+  {
+   "item": "CV L.3 or CV 33/35",
+   "class": "tank",
+   "tonnage_per_point": 16,
+   "periods": [
+    {
+     "number": 68,
+     "max": 5,
+     "max_per": "game_turn",
+     "first_plan_gt": 3,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  },
+  {
+   "item": "CA L6/40",
+   "class": "tank",
+   "tonnage_per_point": 28,
+   "periods": [
+    {
+     "number": 5,
+     "max": 1,
+     "max_per": "month",
+     "first_plan_gt": 33,
+     "last_plan_gt": 68
+    },
+    {
+     "number": 21,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_plan_gt": 69,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  },
+  {
+   "item": "CA M 13/40",
+   "class": "tank",
+   "tonnage_per_point": 70,
+   "periods": [
+    {
+     "number": 49,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_plan_gt": 25,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  },
+  {
+   "item": "CA M 14/41",
+   "class": "tank",
+   "tonnage_per_point": 73,
+   "periods": [
+    {
+     "number": 61,
+     "max": 3,
+     "max_per": "game_turn",
+     "first_plan_gt": 59,
+     "last_plan_gt": null
+    }
+   ],
+   "no_delay": false,
+   "location": null
+  }
+ ]
+}

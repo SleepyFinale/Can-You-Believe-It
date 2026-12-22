@@ -1,0 +1,73 @@
+{
+ "case": "51.1",
+ "title": "Stores Usage Rates",
+ "source": "Air & Logistics rulebook (July 2021, integrated errata), p.22 (51.1), p.6 (35.14); Land p.43 (28.15)",
+ "notes": [
+  "Oases supply all non-construction stores free to units in the hex (52.3)."
+ ],
+ "rows": [
+  {
+   "id": "standard",
+   "consumer": "TOE Strength Point, any type not listed below",
+   "stores_points": 4,
+   "per": "TOE Strength Point",
+   "frequency": "game_turn",
+   "case": "51.11",
+   "note": null
+  },
+  {
+   "id": "half_rations",
+   "consumer": "TOE Strength Point on half-rations",
+   "stores_points": 2,
+   "per": "TOE Strength Point",
+   "frequency": "game_turn",
+   "case": "51.23",
+   "note": "Only when there is not enough to go round"
+  },
+  {
+   "id": "hq",
+   "consumer": "HQ unit",
+   "stores_points": 1,
+   "per": "unit",
+   "frequency": "game_turn",
+   "case": "51.13",
+   "note": null
+  },
+  {
+   "id": "engineer",
+   "consumer": "Engineer unit",
+   "stores_points": 1,
+   "per": "unit",
+   "frequency": "game_turn",
+   "case": "51.13",
+   "note": null
+  },
+  {
+   "id": "guard",
+   "consumer": "Guard Point",
+   "stores_points": 2,
+   "per": "Guard Point",
+   "frequency": "game_turn",
+   "case": "51.17",
+   "note": "May draw from the nearest dump at any distance"
+  },
+  {
+   "id": "prisoner",
+   "consumer": "Prisoner Points",
+   "stores_points": 1,
+   "per": "5 Prisoner Points in a hex",
+   "frequency": "operations_stage",
+   "case": "51.12 / 28.15",
+   "note": "Supplied before all other units; may draw from the nearest dump at any distance"
+  },
+  {
+   "id": "sgsu",
+   "consumer": "Squadron Ground Support Unit",
+   "stores_points": 1,
+   "per": "unit",
+   "frequency": "game_turn",
+   "case": "35.14",
+   "note": null
+  }
+ ]
+}

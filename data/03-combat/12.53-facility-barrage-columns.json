@@ -1,0 +1,89 @@
+{
+ "case": "12.53",
+ "title": "Column selection on table 41.5 for artillery barrage of facilities",
+ "source": "1979 scan p106, corrected by airlog p012 [41.5]; Cases 12.53-12.54",
+ "notes": [
+  "Only the column headings; the result cells of 41.5 belong to the air domain.",
+  "The scan prints 7,8,9,10 over one column and ends with 1+. The correction gives every column two numbers and ends with 21+.",
+  "Use Actual Barrage Points for major cities, fortifications, roads and railroads; use RAW Barrage Points on the Bomb Points row for supply dumps and air facilities. Flying boat alighting areas are immune to barrage (36.4)."
+ ],
+ "rows": [
+  {
+   "columnIndex": 0,
+   "actualBarrageMin": 1,
+   "actualBarrageMax": 2,
+   "rawBarrageMin": 1,
+   "rawBarrageMax": 20
+  },
+  {
+   "columnIndex": 1,
+   "actualBarrageMin": 3,
+   "actualBarrageMax": 4,
+   "rawBarrageMin": 21,
+   "rawBarrageMax": 40
+  },
+  {
+   "columnIndex": 2,
+   "actualBarrageMin": 5,
+   "actualBarrageMax": 6,
+   "rawBarrageMin": 41,
+   "rawBarrageMax": 80
+  },
+  {
+   "columnIndex": 3,
+   "actualBarrageMin": 7,
+   "actualBarrageMax": 8,
+   "rawBarrageMin": 81,
+   "rawBarrageMax": 120
+  },
+  {
+   "columnIndex": 4,
+   "actualBarrageMin": 9,
+   "actualBarrageMax": 10,
+   "rawBarrageMin": 121,
+   "rawBarrageMax": 160
+  },
+  {
+   "columnIndex": 5,
+   "actualBarrageMin": 11,
+   "actualBarrageMax": 12,
+   "rawBarrageMin": 161,
+   "rawBarrageMax": 200
+  },
+  {
+   "columnIndex": 6,
+   "actualBarrageMin": 13,
+   "actualBarrageMax": 14,
+   "rawBarrageMin": 201,
+   "rawBarrageMax": 260
+  },
+  {
+   "columnIndex": 7,
+   "actualBarrageMin": 15,
+   "actualBarrageMax": 16,
+   "rawBarrageMin": 261,
+   "rawBarrageMax": 320
+  },
+  {
+   "columnIndex": 8,
+   "actualBarrageMin": 17,
+   "actualBarrageMax": 18,
+   "rawBarrageMin": 321,
+   "rawBarrageMax": 390
+  },
+  {
+   "columnIndex": 9,
+   "actualBarrageMin": 19,
+   "actualBarrageMax": 20,
+   "rawBarrageMin": 391,
+   "rawBarrageMax": 470
+  },
+  {
+   "columnIndex": 10,
+   "actualBarrageMin": 21,
+   "actualBarrageMax": null,
+   "rawBarrageMin": 471,
+   "rawBarrageMax": null
+  }
+ ]
+}

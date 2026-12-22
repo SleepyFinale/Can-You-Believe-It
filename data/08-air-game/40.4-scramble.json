@@ -1,0 +1,41 @@
+{
+ "case": "40.4",
+ "title": "Scramble Table",
+ "source": "1979 scan, Charts & Tables common to both players, p.11 (scan index 105)",
+ "notes": [
+  "One die per squadron; success on roll <= success_max. Beyond 15 hexes a scramble is not possible.",
+  "Night fighters scrambling at night add 2 to the die (40.91)."
+ ],
+ "rows": [
+  {
+   "distance_min": 0,
+   "distance_max": 2,
+   "success_max": 6
+  },
+  {
+   "distance_min": 3,
+   "distance_max": 4,
+   "success_max": 5
+  },
+  {
+   "distance_min": 5,
+   "distance_max": 6,
+   "success_max": 4
+  },
+  {
+   "distance_min": 7,
+   "distance_max": 8,
+   "success_max": 3
+  },
+  {
+   "distance_min": 9,
+   "distance_max": 10,
+   "success_max": 2
+  },
+  {
+   "distance_min": 11,
+   "distance_max": 15,
+   "success_max": 1
+  }
+ ]
+}

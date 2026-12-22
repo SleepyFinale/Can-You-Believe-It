@@ -1,0 +1,52 @@
+{
+ "case": "22.31",
+ "title": "Repair facilities",
+ "source": "2021 Land p.37 (22.31, 22.34-22.37), p.39 (24.8); scenario sites 2021 Scenarios 60.33, 60.44",
+ "notes": [
+  "Only the September 1940 (group 60) scenario sites are listed here. Starting facilities for scenario groups 60-63 are in data/11-scenarios/construction.json (kind = repair_facility)."
+ ],
+ "rows": [
+  {
+   "name": "Tripoli (Tripoli Box)",
+   "kind": "major",
+   "user": "Axis",
+   "scenario": null
+  },
+  {
+   "name": "Tobruk",
+   "kind": "major",
+   "user": "whoever controls it",
+   "scenario": null
+  },
+  {
+   "name": "Alexandria (all hexes)",
+   "kind": "major",
+   "user": "Commonwealth",
+   "scenario": null
+  },
+  {
+   "name": "Cairo (all hexes)",
+   "kind": "major",
+   "user": "Commonwealth",
+   "scenario": null
+  },
+  {
+   "name": "Tobruk",
+   "kind": "temporary",
+   "user": "Axis",
+   "scenario": "60 (Sep 1940 start); conflicts with 22.31, which makes Tobruk major"
+  },
+  {
+   "name": "Benghazi",
+   "kind": "temporary",
+   "user": "Axis",
+   "scenario": "60 (Sep 1940 start)"
+  },
+  {
+   "name": "Mersa Matruh",
+   "kind": "temporary",
+   "user": "Commonwealth",
+   "scenario": "60 (Sep 1940 start)"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "case": "38.38A, 38.39",
+ "title": "Aircraft Refit Table, by plane (optional method)",
+ "source": "1979 scan, Charts & Tables common to both players, p.10 (scan index 104); airlog p008 [38.39]",
+ "notes": [
+  "Two dice summed per plane; refitted on total <= success_max.",
+  "Only modifier: +2 if the plane is not assigned to the refitting SGSU."
+ ],
+ "rows": [
+  {
+   "nationality": "Commonwealth",
+   "success_max": 8
+  },
+  {
+   "nationality": "German",
+   "success_max": 7
+  },
+  {
+   "nationality": "Italian",
+   "success_max": 6
+  }
+ ]
+}

@@ -1,0 +1,1644 @@
+{
+ "case": "15.79",
+ "title": "The Close Assault Combat Results Table",
+ "source": "1979 scan p098 (chart sheet page 4), with correction from land p026",
+ "notes": [
+  "One row per differential column. Adjustments move columnIndex, not the differential number (15.27). Clamp to 0..17.",
+  "losses uses the sequential dice reading (11..66). capturedSums, engagedSums and retreatNSums use the SUM of the same two dice. Each player rolls once for his own side.",
+  "Correction applied (land p026, 15.79): defender, +4, 10% reads 34-45. The scan prints 24-45.",
+  "Misprint normalised: attacker, -2, 20% is printed 13-18; 17 and 18 cannot be rolled, stored as 13-16.",
+  "The Retreat 1/2/3-hex row labels overprint the -11 column in the scan, so its cells are hidden; the right-hand neighbours are dashes and the column has no visible value, stored as empty.",
+  "PRINTED GAP: defender, +2: 10% is 24-33 and 5% starts at 41, so dice 34, 35 and 36 have no printed result and no erratum covers it. Stored with lossPercent null; ask the players (10% or 5% are the only neighbours).",
+  "Apart from that gap, all 36 dice results are covered exactly once in every loss column (checked).",
+  "Printed key: Engaged has no effect if the defender retreats after combat. If no Engaged and no retreat, units are In Contact. The attacker never makes an involuntary retreat."
+ ],
+ "rows": [
+  {
+   "columnIndex": 0,
+   "label": "-11 or less",
+   "differentialMin": null,
+   "differentialMax": -11,
+   "overrun": false,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 15,
+      "lossPercent": 50
+     },
+     {
+      "diceMin": 16,
+      "diceMax": 24,
+      "lossPercent": 40
+     },
+     {
+      "diceMin": 25,
+      "diceMax": 33,
+      "lossPercent": 30
+     },
+     {
+      "diceMin": 34,
+      "diceMax": 36,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 41,
+      "diceMax": 46,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 51,
+      "diceMax": 56,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 61,
+      "diceMax": 63,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 64,
+      "diceMax": 66,
+      "lossPercent": 5
+     }
+    ],
+    "capturedSums": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "engagedSums": [
+     10,
+     11,
+     12
+    ]
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 11,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 12,
+      "diceMax": 16,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 21,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "retreat1Sums": [],
+    "retreat2Sums": [],
+    "retreat3Sums": []
+   }
+  },
+  {
+   "columnIndex": 1,
+   "label": "-10 to -8",
+   "differentialMin": -10,
+   "differentialMax": -8,
+   "overrun": false,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 12,
+      "lossPercent": 50
+     },
+     {
+      "diceMin": 13,
+      "diceMax": 16,
+      "lossPercent": 40
+     },
+     {
+      "diceMin": 21,
+      "diceMax": 26,
+      "lossPercent": 30
+     },
+     {
+      "diceMin": 31,
+      "diceMax": 34,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 35,
+      "diceMax": 43,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 44,
+      "diceMax": 53,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 54,
+      "diceMax": 62,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 63,
+      "diceMax": 65,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 66,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "engagedSums": [
+     10,
+     11
+    ]
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 11,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 12,
+      "diceMax": 23,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 24,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "retreat1Sums": [],
+    "retreat2Sums": [],
+    "retreat3Sums": []
+   }
+  },
+  {
+   "columnIndex": 2,
+   "label": "-7 to -6",
+   "differentialMin": -7,
+   "differentialMax": -6,
+   "overrun": false,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 11,
+      "lossPercent": 50
+     },
+     {
+      "diceMin": 12,
+      "diceMax": 14,
+      "lossPercent": 40
+     },
+     {
+      "diceMin": 15,
+      "diceMax": 23,
+      "lossPercent": 30
+     },
+     {
+      "diceMin": 24,
+      "diceMax": 32,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 33,
+      "diceMax": 41,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 42,
+      "diceMax": 51,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 52,
+      "diceMax": 56,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 61,
+      "diceMax": 63,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 64,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "engagedSums": [
+     11,
+     12
+    ]
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 13,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 14,
+      "diceMax": 26,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 31,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "retreat1Sums": [],
+    "retreat2Sums": [],
+    "retreat3Sums": []
+   }
+  },
+  {
+   "columnIndex": 3,
+   "label": "-5 to -4",
+   "differentialMin": -5,
+   "differentialMax": -4,
+   "overrun": false,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 11,
+      "lossPercent": 40
+     },
+     {
+      "diceMin": 12,
+      "diceMax": 15,
+      "lossPercent": 30
+     },
+     {
+      "diceMin": 16,
+      "diceMax": 23,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 24,
+      "diceMax": 33,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 34,
+      "diceMax": 44,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 45,
+      "diceMax": 53,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 54,
+      "diceMax": 61,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 62,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [
+     2,
+     3,
+     4
+    ],
+    "engagedSums": [
+     12
+    ]
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 11,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 12,
+      "diceMax": 15,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 16,
+      "diceMax": 31,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 32,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "retreat1Sums": [],
+    "retreat2Sums": [],
+    "retreat3Sums": []
+   }
+  },
+  {
+   "columnIndex": 4,
+   "label": "-3",
+   "differentialMin": -3,
+   "differentialMax": -3,
+   "overrun": false,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 12,
+      "lossPercent": 30
+     },
+     {
+      "diceMin": 13,
+      "diceMax": 16,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 21,
+      "diceMax": 26,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 31,
+      "diceMax": 36,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 41,
+      "diceMax": 46,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 51,
+      "diceMax": 56,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 61,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [
+     2,
+     3
+    ],
+    "engagedSums": [
+     11,
+     12
+    ]
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 13,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 14,
+      "diceMax": 21,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 22,
+      "diceMax": 41,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 42,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "retreat1Sums": [
+     10
+    ],
+    "retreat2Sums": [],
+    "retreat3Sums": []
+   }
+  },
+  {
+   "columnIndex": 5,
+   "label": "-2",
+   "differentialMin": -2,
+   "differentialMax": -2,
+   "overrun": false,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 12,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 13,
+      "diceMax": 16,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 21,
+      "diceMax": 33,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 34,
+      "diceMax": 44,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 45,
+      "diceMax": 54,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 55,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [
+     2
+    ],
+    "engagedSums": [
+     10,
+     11
+    ]
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 11,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 12,
+      "diceMax": 13,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 14,
+      "diceMax": 23,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 24,
+      "diceMax": 44,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 45,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "retreat1Sums": [
+     9
+    ],
+    "retreat2Sums": [],
+    "retreat3Sums": []
+   }
+  },
+  {
+   "columnIndex": 6,
+   "label": "-1",
+   "differentialMin": -1,
+   "differentialMax": -1,
+   "overrun": false,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 11,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 12,
+      "diceMax": 13,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 14,
+      "diceMax": 26,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 31,
+      "diceMax": 42,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 43,
+      "diceMax": 52,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 53,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "engagedSums": [
+     10,
+     11,
+     12
+    ]
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 11,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 12,
+      "diceMax": 16,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 21,
+      "diceMax": 26,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 31,
+      "diceMax": 46,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 51,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "retreat1Sums": [
+     8
+    ],
+    "retreat2Sums": [],
+    "retreat3Sums": []
+   }
+  },
+  {
+   "columnIndex": 7,
+   "label": "+0",
+   "differentialMin": 0,
+   "differentialMax": 0,
+   "overrun": false,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 11,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 12,
+      "diceMax": 12,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 13,
+      "diceMax": 24,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 25,
+      "diceMax": 36,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 41,
+      "diceMax": 51,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 52,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "engagedSums": [
+     9,
+     10,
+     12
+    ]
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 12,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 13,
+      "diceMax": 23,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 24,
+      "diceMax": 32,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 33,
+      "diceMax": 51,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 52,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [
+     2
+    ],
+    "retreat1Sums": [
+     5,
+     6
+    ],
+    "retreat2Sums": [],
+    "retreat3Sums": []
+   }
+  },
+  {
+   "columnIndex": 8,
+   "label": "+1",
+   "differentialMin": 1,
+   "differentialMax": 1,
+   "overrun": false,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 11,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 12,
+      "diceMax": 12,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 13,
+      "diceMax": 22,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 23,
+      "diceMax": 33,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 34,
+      "diceMax": 46,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 51,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "engagedSums": [
+     9,
+     10,
+     11
+    ]
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 13,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 14,
+      "diceMax": 22,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 23,
+      "diceMax": 33,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 34,
+      "diceMax": 51,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 52,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [
+     2
+    ],
+    "retreat1Sums": [
+     4,
+     5,
+     6
+    ],
+    "retreat2Sums": [],
+    "retreat3Sums": []
+   }
+  },
+  {
+   "columnIndex": 9,
+   "label": "+2",
+   "differentialMin": 2,
+   "differentialMax": 2,
+   "overrun": false,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 11,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 12,
+      "diceMax": 12,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 13,
+      "diceMax": 16,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 21,
+      "diceMax": 31,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 32,
+      "diceMax": 44,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 45,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "engagedSums": [
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 11,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 12,
+      "diceMax": 13,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 14,
+      "diceMax": 23,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 24,
+      "diceMax": 33,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 34,
+      "diceMax": 36,
+      "lossPercent": null
+     },
+     {
+      "diceMin": 41,
+      "diceMax": 52,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 53,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [
+     2
+    ],
+    "retreat1Sums": [
+     5,
+     6,
+     7
+    ],
+    "retreat2Sums": [],
+    "retreat3Sums": []
+   }
+  },
+  {
+   "columnIndex": 10,
+   "label": "+3",
+   "differentialMin": 3,
+   "differentialMax": 3,
+   "overrun": false,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 12,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 13,
+      "diceMax": 16,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 21,
+      "diceMax": 26,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 31,
+      "diceMax": 42,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 43,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "engagedSums": [
+     8,
+     9,
+     10,
+     12
+    ]
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 11,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 12,
+      "diceMax": 14,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 15,
+      "diceMax": 25,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 26,
+      "diceMax": 42,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 43,
+      "diceMax": 54,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 55,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [
+     2,
+     3
+    ],
+    "retreat1Sums": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "retreat2Sums": [
+     11
+    ],
+    "retreat3Sums": []
+   }
+  },
+  {
+   "columnIndex": 11,
+   "label": "+4",
+   "differentialMin": 4,
+   "differentialMax": 4,
+   "overrun": false,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 12,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 13,
+      "diceMax": 15,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 16,
+      "diceMax": 25,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 26,
+      "diceMax": 41,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 42,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "engagedSums": [
+     8,
+     9,
+     10
+    ]
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 12,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 13,
+      "diceMax": 16,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 21,
+      "diceMax": 33,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 34,
+      "diceMax": 45,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 46,
+      "diceMax": 56,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 61,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [
+     2,
+     3
+    ],
+    "retreat1Sums": [
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "retreat2Sums": [
+     11
+    ],
+    "retreat3Sums": []
+   }
+  },
+  {
+   "columnIndex": 12,
+   "label": "+5 to +6",
+   "differentialMin": 5,
+   "differentialMax": 6,
+   "overrun": false,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 11,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 12,
+      "diceMax": 13,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 14,
+      "diceMax": 21,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 22,
+      "diceMax": 35,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 36,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "engagedSums": [
+     9,
+     10,
+     12
+    ]
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 11,
+      "lossPercent": 30
+     },
+     {
+      "diceMin": 12,
+      "diceMax": 14,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 15,
+      "diceMax": 23,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 24,
+      "diceMax": 36,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 41,
+      "diceMax": 54,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 55,
+      "diceMax": 62,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 63,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [
+     2,
+     3,
+     4
+    ],
+    "retreat1Sums": [
+     7,
+     8,
+     9
+    ],
+    "retreat2Sums": [
+     5
+    ],
+    "retreat3Sums": []
+   }
+  },
+  {
+   "columnIndex": 13,
+   "label": "+7 to +8",
+   "differentialMin": 7,
+   "differentialMax": 8,
+   "overrun": false,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 12,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 13,
+      "diceMax": 21,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 22,
+      "diceMax": 33,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 34,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "engagedSums": [
+     10,
+     11,
+     12
+    ]
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 11,
+      "lossPercent": 40
+     },
+     {
+      "diceMin": 12,
+      "diceMax": 14,
+      "lossPercent": 30
+     },
+     {
+      "diceMin": 15,
+      "diceMax": 22,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 23,
+      "diceMax": 31,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 32,
+      "diceMax": 45,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 46,
+      "diceMax": 61,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 62,
+      "diceMax": 64,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 65,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [
+     2,
+     3,
+     4
+    ],
+    "retreat1Sums": [
+     7,
+     8,
+     9,
+     12
+    ],
+    "retreat2Sums": [
+     5
+    ],
+    "retreat3Sums": []
+   }
+  },
+  {
+   "columnIndex": 14,
+   "label": "+9 to +10",
+   "differentialMin": 9,
+   "differentialMax": 10,
+   "overrun": false,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 11,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 12,
+      "diceMax": 16,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 21,
+      "diceMax": 31,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 32,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "engagedSums": [
+     9,
+     10,
+     11
+    ]
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 12,
+      "lossPercent": 40
+     },
+     {
+      "diceMin": 13,
+      "diceMax": 16,
+      "lossPercent": 30
+     },
+     {
+      "diceMin": 21,
+      "diceMax": 26,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 31,
+      "diceMax": 41,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 42,
+      "diceMax": 56,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 61,
+      "diceMax": 63,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 64,
+      "diceMax": 65,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 66,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "retreat1Sums": [
+     4,
+     5,
+     6,
+     7,
+     12
+    ],
+    "retreat2Sums": [
+     8
+    ],
+    "retreat3Sums": []
+   }
+  },
+  {
+   "columnIndex": 15,
+   "label": "+11 to +13",
+   "differentialMin": 11,
+   "differentialMax": 13,
+   "overrun": true,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 16,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 21,
+      "diceMax": 26,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 31,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "engagedSums": []
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 13,
+      "lossPercent": 40
+     },
+     {
+      "diceMin": 14,
+      "diceMax": 22,
+      "lossPercent": 30
+     },
+     {
+      "diceMin": 23,
+      "diceMax": 33,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 34,
+      "diceMax": 46,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 51,
+      "diceMax": 62,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 63,
+      "diceMax": 64,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 65,
+      "diceMax": 65,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 66,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "retreat1Sums": [
+     3,
+     4,
+     6,
+     7,
+     8,
+     9
+    ],
+    "retreat2Sums": [
+     12
+    ],
+    "retreat3Sums": [
+     11
+    ]
+   }
+  },
+  {
+   "columnIndex": 16,
+   "label": "+14 to +16",
+   "differentialMin": 14,
+   "differentialMax": 16,
+   "overrun": true,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 13,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 14,
+      "diceMax": 21,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 22,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "engagedSums": []
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 13,
+      "lossPercent": 50
+     },
+     {
+      "diceMin": 14,
+      "diceMax": 25,
+      "lossPercent": 40
+     },
+     {
+      "diceMin": 26,
+      "diceMax": 33,
+      "lossPercent": 30
+     },
+     {
+      "diceMin": 34,
+      "diceMax": 43,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 44,
+      "diceMax": 55,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 56,
+      "diceMax": 63,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 64,
+      "diceMax": 64,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 65,
+      "diceMax": 66,
+      "lossPercent": 5
+     }
+    ],
+    "capturedSums": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "retreat1Sums": [
+     2,
+     5,
+     6,
+     7,
+     9,
+     11
+    ],
+    "retreat2Sums": [
+     8,
+     10
+    ],
+    "retreat3Sums": [
+     12
+    ]
+   }
+  },
+  {
+   "columnIndex": 17,
+   "label": "+17 or more",
+   "differentialMin": 17,
+   "differentialMax": null,
+   "overrun": true,
+   "attacker": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 12,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 13,
+      "diceMax": 16,
+      "lossPercent": 5
+     },
+     {
+      "diceMin": 21,
+      "diceMax": 66,
+      "lossPercent": 0
+     }
+    ],
+    "capturedSums": [],
+    "engagedSums": []
+   },
+   "defender": {
+    "losses": [
+     {
+      "diceMin": 11,
+      "diceMax": 16,
+      "lossPercent": 50
+     },
+     {
+      "diceMin": 21,
+      "diceMax": 26,
+      "lossPercent": 40
+     },
+     {
+      "diceMin": 31,
+      "diceMax": 36,
+      "lossPercent": 30
+     },
+     {
+      "diceMin": 41,
+      "diceMax": 46,
+      "lossPercent": 25
+     },
+     {
+      "diceMin": 51,
+      "diceMax": 56,
+      "lossPercent": 20
+     },
+     {
+      "diceMin": 61,
+      "diceMax": 63,
+      "lossPercent": 15
+     },
+     {
+      "diceMin": 64,
+      "diceMax": 65,
+      "lossPercent": 10
+     },
+     {
+      "diceMin": 66,
+      "diceMax": 66,
+      "lossPercent": 5
+     }
+    ],
+    "capturedSums": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "retreat1Sums": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11
+    ],
+    "retreat2Sums": [
+     10
+    ],
+    "retreat3Sums": [
+     12
+    ]
+   }
+  }
+ ]
+}

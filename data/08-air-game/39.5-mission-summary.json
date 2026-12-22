@@ -1,0 +1,308 @@
+{
+ "case": "39.5",
+ "title": "Aircraft Mission Summary",
+ "source": "1979 scan, Charts & Tables common to both players, p.6 (scan index 100)",
+ "notes": [
+  "night_allowed follows the asterisks on the summary; notes give tighter limits from the rules.",
+  "Mission name wording shortened."
+ ],
+ "rows": [
+  {
+   "side": "Commonwealth",
+   "phase": "strategic",
+   "class": null,
+   "mission": "Reconnaissance of Axis naval convoys",
+   "case": "42.5",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "phase": "strategic",
+   "class": null,
+   "mission": "Bombing Axis naval convoys",
+   "case": "41.6",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "phase": "strategic",
+   "class": null,
+   "mission": "Defensive CAP over Axis naval convoys",
+   "case": "41.63",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "phase": "strategic",
+   "class": null,
+   "mission": "Flak suppression of Axis naval convoys",
+   "case": "41.63",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "Commonwealth",
+   "phase": "strategic",
+   "class": null,
+   "mission": "CAP over Malta",
+   "case": null,
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "Axis",
+   "phase": "strategic",
+   "class": null,
+   "mission": "Bombing Maltese air facilities",
+   "case": "44.2",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "Axis",
+   "phase": "strategic",
+   "class": null,
+   "mission": "CAP over Malta",
+   "case": null,
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "Axis",
+   "phase": "strategic",
+   "class": null,
+   "mission": "Flak suppression of Maltese air facilities",
+   "case": "44.2",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "Axis",
+   "phase": "strategic",
+   "class": null,
+   "mission": "Offensive CAP over Axis naval convoys",
+   "case": "41.63",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "fighter",
+   "mission": "Scramble",
+   "case": "40.3",
+   "night_allowed": true,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "fighter",
+   "mission": "Combat Air Patrol, offensive or defensive",
+   "case": "40.2",
+   "night_allowed": true,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "fighter",
+   "mission": "Strafing: first line (attached) trucks",
+   "case": "40.6",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "fighter",
+   "mission": "Strafing: flak suppression",
+   "case": "40.7",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "fighter",
+   "mission": "Strafing: grounded aircraft",
+   "case": "40.6",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "fighter",
+   "mission": "Strafing: infantry-type units",
+   "case": "40.6",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "fighter",
+   "mission": "Strafing: ports",
+   "case": "40.66",
+   "night_allowed": false,
+   "note": "Resolved on the Air Bombardment table"
+  },
+  {
+   "side": "Commonwealth",
+   "phase": "land_support",
+   "class": "fighter",
+   "mission": "Strafing: tanks",
+   "case": "40.65",
+   "night_allowed": false,
+   "note": "Only Commonwealth-owned (not captured) Hurricane IID"
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "fighter",
+   "mission": "Strafing: trucks in convoy (second/third line)",
+   "case": "40.62",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "fighter",
+   "mission": "Strafing: water pipeline",
+   "case": "40.67",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "bombing",
+   "mission": "Bombing: Air facilities",
+   "case": "41.36",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "bombing",
+   "mission": "Bombing: Fortifications / Major Cities",
+   "case": "41.37",
+   "night_allowed": true,
+   "note": "41.37 allows night only against a Major City"
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "bombing",
+   "mission": "Bombing: Flak destruction",
+   "case": "41.33",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "bombing",
+   "mission": "Bombing: Mining harbors",
+   "case": "41.39A",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "bombing",
+   "mission": "Bombing: Personnel",
+   "case": "41.31",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "bombing",
+   "mission": "Bombing: Ports",
+   "case": "41.39B",
+   "night_allowed": true,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "bombing",
+   "mission": "Bombing: Railroad / Road",
+   "case": "41.38",
+   "night_allowed": true,
+   "note": "41.38 allows night only for a road in a coastal hex"
+  },
+  {
+   "side": "Axis",
+   "phase": "land_support",
+   "class": "bombing",
+   "mission": "Bombing: Commonwealth ships",
+   "case": "41.34",
+   "night_allowed": false,
+   "note": "Axis only"
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "bombing",
+   "mission": "Bombing: Supply dumps",
+   "case": "41.35",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "bombing",
+   "mission": "Bombing: trucks in convoy / first line trucks",
+   "case": "41.32",
+   "night_allowed": false,
+   "note": "In the rules and on table 41.5 but not listed on the summary. First line trucks only by planes with D capability"
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "non_combat",
+   "mission": "Airdrop",
+   "case": "42.4",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "non_combat",
+   "mission": "Reconnaissance of land units",
+   "case": "42.2",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "non_combat",
+   "mission": "Transfer",
+   "case": "42.1",
+   "night_allowed": false,
+   "note": null
+  },
+  {
+   "side": "both",
+   "phase": "land_support",
+   "class": "non_combat",
+   "mission": "Transport",
+   "case": "42.3",
+   "night_allowed": false,
+   "note": null
+  }
+ ]
+}

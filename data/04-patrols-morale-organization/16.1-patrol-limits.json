@@ -1,0 +1,108 @@
+{
+ "case": "16.1-16.2",
+ "title": "Patrol eligibility and limits",
+ "source": "land p028 (1-based)",
+ "notes": [
+  "unit list includes the 16.11 (addition): L6, Stuart, mechanized infantry and Panzergrenadiers."
+ ],
+ "eligible": [
+  {
+   "kind": "recce_type",
+   "detail": "any Recce-type unit",
+   "is_recce_for_die_modifier": true
+  },
+  {
+   "kind": "light_tank",
+   "detail": "Italian CV 33, Italian L6 (addition)",
+   "is_recce_for_die_modifier": false
+  },
+  {
+   "kind": "light_tank",
+   "detail": "Commonwealth Mark VI Light, Stuart (addition)",
+   "is_recce_for_die_modifier": false
+  },
+  {
+   "kind": "light_tank",
+   "detail": "German Panzer I",
+   "is_recce_for_die_modifier": false
+  },
+  {
+   "kind": "motorized_infantry",
+   "detail": "any nationality",
+   "is_recce_for_die_modifier": false
+  },
+  {
+   "kind": "mechanized_infantry",
+   "detail": "any nationality, including Panzergrenadiers (addition)",
+   "is_recce_for_die_modifier": false
+  }
+ ],
+ "rows": [
+  {
+   "id": "max_points_from_one_origin_hex",
+   "value": 2,
+   "unit": "TOE Strength Points",
+   "case": "16.13"
+  },
+  {
+   "id": "max_points_to_one_target_hex",
+   "value": 3,
+   "unit": "Patrol Points",
+   "case": "16.14"
+  },
+  {
+   "id": "min_cohesion_level",
+   "value": -7,
+   "unit": "unit at -8 or worse may not supply points",
+   "case": "16.15"
+  },
+  {
+   "id": "ammo_per_point",
+   "value": 1,
+   "unit": "Ammunition Points, from the origin hex, spent whatever the result",
+   "case": "16.16"
+  },
+  {
+   "id": "fuel_per_point",
+   "value": 2,
+   "unit": "Fuel Points, from the origin hex, spent whatever the result",
+   "case": "16.16"
+  },
+  {
+   "id": "cp_cost",
+   "value": 0,
+   "unit": "Capability Points",
+   "case": "6.3"
+  },
+  {
+   "id": "max_range_hexes",
+   "value": 5,
+   "unit": "hexes, along a legal path",
+   "case": "16.22"
+  },
+  {
+   "id": "reveal_toe_tolerance",
+   "value": 2,
+   "unit": "TOE points either way",
+   "case": "16.51"
+  },
+  {
+   "id": "dummy_tank_store_cost",
+   "value": 10,
+   "unit": "Stores in the hex",
+   "case": "16.42"
+  },
+  {
+   "id": "dummy_tank_max_per_player",
+   "value": 3,
+   "unit": "in existence",
+   "case": "16.43"
+  },
+  {
+   "id": "dummy_tank_max_per_hex",
+   "value": 1,
+   "unit": "in a hex",
+   "case": "16.43"
+  }
+ ]
+}

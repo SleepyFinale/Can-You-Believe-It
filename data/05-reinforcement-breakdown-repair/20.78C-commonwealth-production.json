@@ -1,0 +1,229 @@
+{
+ "case": "20.78C",
+ "title": "Commonwealth Production Chart",
+ "source": "1979 scan, Commonwealth Charts & Tables (scan index 140)",
+ "notes": [
+  "first_plan_gt/last_plan_gt are Game-Turns in which the points may be planned; they arrive four Game-Turns later. See the .md for the 20.72 table-date question.",
+  "number = whole-game total.",
+  "month = calendar month. two_weeks = weeks 1-2 or weeks 3-4 of a month.",
+  "The Tiger Convoy (GT 32) is in addition to these numbers."
+ ],
+ "rows": [
+  {
+   "item": "Armored Recce/Armored Car",
+   "class": "armored_recce",
+   "number": 90,
+   "max": 2,
+   "max_per": "game_turn",
+   "first_plan_gt": 3,
+   "last_plan_gt": null
+  },
+  {
+   "item": "Light AA",
+   "class": "anti_air",
+   "number": 75,
+   "max": 1,
+   "max_per": "game_turn",
+   "first_plan_gt": 7,
+   "last_plan_gt": null
+  },
+  {
+   "item": "Heavy AA",
+   "class": "anti_air",
+   "number": 15,
+   "max": 1,
+   "max_per": "month",
+   "first_plan_gt": 11,
+   "last_plan_gt": null
+  },
+  {
+   "item": "25-pounders",
+   "class": "artillery",
+   "number": 250,
+   "max": 4,
+   "max_per": "game_turn",
+   "first_plan_gt": 11,
+   "last_plan_gt": null
+  },
+  {
+   "item": "4.5'' Guns",
+   "class": "artillery",
+   "number": 25,
+   "max": 3,
+   "max_per": "game_turn",
+   "first_plan_gt": 76,
+   "last_plan_gt": null
+  },
+  {
+   "item": "5.5'' Howitzers",
+   "class": "artillery",
+   "number": 12,
+   "max": 1,
+   "max_per": "game_turn",
+   "first_plan_gt": 83,
+   "last_plan_gt": null
+  },
+  {
+   "item": "155mm Howitzers",
+   "class": "artillery",
+   "number": 6,
+   "max": 1,
+   "max_per": "game_turn",
+   "first_plan_gt": 51,
+   "last_plan_gt": 59
+  },
+  {
+   "item": "2-pounders",
+   "class": "anti_tank",
+   "number": 60,
+   "max": 5,
+   "max_per": "month",
+   "first_plan_gt": 5,
+   "last_plan_gt": 86
+  },
+  {
+   "item": "6-pounders",
+   "class": "anti_tank",
+   "number": 80,
+   "max": 5,
+   "max_per": "game_turn",
+   "first_plan_gt": 75,
+   "last_plan_gt": null
+  },
+  {
+   "item": "SP 6-pounders",
+   "class": "sp_anti_tank",
+   "number": 7,
+   "max": 3,
+   "max_per": "game_turn",
+   "first_plan_gt": 76,
+   "last_plan_gt": null
+  },
+  {
+   "item": "17-pounders",
+   "class": "anti_tank",
+   "number": 6,
+   "max": 3,
+   "max_per": "game_turn",
+   "first_plan_gt": 103,
+   "last_plan_gt": null
+  },
+  {
+   "item": "Mark VI Light",
+   "class": "tank",
+   "number": 15,
+   "max": 3,
+   "max_per": "month",
+   "first_plan_gt": 3,
+   "last_plan_gt": 38
+  },
+  {
+   "item": "A9 Cruiser",
+   "class": "tank",
+   "number": 8,
+   "max": 2,
+   "max_per": "month",
+   "first_plan_gt": 3,
+   "last_plan_gt": 38
+  },
+  {
+   "item": "A10 Cruiser",
+   "class": "tank",
+   "number": 10,
+   "max": 3,
+   "max_per": "month",
+   "first_plan_gt": 3,
+   "last_plan_gt": 38
+  },
+  {
+   "item": "A13 Cruiser",
+   "class": "tank",
+   "number": 8,
+   "max": 2,
+   "max_per": "month",
+   "first_plan_gt": 9,
+   "last_plan_gt": 38
+  },
+  {
+   "item": "Crusader Mk I",
+   "class": "tank",
+   "number": 35,
+   "max": 5,
+   "max_per": "month",
+   "first_plan_gt": 31,
+   "last_plan_gt": 76
+  },
+  {
+   "item": "Crusader Mk II",
+   "class": "tank",
+   "number": 30,
+   "max": 5,
+   "max_per": "month",
+   "first_plan_gt": 41,
+   "last_plan_gt": 78
+  },
+  {
+   "item": "Crusader Mk III",
+   "class": "tank",
+   "number": 18,
+   "max": 6,
+   "max_per": "two_weeks",
+   "first_plan_gt": 88,
+   "last_plan_gt": null
+  },
+  {
+   "item": "Matilda",
+   "class": "tank",
+   "number": 25,
+   "max": 2,
+   "max_per": "month",
+   "first_plan_gt": 9,
+   "last_plan_gt": 74
+  },
+  {
+   "item": "Valentine",
+   "class": "tank",
+   "number": 20,
+   "max": 3,
+   "max_per": "month",
+   "first_plan_gt": 39,
+   "last_plan_gt": null
+  },
+  {
+   "item": "Stuart",
+   "class": "tank",
+   "number": 44,
+   "max": 10,
+   "max_per": "month",
+   "first_plan_gt": 35,
+   "last_plan_gt": 54
+  },
+  {
+   "item": "Grant",
+   "class": "tank",
+   "number": 56,
+   "max": 8,
+   "max_per": "month",
+   "first_plan_gt": 66,
+   "last_plan_gt": null
+  },
+  {
+   "item": "Sherman",
+   "class": "tank",
+   "number": 62,
+   "max": 12,
+   "max_per": "game_turn",
+   "first_plan_gt": 89,
+   "last_plan_gt": null
+  },
+  {
+   "item": "Churchill",
+   "class": "tank",
+   "number": 1,
+   "max": null,
+   "max_per": null,
+   "first_plan_gt": 90,
+   "last_plan_gt": null
+  }
+ ]
+}

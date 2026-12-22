@@ -1,0 +1,194 @@
+{
+ "case": "60.35-60.47, 61.37-61.45, 62.37-62.47, 63.38, 63.46-63.5",
+ "title": "Reinforcement, replacement, release and other limits by scenario",
+ "source": "July 2021 Scenarios book pp.4, 5, 7, 9, 10, 12, 13; scan indexes 77-86",
+ "notes": [
+  "factor applies to the points available. from_ is the first OpStage in which the action is allowed."
+ ],
+ "rows": [
+  {
+   "scenario_group": 60,
+   "case": "60.37",
+   "side": "Axis",
+   "rule": "Convoys for the rest of September 1940 are planned before play, on lanes 2, 3 and 6 only."
+  },
+  {
+   "scenario_group": 60,
+   "case": "60.47",
+   "side": "Commonwealth",
+   "rule": "No Replacement Points may arrive before November 1940.",
+   "first_arrival_gt": 7
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.38",
+   "side": "Commonwealth",
+   "rule": "No replacements in March 1941; none may be pre-planned. Planning starts in the normal course."
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.38",
+   "side": "Commonwealth",
+   "rule": "No unit in Cairo or Alexandria may move in GT 26 OpStage 3.",
+   "at": {
+    "gt": 26,
+    "ops": 3
+   }
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.38",
+   "side": "Commonwealth",
+   "rule": "After that, one battalion may be released per OpStage from Cairo/Alexandria. 22nd Guards Brigade counts as one battalion. Headquarters: any time (stated for 7th Armored).",
+   "per_opstage": 1,
+   "from_": {
+    "gt": 27,
+    "ops": 1
+   }
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.38",
+   "side": "Commonwealth",
+   "rule": "18th Australian Brigade appears in Alexandria and may move in later April OpStages, in addition to the release limit.",
+   "at": {
+    "gt": 27,
+    "ops": 1
+   }
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.38",
+   "side": "Commonwealth",
+   "rule": "7th Armored tank battalions: release one per OpStage, each only when at least 75% of its tanks are repaired.",
+   "per_opstage": 1,
+   "min_repaired": 0.75,
+   "from_": {
+    "gt": 27,
+    "ops": 1
+   }
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.38",
+   "side": "Commonwealth",
+   "rule": "7th Armored: one more non-tank battalion may be released per OpStage.",
+   "per_opstage": 1,
+   "from_": {
+    "gt": 27,
+    "ops": 1
+   }
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.44",
+   "side": "Axis",
+   "rule": "No convoy in the first Game-Turn (26). Convoys for the second and third turns (27, 28) are planned before play."
+  },
+  {
+   "scenario_group": 61,
+   "case": "61.45",
+   "side": "Axis",
+   "rule": "Reinforcements arrive normally."
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.38",
+   "side": "Commonwealth",
+   "rule": "Reinforcements and production as normal."
+  },
+  {
+   "scenario_group": 62,
+   "case": "62.47",
+   "side": "Axis",
+   "rule": "Replacements for all November OpStages are planned before play; after that, plan normally."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.38",
+   "side": "Commonwealth",
+   "rule": "The Last Chance: no reinforcements or replacements.",
+   "scenario": "last-chance"
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.38",
+   "side": "Commonwealth",
+   "rule": "The Long Retreat: Replacement Points available are cut to 10% of the listed maximum, rounded up. The infantry and truck production tables are unaffected.",
+   "scenario": "long-retreat",
+   "factor": 0.1,
+   "rounding": "up"
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.38",
+   "side": "Commonwealth",
+   "rule": "No Replacement Points arrive before GT 105 OpStage 1. Those for GT 105 and GT 106 may be planned before play.",
+   "scenario": "long-retreat",
+   "first_arrival": {
+    "gt": 105,
+    "ops": 1
+   }
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.47",
+   "side": "Axis",
+   "rule": "The Last Chance: no reinforcements or replacements.",
+   "scenario": "last-chance"
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.47",
+   "side": "Axis",
+   "rule": "The Long Retreat: points available are cut to 5% of the Axis Replacement Pool, rounded down. All go to Tripoli and stay there.",
+   "scenario": "long-retreat",
+   "factor": 0.05,
+   "rounding": "down"
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.47",
+   "side": "Axis",
+   "rule": "If the Axis still holds Tobruk, Bardia or Mersa Matruh by GT 105 OpStage 3, 25% of the points in Tripoli may be released the next OpStage (GT 106 OpStage 1).",
+   "scenario": "long-retreat",
+   "factor": 0.25,
+   "at": {
+    "gt": 106,
+    "ops": 1
+   }
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.47",
+   "side": "Axis",
+   "rule": "After that, 25% of all available points, by type and rounded up, may be released in GT 108 OpStage 1.",
+   "scenario": "long-retreat",
+   "factor": 0.25,
+   "rounding": "up",
+   "at": {
+    "gt": 108,
+    "ops": 1
+   }
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.46",
+   "side": "Axis",
+   "rule": "At most 10% of the air force may be in Italy or Sicily.",
+   "factor": 0.1
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.5",
+   "side": "Axis",
+   "rule": "The 10th Light Flotilla may not be used."
+  },
+  {
+   "scenario_group": 63,
+   "case": "63.5",
+   "side": "Commonwealth",
+   "rule": "The Raid on Rommel may not be used."
+  }
+ ]
+}

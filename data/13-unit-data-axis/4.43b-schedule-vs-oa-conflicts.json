@@ -1,0 +1,103 @@
+{
+ "case": "4.43b, 4.45",
+ "title": "Arrival dates and names that differ between the schedule and the OA sheets",
+ "source": "Compared by script: scan p144-p145 against scan p161, p163",
+ "notes": [
+  "Every other scheduled Axis unit has the same date in both places. No authority rule says which wins. Rule 4.42 starts from the schedule, so the suggested default is the schedule date."
+ ],
+ "rows": [
+  {
+   "unit": "5 Panzer Regt HQ",
+   "schedule": {
+    "gt": 22,
+    "ops": 1
+   },
+   "oa_sheet": {
+    "gt": 21,
+    "ops": 2
+   },
+   "kind": "date"
+  },
+  {
+   "unit": "I/5 Panzer Bn",
+   "schedule": {
+    "gt": 22,
+    "ops": 2
+   },
+   "oa_sheet": {
+    "gt": 22,
+    "ops": 1
+   },
+   "kind": "date"
+  },
+  {
+   "unit": "II/5 Panzer Bn",
+   "schedule": {
+    "gt": 24,
+    "ops": 2
+   },
+   "oa_sheet": {
+    "gt": 22,
+    "ops": 2
+   },
+   "kind": "date"
+  },
+  {
+   "unit": "2 MG Bn",
+   "schedule": {
+    "gt": 25,
+    "ops": 3
+   },
+   "oa_sheet": {
+    "gt": 24,
+    "ops": 2
+   },
+   "kind": "date"
+  },
+  {
+   "unit": "164 Light engineer battalion",
+   "schedule": "220 Eng Bn",
+   "oa_sheet": "200th Pioneer Bn, counter 200 (counter sheet 4 shows 220)",
+   "kind": "name"
+  },
+  {
+   "unit": "164 Light recon battalion",
+   "schedule": "164 Aufklarungs Bn",
+   "oa_sheet": "165th Aufklarungs Bn, counter 164",
+   "kind": "name"
+  },
+  {
+   "unit": "57 Bersaglieri (16 Pistoia)",
+   "schedule": "57 Brs Bn",
+   "oa_sheet": "57th Bersaglieri Mitrg Coy, ID Code n (a battalion code)",
+   "kind": "name"
+  },
+  {
+   "unit": "Tank Recovery Squadron",
+   "schedule": {
+    "gt": 24,
+    "ops": 3
+   },
+   "oa_sheet": null,
+   "kind": "not on any OA sheet; counter TANK RECVERY on sheet 4"
+  },
+  {
+   "unit": "21 Panzer Div HQ",
+   "schedule": null,
+   "oa_sheet": {
+    "gt": 58,
+    "ops": 2
+   },
+   "kind": "replacement counter for 5 Le, not a reinforcement"
+  },
+  {
+   "unit": "61 Sirte Div",
+   "schedule": {
+    "gt": 10,
+    "ops": 3
+   },
+   "oa_sheet": null,
+   "kind": "OA sheet never printed"
+  }
+ ]
+}

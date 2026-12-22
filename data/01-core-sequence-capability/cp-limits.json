@@ -1,0 +1,200 @@
+{
+ "case": "6.1, 8.17 (various)",
+ "title": "Limits on spending Capability Points",
+ "source": "July 2021 Land and Air & Logistics rulebooks at the cited cases",
+ "notes": [
+  "limit_factor multiplies CPA. voluntary_only true means forced expenditure may still go beyond it.",
+  "Where several limits apply use the lowest."
+ ],
+ "rows": [
+  {
+   "id": "motorized_default",
+   "case": "6.13, 8.16",
+   "applies_to": "units with CPA above 10",
+   "limit_factor": null,
+   "rounding": null,
+   "voluntary_only": null,
+   "note": "No limit; 1 DP per CP beyond CPA, subject to the Cohesion -26 halt."
+  },
+  {
+   "id": "foot_150",
+   "case": "8.17 (corrected from 50%)",
+   "applies_to": "non-motorized units, base CPA 10 or less",
+   "limit_factor": 1.5,
+   "rounding": null,
+   "voluntary_only": true,
+   "note": "During the unit's own part of the stage only. Examples: 8 to 12, 10 to 15. Reaction and Retreat Before Assault do not count as voluntary spending in the unit's own part."
+  },
+  {
+   "id": "reserve_i",
+   "case": "18.23",
+   "applies_to": "unit released from Reserve I",
+   "limit_factor": 1.0,
+   "rounding": null,
+   "voluntary_only": true,
+   "note": "One offensive Close Assault only that stage."
+  },
+  {
+   "id": "reserve_ii",
+   "case": "18.24",
+   "applies_to": "unit released from Reserve II",
+   "limit_factor": 0.5,
+   "rounding": "down",
+   "voluntary_only": true,
+   "note": "One offensive Close Assault or Probe only that stage."
+  },
+  {
+   "id": "half_rations",
+   "case": "51.23",
+   "applies_to": "unit on half rations of Stores",
+   "limit_factor": 1.0,
+   "rounding": null,
+   "voluntary_only": true,
+   "note": "Also may not voluntarily enter an enemy Zone of Control. Logistics Game."
+  },
+  {
+   "id": "infantry_no_water",
+   "case": "52.52",
+   "applies_to": "infantry without vehicles, deprived of water",
+   "limit_factor": 1.0,
+   "rounding": null,
+   "voluntary_only": true,
+   "note": "No offensive Close Assault; defends at half strength. Logistics Game."
+  },
+  {
+   "id": "vehicles_no_water",
+   "case": "52.51",
+   "applies_to": "vehicles without water",
+   "limit_factor": 0.0,
+   "rounding": null,
+   "voluntary_only": null,
+   "note": "Limit applies to movement: may not move, and may not Close Assault offensively. When defending against Close Assault, halve total raw strength before finding actual strength. The case does not say whether forced movement is also barred. Logistics Game."
+  },
+  {
+   "id": "no_pasta",
+   "case": "52.6",
+   "applies_to": "Italian battalion without its Pasta Point",
+   "limit_factor": 1.0,
+   "rounding": null,
+   "voluntary_only": true,
+   "note": "Lasts for the Game-Turn. Logistics Game."
+  },
+  {
+   "id": "airdropped",
+   "case": "42.47",
+   "applies_to": "unit airdropped this stage",
+   "limit_factor": 1.0,
+   "rounding": null,
+   "voluntary_only": true,
+   "note": "Starts with 5 CP counted as used."
+  },
+  {
+   "id": "air_transported",
+   "case": "42.34",
+   "applies_to": "unit moved by air transport this stage",
+   "limit_factor": 0.0,
+   "rounding": null,
+   "voluntary_only": true,
+   "note": "Whole CPA counts as used: no voluntary move or combat CP; no exceeding CPA by Reaction or Retreat Before Assault."
+  },
+  {
+   "id": "air_pinned",
+   "case": "41.91",
+   "applies_to": "unit pinned by air bombardment, on its own part of the stage",
+   "limit_factor": 0.5,
+   "rounding": "down",
+   "voluntary_only": true,
+   "note": "Non-phasing pinned units may not move or fight voluntarily until their own part."
+  },
+  {
+   "id": "construction_training",
+   "case": "24.12, 17.33",
+   "applies_to": "unit constructing or training",
+   "limit_factor": 0.0,
+   "rounding": null,
+   "voluntary_only": null,
+   "note": "Any CP spent, even by Reaction, halts the work or training for that stage."
+  },
+  {
+   "id": "replacement_points",
+   "case": "20.42d",
+   "applies_to": "Replacement Points not yet absorbed",
+   "limit_factor": 1.0,
+   "rounding": null,
+   "voluntary_only": false,
+   "note": "Exceeding CPA for any reason makes them Cohesion -26."
+  },
+  {
+   "id": "convoy_trucks",
+   "case": "53.22, 8.98",
+   "applies_to": "Second and Third Line Trucks in convoy",
+   "limit_factor": 1.0,
+   "rounding": null,
+   "voluntary_only": false,
+   "note": "Extended CPA 30 heavy and medium, 40 light. If forced beyond it: Breakdown (53.22) or capture (8.98). The two cases disagree."
+  },
+  {
+   "id": "tds",
+   "case": "22.63, 22.66",
+   "applies_to": "Tank Delivery Squadron",
+   "limit_factor": 1.0,
+   "rounding": null,
+   "voluntary_only": true,
+   "note": "If exceeded for any reason, no repairs next Operations Stage."
+  },
+  {
+   "id": "lrdg",
+   "case": "27.37",
+   "applies_to": "desert raiders (CPA 50)",
+   "limit_factor": 1.0,
+   "rounding": null,
+   "voluntary_only": false,
+   "note": "Eliminated if forced beyond."
+  },
+  {
+   "id": "prisoners",
+   "case": "28.13",
+   "applies_to": "Prisoner Points (CPA 8, movement only)",
+   "limit_factor": 1.0,
+   "rounding": null,
+   "voluntary_only": false,
+   "note": ""
+  },
+  {
+   "id": "blow_dump",
+   "case": "54.14",
+   "applies_to": "blowing a supply dump",
+   "limit_factor": 1.0,
+   "rounding": null,
+   "voluntary_only": false,
+   "note": "May not exceed CPA to do it."
+  },
+  {
+   "id": "sweeten_well",
+   "case": "52.17",
+   "applies_to": "sweetening a poisoned well",
+   "limit_factor": 1.0,
+   "rounding": null,
+   "voluntary_only": false,
+   "note": "May not exceed CPA to do it."
+  },
+  {
+   "id": "rba_not_adjacent",
+   "case": "13.23, 13.24",
+   "applies_to": "Retreat Before Assault by a unit not starting adjacent to an enemy combat unit",
+   "limit_factor": null,
+   "rounding": null,
+   "voluntary_only": true,
+   "note": "At most 4 CP or one hex, whichever is greater. Units starting adjacent have no such limit."
+  },
+  {
+   "id": "combat_segment_caps",
+   "case": "11.22, 11.24",
+   "applies_to": "combat costs in one Combat Segment",
+   "limit_factor": null,
+   "rounding": null,
+   "voluntary_only": false,
+   "note": "Phasing at most 5 CP, non-phasing at most 3 CP, whatever happens in the segment."
+  }
+ ]
+}

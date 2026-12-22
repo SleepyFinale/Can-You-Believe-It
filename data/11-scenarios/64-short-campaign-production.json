@@ -1,0 +1,92 @@
+{
+ "case": "64.53, 64.54",
+ "title": "Shorter campaign: production totals that replace the full campaign totals",
+ "source": "July 2021 Scenarios book p.14; scan index 87",
+ "notes": [
+  "new_total replaces the total; it is not a reduction by that number.",
+  "full_campaign_total is copied from data/05-reinforcement-breakdown-repair for checking.",
+  "German production chart, Commonwealth truck table and Commonwealth infantry table: no change.",
+  "Other Italian items: half of the points that could be planned through GT 24, rounding fractions up, are lost. Points plannable later are kept.",
+  "CV L.3 and CV 33/35: exempt from the halving; 60 stay available."
+ ],
+ "rows": [
+  {
+   "side": "Commonwealth",
+   "item": "Armored Recce/Armored Car",
+   "new_total": 75,
+   "full_campaign_total": 90
+  },
+  {
+   "side": "Commonwealth",
+   "item": "Light AA",
+   "new_total": 70,
+   "full_campaign_total": 75
+  },
+  {
+   "side": "Commonwealth",
+   "item": "25-pounders",
+   "new_total": 230,
+   "full_campaign_total": 250
+  },
+  {
+   "side": "Commonwealth",
+   "item": "2-pounders",
+   "new_total": 50,
+   "full_campaign_total": 60
+  },
+  {
+   "side": "Commonwealth",
+   "item": "Mark VI Light",
+   "new_total": 5,
+   "full_campaign_total": 15
+  },
+  {
+   "side": "Commonwealth",
+   "item": "A9 Cruiser",
+   "new_total": 3,
+   "full_campaign_total": 8
+  },
+  {
+   "side": "Commonwealth",
+   "item": "A10 Cruiser",
+   "new_total": 3,
+   "full_campaign_total": 10
+  },
+  {
+   "side": "Commonwealth",
+   "item": "A13 Cruiser",
+   "new_total": 5,
+   "full_campaign_total": 8
+  },
+  {
+   "side": "Commonwealth",
+   "item": "Matilda",
+   "new_total": 20,
+   "full_campaign_total": 25
+  },
+  {
+   "side": "Axis",
+   "item": "Light trucks",
+   "new_total": 800,
+   "full_campaign_total": 835
+  },
+  {
+   "side": "Axis",
+   "item": "Medium trucks",
+   "new_total": 2400,
+   "full_campaign_total": 2890
+  },
+  {
+   "side": "Axis",
+   "item": "Heavy trucks",
+   "new_total": 500,
+   "full_campaign_total": 525
+  },
+  {
+   "side": "Axis",
+   "item": "CV L.3 and CV 33/35 tanks",
+   "new_total": 60,
+   "full_campaign_total": null
+  }
+ ]
+}

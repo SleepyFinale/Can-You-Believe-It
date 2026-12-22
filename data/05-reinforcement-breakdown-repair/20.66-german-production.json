@@ -1,0 +1,334 @@
+{
+ "case": "20.66",
+ "title": "German Production Chart",
+ "source": "1979 scan, Axis Charts & Tables (scan index 175)",
+ "notes": [
+  "first_plan_gt/last_plan_gt are Game-Turns in which the points may be planned; they arrive two Game-Turns later. null = no end date.",
+  "number = whole-game total. two_weeks = weeks 1-2 or weeks 3-4 of a calendar month; month = calendar month, not four weeks from first availability.",
+  "Printed 'Armed Recce' and '75.cm IG18' are read as Armored Recce and 7.5cm IG18."
+ ],
+ "rows": [
+  {
+   "item": "Infantry",
+   "class": "infantry",
+   "tonnage_per_point": 30,
+   "periods": [
+    {
+     "number": 400,
+     "max": 12,
+     "max_per": "game_turn",
+     "first_plan_gt": 38,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "Armored Recce",
+   "class": "armored_recce",
+   "tonnage_per_point": 80,
+   "periods": [
+    {
+     "number": 25,
+     "max": 2,
+     "max_per": "two_weeks",
+     "first_plan_gt": 47,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "Light AA",
+   "class": "anti_air",
+   "tonnage_per_point": 13,
+   "periods": [
+    {
+     "number": 40,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_plan_gt": 59,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "Heavy AA",
+   "class": "anti_air",
+   "tonnage_per_point": 65,
+   "periods": [
+    {
+     "number": 10,
+     "max": 1,
+     "max_per": "month",
+     "first_plan_gt": 59,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "7.5cm IG18",
+   "class": "artillery",
+   "tonnage_per_point": 5,
+   "periods": [
+    {
+     "number": 20,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 45,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "10.5cm K18",
+   "class": "artillery",
+   "tonnage_per_point": 66,
+   "periods": [
+    {
+     "number": 40,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 45,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "15cm sFH18",
+   "class": "artillery",
+   "tonnage_per_point": 65,
+   "periods": [
+    {
+     "number": 10,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 45,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "15cm sIG33",
+   "class": "artillery",
+   "tonnage_per_point": 18,
+   "periods": [
+    {
+     "number": 5,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 45,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "15cm K18",
+   "class": "artillery",
+   "tonnage_per_point": 150,
+   "periods": [
+    {
+     "number": 18,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 45,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "17cm K18",
+   "class": "artillery",
+   "tonnage_per_point": 206,
+   "periods": [
+    {
+     "number": 5,
+     "max": 1,
+     "max_per": "month",
+     "first_plan_gt": 65,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "21cm Mrs.18",
+   "class": "artillery",
+   "tonnage_per_point": 197,
+   "periods": [
+    {
+     "number": 5,
+     "max": 1,
+     "max_per": "month",
+     "first_plan_gt": 60,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "SP 10.5cm",
+   "class": "sp_artillery",
+   "tonnage_per_point": 120,
+   "periods": [
+    {
+     "number": 3,
+     "max": 3,
+     "max_per": "month",
+     "first_plan_gt": 63,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "5cm Pak38",
+   "class": "anti_tank",
+   "tonnage_per_point": 12,
+   "periods": [
+    {
+     "number": 25,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 45,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "2.8cm s.Pz.B.41 / 28/20 Pak",
+   "class": "anti_tank",
+   "tonnage_per_point": 5,
+   "periods": [
+    {
+     "number": 15,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 45,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "7.62cm Pak(R)",
+   "class": "anti_tank",
+   "tonnage_per_point": 15,
+   "periods": [
+    {
+     "number": 22,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 64,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "Marder III",
+   "class": "sp_anti_tank",
+   "tonnage_per_point": 132,
+   "periods": [
+    {
+     "number": 9,
+     "max": 1,
+     "max_per": "month",
+     "first_plan_gt": 64,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "PzII",
+   "class": "tank",
+   "tonnage_per_point": 135,
+   "periods": [
+    {
+     "number": 5,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 41,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "PzIII E",
+   "class": "tank",
+   "tonnage_per_point": 190,
+   "periods": [
+    {
+     "number": 38,
+     "max": 5,
+     "max_per": "game_turn",
+     "first_plan_gt": 53,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "PzIII H",
+   "class": "tank",
+   "tonnage_per_point": 200,
+   "periods": [
+    {
+     "number": 31,
+     "max": 5,
+     "max_per": "game_turn",
+     "first_plan_gt": 53,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "PzIII J Special",
+   "class": "tank",
+   "tonnage_per_point": 220,
+   "periods": [
+    {
+     "number": 17,
+     "max": 2,
+     "max_per": "game_turn",
+     "first_plan_gt": 76,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "PzIV D",
+   "class": "tank",
+   "tonnage_per_point": 215,
+   "periods": [
+    {
+     "number": 18,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 59,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "PzIV E",
+   "class": "tank",
+   "tonnage_per_point": 220,
+   "periods": [
+    {
+     "number": 15,
+     "max": 1,
+     "max_per": "game_turn",
+     "first_plan_gt": 59,
+     "last_plan_gt": null
+    }
+   ]
+  },
+  {
+   "item": "PzIV F2 Special",
+   "class": "tank",
+   "tonnage_per_point": 235,
+   "periods": [
+    {
+     "number": 7,
+     "max": 1,
+     "max_per": "two_weeks",
+     "first_plan_gt": 81,
+     "last_plan_gt": null
+    }
+   ]
+  }
+ ]
+}

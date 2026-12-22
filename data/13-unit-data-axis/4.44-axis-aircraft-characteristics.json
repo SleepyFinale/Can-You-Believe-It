@@ -1,0 +1,744 @@
+{
+ "case": "4.44b, 4.44c",
+ "title": "Italian and German Aircraft Characteristics Charts",
+ "source": "1979 scan p143-p144 (0-based); errata land p010",
+ "notes": [
+  "mission_capability: day = printed !, day_and_night = N, night_only = *, null = dash or dot.",
+  "F = offensive/defensive CAP or strafing; S = Scramble; R = Reconnaissance; D = strafe and/or any bombing; B = Maltese and Land Support bombing.",
+  "Parenthesized TacAir: may never fly a mission that lets it initiate air combat.",
+  "transport: either TOE/Replacement Points or tons of supplies, not both.",
+  "A plane may not carry bombs on Reconnaissance, nor bombs and supplies together. The page p144 header prints the German continuation as 4.44b; it is 4.44c."
+ ],
+ "rows": [
+  {
+   "nationality": "Italian",
+   "type": "C.R. 32",
+   "requires_pilot": true,
+   "range": 42,
+   "tac_air": 3,
+   "may_initiate_air_combat": true,
+   "maneuver": 25,
+   "bombload": 1,
+   "torpedo_capacity": null,
+   "fuel": 1,
+   "mission_capability": {
+    "F": "day",
+    "S": "day",
+    "R": null,
+    "D": "day",
+    "B": null
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "type": "C.R. 42 Falco",
+   "requires_pilot": true,
+   "range": 43,
+   "tac_air": 3,
+   "may_initiate_air_combat": true,
+   "maneuver": 28,
+   "bombload": null,
+   "torpedo_capacity": null,
+   "fuel": 1,
+   "mission_capability": {
+    "F": "day_and_night",
+    "S": "day",
+    "R": null,
+    "D": null,
+    "B": null
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "type": "C.R. 42AS Falco",
+   "requires_pilot": true,
+   "range": 41,
+   "tac_air": 3,
+   "may_initiate_air_combat": true,
+   "maneuver": 27,
+   "bombload": 1,
+   "torpedo_capacity": null,
+   "fuel": 1,
+   "mission_capability": {
+    "F": "day",
+    "S": "day",
+    "R": null,
+    "D": "day",
+    "B": null
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "type": "C 200 Saetta",
+   "requires_pilot": true,
+   "range": 40,
+   "tac_air": 2,
+   "may_initiate_air_combat": true,
+   "maneuver": 33,
+   "bombload": null,
+   "torpedo_capacity": null,
+   "fuel": 1,
+   "mission_capability": {
+    "F": "day",
+    "S": "day",
+    "R": null,
+    "D": "day",
+    "B": null
+   },
+   "transport": null,
+   "note": "Range printed \";40\". Dive capability printed although no bombs may be carried (D also covers strafing)."
+  },
+  {
+   "nationality": "Italian",
+   "type": "C 202 Folgore",
+   "requires_pilot": true,
+   "range": 47,
+   "tac_air": 2,
+   "may_initiate_air_combat": true,
+   "maneuver": 35,
+   "bombload": 1,
+   "torpedo_capacity": null,
+   "fuel": 1,
+   "mission_capability": {
+    "F": "day",
+    "S": "day",
+    "R": null,
+    "D": "day",
+    "B": null
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "type": "G. 50 Freccia",
+   "requires_pilot": true,
+   "range": 57,
+   "tac_air": 3,
+   "may_initiate_air_combat": true,
+   "maneuver": 25,
+   "bombload": null,
+   "torpedo_capacity": null,
+   "fuel": 1,
+   "mission_capability": {
+    "F": "day",
+    "S": "day",
+    "R": null,
+    "D": null,
+    "B": null
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "type": "Re. 2000 Falco I",
+   "requires_pilot": true,
+   "range": 47,
+   "tac_air": 2,
+   "may_initiate_air_combat": true,
+   "maneuver": 34,
+   "bombload": null,
+   "torpedo_capacity": null,
+   "fuel": 2,
+   "mission_capability": {
+    "F": "day",
+    "S": "day",
+    "R": null,
+    "D": null,
+    "B": null
+   },
+   "transport": null,
+   "note": "Errata land p010: appears in no scenario or reinforcement track."
+  },
+  {
+   "nationality": "Italian",
+   "type": "Re. 2001 Falco II",
+   "requires_pilot": true,
+   "range": 42,
+   "tac_air": 3,
+   "may_initiate_air_combat": true,
+   "maneuver": 35,
+   "bombload": null,
+   "torpedo_capacity": null,
+   "fuel": 3,
+   "mission_capability": {
+    "F": "day",
+    "S": "day",
+    "R": null,
+    "D": null,
+    "B": null
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "type": "Bf. 109E",
+   "requires_pilot": true,
+   "range": 41,
+   "tac_air": 6,
+   "may_initiate_air_combat": true,
+   "maneuver": 34,
+   "bombload": null,
+   "torpedo_capacity": null,
+   "fuel": 1,
+   "mission_capability": {
+    "F": "day",
+    "S": "day",
+    "R": null,
+    "D": null,
+    "B": null
+   },
+   "transport": null,
+   "note": "Errata land p010 [4.44c] removes the printed D capability."
+  },
+  {
+   "nationality": "German",
+   "type": "Bf. 109F",
+   "requires_pilot": true,
+   "range": 44,
+   "tac_air": 6,
+   "may_initiate_air_combat": true,
+   "maneuver": 39,
+   "bombload": null,
+   "torpedo_capacity": null,
+   "fuel": 1,
+   "mission_capability": {
+    "F": "day",
+    "S": "day",
+    "R": null,
+    "D": null,
+    "B": null
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "type": "Bf. 109G",
+   "requires_pilot": true,
+   "range": 53,
+   "tac_air": 8,
+   "may_initiate_air_combat": true,
+   "maneuver": 36,
+   "bombload": null,
+   "torpedo_capacity": null,
+   "fuel": 1,
+   "mission_capability": {
+    "F": "day",
+    "S": "day",
+    "R": null,
+    "D": null,
+    "B": null
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "type": "Bf. 110 (fighter)",
+   "requires_pilot": true,
+   "range": 70,
+   "tac_air": 5,
+   "may_initiate_air_combat": true,
+   "maneuver": 30,
+   "bombload": null,
+   "torpedo_capacity": null,
+   "fuel": 1,
+   "mission_capability": {
+    "F": "day_and_night",
+    "S": "night_only",
+    "R": null,
+    "D": "day",
+    "B": null
+   },
+   "transport": null,
+   "note": "Maneuver 32 as printed applies only on night missions, otherwise 30 (errata land p010 [4.44c]). Owner picks either Bf. 110 row each time the plane is readied.",
+   "maneuver_night": 32
+  },
+  {
+   "nationality": "German",
+   "type": "Bf. 110 (bomber)",
+   "requires_pilot": true,
+   "range": 57,
+   "tac_air": 5,
+   "may_initiate_air_combat": false,
+   "maneuver": 28,
+   "bombload": 5,
+   "torpedo_capacity": null,
+   "fuel": 1,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": "day",
+    "D": null,
+    "B": null
+   },
+   "transport": null,
+   "note": "Printed with R only although it carries 5 bomb points; possibly a misplaced D. As printed."
+  },
+  {
+   "nationality": "German",
+   "type": "Ju. 88C",
+   "requires_pilot": true,
+   "range": 140,
+   "tac_air": 6,
+   "may_initiate_air_combat": true,
+   "maneuver": 30,
+   "bombload": null,
+   "torpedo_capacity": null,
+   "fuel": 2,
+   "mission_capability": {
+    "F": "day_and_night",
+    "S": "night_only",
+    "R": null,
+    "D": null,
+    "B": null
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "type": "Ba 65",
+   "requires_pilot": false,
+   "range": 55,
+   "tac_air": 4,
+   "may_initiate_air_combat": false,
+   "maneuver": 18,
+   "bombload": 10,
+   "torpedo_capacity": null,
+   "fuel": 2,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": null,
+    "D": "day",
+    "B": null
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "type": "Ba 88 Lince",
+   "requires_pilot": false,
+   "range": 92,
+   "tac_air": 4,
+   "may_initiate_air_combat": false,
+   "maneuver": 16,
+   "bombload": 11,
+   "torpedo_capacity": null,
+   "fuel": 3,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": null,
+    "D": null,
+    "B": "day"
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "type": "B.R. 20 Cicogna",
+   "requires_pilot": false,
+   "range": 145,
+   "tac_air": 2,
+   "may_initiate_air_combat": false,
+   "maneuver": 17,
+   "bombload": 17,
+   "torpedo_capacity": null,
+   "fuel": 3,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": null,
+    "D": null,
+    "B": "day_and_night"
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "type": "Ca 309 Ghibli",
+   "requires_pilot": false,
+   "range": 84,
+   "tac_air": 2,
+   "may_initiate_air_combat": false,
+   "maneuver": 9,
+   "bombload": 4,
+   "torpedo_capacity": null,
+   "fuel": 2,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": "day",
+    "D": null,
+    "B": "day"
+   },
+   "transport": {
+    "printed": "0 or 1/2",
+    "toe_or_replacement_points": 0,
+    "paradrop_only": false,
+    "supply_tons": 0.5
+   },
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "type": "Ca 311",
+   "requires_pilot": false,
+   "range": 108,
+   "tac_air": 2,
+   "may_initiate_air_combat": false,
+   "maneuver": 10,
+   "bombload": 4,
+   "torpedo_capacity": null,
+   "fuel": 2,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": "day",
+    "D": null,
+    "B": "day"
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "type": "Cant Z. 501 Gabbiano",
+   "requires_pilot": false,
+   "range": 130,
+   "tac_air": 2,
+   "may_initiate_air_combat": false,
+   "maneuver": 7,
+   "bombload": 7,
+   "torpedo_capacity": null,
+   "fuel": 2,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": "day",
+    "D": null,
+    "B": "day"
+   },
+   "transport": null,
+   "note": "Flying boat. TacAir printed \"(2\" without the closing parenthesis."
+  },
+  {
+   "nationality": "Italian",
+   "type": "Cant Z. 506B Airone/35",
+   "requires_pilot": false,
+   "range": 110,
+   "tac_air": 3,
+   "may_initiate_air_combat": false,
+   "maneuver": 14,
+   "bombload": 11,
+   "torpedo_capacity": 8,
+   "fuel": 3,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": "day",
+    "D": null,
+    "B": "day"
+   },
+   "transport": null,
+   "note": "Flying boat. Range blank in 1979; 110 from errata land p010 [4.44b]."
+  },
+  {
+   "nationality": "Italian",
+   "type": "Cant Z. 1007bis Alcione",
+   "requires_pilot": false,
+   "range": 120,
+   "tac_air": 3,
+   "may_initiate_air_combat": false,
+   "maneuver": 23,
+   "bombload": 15,
+   "torpedo_capacity": 10,
+   "fuel": 4,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": null,
+    "D": null,
+    "B": "day"
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "type": "Ro 37bis",
+   "requires_pilot": false,
+   "range": 93,
+   "tac_air": 2,
+   "may_initiate_air_combat": false,
+   "maneuver": 20,
+   "bombload": 2,
+   "torpedo_capacity": null,
+   "fuel": 2,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": "day",
+    "D": null,
+    "B": "day"
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "type": "S.M. 79 Sparviero",
+   "requires_pilot": false,
+   "range": 120,
+   "tac_air": 4,
+   "may_initiate_air_combat": false,
+   "maneuver": 19,
+   "bombload": 12,
+   "torpedo_capacity": 6,
+   "fuel": 3,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": null,
+    "D": null,
+    "B": "day"
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "type": "S.M. 81 Pipistrello",
+   "requires_pilot": false,
+   "range": 90,
+   "tac_air": 5,
+   "may_initiate_air_combat": false,
+   "maneuver": 14,
+   "bombload": 11,
+   "torpedo_capacity": null,
+   "fuel": 3,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": "day",
+    "D": null,
+    "B": "day_and_night"
+   },
+   "transport": {
+    "printed": "1P or 2 1/2",
+    "toe_or_replacement_points": 1,
+    "paradrop_only": true,
+    "supply_tons": 2.5
+   },
+   "note": null
+  },
+  {
+   "nationality": "Italian",
+   "type": "S.M. 84",
+   "requires_pilot": false,
+   "range": 101,
+   "tac_air": 4,
+   "may_initiate_air_combat": false,
+   "maneuver": 16,
+   "bombload": 22,
+   "torpedo_capacity": 14,
+   "fuel": 4,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": null,
+    "D": null,
+    "B": "day"
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "type": "Ar. 196",
+   "requires_pilot": false,
+   "range": 60,
+   "tac_air": 3,
+   "may_initiate_air_combat": false,
+   "maneuver": 10,
+   "bombload": 1,
+   "torpedo_capacity": null,
+   "fuel": 1,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": "day",
+    "D": null,
+    "B": "day"
+   },
+   "transport": null,
+   "note": "Flying boat."
+  },
+  {
+   "nationality": "German",
+   "type": "Fw. 200 C",
+   "requires_pilot": false,
+   "range": 205,
+   "tac_air": 5,
+   "may_initiate_air_combat": false,
+   "maneuver": 21,
+   "bombload": 14,
+   "torpedo_capacity": null,
+   "fuel": 3,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": "day",
+    "D": "day",
+    "B": null
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "type": "He. 111",
+   "requires_pilot": false,
+   "range": 112,
+   "tac_air": 6,
+   "may_initiate_air_combat": false,
+   "maneuver": 22,
+   "bombload": 27,
+   "torpedo_capacity": null,
+   "fuel": 3,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": null,
+    "D": "day_and_night",
+    "B": null
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "type": "Hs. 126",
+   "requires_pilot": false,
+   "range": 45,
+   "tac_air": 2,
+   "may_initiate_air_combat": false,
+   "maneuver": 14,
+   "bombload": 2,
+   "torpedo_capacity": null,
+   "fuel": 1,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": "day",
+    "D": "day",
+    "B": null
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "type": "Ju. 52/3m",
+   "requires_pilot": false,
+   "range": 72,
+   "tac_air": 2,
+   "may_initiate_air_combat": false,
+   "maneuver": 8,
+   "bombload": null,
+   "torpedo_capacity": null,
+   "fuel": 2,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": null,
+    "D": null,
+    "B": null
+   },
+   "transport": {
+    "printed": "1 or 2 1/2",
+    "toe_or_replacement_points": 1,
+    "paradrop_only": false,
+    "supply_tons": 2.5
+   },
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "type": "Ju. 87B",
+   "requires_pilot": false,
+   "range": 36,
+   "tac_air": 3,
+   "may_initiate_air_combat": false,
+   "maneuver": 25,
+   "bombload": 5,
+   "torpedo_capacity": null,
+   "fuel": 1,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": null,
+    "D": "day",
+    "B": null
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "type": "Ju. 87D",
+   "requires_pilot": false,
+   "range": 62,
+   "tac_air": 4,
+   "may_initiate_air_combat": false,
+   "maneuver": 22,
+   "bombload": 20,
+   "torpedo_capacity": null,
+   "fuel": 2,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": null,
+    "D": "day",
+    "B": null
+   },
+   "transport": null,
+   "note": null
+  },
+  {
+   "nationality": "German",
+   "type": "Ju. 88D",
+   "requires_pilot": false,
+   "range": 118,
+   "tac_air": 5,
+   "may_initiate_air_combat": false,
+   "maneuver": 25,
+   "bombload": 33,
+   "torpedo_capacity": null,
+   "fuel": 2,
+   "mission_capability": {
+    "F": null,
+    "S": null,
+    "R": "day",
+    "D": "day",
+    "B": null
+   },
+   "transport": null,
+   "note": null
+  }
+ ]
+}

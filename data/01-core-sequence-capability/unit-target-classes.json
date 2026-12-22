@@ -1,0 +1,44 @@
+{
+ "case": "3.21-3.23",
+ "title": "Target classes for Barrage, Strafing and Bombardment",
+ "source": "July 2021 Land book p. 6",
+ "notes": [
+  "A gun or anti-tank unit holding some weapons with and some without an Armor Protection Rating counts as two units for targeting."
+ ],
+ "rows": [
+  {
+   "target_class": "infantry",
+   "members": [
+    "All Infantry-Type",
+    "Engineers",
+    "Headquarters with a defensive Close Assault Rating but no Armor Protection Rating",
+    "Squadron Ground Support Units",
+    "Recce-Type without an Armor Protection Rating"
+   ]
+  },
+  {
+   "target_class": "armor",
+   "members": [
+    "All Tank-Type",
+    "Dummy Tank Formations",
+    "Tank Recovery Squadrons",
+    "Headquarters with an Armor Protection Rating",
+    "Recce-Type with an Armor Protection Rating",
+    "Artillery- and Anti-Tank-Type with an Armor Protection Rating (self-propelled artillery, tank destroyers)"
+   ]
+  },
+  {
+   "target_class": "gun",
+   "members": [
+    "Artillery-, Anti-Aircraft- and Anti-Tank-Type comprising any TOE points without an Armor Protection Rating",
+    "Headquarters and infantry with Barrage capability"
+   ]
+  },
+  {
+   "target_class": "truck",
+   "members": [
+    "All Trucks"
+   ]
+  }
+ ]
+}

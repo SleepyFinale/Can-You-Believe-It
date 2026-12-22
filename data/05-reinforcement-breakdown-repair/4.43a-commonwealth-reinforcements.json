@@ -1,0 +1,4469 @@
+{
+ "case": "4.43a",
+ "title": "Commonwealth Land Unit Reinforcement and Withdrawal Schedule",
+ "source": "1979 scan, Commonwealth Charts & Tables (scan indexes 113-114); errata 2021 Land p.10 (4.43a)",
+ "notes": [
+  "game_turn/op_stage: the printed cross-references are OpS/GT (See 3/23); here they are stored GT/OpS in trucks_as_withdrawn.",
+  "trucks are 1st Line (attached) Truck Points and may be divided freely among the units unless a note says whose they are. The totals in rows with two groups are summed; the note has the split.",
+  "transport_required (printed Tpt a/b): a withdrawn unit must take Truck Points worth at least a (Light 1/2, Medium 1, Heavy 2), or b motorization points if Logistics is abstracted.",
+  "trucks_as_withdrawn: the unit returns with the same distribution of trucks it left with on those dates.",
+  "Returning units come back at maximum TOE unless noted, upgraded if eligible, at no cost to Production. A returning tank or gun unit (not HQ) may be refitted with any eligible weapon system in existence at the time of its withdrawal.",
+  "Units of one parent may arrive in the same hex, attached as wished, within stacking limits; units of different parents arrive in separate hexes if possible.",
+  "parent: printed bracket; '2/1 SA' = 2nd Bde of 1 SA Div. All New Zealand units except the railroad battalions belong to 2 NZ (chart note), filled in here where the chart omits it. '*' is printed as is. type: I infantry, R recon, AT anti-tank. Spelling follows the chart except obvious typos."
+ ],
+ "rows": [
+  {
+   "game_turn": 1,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "Polish Bde",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 2,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "2 RTR",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "7 RTR",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "6th NZ Fld Arty Regt",
+     "hq_only": false,
+     "parent": "2 NZ",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 3,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1 Fld Arty Regt",
+     "hq_only": false,
+     "parent": "4 In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 4,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "3rd Hussars",
+     "hq_only": false,
+     "parent": "7",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": "Bracket is printed as an italic character that could be 7 or T; italics mean a parent formation, so read as 7 (7th Armoured).",
+   "errata": null
+  },
+  {
+   "game_turn": 5,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "7 In Bde",
+     "hq_only": false,
+     "parent": "4 In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 5,
+    "medium": 20,
+    "heavy": 0
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 6,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "6 NZ Bde",
+     "hq_only": false,
+     "parent": "2 NZ",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 25,
+    "medium": 85,
+    "heavy": 5
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 7,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "2/2 Aus Fld Arty Regt",
+     "hq_only": false,
+     "parent": "6 Aus",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 8,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "11th Czech Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 9,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "19 Aus Bde",
+     "hq_only": false,
+     "parent": "6 Aus",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 28,
+    "medium": 74,
+    "heavy": 15
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 9,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "107th RHA",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 11,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "2/1 Aus Fld Arty Regt",
+     "hq_only": false,
+     "parent": "6 Aus",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "106 RHA",
+     "hq_only": false,
+     "parent": null,
+     "type": "AT",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 11,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "13th LAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 12,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "74th HAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "52nd LAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 13,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "20 Aus Bde",
+     "hq_only": false,
+     "parent": "9 Aus",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 25,
+    "heavy": 6
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 13,
+   "op_stage": 3,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "5th In Bde",
+     "hq_only": false,
+     "parent": "4 In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 10,
+    "motorization_points": 10
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 14,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "18 Aus Bde",
+     "hq_only": false,
+     "parent": "*",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 12,
+    "medium": 30,
+    "heavy": 10
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 14,
+   "op_stage": 3,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "7 In Bde",
+     "hq_only": false,
+     "parent": "4 In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 23,
+    "motorization_points": 20
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 15,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "2nd Armored Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "1st RHA",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "51 Fld Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "2nd HAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 4,
+    "medium": 72,
+    "heavy": 13
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": "Trucks belong to 2nd Armored Div",
+   "errata": null
+  },
+  {
+   "game_turn": 15,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "104th RHA",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 15,
+   "op_stage": 2,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "4 In Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "Less 5th & 7th Bdes"
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 16,
+    "motorization_points": 12
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 16,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "64th Medium Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 19,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "\"A\"",
+     "hq_only": false,
+     "parent": "SpecSrvc",
+     "type": "I",
+     "note": "Layforce Commando (20.14)"
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Alexandria",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 20,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "9 Aus Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "26 Aus Bde",
+     "hq_only": false,
+     "parent": "9 Aus",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "2/3 Aus AT Bn",
+     "hq_only": false,
+     "parent": "9 Aus",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "22nd Guards Bde",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 25,
+    "heavy": 6
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 21,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "24 Aus Bde",
+     "hq_only": false,
+     "parent": "9 Aus",
+     "type": null,
+     "note": "Less 2/32 Aus Bn"
+    },
+    {
+     "name": "70 Infantry Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 34,
+    "heavy": 6
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 23,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "3rd In Motor Bde",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "Less 2 In Fld Arty Bn"
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 25,
+    "heavy": 0
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 23,
+   "op_stage": 3,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "1st Armored Bde",
+     "hq_only": false,
+     "parent": "2",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 40,
+    "motorization_points": 30
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 25,
+   "op_stage": 1,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "4th NZ Bde",
+     "hq_only": false,
+     "parent": "2 NZ",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 10,
+    "motorization_points": 10
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 25,
+   "op_stage": 2,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "2 NZ Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "Less 4th & 5th Bdes, 4th Fld Arty Regt and 6th Fld Arty Regt"
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 25,
+    "motorization_points": 15
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 26,
+   "op_stage": 1,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "16th Aus Bde",
+     "hq_only": false,
+     "parent": "6 Aus",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 20,
+    "motorization_points": 20
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 27,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "73rd AT Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 27,
+   "op_stage": 2,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "6 Aus Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "Less 16th & 17th Bdes"
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 78,
+    "motorization_points": 50
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 28,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "61st HAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 28,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "42 RTR",
+     "hq_only": false,
+     "parent": "1 Army",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 4,
+    "heavy": 0
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": "Added by 2021 Land p.10 (4.43a). Printed 'T: 4M 64 2'; the trailing '64 2' matches the next row's GT/OpS (64/2) and is read as a stray, so trucks = 4 Medium."
+  },
+  {
+   "game_turn": 28,
+   "op_stage": 2,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "17 Aus Bde",
+     "hq_only": false,
+     "parent": "6 Aus",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 20,
+    "motorization_points": 20
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 28,
+   "op_stage": 3,
+   "action": "return",
+   "units": [
+    {
+     "name": "4 In Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "Less 7th & 11th Bdes"
+    }
+   ],
+   "trucks": {
+    "light": 30,
+    "medium": 74,
+    "heavy": 16
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo or Alexandria",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 29,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "4 RTR",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "Desert Tank Delivery Squadron A",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "Desert Tank Delivery Squadron B",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "Desert Tank Delivery Squadron C",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 29,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "9 Aus Cavalry Regt",
+     "hq_only": false,
+     "parent": "9 Aus",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "2/7 Aus Fld Arty Regt",
+     "hq_only": false,
+     "parent": "9 Aus",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "2/8 Aus Fld Arty Regt",
+     "hq_only": false,
+     "parent": "9 Aus",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "2/12 Aus Fld Arty Regt",
+     "hq_only": false,
+     "parent": "9 Aus",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "2/3 Aus LAA Regt",
+     "hq_only": false,
+     "parent": "9 Aus",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "2/1 Aus Pioneer Bn",
+     "hq_only": false,
+     "parent": "9 Aus",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "2/5 Mahratta Light Infantry Bn",
+     "hq_only": false,
+     "parent": "In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 30,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "2/2 Aus MG Bn",
+     "hq_only": false,
+     "parent": "9 Aus",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 30,
+   "op_stage": 1,
+   "action": "return",
+   "units": [
+    {
+     "name": "11 In Bde",
+     "hq_only": false,
+     "parent": "4 In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 4,
+    "medium": 6,
+    "heavy": 1
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo or Alexandria",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 30,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "37th LAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 30,
+   "op_stage": 2,
+   "action": "return",
+   "units": [
+    {
+     "name": "7 In Bde",
+     "hq_only": false,
+     "parent": "4 In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 4,
+    "medium": 6,
+    "heavy": 1
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo or Alexandria",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 31,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1st, The Royal Dragoons",
+     "hq_only": false,
+     "parent": null,
+     "type": "R",
+     "note": null
+    },
+    {
+     "name": "1st LAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 31,
+   "op_stage": 1,
+   "action": "return",
+   "units": [
+    {
+     "name": "6th NZ Bde",
+     "hq_only": false,
+     "parent": "2 NZ",
+     "type": null,
+     "note": "Three infantry battalions each with only 2 TOE Strength Points"
+    }
+   ],
+   "trucks": {
+    "light": 6,
+    "medium": 6,
+    "heavy": 0
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo or Alexandria",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 31,
+   "op_stage": 1,
+   "action": "return",
+   "units": [
+    {
+     "name": "1st Armored Bde",
+     "hq_only": false,
+     "parent": "2",
+     "type": null,
+     "note": "Entire brigade is treated as a training battalion, see OA Sheet"
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": [
+    "23/3"
+   ],
+   "arrival_location": "Cairo or Alexandria",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 32,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1 SA Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "5 SA Bde",
+     "hq_only": false,
+     "parent": "1 SA",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "1st Imperial Light Horse",
+     "hq_only": false,
+     "parent": "3/2 SA",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "10 NZ RR Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 34,
+    "heavy": 5
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 32,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1st SA LAA Regt",
+     "hq_only": false,
+     "parent": "1 SA",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 32,
+   "op_stage": 3,
+   "action": "arrive_replacement_points",
+   "units": [],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Alexandria",
+   "note": "Tiger Convoy: tank Replacement Points treated as reinforcements",
+   "errata": null,
+   "replacement_points": [
+    {
+     "item": "Mark VI Light",
+     "points": 4
+    },
+    {
+     "item": "Crusader Mk I",
+     "points": 13
+    },
+    {
+     "item": "Matilda",
+     "points": 27
+    },
+    {
+     "item": "A13 Cruiser",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "game_turn": 33,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "4th Fld Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 35,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "14 Infantry Bde",
+     "hq_only": false,
+     "parent": "70",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "5 NZ Bde",
+     "hq_only": false,
+     "parent": "2 NZ",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "5 NZ Fld Arty Regt",
+     "hq_only": false,
+     "parent": "2 NZ",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "7 NZ AT Regt",
+     "hq_only": false,
+     "parent": "2 NZ",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "14 NZ LAA Regt",
+     "hq_only": false,
+     "parent": "2 NZ",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 5,
+    "medium": 25,
+    "heavy": 6
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": "Trucks belong to 14 Infantry Bde",
+   "errata": null
+  },
+  {
+   "game_turn": 35,
+   "op_stage": 1,
+   "action": "return",
+   "units": [
+    {
+     "name": "Remainder of 2nd NZ Division",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "The seven infantry-type units each with two TOE Strength Points"
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": [
+    "25/1",
+    "25/2"
+   ],
+   "arrival_location": "Cairo or Alexandria",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 36,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1st Army Tank Bde",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "Less 42 RTR"
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 20,
+    "heavy": 4
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 36,
+   "op_stage": 1,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "5 In Bde",
+     "hq_only": false,
+     "parent": "4 In",
+     "type": null,
+     "note": "again"
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 32,
+    "motorization_points": 30
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 36,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "2 SA Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 36,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "2 SA Bde",
+     "hq_only": false,
+     "parent": "1 SA",
+     "type": null,
+     "note": "Less Capetown Highlanders"
+    },
+    {
+     "name": "1 SA AT Regt",
+     "hq_only": false,
+     "parent": "1 SA",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "150 Infantry Bde",
+     "hq_only": false,
+     "parent": "50",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 18,
+    "medium": 64,
+    "heavy": 7
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": "1 SA: 10L 34M 5H; 150 Bde: 8L 30M 2H",
+   "errata": null
+  },
+  {
+   "game_turn": 36,
+   "op_stage": 3,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "70 Infantry Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "16 Infantry Bde",
+     "hq_only": false,
+     "parent": "70",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 20,
+    "motorization_points": 20
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 37,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1st SA Bde",
+     "hq_only": false,
+     "parent": "1 SA",
+     "type": null,
+     "note": "Less 1st Transvaal Scots"
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 34,
+    "heavy": 6
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 38,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "Capetown Highlanders Bn",
+     "hq_only": false,
+     "parent": "2/1 SA",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "President Steyn MG Bn",
+     "hq_only": false,
+     "parent": "1 SA",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "3 SA Bde",
+     "hq_only": false,
+     "parent": "2 SA",
+     "type": null,
+     "note": "Less 1st Imperial Light Horse"
+    },
+    {
+     "name": "6 SA Bde",
+     "hq_only": false,
+     "parent": "2 SA",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 20,
+    "medium": 68,
+    "heavy": 12
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 38,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "9 In Bde",
+     "hq_only": false,
+     "parent": "5 In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 25,
+    "heavy": 5
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 38,
+   "op_stage": 2,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "1st Essex Bn",
+     "hq_only": false,
+     "parent": "23/70",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "1st Durham Light Infantry Bn",
+     "hq_only": false,
+     "parent": "23/70",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 15,
+    "motorization_points": 15
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 38,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1st Transvaal Scots",
+     "hq_only": false,
+     "parent": "1/1 SA",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "5 In Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "144th Fld Arty Regt",
+     "hq_only": false,
+     "parent": "5 In",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "18th Fld Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 4,
+    "heavy": 5
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": "Trucks belong to 5 In",
+   "errata": null
+  },
+  {
+   "game_turn": 40,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "10 In Bde",
+     "hq_only": false,
+     "parent": "5 In",
+     "type": null,
+     "note": "Less 3/18 Royal Garhwal Rifles"
+    }
+   ],
+   "trucks": {
+    "light": 9,
+    "medium": 25,
+    "heavy": 5
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 40,
+   "op_stage": 1,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "14 Infantry Bde",
+     "hq_only": false,
+     "parent": "70",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 20,
+    "motorization_points": 20
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 40,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "29 In Bde",
+     "hq_only": false,
+     "parent": "5 In",
+     "type": null,
+     "note": "Less 3/2 Punjab Regt"
+    },
+    {
+     "name": "1st DOY Cavalry",
+     "hq_only": false,
+     "parent": null,
+     "type": "R",
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 25,
+    "heavy": 5
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": "Trucks belong to 29/5 In",
+   "errata": null
+  },
+  {
+   "game_turn": 41,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "Die Middelandse MG Regt",
+     "hq_only": false,
+     "parent": "2 SA",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "14th LAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "87th HAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 41,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "3/2 Punjab Regt",
+     "hq_only": false,
+     "parent": "29/5 In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 42,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "88th HAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 43,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "102nd AT Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "57th HAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 43,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "7 SA Recce Bn",
+     "hq_only": false,
+     "parent": "2 SA",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "28 Fld Arty Regt",
+     "hq_only": false,
+     "parent": "5 In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 43,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "16th LAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "94th HAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 44,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1st SA Fld Arty Regt",
+     "hq_only": false,
+     "parent": "2 SA",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "2nd SA Fld Arty Regt",
+     "hq_only": false,
+     "parent": "2 SA",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "5th SA Fld Arty Regt",
+     "hq_only": false,
+     "parent": "2 SA",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "4th SA Armored Car Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "27th Medium Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "68th Medium Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 44,
+   "op_stage": 2,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "150 Infantry Bde",
+     "hq_only": false,
+     "parent": "50",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 38,
+    "motorization_points": 32
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 44,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "4 SA Bde",
+     "hq_only": false,
+     "parent": "2 SA",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 34,
+    "heavy": 6
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 45,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "4 SA Fld Arty Regt",
+     "hq_only": false,
+     "parent": "1 SA",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "2 SA AT Regt",
+     "hq_only": false,
+     "parent": "2 SA",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "2 SA LAA Regt",
+     "hq_only": false,
+     "parent": "2 SA",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "2nd LAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "89th HAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 46,
+   "op_stage": 1,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "18 Aus Bde",
+     "hq_only": false,
+     "parent": "7 Aus",
+     "type": null,
+     "note": "All units assigned to the 7th Australian Division"
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 56,
+    "motorization_points": 40
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 46,
+   "op_stage": 3,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "5 In Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "Less 10th & 29th Bdes"
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 27,
+    "motorization_points": 20
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 47,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "3rd SA Armored Car Bn",
+     "hq_only": false,
+     "parent": "1 SA",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 47,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "Special Air Service Brigade",
+     "hq_only": false,
+     "parent": null,
+     "type": "I",
+     "note": null
+    },
+    {
+     "name": "6th SA Armored Car Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 48,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "60 Fld Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "25th LAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 49,
+   "op_stage": 2,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "9 Aus Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "Less 20th & 26th Bdes"
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 67,
+    "motorization_points": 47
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 50,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1 SA Road Construction Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 50,
+   "op_stage": 1,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "10 In Bde",
+     "hq_only": false,
+     "parent": "5 In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 39,
+    "motorization_points": 30
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 50,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "23 Brigade AT Coy",
+     "hq_only": false,
+     "parent": "23/70",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 50,
+   "op_stage": 2,
+   "action": "return",
+   "units": [
+    {
+     "name": "16 Infantry Bde",
+     "hq_only": false,
+     "parent": "70",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": [
+    "36/3"
+   ],
+   "arrival_location": "Cairo or Alexandria",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 50,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "13th NZ RR Bn",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 51,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "3rd SA Fld Regt",
+     "hq_only": false,
+     "parent": "1 SA",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 51,
+   "op_stage": 1,
+   "action": "replace",
+   "units": [
+    {
+     "name": "32nd Armored Brigade",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": "Replaces the 3rd Armored Brigade's HQ",
+   "errata": null
+  },
+  {
+   "game_turn": 51,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "22nd Armored Bde",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 5,
+    "medium": 30,
+    "heavy": 6
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 51,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "23 Infantry Bde",
+     "hq_only": true,
+     "parent": "70",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "4th Borderers",
+     "hq_only": false,
+     "parent": "23/70",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 51,
+   "op_stage": 3,
+   "action": "return",
+   "units": [
+    {
+     "name": "1st Essex Bn",
+     "hq_only": false,
+     "parent": "23/70",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "1st Durham Light Infantry Bn",
+     "hq_only": false,
+     "parent": "23/70",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": [
+    "38/2"
+   ],
+   "arrival_location": "Cairo or Alexandria",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 52,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "7 SA Fld Arty Regt",
+     "hq_only": false,
+     "parent": "1 SA",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 53,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "3/18 Royal Garhwals",
+     "hq_only": false,
+     "parent": "10/5 In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 53,
+   "op_stage": 2,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "26 Aus Bde",
+     "hq_only": false,
+     "parent": "9 Aus",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 33,
+    "motorization_points": 21
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 54,
+   "op_stage": 1,
+   "action": "return",
+   "units": [
+    {
+     "name": "14 Infantry Bde",
+     "hq_only": false,
+     "parent": "70",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": [
+    "40/1"
+   ],
+   "arrival_location": "Cairo or Alexandria",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 54,
+   "op_stage": 2,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "20 Aus Bde",
+     "hq_only": false,
+     "parent": "9 Aus",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 33,
+    "motorization_points": 21
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 55,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "67th Medium Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 56,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "78th Fld Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 56,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1st Armored Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 2,
+    "medium": 2,
+    "heavy": 0
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 58,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "50th Recce Regt",
+     "hq_only": false,
+     "parent": "50",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "34th LAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 58,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "2nd Armored Bde",
+     "hq_only": false,
+     "parent": "1",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "12th Lancers Bn",
+     "hq_only": false,
+     "parent": "1 Spt/1",
+     "type": "R",
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 30,
+    "heavy": 6
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": "Trucks belong to 2/1",
+   "errata": null
+  },
+  {
+   "game_turn": 58,
+   "op_stage": 3,
+   "action": "return",
+   "units": [
+    {
+     "name": "150 Infantry Bde",
+     "hq_only": false,
+     "parent": "50",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": [
+    "44/2"
+   ],
+   "arrival_location": "Cairo or Alexandria",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 59,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "68th HAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "69th HAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 59,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1st Support Group",
+     "hq_only": false,
+     "parent": "1",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 8,
+    "medium": 30,
+    "heavy": 6
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 60,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "3/10 Baluch Regt",
+     "hq_only": false,
+     "parent": "In",
+     "type": "I",
+     "note": null
+    },
+    {
+     "name": "1/1 Punjab Regt",
+     "hq_only": false,
+     "parent": "In",
+     "type": "I",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 60,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "111th Fld Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "154th Fld Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "95th AT Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 62,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1 Free French Bde",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "2nd Battalion de legion etranger",
+     "hq_only": false,
+     "parent": "1 FF",
+     "type": "I",
+     "note": null
+    },
+    {
+     "name": "3rd Battalion de legion etranger",
+     "hq_only": false,
+     "parent": "1 FF",
+     "type": "I",
+     "note": null
+    },
+    {
+     "name": "2nd Bn de marche",
+     "hq_only": false,
+     "parent": "1 FF",
+     "type": "I",
+     "note": null
+    },
+    {
+     "name": "1st Bn du Pacifique",
+     "hq_only": false,
+     "parent": "1 FF",
+     "type": "I",
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 15,
+    "heavy": 3
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 63,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1st Regt d'artillerie",
+     "hq_only": false,
+     "parent": "1 FF X",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 63,
+   "op_stage": 1,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "Polish Bde",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 25,
+    "motorization_points": 20
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 63,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "2nd NA AT Coy",
+     "hq_only": false,
+     "parent": "1 FF X",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "1st Bn de fusiliers",
+     "hq_only": false,
+     "parent": "1 FF X",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 64,
+   "op_stage": 2,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "32nd Army Tank Bde",
+     "hq_only": false,
+     "parent": "2",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 20,
+    "motorization_points": 15
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": "Added by 2021 Land p.10 (4.43a); absent from the 1979 schedule."
+  },
+  {
+   "game_turn": 65,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1st Sherwood Forresters",
+     "hq_only": false,
+     "parent": null,
+     "type": "I",
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 2,
+    "medium": 10,
+    "heavy": 0
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 65,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1st Bn d'infanterie de marine",
+     "hq_only": false,
+     "parent": "1 FF X",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 0,
+    "medium": 5,
+    "heavy": 0
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 66,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "82nd LAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 67,
+   "op_stage": 1,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "7 Armored Bde",
+     "hq_only": true,
+     "parent": "7",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 3,
+    "motorization_points": 2
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 68,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "50 Infantry Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "2nd Chesire MG Bn",
+     "hq_only": false,
+     "parent": "50",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "74th Fld Arty Regt",
+     "hq_only": false,
+     "parent": "50",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 1,
+    "medium": 8,
+    "heavy": 5
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 69,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "69 Infantry Bde",
+     "hq_only": false,
+     "parent": "50",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 8,
+    "medium": 30,
+    "heavy": 3
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 69,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "151 Infantry Bde",
+     "hq_only": false,
+     "parent": "50",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "72nd Fld Arty Regt",
+     "hq_only": false,
+     "parent": "50",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "124th Fld Arty Regt",
+     "hq_only": false,
+     "parent": "50",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 8,
+    "medium": 30,
+    "heavy": 5
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 69,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "8th Armored Bde",
+     "hq_only": false,
+     "parent": "10",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 8,
+    "medium": 20,
+    "heavy": 5
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 70,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "Royal Yugoslav Guards",
+     "hq_only": false,
+     "parent": null,
+     "type": "I",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 70,
+   "op_stage": 2,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "70 Infantry Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "again; Less 16th Bde"
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 50,
+    "motorization_points": 40
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 72,
+   "op_stage": 2,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "2 NZ Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "again for the 4 NZ Bde"
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 107,
+    "motorization_points": 90
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 73,
+   "op_stage": 1,
+   "action": "return",
+   "units": [
+    {
+     "name": "10 In Bde",
+     "hq_only": false,
+     "parent": "5 In",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "28th Fld Arty Regt",
+     "hq_only": false,
+     "parent": "5 In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 27,
+    "heavy": 5
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo or Alexandria",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 73,
+   "op_stage": 1,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "16 Infantry Bde",
+     "hq_only": false,
+     "parent": "70",
+     "type": null,
+     "note": "again"
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 20,
+    "motorization_points": 20
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 73,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1/4 Essex Regiment",
+     "hq_only": false,
+     "parent": "In",
+     "type": "I",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 73,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "161 In Motor Bde",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 7,
+    "medium": 24,
+    "heavy": 5
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 75,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "84th AT Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 75,
+   "op_stage": 1,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "7 In Bde",
+     "hq_only": false,
+     "parent": "4 In",
+     "type": null,
+     "note": "again"
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 22,
+    "motorization_points": 20
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 75,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "2nd Free French Bde",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "2/4 Gurkha Rifles",
+     "hq_only": false,
+     "parent": "In",
+     "type": "I",
+     "note": null
+    },
+    {
+     "name": "3/9 the Jat Regiment",
+     "hq_only": false,
+     "parent": "In",
+     "type": "I",
+     "note": null
+    },
+    {
+     "name": "1/5 Mahratta Light Infantry",
+     "hq_only": false,
+     "parent": "In",
+     "type": "I",
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 5,
+    "medium": 14,
+    "heavy": 2
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": "Trucks belong to 2 FF",
+   "errata": null
+  },
+  {
+   "game_turn": 75,
+   "op_stage": 3,
+   "action": "return",
+   "units": [
+    {
+     "name": "5 In Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "9 In Bde",
+     "hq_only": false,
+     "parent": "5 In",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "144 Fld Arty Regt",
+     "hq_only": false,
+     "parent": "5 In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 27,
+    "heavy": 6
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo or Alexandria",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 76,
+   "op_stage": 2,
+   "action": "return",
+   "units": [
+    {
+     "name": "32nd Army Tank Bde",
+     "hq_only": false,
+     "parent": "2",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": [
+    "64/2"
+   ],
+   "arrival_location": "Cairo or Alexandria",
+   "note": null,
+   "errata": "Printed 'See 2/68'; 2021 Land p.10 says to use the added 64/2 withdrawal."
+  },
+  {
+   "game_turn": 76,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "2/7 Gurkha Rifles",
+     "hq_only": false,
+     "parent": null,
+     "type": "I",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 79,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "10 Armored Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 79,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1st South Wales Borderers",
+     "hq_only": false,
+     "parent": "20/10 In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 80,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "9 Armored Bde",
+     "hq_only": false,
+     "parent": "10",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "3rd Fld Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 8,
+    "medium": 30,
+    "heavy": 5
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 80,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "2nd In Fld Arty Regt",
+     "hq_only": false,
+     "parent": "3 In Mtr X",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 81,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "10 In Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 82,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "25 In Bde Group",
+     "hq_only": false,
+     "parent": "10 In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 2,
+    "medium": 15,
+    "heavy": 3
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 82,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "20 In Bde Group",
+     "hq_only": false,
+     "parent": "10 In",
+     "type": null,
+     "note": "Less 1st South Wales Borderers"
+    },
+    {
+     "name": "21 In Bde Group",
+     "hq_only": false,
+     "parent": "10 In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 4,
+    "medium": 30,
+    "heavy": 6
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 83,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "69th Medium Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "98th Fld Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 84,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "2/8 Gurkha Rifles",
+     "hq_only": false,
+     "parent": "In",
+     "type": "I",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 84,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "10th, QVOC Guides",
+     "hq_only": false,
+     "parent": null,
+     "type": "R",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 84,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "6th Rajputana Rifles MG Bn",
+     "hq_only": false,
+     "parent": "In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 85,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "32nd Fld Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "121st Fld Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 85,
+   "op_stage": 2,
+   "action": "return",
+   "units": [
+    {
+     "name": "2 NZ Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": [
+    "72/2"
+   ],
+   "arrival_location": "Cairo or Alexandria",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 86,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "11th Fld Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "53rd LAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "18 In Bde",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 7,
+    "medium": 24,
+    "heavy": 2
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": "Trucks belong to 18 In",
+   "errata": null
+  },
+  {
+   "game_turn": 86,
+   "op_stage": 3,
+   "action": "return",
+   "units": [
+    {
+     "name": "9 Aus Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": [
+    "49/2",
+    "53/2",
+    "54/2"
+   ],
+   "arrival_location": "Cairo or Alexandria",
+   "note": "Trucks are the sum of the three withdrawals",
+   "errata": null
+  },
+  {
+   "game_turn": 87,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "3/14 Punjab Regt",
+     "hq_only": false,
+     "parent": "In",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 87,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "8 Armored Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "23 Armored Bde",
+     "hq_only": false,
+     "parent": "8",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "2nd Derbyshire Yeomanry",
+     "hq_only": false,
+     "parent": "8",
+     "type": "R",
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 8,
+    "medium": 36,
+    "heavy": 8
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 88,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "24 Armored Bde",
+     "hq_only": false,
+     "parent": "8",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 7,
+    "medium": 36,
+    "heavy": 8
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 88,
+   "op_stage": 1,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "3rd In Motor Bde",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 30,
+    "motorization_points": 25
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 89,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "56th LAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 89,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "14th Sherwood Forresters",
+     "hq_only": false,
+     "parent": null,
+     "type": "I",
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 2,
+    "medium": 10,
+    "heavy": 0
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 89,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "53rd Fld Arty Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "5th RHA",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 90,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "131 Infantry Bde",
+     "hq_only": false,
+     "parent": "44",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 10,
+    "medium": 35,
+    "heavy": 0
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 90,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "44 Infantry Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "Less 131 Bde, 57 AT Regt and the three Arty Regts"
+    }
+   ],
+   "trucks": {
+    "light": 22,
+    "medium": 73,
+    "heavy": 20
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 92,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "51 Infantry Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "1/7 Middlesex MG Bn",
+     "hq_only": false,
+     "parent": "51",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "51 Recce Bn",
+     "hq_only": false,
+     "parent": "51",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "13 AT Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 27,
+    "medium": 102,
+    "heavy": 19
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": "Trucks belong to 51",
+   "errata": null
+  },
+  {
+   "game_turn": 92,
+   "op_stage": 3,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "152nd Infantry Bde",
+     "hq_only": false,
+     "parent": "51",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "153rd Infantry Bde",
+     "hq_only": false,
+     "parent": "51",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "154th Infantry Bde",
+     "hq_only": false,
+     "parent": "51",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 93,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "61st AT Regt",
+     "hq_only": false,
+     "parent": "51",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "126th Fld Arty Regt",
+     "hq_only": false,
+     "parent": "51",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "127th Fld Arty Regt",
+     "hq_only": false,
+     "parent": "51",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "128th Fld Arty Regt",
+     "hq_only": false,
+     "parent": "51",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "40th LAA Regt",
+     "hq_only": false,
+     "parent": "51",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "1st Greek Bde",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 8,
+    "medium": 28,
+    "heavy": 6
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": "Trucks belong to the Greek Bde",
+   "errata": null
+  },
+  {
+   "game_turn": 93,
+   "op_stage": 2,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "25 In Bde Group",
+     "hq_only": false,
+     "parent": "10 In",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "42nd RTR",
+     "hq_only": false,
+     "parent": "1 Army Tank Bde",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "44th RTR",
+     "hq_only": false,
+     "parent": "1 Army Tank Bde",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 22,
+    "motorization_points": 18
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 94,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "Yorkshire Dragoons",
+     "hq_only": false,
+     "parent": null,
+     "type": "I",
+     "note": null
+    }
+   ],
+   "trucks": {
+    "light": 2,
+    "medium": 10,
+    "heavy": 0
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 94,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1/2 Gurkah Rifles",
+     "hq_only": false,
+     "parent": "In",
+     "type": "I",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 95,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "1st Free French Flying Column",
+     "hq_only": false,
+     "parent": "1 FF X",
+     "type": "R",
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 95,
+   "op_stage": 2,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "57 AT Regt",
+     "hq_only": false,
+     "parent": "44",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "57th Fld Arty Regt",
+     "hq_only": false,
+     "parent": "44",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "58th Fld Arty Regt",
+     "hq_only": false,
+     "parent": "44",
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "65th Fld Arty Regt",
+     "hq_only": false,
+     "parent": "44",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 97,
+   "op_stage": 2,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "22nd/200th Guards Bde",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    },
+    {
+     "name": "Any three infantry battalions",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "Player choice, see 20.82"
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 26,
+    "motorization_points": 21
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 98,
+   "op_stage": 1,
+   "action": "arrive",
+   "units": [
+    {
+     "name": "42nd LAA Regt",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 99,
+   "op_stage": 1,
+   "action": "return",
+   "units": [
+    {
+     "name": "42 RTR",
+     "hq_only": false,
+     "parent": "1 Army",
+     "type": null,
+     "note": "10 TOE Strength Points of Scorpion"
+    },
+    {
+     "name": "44 RTR",
+     "hq_only": false,
+     "parent": "1 Army",
+     "type": null,
+     "note": "10 TOE Strength Points of Scorpion"
+    }
+   ],
+   "trucks": {
+    "light": 4,
+    "medium": 0,
+    "heavy": 0
+   },
+   "transport_required": null,
+   "trucks_as_withdrawn": null,
+   "arrival_location": "Cairo or Alexandria",
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 100,
+   "op_stage": 2,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "9 In Bde",
+     "hq_only": false,
+     "parent": "5 In",
+     "type": null,
+     "note": "again"
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 40,
+    "motorization_points": 30
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 108,
+   "op_stage": 1,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "9 Aus Div",
+     "hq_only": false,
+     "parent": null,
+     "type": null,
+     "note": "again"
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 125,
+    "motorization_points": 90
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 110,
+   "op_stage": 1,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "10 Armored Div",
+     "hq_only": true,
+     "parent": null,
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 7,
+    "motorization_points": 3
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  },
+  {
+   "game_turn": 110,
+   "op_stage": 3,
+   "action": "withdraw",
+   "units": [
+    {
+     "name": "9 Armored Bde",
+     "hq_only": false,
+     "parent": "10",
+     "type": null,
+     "note": null
+    }
+   ],
+   "trucks": null,
+   "transport_required": {
+    "truck_value": 33,
+    "motorization_points": 26
+   },
+   "trucks_as_withdrawn": null,
+   "arrival_location": null,
+   "note": null,
+   "errata": null
+  }
+ ]
+}

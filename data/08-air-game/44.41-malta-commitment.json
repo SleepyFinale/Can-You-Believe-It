@@ -1,0 +1,59 @@
+{
+ "case": "44.41",
+ "title": "Axis Strategic Airforce Commitment Chart",
+ "source": "1979 scan index 177",
+ "notes": [
+  "Number of Game-Turns each level may be used. 'unlimited' or a number; null = not allowed.",
+  "Last Chance: Malta is not in the scenario."
+ ],
+ "rows": [
+  {
+   "scenario": "Campaign Game (either)",
+   "section": "64.0",
+   "I": "unlimited",
+   "II": 25,
+   "III": 12,
+   "IV": 12
+  },
+  {
+   "scenario": "Graziani's Offensive",
+   "section": "60.0",
+   "I": "unlimited",
+   "II": null,
+   "III": null,
+   "IV": null
+  },
+  {
+   "scenario": "Race for Tobruk",
+   "section": "61.0",
+   "I": "unlimited",
+   "II": 6,
+   "III": 3,
+   "IV": 1
+  },
+  {
+   "scenario": "Crusader",
+   "section": "62.0",
+   "I": "unlimited",
+   "II": 4,
+   "III": 2,
+   "IV": 2
+  },
+  {
+   "scenario": "Last Chance",
+   "section": "63.0",
+   "I": null,
+   "II": null,
+   "III": null,
+   "IV": null
+  },
+  {
+   "scenario": "Long Retreat",
+   "section": "63.0",
+   "I": "unlimited",
+   "II": 3,
+   "III": null,
+   "IV": null
+  }
+ ]
+}

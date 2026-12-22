@@ -1,0 +1,4092 @@
+{
+ "case": "4.45",
+ "title": "German Organization at Arrival Sheets",
+ "source": "1979 scan p161-p165 (0-based); errata land p010, scen p017",
+ "notes": [
+  "One row per OA sheet; units are listed top to bottom. parent is the unit's assigned parent on the sheet (level 0 = none).",
+  "arrival: \"D\" = deployed at the start of the campaign (GT 1); otherwise gt/ops (sheets print ops/gt). null for cross-reference rows, whose data are on the unit's own sheet.",
+  "toe.indicator normal: strength = max TOE of the ID Code. understrength/overstrength: strength is the printed starting number. weapons lists tank and gun points; type matches the weapon chart, printed_type is the sheet's wording.",
+  "max_points_vs_land: only this many of the emplaced points may barrage land targets.",
+  "row_type: unit; attached_cross_reference (arrives or starts attached, listed again on its own sheet, do not create twice); group_heading (no counter); replacement_counter; special (San Giorgio).",
+  "note texts are paraphrased.",
+  "Kampfgruppen (scan p164) are in 19.7-battle-groups.json.",
+  "stacking_points is read from the counters (1979 scan p181-p182, sheets 1-4). stacking_is_formation_value true = printed in parentheses: the value of the formation with units attached; a bare HQ or shell stacks lower (rules 3.33, 9.4)."
+ ],
+ "rows": [
+  {
+   "sheet": "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)",
+   "basic_morale": 2,
+   "scan_page": 161,
+   "default_arrival": {
+    "gt": 21,
+    "ops": 2
+   },
+   "garrison_hex": null,
+   "units": [
+    {
+     "row_type": "unit",
+     "name": "5th Light Panzer Div HQ",
+     "counter": "5 Le",
+     "parent": null,
+     "level": 0,
+     "id_code": "c",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "1xPzII",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 1,
+        "type": "PzII",
+        "printed_type": "PzII",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 21,
+      "ops": 3
+     },
+     "note_refs": [
+      "a"
+     ],
+     "stacking_points": 5,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "21st Panzer Div HQ",
+     "counter": "21",
+     "parent": null,
+     "level": 0,
+     "id_code": "c",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": null,
+     "arrival": {
+      "gt": 58,
+      "ops": 2
+     },
+     "note_refs": [
+      "b"
+     ],
+     "stacking_points": 5,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "5th Panzer Regt HQ",
+     "counter": "5",
+     "parent": "21st Panzer Div HQ",
+     "level": 1,
+     "id_code": "c",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "1xPzII",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 1,
+        "type": "PzII",
+        "printed_type": "PzII",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 21,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 2,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "I/5 Panzer Bn",
+     "counter": "I/5",
+     "parent": "5th Panzer Regt HQ",
+     "level": 2,
+     "id_code": "f",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "1xPzI, 4xPzII, 1xPzIIIE, 7xPzIIIH, 1xPzIVD",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 1,
+        "type": "PzI",
+        "printed_type": "PzI",
+        "max_points_vs_land": null
+       },
+       {
+        "count": 4,
+        "type": "PzII",
+        "printed_type": "PzII",
+        "max_points_vs_land": null
+       },
+       {
+        "count": 1,
+        "type": "PzIIIE",
+        "printed_type": "PzIIIE",
+        "max_points_vs_land": null
+       },
+       {
+        "count": 7,
+        "type": "PzIIIH",
+        "printed_type": "PzIIIH",
+        "max_points_vs_land": null
+       },
+       {
+        "count": 1,
+        "type": "PzIVD",
+        "printed_type": "PzIVD",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 22,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "II/5 Panzer Bn",
+     "counter": "II/5",
+     "parent": "5th Panzer Regt HQ",
+     "level": 2,
+     "id_code": "f",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "5xPzII, 6xPzIIIH, 2xPzIVD, 1xPzIVE",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 5,
+        "type": "PzII",
+        "printed_type": "PzII",
+        "max_points_vs_land": null
+       },
+       {
+        "count": 6,
+        "type": "PzIIIH",
+        "printed_type": "PzIIIH",
+        "max_points_vs_land": null
+       },
+       {
+        "count": 2,
+        "type": "PzIVD",
+        "printed_type": "PzIVD",
+        "max_points_vs_land": null
+       },
+       {
+        "count": 1,
+        "type": "PzIVE",
+        "printed_type": "PzIVE",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 22,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "2nd Machinegewehr Bn",
+     "counter": "2",
+     "parent": "21st Panzer Div HQ",
+     "level": 1,
+     "id_code": "n",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 9,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 24,
+      "ops": 2
+     },
+     "note_refs": [
+      "c"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "8th Machinegewehr Bn",
+     "counter": "8",
+     "parent": "21st Panzer Div HQ",
+     "level": 1,
+     "id_code": "n",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 9,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 26,
+      "ops": 1
+     },
+     "note_refs": [
+      "c"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "39th Panzerjaeger Bn",
+     "counter": "39",
+     "parent": "21st Panzer Div HQ",
+     "level": 1,
+     "id_code": "x",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "5x3.7cm, 3x5cm",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 5,
+        "type": "3.7cm Pak 35/36",
+        "printed_type": "3.7cm",
+        "max_points_vs_land": null
+       },
+       {
+        "count": 3,
+        "type": "5cm Pak 38",
+        "printed_type": "5cm",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 21,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "605th SP Panzerjaeger Bn",
+     "counter": "605",
+     "parent": "21st Panzer Div HQ",
+     "level": 1,
+     "id_code": "y",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "3xPzjg1",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "Panzerjaeger I (SP)",
+        "printed_type": "Pzjg1",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 22,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "I/75 Artillery Bn",
+     "counter": "I/75",
+     "parent": "21st Panzer Div HQ",
+     "level": 1,
+     "id_code": "v",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "3x10.5cm Med Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "10.5cm (K18) Medium Gun",
+        "printed_type": "10.5cm Med Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 23,
+      "ops": 1
+     },
+     "note_refs": [
+      "d"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "I/33 Flak Bn",
+     "counter": "I/33",
+     "parent": "21st Panzer Div HQ",
+     "level": 1,
+     "id_code": "bb",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "6xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 6,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 22,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "606 Flak Bn",
+     "counter": "606",
+     "parent": "21st Panzer Div HQ",
+     "level": 1,
+     "id_code": "cc",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "4xHeavy AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 4,
+        "type": "Heavy AA",
+        "printed_type": "Heavy AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 22,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "3rd Aufklarungs Bn",
+     "counter": "3",
+     "parent": "21st Panzer Div HQ",
+     "level": 1,
+     "id_code": "ff",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 8,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 21,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "200th Pioneer Bn",
+     "counter": "200",
+     "parent": "21st Panzer Div HQ",
+     "level": 1,
+     "id_code": "gg",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 21,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    }
+   ],
+   "notes": {
+    "a": "In 2/58 (November IV 1941) the 5th Light becomes the 21st Panzer Division; its headquarters counter is replaced by the 21st's.",
+    "b": "The 21st's organization differs slightly from the 5th Light's. Its headquarters keeps whatever tank TOE Strength Point the 5th Light headquarters had, if any. On reorganization the 104th Infantry Regiment (from 15th Panzer) and the 155th Artillery Regiment are assigned to the 21st.",
+    "c": "Reassigned several times historically, e.g. to the 200th Panzergrenadier or 104th Infantry Regiments.",
+    "d": "Becomes the II/155 Artillery Battalion when the 155th Artillery Regiment is assigned to the division (November 1941). One counter may only replace the other; a II/155 may not be created from Replacement Points."
+   }
+  },
+  {
+   "sheet": "Sonderverband 288",
+   "basic_morale": 1,
+   "scan_page": 161,
+   "default_arrival": {
+    "gt": 76,
+    "ops": 2
+   },
+   "garrison_hex": null,
+   "units": [
+    {
+     "row_type": "unit",
+     "name": "Sonderverband 288 HQ",
+     "counter": "288 Son",
+     "parent": null,
+     "level": 0,
+     "id_code": "e",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 3,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 76,
+      "ops": 2
+     },
+     "note_refs": [
+      "a"
+     ],
+     "stacking_points": 2,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "2/288 Gebergs Inf Bn",
+     "counter": "2",
+     "parent": "Sonderverband 288 HQ",
+     "level": 1,
+     "id_code": "m",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "U@3",
+      "indicator": "understrength",
+      "strength": 3,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 76,
+      "ops": 2
+     },
+     "note_refs": [
+      "b"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "3/288 SchwInf Bn",
+     "counter": "3",
+     "parent": "Sonderverband 288 HQ",
+     "level": 1,
+     "id_code": "p",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 4,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 76,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "4/288 Machinegewehr",
+     "counter": "4",
+     "parent": "Sonderverband 288 HQ",
+     "level": 1,
+     "id_code": "q",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 4,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 76,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "288 Panzerjaeger Bn",
+     "counter": "288",
+     "parent": "Sonderverband 288 HQ",
+     "level": 1,
+     "id_code": "y",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "2x5cm",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 2,
+        "type": "5cm Pak 38",
+        "printed_type": "5cm",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 76,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "288 Pioneer Coy",
+     "counter": "288",
+     "parent": "Sonderverband 288 HQ",
+     "level": 1,
+     "id_code": "gg",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 76,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    }
+   ],
+   "notes": {
+    "a": "In effect a permanent Kampfgruppe. Renamed PanzerGrenadier-Regiment Afrika in 3/102 (late October 1942).",
+    "b": "A motorized mountain infantry unit."
+   }
+  },
+  {
+   "sheet": "15th Panzer Division",
+   "basic_morale": 2,
+   "scan_page": 162,
+   "default_arrival": {
+    "gt": 28,
+    "ops": 1
+   },
+   "garrison_hex": null,
+   "units": [
+    {
+     "row_type": "unit",
+     "name": "15th Panzer Div HQ",
+     "counter": "15",
+     "parent": null,
+     "level": 0,
+     "id_code": "c",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "1xPzIIIH",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 1,
+        "type": "PzIIIH",
+        "printed_type": "PzIIIH",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 29,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 5,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "8th Panzer Regiment HQ",
+     "counter": "8",
+     "parent": "15th Panzer Div HQ",
+     "level": 1,
+     "id_code": "c",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "1xPzIIIH",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 1,
+        "type": "PzIIIH",
+        "printed_type": "PzIIIH",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 31,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 2,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "I/8 Panzer Bn",
+     "counter": "I/8",
+     "parent": "8th Panzer Regiment HQ",
+     "level": 2,
+     "id_code": "f",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "4xPzII, 8xPzIIIH, 2xPzIVE",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 4,
+        "type": "PzII",
+        "printed_type": "PzII",
+        "max_points_vs_land": null
+       },
+       {
+        "count": 8,
+        "type": "PzIIIH",
+        "printed_type": "PzIIIH",
+        "max_points_vs_land": null
+       },
+       {
+        "count": 2,
+        "type": "PzIVE",
+        "printed_type": "PzIVE",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 31,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "II/8 Panzer Bn",
+     "counter": "II/8",
+     "parent": "8th Panzer Regiment HQ",
+     "level": 2,
+     "id_code": "f",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "4xPzII, 7xPzIIIH, 4xPzIVD",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 4,
+        "type": "PzII",
+        "printed_type": "PzII",
+        "max_points_vs_land": null
+       },
+       {
+        "count": 7,
+        "type": "PzIIIH",
+        "printed_type": "PzIIIH",
+        "max_points_vs_land": null
+       },
+       {
+        "count": 4,
+        "type": "PzIVD",
+        "printed_type": "PzIVD",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 32,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "200th Schutzen Regt HQ",
+     "counter": "200",
+     "parent": "15th Panzer Div HQ",
+     "level": 1,
+     "id_code": "b",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": null,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 27,
+      "ops": 2
+     },
+     "note_refs": [
+      "a"
+     ],
+     "stacking_points": 2,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "15th Kradschutzen Bn",
+     "counter": "15/200",
+     "parent": "200th Schutzen Regt HQ",
+     "level": 2,
+     "id_code": "g",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 27,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "15th Schutzen Bde HQ",
+     "counter": "15",
+     "parent": "15th Panzer Div HQ",
+     "level": 1,
+     "id_code": "b",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": null,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 28,
+      "ops": 1
+     },
+     "note_refs": [
+      "b"
+     ],
+     "stacking_points": 3,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "104th Schutzen Regt HQ",
+     "counter": "104",
+     "parent": "15th Schutzen Bde HQ",
+     "level": 2,
+     "id_code": "d",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "1x7.5cm Lt Inf Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 1,
+        "type": "7.5cm (IG18) Light Infantry Gun",
+        "printed_type": "7.5cm Lt Inf Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 28,
+      "ops": 1
+     },
+     "note_refs": [
+      "c"
+     ],
+     "stacking_points": 2,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "I/104 Schutzen Bn",
+     "counter": "I/104",
+     "parent": "104th Schutzen Regt HQ",
+     "level": 3,
+     "id_code": "j",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 28,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "II/104 Schutzen Bn",
+     "counter": "II/104",
+     "parent": "104th Schutzen Regt HQ",
+     "level": 3,
+     "id_code": "j",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 29,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "115th Schutzen Regt HQ",
+     "counter": "115",
+     "parent": "15th Schutzen Bde HQ",
+     "level": 2,
+     "id_code": "d",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "1x7.5cm Lt Inf Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 1,
+        "type": "7.5cm (IG18) Light Infantry Gun",
+        "printed_type": "7.5cm Lt Inf Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 30,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 2,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "I/115 Schutzen Bn",
+     "counter": "I/115",
+     "parent": "115th Schutzen Regt HQ",
+     "level": 3,
+     "id_code": "j",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 30,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "II/115 Schutzen Bn",
+     "counter": "II/115",
+     "parent": "115th Schutzen Regt HQ",
+     "level": 3,
+     "id_code": "j",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 30,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "33rd Panzerjaeger Bn",
+     "counter": "33",
+     "parent": "15th Panzer Div HQ",
+     "level": 1,
+     "id_code": "x",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "5x3.7cm, 3x5cm",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 5,
+        "type": "3.7cm Pak 35/36",
+        "printed_type": "3.7cm",
+        "max_points_vs_land": null
+       },
+       {
+        "count": 3,
+        "type": "5cm Pak 38",
+        "printed_type": "5cm",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 24,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "33rd Artillery Regt",
+     "counter": "33",
+     "parent": "15th Panzer Div HQ",
+     "level": 1,
+     "id_code": "u",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "2x15cm Med Inf Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 2,
+        "type": "15cm (sIG33) Medium Infantry Gun",
+        "printed_type": "15cm Med Inf Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 33,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "I/115 Artillery Bn",
+     "counter": "I/115",
+     "parent": "15th Panzer Div HQ",
+     "level": 1,
+     "id_code": "u",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "4x7.5cm Lt Inf Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 4,
+        "type": "7.5cm (IG18) Light Infantry Gun",
+        "printed_type": "7.5cm Lt Inf Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 30,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "140th Artillery Regt",
+     "counter": "140",
+     "parent": "15th Panzer Div HQ",
+     "level": 1,
+     "id_code": "u",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "3x15cm Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "15cm (K18) Gun",
+        "printed_type": "15cm Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 34,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "33rd Aufklarungs Bn",
+     "counter": "33",
+     "parent": "15th Panzer Div HQ",
+     "level": 1,
+     "id_code": "ee",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 8,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 28,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "33rd Pioneer Bn",
+     "counter": "33",
+     "parent": "15th Panzer Div HQ",
+     "level": 1,
+     "id_code": "gg",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 28,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    }
+   ],
+   "notes": {
+    "a": "Frequently shifted; appeared with the 5th Light and later the 21st Panzer.",
+    "b": "Headquarters for the 104th and 115th Regiments. Used as an intermediate headquarters, it may never have more than six infantry-type battalions among its attached regiments. Used instead as a conventional regimental (2-Stacking Point) headquarters, it may never have more than three infantry-type battalions.",
+    "c": "Became part of the 21st Panzer after its reorganization late in 1941, enlarged then to three battalions."
+   }
+  },
+  {
+   "sheet": "300th Oasis Battalion",
+   "basic_morale": 0,
+   "scan_page": 162,
+   "default_arrival": {
+    "gt": 25,
+    "ops": 1
+   },
+   "garrison_hex": null,
+   "units": [
+    {
+     "row_type": "unit",
+     "name": "1st Oasis Koy",
+     "counter": "1",
+     "parent": null,
+     "level": 0,
+     "id_code": "r",
+     "engineering_capability": false,
+     "basic_morale": 0,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 25,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "2nd Oasis Koy",
+     "counter": "2",
+     "parent": null,
+     "level": 0,
+     "id_code": "r",
+     "engineering_capability": false,
+     "basic_morale": 0,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 25,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "3rd Oasis Koy",
+     "counter": "3",
+     "parent": null,
+     "level": 0,
+     "id_code": "r",
+     "engineering_capability": false,
+     "basic_morale": 0,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 25,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "4th Oasis Koy",
+     "counter": "4",
+     "parent": null,
+     "level": 0,
+     "id_code": "r",
+     "engineering_capability": false,
+     "basic_morale": 0,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 27,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "5th Oasis Koy",
+     "counter": "5",
+     "parent": null,
+     "level": 0,
+     "id_code": "r",
+     "engineering_capability": false,
+     "basic_morale": 0,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 29,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "6th Oasis Koy",
+     "counter": "6",
+     "parent": null,
+     "level": 0,
+     "id_code": "r",
+     "engineering_capability": false,
+     "basic_morale": 0,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 30,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "7th Oasis Koy",
+     "counter": "7",
+     "parent": null,
+     "level": 0,
+     "id_code": "r",
+     "engineering_capability": false,
+     "basic_morale": 0,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 30,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "8th Oasis Koy",
+     "counter": "8",
+     "parent": null,
+     "level": 0,
+     "id_code": "r",
+     "engineering_capability": false,
+     "basic_morale": 0,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 31,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "9th Oasis Koy",
+     "counter": "9",
+     "parent": null,
+     "level": 0,
+     "id_code": "r",
+     "engineering_capability": false,
+     "basic_morale": 0,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 31,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "10th Oasis Koy",
+     "counter": "10",
+     "parent": null,
+     "level": 0,
+     "id_code": "r",
+     "engineering_capability": false,
+     "basic_morale": 0,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 33,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "11th Oasis Koy",
+     "counter": "11",
+     "parent": null,
+     "level": 0,
+     "id_code": "r",
+     "engineering_capability": false,
+     "basic_morale": 0,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 34,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "12th Oasis Koy",
+     "counter": "12",
+     "parent": null,
+     "level": 0,
+     "id_code": "r",
+     "engineering_capability": false,
+     "basic_morale": 0,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 35,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "13th Oasis Koy",
+     "counter": "13",
+     "parent": null,
+     "level": 0,
+     "id_code": "r",
+     "engineering_capability": false,
+     "basic_morale": 0,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 39,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    }
+   ],
+   "notes": {
+    "a": "The battalion was administrative only; the companies are independent company-level units."
+   }
+  },
+  {
+   "sheet": "164th Light Afrika Division",
+   "basic_morale": 1,
+   "scan_page": 163,
+   "default_arrival": {
+    "gt": 93,
+    "ops": 1
+   },
+   "garrison_hex": null,
+   "units": [
+    {
+     "row_type": "unit",
+     "name": "164th Light Div HQ",
+     "counter": "164 Le",
+     "parent": null,
+     "level": 0,
+     "id_code": "b",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": null,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 93,
+      "ops": 1
+     },
+     "note_refs": [
+      "a"
+     ],
+     "stacking_points": 5,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "125th PnzrGrndr Regt HQ",
+     "counter": "125",
+     "parent": "164th Light Div HQ",
+     "level": 1,
+     "id_code": "b",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": null,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 93,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 2,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "I/125 PnzrGrndr Bn",
+     "counter": "I/125",
+     "parent": "125th PnzrGrndr Regt HQ",
+     "level": 2,
+     "id_code": "k",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 93,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "II/125 PnzrGrndr Bn",
+     "counter": "II/125",
+     "parent": "125th PnzrGrndr Regt HQ",
+     "level": 2,
+     "id_code": "k",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 93,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "III/125 PnzrGrndr Bn",
+     "counter": "III/125",
+     "parent": "125th PnzrGrndr Regt HQ",
+     "level": 2,
+     "id_code": "k",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 93,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "382nd PnzrGrndr Regt HQ",
+     "counter": "382",
+     "parent": "164th Light Div HQ",
+     "level": 1,
+     "id_code": "b",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": null,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 94,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 2,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "I/382 PnzrGrndr Bn",
+     "counter": "I/382",
+     "parent": "382nd PnzrGrndr Regt HQ",
+     "level": 2,
+     "id_code": "k",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "O@8",
+      "indicator": "overstrength",
+      "strength": 8,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 94,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "II/382 PnzrGrndr Bn",
+     "counter": "II/382",
+     "parent": "382nd PnzrGrndr Regt HQ",
+     "level": 2,
+     "id_code": "k",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "O@8",
+      "indicator": "overstrength",
+      "strength": 8,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 94,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "III/382 PnzrGrndr Bn",
+     "counter": "III/382",
+     "parent": "382nd PnzrGrndr Regt HQ",
+     "level": 2,
+     "id_code": "k",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "O@8",
+      "indicator": "overstrength",
+      "strength": 8,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 94,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "433rd PnzrGrndr Regt HQ",
+     "counter": "433",
+     "parent": "164th Light Div HQ",
+     "level": 1,
+     "id_code": "b",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": null,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 95,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 2,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "I/433 PnzrGrndr Bn",
+     "counter": "I/433",
+     "parent": "433rd PnzrGrndr Regt HQ",
+     "level": 2,
+     "id_code": "k",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 95,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "II/433 PnzrGrndr Bn",
+     "counter": "II/433",
+     "parent": "433rd PnzrGrndr Regt HQ",
+     "level": 2,
+     "id_code": "k",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 95,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "III/433 PnzrGrndr Bn",
+     "counter": "III/433",
+     "parent": "433rd PnzrGrndr Regt HQ",
+     "level": 2,
+     "id_code": "k",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 95,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "165th Aufklarungs Bn",
+     "counter": "164",
+     "parent": "164th Light Div HQ",
+     "level": 1,
+     "id_code": "ff",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 8,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 94,
+      "ops": 2
+     },
+     "note_refs": [
+      "transcriber"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "609 Flak Bn",
+     "counter": "609",
+     "parent": "164th Light Div HQ",
+     "level": 1,
+     "id_code": "bb",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "6xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 6,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 93,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "220th Artillery Regt HQ",
+     "counter": "220",
+     "parent": "164th Light Div HQ",
+     "level": 1,
+     "id_code": "b",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": null,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 95,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 2,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "I/220 Artillery Bn",
+     "counter": "I/220",
+     "parent": "220th Artillery Regt HQ",
+     "level": 2,
+     "id_code": "u",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "6x10.5cm Med Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 6,
+        "type": "10.5cm (K18) Medium Gun",
+        "printed_type": "10.5cm Med Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 95,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "II/220 Artillery Bn",
+     "counter": "II/220",
+     "parent": "220th Artillery Regt HQ",
+     "level": 2,
+     "id_code": "u",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "2x15cm Med Field Howitzer",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 2,
+        "type": "15cm (sFH18) Medium Field Howitzer",
+        "printed_type": "15cm Med Field Howitzer",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 95,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "III/220 Artillery Bn",
+     "counter": "III/220",
+     "parent": "220th Artillery Regt HQ",
+     "level": 2,
+     "id_code": "u",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "6x10.5cm Lt Field Howitzer",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 6,
+        "type": "10.5cm (leFH18) Light Field Howitzer",
+        "printed_type": "10.5cm Lt Field Howitzer",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 95,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "IV/220 Artillery Bn",
+     "counter": "IV/220",
+     "parent": "220th Artillery Regt HQ",
+     "level": 2,
+     "id_code": "u",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "6x15cm Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 6,
+        "type": "15cm (K18) Gun",
+        "printed_type": "15cm Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 95,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "200th Pioneer Bn",
+     "counter": "200",
+     "parent": "164th Light Div HQ",
+     "level": 1,
+     "id_code": "gg",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 93,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    }
+   ],
+   "notes": {
+    "a": "When the headquarters arrives, the 707th and 708th SchwInf companies were attached to the division. It has no assigned panzerjaeger battalion.",
+    "transcriber": "Transcriber: the unit is named \"165th\" but its counter abbreviation is \"164\" in the 1979 sheet; not addressed by errata."
+   }
+  },
+  {
+   "sheet": "Fallschirmjaeger-Brigade Ramcke",
+   "basic_morale": 2,
+   "scan_page": 163,
+   "default_arrival": {
+    "gt": 86,
+    "ops": 2
+   },
+   "garrison_hex": null,
+   "units": [
+    {
+     "row_type": "unit",
+     "name": "Ramcke Bde HQ",
+     "counter": "Ramcke",
+     "parent": null,
+     "level": 0,
+     "id_code": "b",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": null,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 86,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 3,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "I Bn (Kroh)",
+     "counter": "I Kroh",
+     "parent": "Ramcke Bde HQ",
+     "level": 1,
+     "id_code": "h",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N, 1x7.5cm Lt Gun",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": [
+       {
+        "count": 1,
+        "type": "7.5cm (IG18) Light Infantry Gun",
+        "printed_type": "7.5cm Lt Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 91,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "II Bn (von der Heydte)",
+     "counter": "II vdH",
+     "parent": "Ramcke Bde HQ",
+     "level": 1,
+     "id_code": "h",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N, 1x7.5cm Lt Gun",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": [
+       {
+        "count": 1,
+        "type": "7.5cm (IG18) Light Infantry Gun",
+        "printed_type": "7.5cm Lt Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 92,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "III Bn (Hubner)",
+     "counter": "III Hub",
+     "parent": "Ramcke Bde HQ",
+     "level": 1,
+     "id_code": "h",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N, 1x7.5cm Lt Gun",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": [
+       {
+        "count": 1,
+        "type": "7.5cm (IG18) Light Infantry Gun",
+        "printed_type": "7.5cm Lt Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 93,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "IV Bn (Schweiger)",
+     "counter": "IV Sch",
+     "parent": "Ramcke Bde HQ",
+     "level": 1,
+     "id_code": "h",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N, 1x7.5cm Lt Gun",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": [
+       {
+        "count": 1,
+        "type": "7.5cm (IG18) Light Infantry Gun",
+        "printed_type": "7.5cm Lt Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 87,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "V Bn (Burchardt)",
+     "counter": "V Brc",
+     "parent": "Ramcke Bde HQ",
+     "level": 1,
+     "id_code": "h",
+     "engineering_capability": false,
+     "basic_morale": 2,
+     "toe": {
+      "printed": "N, 1x7.5cm Lt Gun",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": [
+       {
+        "count": 1,
+        "type": "7.5cm (IG18) Light Infantry Gun",
+        "printed_type": "7.5cm Lt Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 86,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    }
+   ],
+   "notes": {
+    "a": "Airborne; may be airdropped. Its battalions always count solely as infantry-type units for Barrage and Air Bombardment."
+   }
+  },
+  {
+   "sheet": "Unassigned Infantry Units (German)",
+   "basic_morale": 1,
+   "scan_page": 163,
+   "default_arrival": {
+    "gt": 20,
+    "ops": 2
+   },
+   "garrison_hex": null,
+   "units": [
+    {
+     "row_type": "unit",
+     "name": "Deutsches Afrika Korps HQ",
+     "counter": "Rommel",
+     "parent": null,
+     "level": 0,
+     "id_code": "a",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": null,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 20,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "707 SchwInf Koy",
+     "counter": "707",
+     "parent": null,
+     "level": 0,
+     "id_code": "t",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 66,
+      "ops": 2
+     },
+     "note_refs": [
+      "a"
+     ],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "708 SchwInf Koy",
+     "counter": "708",
+     "parent": null,
+     "level": 0,
+     "id_code": "t",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 76,
+      "ops": 3
+     },
+     "note_refs": [
+      "b"
+     ],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "13th Koy/Brandenburg Regt",
+     "counter": "13/Bdbg",
+     "parent": null,
+     "level": 0,
+     "id_code": "s",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 2,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 85,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "778 Naval Engineer Koy",
+     "counter": "778/Nvl",
+     "parent": null,
+     "level": 0,
+     "id_code": "gg",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 66,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    }
+   ],
+   "notes": {
+    "a": "Attached first to the 90th Light, later to the 164th Light Division.",
+    "b": "Attached first to the 200th PanzerGrenadier Regiment, later to the 164th Light Division."
+   }
+  },
+  {
+   "sheet": "Non-Divisional Artillery Units (German)",
+   "basic_morale": 1,
+   "scan_page": 164,
+   "default_arrival": {
+    "gt": 80,
+    "ops": 2
+   },
+   "garrison_hex": null,
+   "units": [
+    {
+     "row_type": "unit",
+     "name": "1st Afrika Arty Regt HQ",
+     "counter": "1 Afr",
+     "parent": null,
+     "level": 0,
+     "id_code": "b",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": null,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 80,
+      "ops": 2
+     },
+     "note_refs": [
+      "a"
+     ],
+     "stacking_points": 2,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "2nd Afrika Arty Regt HQ",
+     "counter": "2 Afr",
+     "parent": null,
+     "level": 0,
+     "id_code": "b",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": null,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 97,
+      "ops": 3
+     },
+     "note_refs": [
+      "a"
+     ],
+     "stacking_points": 2,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "Artillery Command 104 HQ",
+     "counter": "ArKo 104",
+     "parent": null,
+     "level": 0,
+     "id_code": "b",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": null,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 31,
+      "ops": 3
+     },
+     "note_refs": [
+      "b"
+     ],
+     "stacking_points": 2,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "149 Coastal Def Arty Bn",
+     "counter": "149",
+     "parent": "Artillery Command 104 HQ",
+     "level": 1,
+     "id_code": "v",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "3x10.5cm Med Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "10.5cm (K18) Medium Gun",
+        "printed_type": "10.5cm Med Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 45,
+      "ops": 1
+     },
+     "note_refs": [
+      "c"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "362 Artillery Bty",
+     "counter": "362",
+     "parent": "Artillery Command 104 HQ",
+     "level": 1,
+     "id_code": "x",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "1x17cm Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 1,
+        "type": "17cm (K18) Gun",
+        "printed_type": "17cm Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 30,
+      "ops": 2
+     },
+     "note_refs": [
+      "transcriber"
+     ],
+     "suggested_id_code": "w",
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "408 SP Artillery Bn",
+     "counter": "408",
+     "parent": "Artillery Command 104 HQ",
+     "level": 1,
+     "id_code": "v",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "3x15cm SP Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "15cm SP Gun",
+        "printed_type": "15cm SP Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 30,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "528 Artillery Bn",
+     "counter": "528",
+     "parent": "Artillery Command 104 HQ",
+     "level": 1,
+     "id_code": "v",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "3x155mm (Fr. 1915 short)",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "155mm (French 1915 short)",
+        "printed_type": "155mm (Fr. 1915 short)",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 24,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "155th Artillery Regt HQ",
+     "counter": "155",
+     "parent": null,
+     "level": 0,
+     "id_code": "b",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": null,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 35,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 2,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "I/155 Artillery Bn",
+     "counter": "I",
+     "parent": "155th Artillery Regt HQ",
+     "level": 1,
+     "id_code": "v",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "3x15cm Med Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": null,
+        "printed_type": "15cm Med Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 32,
+      "ops": 3
+     },
+     "note_refs": [
+      "d"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "replacement_counter",
+     "name": "II/155 Artillery Bn",
+     "counter": "II",
+     "parent": "155th Artillery Regt HQ",
+     "level": 1,
+     "id_code": "v",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": null,
+     "arrival": null,
+     "note_refs": [
+      "e"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "III/155 Artillery Bn",
+     "counter": "III",
+     "parent": "155th Artillery Regt HQ",
+     "level": 1,
+     "id_code": "v",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "3x15cm Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "15cm (K18) Gun",
+        "printed_type": "15cm Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 34,
+      "ops": 2
+     },
+     "note_refs": [
+      "f"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "364 Artillery Bty",
+     "counter": "364",
+     "parent": null,
+     "level": 0,
+     "id_code": "w",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "1x17cm Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 1,
+        "type": "17cm (K18) Gun",
+        "printed_type": "17cm Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 74,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "523 Coastal Def Arty Bn",
+     "counter": "523",
+     "parent": null,
+     "level": 0,
+     "id_code": "v",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "3x155mm (Fr. 1915 short)",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "155mm (French 1915 short)",
+        "printed_type": "155mm (Fr. 1915 short)",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 24,
+      "ops": 3
+     },
+     "note_refs": [
+      "c"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "526 Coastal Def Arty Bn",
+     "counter": "526",
+     "parent": null,
+     "level": 0,
+     "id_code": "v",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "3x10.5cm Med Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "10.5cm (K18) Medium Gun",
+        "printed_type": "10.5cm Med Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 71,
+      "ops": 3
+     },
+     "note_refs": [
+      "c"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "529 Coastal Def Arty Bn",
+     "counter": "529",
+     "parent": null,
+     "level": 0,
+     "id_code": "v",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "3x155mm (Fr. 1915 short)",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "155mm (French 1915 short)",
+        "printed_type": "155mm (Fr. 1915 short)",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 24,
+      "ops": 2
+     },
+     "note_refs": [
+      "c"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "532 Coastal Def Arty Bn",
+     "counter": "532",
+     "parent": null,
+     "level": 0,
+     "id_code": "v",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "3x155mm (Fr. 1915 short)",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "155mm (French 1915 short)",
+        "printed_type": "155mm (Fr. 1915 short)",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 24,
+      "ops": 2
+     },
+     "note_refs": [
+      "c"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "533 Coastal Def Arty Bn",
+     "counter": "533",
+     "parent": null,
+     "level": 0,
+     "id_code": "v",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "3x10.5cm Med Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "10.5cm (K18) Medium Gun",
+        "printed_type": "10.5cm Med Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 66,
+      "ops": 1
+     },
+     "note_refs": [
+      "c"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "557 Artillery Bn",
+     "counter": "557",
+     "parent": null,
+     "level": 0,
+     "id_code": "v",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "3x15cm Med Field Howitzer",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "15cm (sFH18) Medium Field Howitzer",
+        "printed_type": "15cm Med Field Howitzer",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 36,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "I/722 Artillery Bty",
+     "counter": "I/722",
+     "parent": null,
+     "level": 0,
+     "id_code": "w",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "1x15cm Med Field Howitzer",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 1,
+        "type": "15cm (sFH18) Medium Field Howitzer",
+        "printed_type": "15cm Med Field Howitzer",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 68,
+      "ops": 2
+     },
+     "note_refs": [
+      "g"
+     ],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "1/902 Artillery Bty",
+     "counter": "1/902",
+     "parent": null,
+     "level": 0,
+     "id_code": "w",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "1x21cm Howitzer",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 1,
+        "type": "21cm (mrs18) Howitzer",
+        "printed_type": "21cm Howitzer",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 40,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    }
+   ],
+   "notes": {
+    "a": "May have at most three artillery units assigned.",
+    "b": "Treated as an artillery Kampfgruppe; may contain at most five artillery units at any one time. The units listed under it were at one point assigned to it.",
+    "c": "\"Coastal Defense\" is only a name: the artillery is not emplaced and needs no coastal-defense treatment.",
+    "d": "Formerly the 864th Heavy Artillery Battalion.",
+    "e": "Arrives with no TOE of its own: if the 155th Artillery Regiment is assigned to the 5th Light/21st Panzer (November 1941), that division's I/75 Artillery Battalion is reassigned as the II/155; the I/75 counter is removed and replaced by the II/155.",
+    "f": "Formerly the 911th Heavy Artillery Battalion.",
+    "g": "The sheet warns that a counter abbreviation of \"I/772\" is incorrect; I/722 is right.",
+    "transcriber": "362 Arty Bty: the 1979 sheet prints ID Code x. Land p010 [4.44b item 6] says it should be \"x\" and not \"w\", calling w anti-tank equipment. The German chart 4.46c shows the reverse: w = Artillery Coy-Eq (max 1 artillery), x = Anti-tank Bn-Eq. The erratum letters look swapped; id_code keeps x as the source orders, suggested_id_code gives w, matching the identical 364 Bty. The counter (1979 scan p182) also shows a company-size artillery unit with 0 Stacking Points."
+   }
+  },
+  {
+   "sheet": "Unassigned Anti-Air Units (German)",
+   "basic_morale": 1,
+   "scan_page": 165,
+   "default_arrival": {
+    "gt": 39,
+    "ops": 1
+   },
+   "garrison_hex": null,
+   "units": [
+    {
+     "row_type": "unit",
+     "name": "30th Flak Battery",
+     "counter": "30",
+     "parent": null,
+     "level": 0,
+     "id_code": "dd",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "1xHeavy AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 1,
+        "type": "Heavy AA",
+        "printed_type": "Heavy AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 39,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "II/5 Flak Bn",
+     "counter": "II/5",
+     "parent": null,
+     "level": 0,
+     "id_code": "cc",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "3xHeavy AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "Heavy AA",
+        "printed_type": "Heavy AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 93,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "I/6 Flak Bn",
+     "counter": "I/6",
+     "parent": null,
+     "level": 0,
+     "id_code": "cc",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "4xHeavy AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 4,
+        "type": "Heavy AA",
+        "printed_type": "Heavy AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 68,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "II/12 Flak Bn",
+     "counter": "II/12",
+     "parent": null,
+     "level": 0,
+     "id_code": "aa",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "8xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 8,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 92,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "I/18 Flak Bn",
+     "counter": "I/18",
+     "parent": null,
+     "level": 0,
+     "id_code": "cc",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "4xHeavy AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 4,
+        "type": "Heavy AA",
+        "printed_type": "Heavy AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 52,
+      "ops": 3
+     },
+     "note_refs": [
+      "b"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "II/25 Flak Bn",
+     "counter": "II/25",
+     "parent": null,
+     "level": 0,
+     "id_code": "cc",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "4xHeavy AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 4,
+        "type": "Heavy AA",
+        "printed_type": "Heavy AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 59,
+      "ops": 2
+     },
+     "note_refs": [
+      "b"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "I/43 Flak Bn",
+     "counter": "I/43",
+     "parent": null,
+     "level": 0,
+     "id_code": "aa",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "8xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 8,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 67,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "II/46 Flak Bn",
+     "counter": "II/46",
+     "parent": null,
+     "level": 0,
+     "id_code": "bb",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "6xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 6,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 88,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "I/53 Flak Bn",
+     "counter": "I/53",
+     "parent": null,
+     "level": 0,
+     "id_code": "bb",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "6xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 6,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 59,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "I/54 Flak Bn",
+     "counter": "I/54",
+     "parent": null,
+     "level": 0,
+     "id_code": "bb",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "6xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 6,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 89,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "114 Flak Bn",
+     "counter": "114",
+     "parent": null,
+     "level": 0,
+     "id_code": "dd",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "2xHeavy AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 2,
+        "type": "Heavy AA",
+        "printed_type": "Heavy AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 66,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 0,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "192 Flak Bn",
+     "counter": "192",
+     "parent": null,
+     "level": 0,
+     "id_code": "bb",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "5xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 5,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 61,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "211 Flak Bn",
+     "counter": "211",
+     "parent": null,
+     "level": 0,
+     "id_code": "aa",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "12xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 12,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 89,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "243 Flak Bn",
+     "counter": "243",
+     "parent": null,
+     "level": 0,
+     "id_code": "aa",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "12xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 12,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 91,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "329 Flak Bn",
+     "counter": "329",
+     "parent": null,
+     "level": 0,
+     "id_code": "aa",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "8xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 8,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 91,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "358 Flak Bn",
+     "counter": "358",
+     "parent": null,
+     "level": 0,
+     "id_code": "bb",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "6xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 6,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 92,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "368 Heavy Flak Bn",
+     "counter": "368",
+     "parent": null,
+     "level": 0,
+     "id_code": "cc",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "3xHeavy AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "Heavy AA",
+        "printed_type": "Heavy AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 60,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "442 Flak Bn",
+     "counter": "442",
+     "parent": null,
+     "level": 0,
+     "id_code": "aa",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "10xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 10,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 66,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "612 Army Flak Bn",
+     "counter": "612",
+     "parent": null,
+     "level": 0,
+     "id_code": "aa",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "8xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 8,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 58,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "617 Army Flak Bn",
+     "counter": "617",
+     "parent": null,
+     "level": 0,
+     "id_code": "aa",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "12xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 12,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 70,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "841 Light Flak Bn",
+     "counter": "841 Lt",
+     "parent": null,
+     "level": 0,
+     "id_code": "bb",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "6xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 6,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 61,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "860 Flak Bn",
+     "counter": "860",
+     "parent": null,
+     "level": 0,
+     "id_code": "aa",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "8xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 8,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 92,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    }
+   ],
+   "notes": {
+    "a": "The parent anti-aircraft divisions (19th and 20th) were administrative only and are omitted.",
+    "b": "Eventually grouped under the 135th Flak Regiment (Hecht Group)."
+   }
+  },
+  {
+   "sheet": "90th Light (\"The Afrika\") Division",
+   "basic_morale": 1,
+   "scan_page": 165,
+   "default_arrival": {
+    "gt": 44,
+    "ops": 2
+   },
+   "garrison_hex": null,
+   "units": [
+    {
+     "row_type": "unit",
+     "name": "90th Light Div HQ",
+     "counter": "90 Le",
+     "parent": null,
+     "level": 0,
+     "id_code": "b",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": null,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 44,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 5,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "155th Schutzen Regt HQ",
+     "counter": "155",
+     "parent": "90th Light Div HQ",
+     "level": 1,
+     "id_code": "b",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": null,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 32,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 2,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "I/155 Schutzen Bn",
+     "counter": "I/155",
+     "parent": "155th Schutzen Regt HQ",
+     "level": 2,
+     "id_code": "k",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 32,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "II/155 Schutzen Bn",
+     "counter": "II/155",
+     "parent": "155th Schutzen Regt HQ",
+     "level": 2,
+     "id_code": "k",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 32,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "III/155 Schutzen Bn",
+     "counter": "III/155",
+     "parent": "155th Schutzen Regt HQ",
+     "level": 2,
+     "id_code": "k",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 32,
+      "ops": 3
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "361st Afrika Regt HQ",
+     "counter": "361 Af",
+     "parent": "90th Light Div HQ",
+     "level": 1,
+     "id_code": "b",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": null,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 37,
+      "ops": 1
+     },
+     "note_refs": [
+      "b"
+     ],
+     "stacking_points": 2,
+     "stacking_is_formation_value": true
+    },
+    {
+     "row_type": "unit",
+     "name": "I/361 Bn",
+     "counter": "I/361",
+     "parent": "361st Afrika Regt HQ",
+     "level": 2,
+     "id_code": "l",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "U@3",
+      "indicator": "understrength",
+      "strength": 3,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 37,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "II/361 Bn",
+     "counter": "II/361",
+     "parent": "361st Afrika Regt HQ",
+     "level": 2,
+     "id_code": "l",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "U@6",
+      "indicator": "understrength",
+      "strength": 6,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 37,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "361 Artillery Bn",
+     "counter": "361/361",
+     "parent": "361st Afrika Regt HQ",
+     "level": 2,
+     "id_code": "v",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "3x10.5cm Med Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "10.5cm (K18) Medium Gun",
+        "printed_type": "10.5cm Med Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 37,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "III/255 Schutzen Bn",
+     "counter": "III/255",
+     "parent": "90th Light Div HQ",
+     "level": 1,
+     "id_code": "l",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 49,
+      "ops": 3
+     },
+     "note_refs": [
+      "c"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "III/347 Schutzen Bn",
+     "counter": "III/347",
+     "parent": "90th Light Div HQ",
+     "level": 1,
+     "id_code": "l",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 7,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 49,
+      "ops": 3
+     },
+     "note_refs": [
+      "c"
+     ],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "190th Artillery Regt",
+     "counter": "190",
+     "parent": "90th Light Div HQ",
+     "level": 1,
+     "id_code": "u",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "3x21cm Howitzer, 3x10.5cm Med Gun",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "21cm (mrs18) Howitzer",
+        "printed_type": "21cm Howitzer",
+        "max_points_vs_land": null
+       },
+       {
+        "count": 3,
+        "type": "10.5cm (K18) Medium Gun",
+        "printed_type": "10.5cm Med Gun",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 82,
+      "ops": 2
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "613 Flak Bn",
+     "counter": "613",
+     "parent": "90th Light Div HQ",
+     "level": 1,
+     "id_code": "z",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "3x7.5cm Lt Gun, 3xLight AA",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 3,
+        "type": "7.5cm (IG18) Light Infantry Gun",
+        "printed_type": "7.5cm Lt Gun",
+        "max_points_vs_land": null
+       },
+       {
+        "count": 3,
+        "type": "Light AA",
+        "printed_type": "Light AA",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 37,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "190th Panzerjaeger Bn",
+     "counter": "190",
+     "parent": "90th Light Div HQ",
+     "level": 1,
+     "id_code": "x",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "4x5cm",
+      "indicator": null,
+      "strength": null,
+      "weapons": [
+       {
+        "count": 4,
+        "type": "5cm Pak 38",
+        "printed_type": "5cm",
+        "max_points_vs_land": null
+       }
+      ]
+     },
+     "arrival": {
+      "gt": 91,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "580th Aufklarungs Bn",
+     "counter": "580",
+     "parent": "90th Light Div HQ",
+     "level": 1,
+     "id_code": "ee",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "U@6",
+      "indicator": "understrength",
+      "strength": 6,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 43,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    },
+    {
+     "row_type": "unit",
+     "name": "900th Pioneer Bn",
+     "counter": "900",
+     "parent": "90th Light Div HQ",
+     "level": 1,
+     "id_code": "gg",
+     "engineering_capability": false,
+     "basic_morale": 1,
+     "toe": {
+      "printed": "N",
+      "indicator": "normal",
+      "strength": 1,
+      "weapons": []
+     },
+     "arrival": {
+      "gt": 34,
+      "ops": 1
+     },
+     "note_refs": [],
+     "stacking_points": 1,
+     "stacking_is_formation_value": false
+    }
+   ],
+   "notes": {
+    "a": "Originally named the Afrika Division; became the 90th Light on November 27, 1941.",
+    "b": "Contains former members of the French Foreign Legion.",
+    "c": "No regimental headquarters exists for these. Effectively assigned units without their owning formation (would normally bear a \"*\"), but placed with the forces they started with. Later part of the 200th Panzergrenadier Regiment."
+   }
+  }
+ ]
+}

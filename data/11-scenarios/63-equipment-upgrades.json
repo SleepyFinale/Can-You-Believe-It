@@ -1,0 +1,181 @@
+{
+ "case": "63.31, 63.41, 63.48",
+ "title": "El Alamein: weapon upgrades and strength changes at the start",
+ "source": "July 2021 Scenarios book pp.11-13; scan indexes 84-86",
+ "notes": [
+  "optional = the text says may."
+ ],
+ "rows": [
+  {
+   "case": "63.31",
+   "item": "A",
+   "side": "Commonwealth",
+   "units": "Each non-motorized infantry battalion (CPA 10)",
+   "change": "add 1 TOE of 6-pounder AT",
+   "optional": true,
+   "note": null
+  },
+  {
+   "case": "63.31",
+   "item": "B",
+   "side": "Commonwealth",
+   "units": "Each motorized infantry battalion (CPA above 10)",
+   "change": "add 2 TOE of 6-pounder AT",
+   "optional": true,
+   "note": "Printed \"10+ CPA\"."
+  },
+  {
+   "case": "63.31",
+   "item": "C",
+   "side": "Commonwealth",
+   "units": "40% of all AT units, rounded up",
+   "change": "replace 2-pounder with 6-pounder",
+   "optional": true,
+   "note": null
+  },
+  {
+   "case": "63.31",
+   "item": "D",
+   "side": "Commonwealth",
+   "units": "Armored car units, not armored recce",
+   "change": "upgrade under the normal rules at no Replacement Point cost",
+   "optional": true,
+   "note": null
+  },
+  {
+   "case": "63.31",
+   "item": "E",
+   "side": "Commonwealth",
+   "units": "Any artillery unit with 18-pounder or 18/25-pounder",
+   "change": "replace with 25-pounder",
+   "optional": true,
+   "note": null
+  },
+  {
+   "case": "63.48",
+   "item": "A",
+   "side": "Axis",
+   "units": "All eligible armored car and armored recce units",
+   "change": "upgrade under the normal rules at no Replacement Point cost",
+   "optional": true,
+   "note": null
+  },
+  {
+   "case": "63.48",
+   "item": "B",
+   "side": "Axis",
+   "units": "Any two of 16 Pistoia, 17 Pavia, 25 Bologna, 27 Brescia",
+   "change": "assigned artillery: replace the 2 or 3 TOE of 75mm heavy AA with 2 TOE of 90mm heavy AA",
+   "optional": true,
+   "note": null
+  },
+  {
+   "case": "63.48",
+   "item": "C",
+   "side": "Axis",
+   "units": "605th SP Panzerjaeger Bn, 21st Panzer",
+   "change": "now 6 TOE of Marder SP anti-tank",
+   "optional": false,
+   "note": null
+  },
+  {
+   "case": "63.48",
+   "item": "C",
+   "side": "Axis",
+   "units": "15th and 21st Panzer",
+   "change": "replace 3.7cm AT with the same number of 5cm AT",
+   "optional": false,
+   "note": null
+  },
+  {
+   "case": "63.48",
+   "item": "C",
+   "side": "Axis",
+   "units": "15th Panzer, 21st Panzer and 90th Light",
+   "change": "replace 5cm AT with the same number of 7.62 Pak(R)",
+   "optional": false,
+   "note": "Read as applying to guns that were 5cm on the OA sheet, not to the 3.7cm guns just upgraded: confirm."
+  },
+  {
+   "case": "63.48",
+   "item": "D",
+   "side": "Axis",
+   "units": "Any four eligible Italian brigade-level headquarters",
+   "change": "ad hoc AT battery: 4 TOE of Italian AT guns each",
+   "optional": true,
+   "note": null
+  },
+  {
+   "case": "63.48",
+   "item": "D",
+   "side": "Axis",
+   "units": "Any two eligible German brigade-level headquarters",
+   "change": "ad hoc AT battery: 4 TOE of 2.8cm AT each",
+   "optional": true,
+   "note": null
+  },
+  {
+   "case": "63.48",
+   "item": "E",
+   "side": "Axis",
+   "units": "All Italian artillery units assigned to a division on the OA chart",
+   "change": "replace 75/18 gun-howitzers with an equal number of 75/27",
+   "optional": false,
+   "note": "As printed."
+  },
+  {
+   "case": "63.48",
+   "item": "E",
+   "side": "Axis",
+   "units": "The two SP artillery units in Littorio and the two in Ariete",
+   "change": "4 TOE of Semovente 75/18 SP each",
+   "optional": false,
+   "note": null
+  },
+  {
+   "case": "63.48",
+   "item": "F",
+   "side": "Axis",
+   "units": "III/220 Artillery Bn, 164th Light",
+   "change": "3 TOE of 15cm K18 and 3 TOE of 15cm sFH18 (replaces the OA guns)",
+   "optional": false,
+   "note": "Printed \"III/220 and III/220 artillery battalions\": the second battalion is misprinted in both editions."
+  },
+  {
+   "case": "63.48",
+   "item": "F",
+   "side": "Axis",
+   "units": "149 Coastal Defense Arty Bn",
+   "change": "3 TOE of 15cm sIG33",
+   "optional": false,
+   "note": null
+  },
+  {
+   "case": "63.48",
+   "item": "F",
+   "side": "Axis",
+   "units": "526 Coastal Defense Arty Bn",
+   "change": "3 TOE of 17cm K18",
+   "optional": false,
+   "note": null
+  },
+  {
+   "case": "63.48",
+   "item": "F",
+   "side": "Axis",
+   "units": "533 Coastal Defense Arty Bn",
+   "change": "3 TOE of 21cm Mrs18",
+   "optional": false,
+   "note": null
+  },
+  {
+   "case": "63.41",
+   "item": "strength",
+   "side": "Axis",
+   "units": "All Axis infantry-type units",
+   "change": "start at 2/3 of maximum TOE, rounded up",
+   "optional": false,
+   "note": null
+  }
+ ]
+}

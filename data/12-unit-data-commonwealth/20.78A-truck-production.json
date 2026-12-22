@@ -1,0 +1,90 @@
+{
+ "case": "20.78A",
+ "title": "Commonwealth Truck Production Table",
+ "source": "1979 scan p140 (0-based)",
+ "notes": [
+  "One die, rolled separately for each truck type (three rolls). Trucks arrive four Game-Turns later.",
+  "At most 25% of the trucks produced may arrive at Alexandria in a Game-Turn.",
+  "Independent of trucks arriving as reinforcements."
+ ],
+ "rows": [
+  {
+   "die": 1,
+   "gt_1_30": {
+    "light": 0,
+    "medium": 10,
+    "heavy": 0
+   },
+   "gt_31_107": {
+    "light": 3,
+    "medium": 30,
+    "heavy": 3
+   }
+  },
+  {
+   "die": 2,
+   "gt_1_30": {
+    "light": 2,
+    "medium": 12,
+    "heavy": 0
+   },
+   "gt_31_107": {
+    "light": 5,
+    "medium": 38,
+    "heavy": 4
+   }
+  },
+  {
+   "die": 3,
+   "gt_1_30": {
+    "light": 3,
+    "medium": 15,
+    "heavy": 2
+   },
+   "gt_31_107": {
+    "light": 9,
+    "medium": 44,
+    "heavy": 6
+   }
+  },
+  {
+   "die": 4,
+   "gt_1_30": {
+    "light": 4,
+    "medium": 15,
+    "heavy": 3
+   },
+   "gt_31_107": {
+    "light": 11,
+    "medium": 48,
+    "heavy": 8
+   }
+  },
+  {
+   "die": 5,
+   "gt_1_30": {
+    "light": 4,
+    "medium": 18,
+    "heavy": 3
+   },
+   "gt_31_107": {
+    "light": 13,
+    "medium": 55,
+    "heavy": 10
+   }
+  },
+  {
+   "die": 6,
+   "gt_1_30": {
+    "light": 5,
+    "medium": 20,
+    "heavy": 4
+   },
+   "gt_31_107": {
+    "light": 14,
+    "medium": 60,
+    "heavy": 13
+   }
+  }
+ ]
+}

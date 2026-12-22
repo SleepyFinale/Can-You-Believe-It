@@ -1,0 +1,70 @@
+{
+ "case": "52.4",
+ "title": "Water Usage Rates",
+ "source": "Air & Logistics rulebook (July 2021, integrated errata), p.22-23 (52.41-52.43, 52.6), p.6 (35.14); Land p.38 (24.21), p.43 (29.35)",
+ "notes": [
+  "Hot weather doubles the water requirement of all units (29.35)."
+ ],
+ "rows": [
+  {
+   "id": "infantry",
+   "consumer": "Infantry battalion or company",
+   "water_points": 1,
+   "per": "unit, whatever its TOE Strength",
+   "frequency": "operations_stage",
+   "condition": null,
+   "case": "52.41",
+   "note": null
+  },
+  {
+   "id": "vehicle",
+   "consumer": "Vehicle TOE Strength Point (tank, recce, artillery, etc.)",
+   "water_points": 1,
+   "per": "TOE Strength Point",
+   "frequency": "operations_stage",
+   "condition": "Only if it uses any CPA that OpStage",
+   "case": "52.42",
+   "note": null
+  },
+  {
+   "id": "truck",
+   "consumer": "Truck Point",
+   "water_points": 1,
+   "per": "Truck Point",
+   "frequency": "operations_stage",
+   "condition": "Only if it uses any CPA that OpStage",
+   "case": "52.42",
+   "note": null
+  },
+  {
+   "id": "pasta",
+   "consumer": "Italian battalion (Pasta Point)",
+   "water_points": 1,
+   "per": "battalion",
+   "frequency": "game_turn",
+   "condition": "When stores are distributed",
+   "case": "52.6",
+   "note": "In addition to its OpStage water"
+  },
+  {
+   "id": "sgsu",
+   "consumer": "Squadron Ground Support Unit",
+   "water_points": 1,
+   "per": "unit",
+   "frequency": "operations_stage",
+   "condition": null,
+   "case": "35.14",
+   "note": null
+  },
+  {
+   "id": "hot_construction",
+   "consumer": "Construction site in hot weather",
+   "water_points": 10,
+   "per": "site",
+   "frequency": "operations_stage",
+   "condition": "Hot weather",
+   "case": "24.21",
+   "note": "In addition to other requirements"
+  }
+ ]
+}

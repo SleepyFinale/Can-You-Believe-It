@@ -1,0 +1,50 @@
+{
+ "case": "4.53",
+ "title": "Naval Convoy Log Sheet fields",
+ "source": "1979 scan, Log Sheets (scan index 180)",
+ "notes": [
+  "Used for Axis convoys and for either side's tactical shipping. Other log sheets: data/09-logistics-fuel-ammo-stores-water/log-sheet-fields.json."
+ ],
+ "rows": [
+  {
+   "group": null,
+   "field": "Convoy Lane"
+  },
+  {
+   "group": "Arrives",
+   "field": "Game-Turn"
+  },
+  {
+   "group": "Arrives",
+   "field": "Op Stage"
+  },
+  {
+   "group": null,
+   "field": "Tonnage"
+  },
+  {
+   "group": "Supplies",
+   "field": "Ammo"
+  },
+  {
+   "group": "Supplies",
+   "field": "Fuel"
+  },
+  {
+   "group": "Supplies",
+   "field": "Stores"
+  },
+  {
+   "group": null,
+   "field": "Trucks"
+  },
+  {
+   "group": "Replacement Points",
+   "field": "Infantry"
+  },
+  {
+   "group": "Replacement Points",
+   "field": "Other"
+  }
+ ]
+}

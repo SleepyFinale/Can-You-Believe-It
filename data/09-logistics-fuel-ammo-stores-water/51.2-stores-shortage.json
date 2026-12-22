@@ -1,0 +1,59 @@
+{
+ "case": "51.2",
+ "title": "Effects of Lack of Stores",
+ "source": "Air & Logistics rulebook (July 2021, integrated errata), p.22 (51.21-51.23)",
+ "notes": [
+  "Percent loss applies to infantry-type TOE Strength Points only, rounded to the nearest whole number. The 51.22 text gives 2, 4 and 6% and continues 'and so on'; formula percent = 2 x (consecutive turns / 2) on even turns.",
+  "Disorganization Points: 1 per unit for each Game-Turn short."
+ ],
+ "rows": [
+  {
+   "consecutive_game_turns_without": 1,
+   "disorganization_points_this_turn": 1,
+   "infantry_toe_loss_percent_this_turn": 0,
+   "printed": false
+  },
+  {
+   "consecutive_game_turns_without": 2,
+   "disorganization_points_this_turn": 1,
+   "infantry_toe_loss_percent_this_turn": 2,
+   "printed": true
+  },
+  {
+   "consecutive_game_turns_without": 3,
+   "disorganization_points_this_turn": 1,
+   "infantry_toe_loss_percent_this_turn": 0,
+   "printed": false
+  },
+  {
+   "consecutive_game_turns_without": 4,
+   "disorganization_points_this_turn": 1,
+   "infantry_toe_loss_percent_this_turn": 4,
+   "printed": true
+  },
+  {
+   "consecutive_game_turns_without": 5,
+   "disorganization_points_this_turn": 1,
+   "infantry_toe_loss_percent_this_turn": 0,
+   "printed": false
+  },
+  {
+   "consecutive_game_turns_without": 6,
+   "disorganization_points_this_turn": 1,
+   "infantry_toe_loss_percent_this_turn": 6,
+   "printed": true
+  },
+  {
+   "consecutive_game_turns_without": 7,
+   "disorganization_points_this_turn": 1,
+   "infantry_toe_loss_percent_this_turn": 0,
+   "printed": false
+  },
+  {
+   "consecutive_game_turns_without": 8,
+   "disorganization_points_this_turn": 1,
+   "infantry_toe_loss_percent_this_turn": 8,
+   "printed": false
+  }
+ ]
+}

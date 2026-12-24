@@ -113,6 +113,21 @@
     { key: "evapBox", title: "Evaporation in Tripoli and Tunis", cases: "49.3, 8.88",
       why: "Fuel evaporates \"regardless of where it is kept\", but the rule speaks of levels on the game-map.",
       options: [["none", "None off the map"], ["yes", "As anywhere else"]] },
+    { key: "patrolBar", title: "Combat that keeps a player from patrolling", cases: "16.0, 16.21, 48.0",
+      why: "One rule bars patrols if the phasing player made an anti-armor or Close Assault attack this stage. The general rule says \"no\" such combat, and the turn sequence says no combat at all.",
+      options: [["own", "Our own anti-armor or Close Assault attacks"], ["any", "Any anti-armor fire or Close Assault, by either side"], ["all", "Any combat, barrage included"]] },
+    { key: "patrolLimit", title: "Limits of 2 Patrol Points from a hex and 3 to a hex", cases: "16.13, 16.14, 16.21",
+      why: "A player may send as many patrols as they wish. The rules do not say whether the limits hold for one patrol or for the whole phase.",
+      options: [["phase", "For the whole stage"], ["each", "For each patrol"]] },
+    { key: "patrolOne", title: "One killed and one captured, when only one point went", cases: "16.33, 16.6",
+      why: "The table asks for two points where there is one.",
+      options: [["killed", "It is killed"], ["captured", "It is captured"]] },
+    { key: "patrolPow", title: "Captured Patrol Points that become prisoners", cases: "16.33, 28.11",
+      why: "The patrol rule says captured points become Prisoner Points. The prisoner rule says only infantry does.",
+      options: [["all", "All of them"], ["infantry", "Infantry only"]] },
+    { key: "patrolTruck", title: "Trucks lost with motorized infantry on patrol", cases: "16.33, 12.46",
+      why: "Losses are \"including trucks\", but no number is given. In a barrage it is one Truck Point for each TOE point.",
+      options: [["one", "One Truck Point for each point lost"], ["none", "None"]] },
     { key: "fortRun", title: "A broken stage of work on a fortification", cases: "24.12, 24.42",
       why: "A stage in which the crew spends CP does not count. For fortifications the rule asks for \"three complete Construction Segments\" without spending any, which may mean three in a row.",
       options: [["pause", "Work pauses and goes on later"], ["restart", "The three stages start again"]] },
@@ -808,7 +823,7 @@
 
   /* ---------- committing: every change is one undoable log entry ---------- */
   const clone = (x) => JSON.parse(JSON.stringify(x));
-  const FIELDS = ["gt", "ops", "weather", "rulings", "routes", "markers", "seq", "name", "side", "note", "places", "supply", "fresh", "mend", "replace", "sea", "works"];
+  const FIELDS = ["gt", "ops", "weather", "rulings", "routes", "markers", "seq", "name", "side", "note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon"];
   function commit(game, title, lines, change) {
     const next = clone({ ...game, log: [] });
     change(next);

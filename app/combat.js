@@ -342,6 +342,9 @@
       if (heavy) { const all = new Set(), hurt = new Set([...fought, ...list.filter((x) => x.lost || (!att && (x.pin || r.noDef))).map((x) => x.u.id)]); for (const id of hurt) for (let u = n.units[id]; u; u = n.units[u.parent]) all.add(u.id); for (const id of all) n.units[id].coh -= 3; lines.push(`3 Disorganization for ${all.size} unit${all.size > 1 ? "s" : ""}: losses of 30% or more`); }
       if (f.kind === "assault" && att && f.won) { for (const id of fought) n.units[id].coh = Math.max(n.units[id].coh, Math.min(10, n.units[id].coh + 3)); lines.push("The defender left the hex: 3 Reorganization for each unit in the assault (6.24)"); }
       if (f.after) { for (const u of units) n.units[u.id].stage.contact = f.after; lines.push(f.after === "none" ? "No longer in contact" : f.after === "engaged" ? "Engaged" : "In contact"); }
+      E.markFight(n, f, att);
+      if (!att && f.kind === "assault") E.exposeDummies(n, hexes, lines);
+      if (f.kind === "armor" && f.dir === "in") E.exposeDummies(n, hexes.filter((h) => !list.some((x) => x.hex === h && x.r && x.r.prot != null && x.g.toe > x.lost)), lines);
     }, { r, cost, gone });
   }
   /** A new Combat Segment: pins end and the CP of the fighting start again (11.25, 12.44). */

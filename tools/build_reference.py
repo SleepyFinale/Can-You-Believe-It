@@ -503,7 +503,15 @@ for r in rows("11-scenarios/construction.json"):
     begin.setdefault(str(r["scenario_group"]), []).append({"side": {"Axis": "ax", "Commonwealth": "cw"}.get(r["side"], ""), "kind": r["kind"], "what": r["what"], "where": r["where"], "note": r["note"], "case": r["case"],
                                                        **({"hexes": hexes_of[name]} if r["kind"] == "repair_facility" and hexes_of.get(name) else {})})
 building = {"jobs": jobs, "start": begin}
-ref = {"version": 1, "building": building, "sea": sea, "combat": combat, "production": production, "repair": repair, "sequence": sequence, "initiative": initiative, "schedule": schedule, "events": events, "supply": supply, "scenarios": scenarios, "units": units, "codes": codes, "weapons": weapons, "terrain": terrain, "trucks": trucks,
+
+# ---------------------------------------------------------------- patrols
+PAT = "04-patrols-morale-organization"
+patrol = {"survival": {r["modified_die"]: [r["killed"], r["captured"]] for r in rows(f"{PAT}/16.6-patrol-survival.json")},
+          "recon": {r["die"]: [r[f"net_points_{n}"] for n in (1, 2, 3)] for r in rows(f"{PAT}/16.7-patrol-reconnaissance.json")},
+          "objective": {d: [r["killed"], r["captured"]] for r in rows(f"{PAT}/16.8-objective-loss.json") for d in range(r["die_min"], r["die_max"] + 1)}}
+if [len(patrol[k]) for k in ("survival", "recon", "objective")] != [7, 6, 6]:
+    problems.append("16.6 to 16.8: a die roll is missing")
+ref = {"version": 1, "patrol": patrol, "building": building, "sea": sea, "combat": combat, "production": production, "repair": repair, "sequence": sequence, "initiative": initiative, "schedule": schedule, "events": events, "supply": supply, "scenarios": scenarios, "units": units, "codes": codes, "weapons": weapons, "terrain": terrain, "trucks": trucks,
        "breakdown": breakdown, "seasons": seasons, "places": places, "cohesion": cohesion, "turns": turns}
 
 print(f"{len(units)} units, {len(weapons)} weapons, {len(codes)} unit codes, {len(turns)} game-turns")

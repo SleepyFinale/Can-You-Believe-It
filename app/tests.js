@@ -1109,6 +1109,70 @@
     test("23.15: tanks with Scorpions count as Engineers for mines only", () => { const s = unit("t", TANKS, { groups: [{ w: "cw|Scorpion", toe: 6 }] }), g = field([s], { works: { hexes: { C1010: { mine: "real" } }, jobs: [] } }); clean(begin(g, "clear", ["t"])); clean(begin(field([s]), "mine", ["t"])); no(begin(field([s]), "road", ["t"]), "cannot do this"); s.groups[0].toe = 5; no(begin(g, "clear", ["t"]), "cannot do this"); });
   }
 
+  {
+    const RECCE = find((u) => u.code === "cw:hh"), T = "C1013", HQ = find((u) => u.side === "cw" && u.hq);
+    const field = (list, o = {}) => { const g = E.newGame({ id: "p", name: "P", side: "cw", gt: 40 }); list.forEach((u) => { g.units[u.id] = u; }); g.stocks.C1010 = { ammo: 10, fuel: 20, stores: 50, water: 0 }; g.seq = 50; return Object.assign(g, o); };
+    const rec = (o) => unit("r", RECCE, { groups: [{ w: null, toe: 5 }], ...o }), foot = (o) => unit("i", INF10, { groups: [{ w: null, toe: 6 }], ...o }), go = (g, o = {}) => E.sendPatrol(g, { hex: T, use: { "r.0": 2 }, dieS: 1, dieR: 1, dieO: 1, ...o });
+    test("16.11: who may patrol", () => {
+      const ids = (g) => E.scouts(g).map((x) => x.id); is(ids(field([rec(), foot(), crusaders()])), ["r.0"]); is(ids(field([unit("t", TANKS, { groups: [{ w: "cw|Crusader Mk.I", toe: 3 }, { w: "cw|Stuart M3", toe: 2 }] })])), ["t.1"]);
+      is(ids(field([foot({ trucks: { light: 0, medium: 20, heavy: 0 } })])), ["i.0"]); is(ids(field([rec({ rp: true })])), []);
+    });
+    test("16.22: distance on the hex grid", () => { is([E.hexDist("C1010", "C1013"), E.hexDist("C1010", "C1110"), E.hexDist("C1010", "C1111"), E.hexDist("C1010", "C1109"), E.hexDist("C1010", "C1410"), E.hexDist("C1010", "C1412"), E.hexDist("C1010", "D1010")], [3, 1, 1, 2, 4, 4, null]); });
+    test("16.6, 16.7: chances agree with the derived table", () => {
+      const R = E.defaultRulings(), o = E.patrolOdds(3, false, false, R); near(o.lost, 4 / 6, "lost"); near(o.units[1], 32 / 36, "one"); near(o.units[2], 20 / 36, "two"); near(o.all, 3 / 36, "all"); const a = E.patrolOdds(1, true, false, R); near(a.lost, 2 / 6, "recce"); near(a.units[1], 16 / 36, "recce one"); near(E.patrolOdds(2, null, true, R).units[1], 30 / 36, "bare"); near(E.patrolOdds(1, false, false, R).dead, 0.5, "dead");
+    });
+    test("16.16, 16.33: a patrol pays, loses and learns", () => {
+      const g = field([rec()]), a = go(g, { dieS: 5, dieR: 6, seen: [{ name: "I/8 Panzer Bn", type: "tank", mot: true, toe: 6 }], dieO: 5 }); clean(a); is([a.r.gone, a.r.net, a.r.told, a.r.hit], [[0, 1], 1, 3, [0, 1]]);
+      const n = doit(g, a); is([n.stocks.C1010.ammo, n.stocks.C1010.fuel, E.toeOf(n.units.r), n.places.C1010.prisoners, n.units.r.stage.own], [8, 16, 4, 1, 0]); is(E.recon(n).seen.map((x) => [x.hex, x.name, x.toe]), [[T, "I/8 Panzer Bn", 6]]); is(E.undo(n).recon, undefined);
+      is(E.recon(doit(n, E.noteEnemy(n, { hex: "C2020", name: "i/8 panzer bn", type: "tank", toe: "" }))).seen.map((x) => [x.hex, x.toe]), [["C2020", null]]);
+    });
+    test("16.34: a patrol wiped out learns nothing, and its captive is killed instead", () => { const g = field([rec()]), a = go(g, { use: { "r.0": 1 }, dieS: 6, dieR: "", dieO: 5 }); clean(a); is([a.r.dead, a.r.told, a.r.hit, a.r.prisoners], [true, 0, [1, 0], 0]); });
+    test("16.32: no survival roll against a hex without combat units", () => { const a = go(field([rec()]), { bare: true, dieS: "" }); clean(a); is(a.r.gone, [0, 0]); });
+    test("16.6: one point facing two losses follows the house rule", () => { const g = field([unit("t", TANKS, { groups: [{ w: "cw|Stuart M3", toe: 2 }] })]), o = { use: { "t.0": 1 }, dieS: 6 }; is(go(g, o).r.gone, [1, 0]); g.rulings.patrolOne = "captured"; is(go(g, o).r.gone, [0, 1]); });
+    test("16.13 to 16.22: limits", () => {
+      const g = field([rec(), unit("q", RECCE, { hex: "C1011", groups: [{ w: null, toe: 5 }] })]); no(go(g, { use: { "r.0": 3 } }), "At most 2 points"); no(go(g, { use: { "r.0": 2, "q.0": 2 } }), "At most 3 Patrol"); no(go(g, { hex: "C1016" }), "6 hexes from"); no(go(g, { shelled: true }), "barraged or bombed"); no(go(field([rec({ coh: -8 })])), "may not patrol"); clean(go(field([rec({ coh: -7 })])));
+      no(go(field([rec()], { weather: weather("rainstorm", ["C"]) })), "storm"); no(go(field([rec()], { stocks: {} })), "needs 2 ammunition"); const n = doit(g, go(g)); no(go(n, { use: { "r.0": 1 } }), "sent 2 earlier"); n.rulings.patrolLimit = "each"; clean(go(n)); n.rulings.patrolLimit = "phase"; clean(go(E.endStage(n)));
+    });
+    test("16.33: motorized infantry loses its trucks too, and the player picks the loss", () => {
+      const g = field([rec(), foot({ trucks: { light: 0, medium: 20, heavy: 0 } })]), use = { "r.0": 1, "i.0": 1 }; is(go(g, { use, dieS: 4 }).blocked, true); const a = go(g, { use, dieS: 4, lose: { "i.0": 1 } }); clean(a); const n = doit(g, a); is([E.toeOf(n.units.i), n.units.i.trucks.medium, E.toeOf(n.units.r)], [5, 19, 5]); g.rulings.patrolTruck = "none"; is(doit(g, a).units.i.trucks.medium, 19); is(doit(g, go(g, { use, dieS: 4, lose: { "i.0": 1 } })).units.i.trucks.medium, 20);
+    });
+    test("16.21: which combat bars patrols", () => {
+      const g = field([rec(), foot()]), shoot = (role, dir, kind) => { const x = { ...E.newFight(), kind, role, dir }; const n = E.clone(g); E.markFight(n, x, role === "att"); return n; }, bar = (n, k) => { n.rulings.patrolBar = k; return E.patrolBarred(n); };
+      const own = shoot("att", "out", "armor"), foe = shoot("def", "out", "assault"), gun = shoot("att", "out", "barrage"), back = shoot("att", "in", "armor"); is(["own", "any", "all"].map((k) => [own, foe, gun, back].map((n) => bar(n, k))), [[true, false, false, false], [true, true, false, true], [true, true, true, true]]); is(E.patrolBarred(E.endStage(own)), false);
+    });
+    const face = (g, o = {}) => E.facePatrol(g, { hex: "C1010", points: 2, dieS: 1, dieR: 1, dieO: 1, ...o });
+    test("16.5: what we must tell", () => {
+      const g = field([foot(), rec(), unit("h", HQ), unit("k", find((u) => u.code && /Company/.test(E.REF.codes[u.code].type) && u.side === "cw"), { groups: [{ w: null, toe: 1 }] })]); is(E.mayTell(g, "C1010").list.map((x) => x.id), ["i", "r"]); is(face(g, { dieR: 4 }).blocked, true); no(face(g, { dieR: 2, tell: { i: 9 } }), "within 2"); const a = face(g, { dieR: 6, tell: { i: 8, r: 3 } }); clean(a); is([a.r.told, a.r.must], [4, 2]);
+      is(E.mayTell(g, "C1010", { i: true }).list.map((x) => x.id), ["r"]); is(E.mayTell(g, "C1010", { i: true, r: true }).list.map((x) => x.id), ["k"]); is(E.mayTell(field([unit("h", HQ)]), "C1010").list.map((x) => x.id), ["h"]);
+    });
+    test("16.33, 16.34: what we lose and capture", () => {
+      const g = field([foot(), crusaders(), unit("h", HQ, { trucks: { light: 2, medium: 0, heavy: 0 } })]); is(E.mayLose(g, "C1010").map((x) => x.id), ["i.0", "t.0"]); is(face(g, { dieO: 6 }).blocked, true); const n = doit(g, face(g, { dieS: 4, dieO: 6, hit: "t.0" })); is([E.toeOf(n.units.t), n.places.C1010.prisoners, n.markers.map((m) => [m.n, m.dead])], [9, 1, [[1, true]]]); is(doit(g, face(g, { dieO: 5, hit: "t.0" })).markers.length, 0);
+      const b = field([unit("h", HQ, { trucks: { light: 2, medium: 0, heavy: 0 } })]); const x = face(b, { dieS: "", dieO: 6 }); clean(x); is(x.r.bare, true); is(doit(b, x).units.h.trucks.light, 1);
+    });
+    test("16.4: Dummy Tanks", () => {
+      let g = field([foot()]); const put = (x, o = {}) => E.placeDummy(x, { hex: "C1010", ...o }); clean(put(g)); g = doit(g, put(g)); is(g.stocks.C1010.stores, 40); no(put(g), "already one"); is(E.mayTell(g, "C1010").list.map((x) => !!x.dummy), [false, true]); const id = E.recon(g).dummies[0].id; clean(face(g, { dieR: 2, tell: { [`d${id}`]: 14 } })); clean(face(g, { dieR: 5, points: 3, tell: { i: 6 } })); for (const dieR of [4, 5, 6]) is(face(g, { dieR, points: 3, tell: { [`d${id}`]: 9 } }).blocked, true); clean(face(g, { dieR: 2, tell: { [`d${id}`]: 9 } })); clean(face(g, { dieR: 5, points: 3, tell: { i: 6, [`d${id}`]: 3 } })); no(put(field([foot()], { stocks: {} })), "10 stores");
+      const it = field([unit("a", find((u) => u.nat === "Italian" && u.cls !== "hq"))], { side: "ax" }); no(put(it), "Only German"); let m = field([foot()]); for (const h of ["C1010", "C1011", "C1012"]) { m.stocks[h] = { ammo: 0, fuel: 0, stores: 10, water: 0 }; m = doit(m, put(m, { hex: h })); } m.stocks.C1014 = { ammo: 0, fuel: 0, stores: 10, water: 0 }; no(put(m, { hex: "C1014" }), "At most three");
+      const lines = [], n = E.clone(g); E.exposeDummies(n, ["C1010"], lines); is([E.recon(n).dummies, lines.length], [[], 1]);
+    });
+    test("16.45, 16.53: a dummy does not hide the companies beside it", () => {
+      const coy = find((u) => u.code && /Company/.test(E.REF.codes[u.code].type) && u.side === "cw"), g = field([unit("k", coy, { groups: [{ w: null, toe: 1 }] })], { recon: { seen: [], dummies: [{ id: 9, hex: "C1010", name: "D" }] } }); is(E.mayTell(g, "C1010").list.map((x) => x.id), ["k", "d9"]); is(face(g, { points: 3, dieR: 6 }).blocked, true); clean(face(g, { points: 3, dieR: 6, tell: { k: 1 } })); clean(face(g, { points: 3, dieR: 6, tell: { k: 1, d9: 10 } }));
+    });
+    test("28.11: tanks and trucks taken in the enemy hex are not prisoners", () => { const g = field([rec()]); is([go(g, { dieO: 5 }).r.prisoners, go(g, { dieO: 5, men: false }).r.prisoners], [1, 0]); is(face(g, { dieS: 4, men: false }).r.prisoners, 1); g.rulings.patrolPow = "infantry"; is(face(g, { dieS: 4, men: false }).r.prisoners, 0); });
+    test("16.51: mechanized infantry by name and by halftracks", () => { const g = field([]); is(["I/125 PnzrGrndr Bn", "I/104 Schutzen Bn", "I/155 Schutzen Bn"].map((x) => E.enemyNamed(g, x).type), ["mech", "mech", "infantry"]); });
+    test("Trucks lost on patrol take their fuel and water along", () => {
+      const g = field([foot({ trucks: { light: 0, medium: 20, heavy: 0 }, fuel: 120 })]); g.units.i.stage.wateredTrucks = 20; const n = doit(g, go(g, { use: { "i.0": 2 }, dieS: 6, dieO: 1 })).units.i; is([n.trucks.medium, n.fuel, n.stage.wateredTrucks], [18, 108, 18]);
+      const b = field([unit("h", HQ, { trucks: { light: 1, medium: 0, heavy: 0 }, fuel: 4 })]); is(doit(b, face(b, { dieS: "", dieO: 6 })).units.h.fuel, 0);
+    });
+    test("Reports with the same description are kept apart", () => {
+      const row = (toe) => ({ name: "Tank battalion", type: "tank", mot: true, toe }), g = field([rec()]); let n = doit(g, go(g, { dieR: 5, seen: [row(8), row(3)] })); is(E.recon(n).seen.map((x) => x.toe), [8, 3]); n = doit(n, E.noteEnemy(n, { ...row(5), hex: "C2020" })); is(E.recon(n).seen.length, 3); is(new Set(E.recon(n).seen.map((x) => x.id)).size, 3);
+      const a = (hex) => ({ name: "I/125 PnzrGrndr Bn", type: "mech", mot: true, toe: 5, hex }); n = doit(n, E.noteEnemy(n, a("C2020"))); n = doit(n, E.noteEnemy(n, a("C2021"))); is(E.recon(n).seen.length, 4); is(n.log[n.log.length - 1].lines.some((l) => /^Replaces the report/.test(l)), true);
+    });
+    test("16.46: a recorded assault ends the pretence, a barrage does not", () => {
+      let g = field([foot()]); g = doit(g, E.placeDummy(g, { hex: "C1010" })); const f0 = (o) => ({ ...E.newFight(), role: "def", hexes: { C1010: true }, use: { "i.0": 6 }, foe: [{ k: E.foeList("ax").find((x) => x.group === "Infantry").k, toe: 3 }], ...o }), left = (o) => E.recon(doit(g, E.recordFight(g, f0(o)))).dummies.length;
+      is([left({ kind: "assault" }), left({ kind: "armor", dir: "in" }), left({ kind: "barrage", dir: "in", unit: "i" })], [0, 0, 1]); g.units.t = crusaders(); is(left({ kind: "armor", dir: "in" }), 1);
+    });
+  }
+
   const bad = results.filter((r) => !r[0]);
   document.getElementById("sum").textContent = `${results.length - bad.length} of ${results.length} tests passed`;
   document.title = bad.length ? "FAILED" : "PASSED";

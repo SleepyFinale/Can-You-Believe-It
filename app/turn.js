@@ -123,6 +123,7 @@
     if (rp.arrive) add("note", `${points(rp.arrive)} may arrive this stage.`, "20.21, 20.74", view); for (const x of rp.extra) add("note", `The ${x.name} brings ${points(sum(x.lots, (l) => l[1]))} to ${x.place}.`, "4.43", view);
     for (const [level, text, cite, go] of E.seaDue(game)) add(level, text, cite, { view: go });
     for (const [level, text, cite] of E.worksDue(game)) add(level, text, cite, { view: "works" });
+    const alone = E.recon(game).dummies.filter((d) => !units.some((u) => E.isCombat(u) && hexOf(u) === d.hex)); if (alone.length) add("note", `Dummy Tanks stand alone at ${alone.map((d) => d.hex).join(", ")}. They fool nobody there.`, "16.45", { view: "patrol" });
     if (rp.plan) add("note", `Plan next month's production now, from Game-Turn ${rp.plan} on.`, "20.72", view);
     if (rp.idle.length) add("note", `Could train this stage: ${many(rp.idle)}.`, "17.3, 20.43", view); if (rp.ready.length) add("note", `Ready to join a unit: ${many(rp.ready)}.`, "20.41", view);
     const rank = { illegal: 0, cost: 1, note: 2 }; return out.sort((a, b) => rank[a.level] - rank[b.level]);

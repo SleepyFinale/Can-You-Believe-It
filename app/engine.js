@@ -113,6 +113,21 @@
     { key: "evapBox", title: "Evaporation in Tripoli and Tunis", cases: "49.3, 8.88",
       why: "Fuel evaporates \"regardless of where it is kept\", but the rule speaks of levels on the game-map.",
       options: [["none", "None off the map"], ["yes", "As anywhere else"]] },
+    { key: "fortRun", title: "A broken stage of work on a fortification", cases: "24.12, 24.42",
+      why: "A stage in which the crew spends CP does not count. For fortifications the rule asks for \"three complete Construction Segments\" without spending any, which may mean three in a row.",
+      options: [["pause", "Work pauses and goes on later"], ["restart", "The three stages start again"]] },
+    { key: "stormStart", title: "Starting construction in a storm", cases: "24.22",
+      why: "A stage with a storm does not count, but the rule does not say whether work may begin in one.",
+      options: [["no", "Not allowed"], ["yes", "Allowed, but the stage does not count"]] },
+    { key: "wreckStorm", title: "Clearing mines and destroying railroads in a storm or while pinned", cases: "24.22, 24.23, 26.13",
+      why: "Storms and pins stop construction. The rules for removing a minefield and for destroying track do not mention them.",
+      options: [["free", "Storms and pins do not matter"], ["stop", "The stage does not count"]] },
+    { key: "hotWork", title: "Water for construction in hot weather", cases: "24.21",
+      why: "Each site needs 10 Water Points \"during hot weather\". The rule does not say how often.",
+      options: [["stage", "In every hot stage"], ["once", "Once for the whole project"]] },
+    { key: "sarc", title: "Road hexes built by the 1st South African Road Construction unit", cases: "23.13, 24.53",
+      why: "A battalion builds three hexes a stage and a company one. The rules do not give this unit's size, but the reinforcement schedule calls it a battalion.",
+      options: [["three", "Three hexes a stage"], ["one", "One hex a stage"]] },
     { key: "hqWater", title: "Water for headquarters and Engineers without weapons", cases: "52.41, 52.42",
       why: "They are neither infantry battalions nor vehicle TOE points.",
       options: [["none", "None"], ["one", "1 per unit when it moves"]] },
@@ -659,6 +674,7 @@
         const x = Number(hex.slice(3)) - (Number(hex.slice(1, 3)) % 2 ? 0.5 : 0);
         if (x < 8.5) add("illegal", `Step ${i + 1}: no Commonwealth land unit may go west of Marble Arch (A2109).`, "8.19");
       }
+      if (game.works && validHex(hex)) root.CNA.warnStep(game, step, hex, add, i);
       steps.push(r); prev = step.terrain; if (validHex(hex)) lastHex = hex;
     });
     const extra = Number(plan.extraCp) || 0;
@@ -792,7 +808,7 @@
 
   /* ---------- committing: every change is one undoable log entry ---------- */
   const clone = (x) => JSON.parse(JSON.stringify(x));
-  const FIELDS = ["gt", "ops", "weather", "rulings", "routes", "markers", "seq", "name", "side", "note", "places", "supply", "fresh", "mend", "replace", "sea"];
+  const FIELDS = ["gt", "ops", "weather", "rulings", "routes", "markers", "seq", "name", "side", "note", "places", "supply", "fresh", "mend", "replace", "sea", "works"];
   function commit(game, title, lines, change) {
     const next = clone({ ...game, log: [] });
     change(next);
@@ -849,7 +865,7 @@
       if (plan.half === "own" && r.units.some((x) => !["convoy", "squad"].includes(n.units[x.id].cls) && !n.units[x.id].rp)) segmentBegins(n);
       for (const x of r.units) {
         const u = n.units[x.id], s = u.stage;
-        s[plan.half === "own" ? "own" : "enemy"] += total.get(x.id);
+        s[plan.half === "own" ? "own" : "enemy"] += total.get(x.id); if (total.get(x.id) > 0) s.went = true;
         if (x.rides) { const k = plan.half === "own" ? "rode" : "rodeEnemy"; s[k] = (s[k] || 0) + total.get(x.id); }
         u.coh = x.cohAfter; s.bp += r.bp; s.bpLight += r.bpLight; if (plan.half === "own") { s.moved = true; if (s.freed) s.freed = false; } if (u.cls === "convoy") { s.legs = legsOf(u).map((g) => ({ n: g.n, cp: g.cp + r.moveCp })); s.moveCp = (s.moveCp || 0) + r.moveCp; }
         s.contact = r.steps.length && r.steps[r.steps.length - 1].step.zoc ? "contact" : "none";
@@ -931,7 +947,7 @@
     const lines = [], dry = [], parched = [], rulings = { ...defaultRulings(), ...game.rulings };
     const last = game.ops === 3, gt = last ? game.gt + 1 : game.gt, ops = last ? 1 : game.ops + 1;
     const next = commit(game, `End of GT ${game.gt}, Operations Stage ${game.ops}`, lines, (n) => {
-      const teaching = new Set(Object.values(n.units).map((u) => u.stage.train));
+      const teaching = new Set(Object.values(n.units).map((u) => u.stage.train)), building = n.works ? root.CNA.worksEnd(n, `${gt}/${ops}`, lines) : [];
       for (const u of Object.values(n.units)) {
         const s = u.stage;
         const rests = !u.flags.working && !u.flags.rail && !s.train && !teaching.has(u.id);                            // 6.24
@@ -951,6 +967,7 @@
         const left = Math.min(p.drawn, (n.stocks[hex] || {}).water || 0); delete p.drawn;
         if (left && placeAt(n, hex).dump !== "real") { n.stocks[hex].water -= left; lines.push(`${fmt(left)} water drawn at ${hex} is lost: there is no dump to keep it in (54.13)`); }
       }
+      for (const id of building) n.units[id].flags.working = true;
       if (n.sea) root.CNA.portsEnd(n, lines);
       n.fresh = {};
       n.gt = gt; n.ops = ops; n.weather = { kind: "normal", maps: [], set: false };

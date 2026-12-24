@@ -980,6 +980,135 @@
   });
   test("The turn page does not offer points that had no tonnage", () => { const g = shipped(55, { lane: 2, men: { "ax:medium": 10 } }); g.sea.convoys = []; const t = () => E.attention(g).map((a) => a.text).join(); is(/10 Replacement Points may arrive/.test(t()), true, t()); g.sea.turns[55].tons = 0; is(/may arrive/.test(t()), false, t()); });
 
+  /* ---------- construction (24 to 26, 52.2) ---------- */
+  {
+    const HQE = find((u) => u.side === "cw" && u.hq && u.eng && u.code === "cw:a"), NZ = find((u) => /^10th NZ RR/.test(u.name)), NZ2 = find((u) => /^13th NZ RR/.test(u.name)), SA = find((u) => /Road Construction/.test(u.name)), GER = find((u) => u.name === "200th Pioneer Bn"), GCO = find((u) => u.name === "288 Pioneer Coy"), ITHQ = find((u) => u.side === "ax" && u.hq && u.eng);
+    const field = (units, over = {}, gt = 40) => { const g = E.newGame({ id: "w", name: "W", side: units[0] && units[0].side === "ax" ? "ax" : "cw", gt }); units.forEach((u) => { g.units[u.id] = u; }); g.stocks.C1010 = { ammo: 500, fuel: 500, stores: 1000, water: 500 }; g.places.C1010 = { dump: "real" }; return Object.assign(g, over); };
+    const hq = (o) => unit("h", HQE, o), inf = (o) => unit("i", INF10, { groups: [{ w: null, toe: 6 }], ...o }), begin = (g, kind, ids, o = {}) => E.startWork(g, { kind, hex: "C1010", ids, terrain: "clear", ...o }), run = (g, k) => { for (let i = 0; i < k; i++) g = E.endStage(g); return g; };
+    const sky = (g, kind, maps = []) => ({ ...g, weather: { kind, maps, set: true } }), left = (g) => E.works(g).jobs.length;
+
+    test("24.31-24.36: a minefield takes one stage, 15 stores and 15 ammunition", () => {
+      let g = field([hq()]); const a = begin(g, "mine", ["h"]); clean(a); g = doit(g, a); is([g.stocks.C1010.ammo, g.stocks.C1010.stores, g.units.h.flags.working], [485, 985, true]);
+      no(E.planMove(g, plan(["h"], [{ hex: "C1011" }])), "Building or training"); is(E.worksAt(g, "C1010").mine, undefined); g = run(g, 1); is([E.worksAt(g, "C1010").mine, left(g), g.units.h.flags.working], ["real", 0, false]);
+      no(begin(g, "dummy", ["h"]), "already has a minefield"); no(begin(field([hq()]), "mine", ["h"], { terrain: "salt_marsh" }), "Salt Marsh"); no(begin(field([hq()]), "mine", ["h"], { zoc: true }), "enemy-controlled");
+      g = doit(g, begin(g, "clear", ["h"])); is(E.worksAt(run(g, 1), "C1010").mine, undefined);
+      const d = doit(field([hq()]), begin(field([hq()]), "dummy", ["h"])); is([d.stocks.C1010.ammo, d.stocks.C1010.stores], [500, 997]);
+    });
+    test("24.31, 24.61: Axis headquarters lay no mines and mend no track, but build roads and facilities", () => {
+      const g = field([unit("x", ITHQ)]); no(begin(g, "mine", ["x"]), "cannot do this"); no(begin(g, "railfix", ["x"]), "cannot do this"); no(begin(g, "pipe", ["x"]), "cannot do this"); clean(begin(g, "road", ["x"])); clean(begin({ ...g, places: { C1010: { dump: "real", kind: "village" } } }, "shop", ["x"])); clean(begin({ ...g, works: { hexes: { C1010: { mine: "enemy" } }, jobs: [] } }, "clear", ["x"]));
+    });
+    test("24.42: a fortification needs Engineers and infantry for three full stages", () => {
+      let g = field([hq(), inf()]); no(begin(g, "fort", ["h"]), "cannot do this"); no(begin(g, "fort", ["i"]), "cannot do this"); no(begin(field([hq(), inf({ groups: [{ w: null, toe: 2 }] })]), "fort", ["h", "i"]), "cannot do this");
+      const a = begin(g, "fort", ["h", "i"]); clean(a); is(a.lines.some((l) => l.includes("GT 41/1")), true, a.lines.join()); g = doit(g, a); is(g.stocks.C1010.stores, 970); no(begin(g, "mine", ["h"]), "already at work"); g = run(g, 2); is([E.fortAt(g, "C1010").level, g.units.i.flags.working], [0, true]); g = run(g, 1); is([E.fortAt(g, "C1010").level, left(g), g.gt, g.ops], [1, 0, 41, 1]);
+      g = run(doit(g, begin(g, "fort", ["h", "i"])), 3); is(E.fortAt(g, "C1010").level, 2); no(begin(g, "fort", ["h", "i"]), "most that can be built"); no(begin(field([hq(), inf()]), "fort", ["h", "i"], { terrain: "desert" }), "Desert"); no(begin(field([hq(), inf()]), "fort", ["h", "i"], { zoc: true }), "enemy-controlled");
+      g = doit(g, E.setWork(g, "C1010", "fort", 1)); is(E.fortAt(g, "C1010"), { level: 1, top: 2, city: false }); clean(begin(g, "fort", ["h", "i"], { zoc: true, terrain: "desert" }));
+    });
+    test("24.48: cities are rebuilt up to their own level, even in an enemy Zone of Control", () => {
+      const T = "C4807", A = "E3613", at2 = (hex, o) => field([hq({ hex }), inf({ hex })], { stocks: { [hex]: { ammo: 100, fuel: 100, stores: 900, water: 0 } }, ...o }); is([E.fortAt(at2(T), T).level, E.fortAt(at2(A), A).level], [2, 3]);
+      const go = (g, hex, o) => E.startWork(g, { kind: "fort", hex, ids: ["h", "i"], ...o }); no(go(at2(T), T), "full Level 2"); let g = doit(at2(T), E.setWork(at2(T), T, "fort", 1)); clean(go(g, T, { zoc: true })); g = run(doit(g, go(g, T)), 3); is([E.fortAt(g, T).level, E.works(g).hexes], [2, { [T]: { hit: "yes" } }]); is(E.setWork(g, T, "fort", 3).blocked, true);
+    });
+    test("24.12: a stage in which the crew spends CP does not count", () => {
+      let g = doit(field([hq(), inf()]), begin(field([hq(), inf()]), "fort", ["h", "i"])); g = run(g, 1); g = E.spendCp(g, ["i"], 3, "enemy", "defence"); is(E.worksDue(g).some((x) => /will not count/.test(x[1])), true); g = run(g, 1); is([g.works.jobs[0].done, g.units.i.flags.working], [1, true]); g = run(g, 2); is([left(g), E.fortAt(g, "C1010").level], [0, 1]);
+      let r = field([hq(), inf()]); r.rulings.fortRun = "restart"; r = run(doit(r, begin(r, "fort", ["h", "i"])), 1); r = run(E.spendCp(r, ["i"], 3, "enemy", "defence"), 1); is(r.works.jobs[0].done, 0);
+      const m = E.spendCp(field([hq()]), ["h"], 2, "own", "x"), a = begin(m, "mine", ["h"]); has(a, "will not count"); is([a.legal, a.lines.some((l) => l.includes("GT 40/3"))], [true, true]); is(E.worksAt(run(doit(m, a), 1), "C1010").mine, undefined);
+    });
+    test("26.13: clearing mines asks only that the Engineers do not move", () => {
+      const base = () => field([hq()], { works: { hexes: { C1010: { mine: "enemy" } }, jobs: [] } }); let g = doit(base(), begin(base(), "clear", ["h"])); g = run(E.spendCp(g, ["h"], 3, "enemy", "defence"), 1); is(E.worksAt(g, "C1010").mine, undefined);
+      g = base(); g.units.h.stage.went = true; g = run(doit(g, begin(g, "clear", ["h"])), 1); is([E.worksAt(g, "C1010").mine, left(g)], ["enemy", 1]); is(begin(field([hq()]), "clear", ["h"]).blocked, true);
+    });
+    test("24.22: a storm stops the count, and leaving in one loses the work", () => {
+      let g = doit(field([hq(), inf()]), begin(field([hq(), inf()]), "fort", ["h", "i"])); g = run(g, 1); let s1 = run(sky(g, "sandstorm", ["C"]), 1); is(s1.works.jobs[0].done, 1); s1 = run(sky(g, "sandstorm", ["A"]), 1); is(s1.works.jobs[0].done, 2);
+      const away = E.clone(g); away.units.i.hex = "C1012"; is(left(run(sky(away, "rainstorm", ["C"]), 1)), 0); const calm = run(away, 1); is([left(calm), calm.works.jobs[0].at, calm.works.jobs[0].done, calm.units.h.flags.working], [1, "", 1, false]);
+      const st = sky(field([hq()]), "sandstorm", ["C"]); no(begin(st, "mine", ["h"]), "may not start"); st.rulings.stormStart = "yes"; const a = begin(st, "mine", ["h"]); is(a.legal, true); is([left(run(doit(st, a), 1)), left(run(doit(st, a), 2))], [1, 0]);
+    });
+    test("24.16: work stops and goes on without paying twice", () => {
+      let g = run(doit(field([hq(), inf()]), begin(field([hq(), inf()]), "fort", ["h", "i"])), 1); const k = g.works.jobs[0].n; g = doit(g, E.stopWork(g, k)); is([g.units.h.flags.working, g.stocks.C1010.stores], [false, 970]); no(begin(g, "fort", ["h", "i"]), "Resume it"); is(run(g, 1).works.jobs[0].done, 1);
+      const a = E.resumeWork(g, k, ["h", "i"]); clean(a); no(E.resumeWork(g, k, ["h"]), "cannot do this"); g = run(doit(g, a), 2); is([left(g), g.stocks.C1010.stores], [0, 970]); 
+      g = doit(field([hq()]), begin(field([hq()]), "mine", ["h"])); g = doit(g, E.stopWork(g, g.works.jobs[0].n, true)); is([left(g), g.units.h.flags.working], [0, false]);
+    });
+    test("24.21: 10 water a stage in the heat", () => {
+      const hot = sky(field([hq(), inf()]), "hot"); let g = doit(hot, begin(hot, "fort", ["h", "i"])); is(g.stocks.C1010.water, 490); is(E.thirsty(g).length, 0); g = sky(run(g, 1), "hot"); is([g.works.jobs[0].done, E.thirsty(g).length], [1, 1]); is(run(g, 1).works.jobs[0].done, 1);
+      const w = E.waterWork(g); clean(w); g = run(doit(g, w), 1); is([g.works.jobs[0].done, g.stocks.C1010.water], [2, 480]); const once = E.clone(hot); once.rulings.hotWork = "once"; g = sky(run(doit(once, begin(once, "fort", ["h", "i"])), 1), "hot"); is(E.thirsty(g).length, 0);
+      const poor = E.clone(hot); poor.stocks.C1010.water = 9; is(begin(poor, "fort", ["h", "i"]).blocked, true); const cl = E.clone(hot); cl.works = { hexes: { C1010: { mine: "real" } }, jobs: [] }; is(doit(cl, begin(cl, "clear", ["h"])).stocks.C1010.water, 500);
+    });
+    test("24.13: supplies come from the dump and the trucks there, not from convoys", () => {
+      const g = field([hq({ trucks: { light: 0, medium: 5, heavy: 0 }, cargo: { ammo: 10, fuel: 0, stores: 0, water: 0 } })]); g.stocks.C1010 = { ammo: 5, fuel: 0, stores: 15, water: 0 }; const n = doit(g, begin(g, "mine", ["h"])); is([n.stocks.C1010.ammo, n.units.h.cargo.ammo, n.stocks.C1010.stores], [0, 0, 0]); g.stocks.C1010.stores = 14; is(begin(g, "mine", ["h"]).blocked, true);
+    });
+    test("24.53: how many road hexes a crew builds", () => {
+      const road = (units, ids, more, o) => begin(field(units), "road", ids, { more, ...o }); clean(road([hq()], ["h"], [])); no(road([hq()], ["h"], ["C1011"]), "one hex a stage"); no(road([inf()], ["i"], ["C1011"]), "one hex a stage"); const three = road([hq(), inf()], ["h", "i"], ["C1011", "C1009"]); clean(three); is(three.cost.stores, 6);
+      clean(road([unit("g", GER)], ["g"], ["C1011", "C0910"])); no(road([unit("g", GCO)], ["g"], ["C1011"]), "one hex a stage"); no(road([unit("g", GER)], ["g"], ["C1012"]), "not next to"); clean(road([unit("s", SA)], ["s"], ["C1011", "C1009"])); const one = field([unit("s", SA)]); one.rulings.sarc = "one"; no(begin(one, "road", ["s"], { more: ["C1011"] }), "one hex a stage"); no(begin(field([unit("s", SA)]), "mine", ["s"]), "cannot do this");
+      const g = run(doit(field([hq(), inf()]), begin(field([hq(), inf()]), "road", ["h", "i"], { more: ["C1011", "C1009"] })), 1); is(["C1009", "C1010", "C1011"].map((x) => E.worksAt(g, x).road), ["built", "built", "built"]); no(begin(g, "road", ["h"]), "already built");
+    });
+    test("The map: which hexes touch", () => { is(["C1009", "C1011", "C0910", "C0911", "C1110", "C1111"].map((x) => E.touching("C1010", x)), [true, true, true, true, true, true]); is(["C1012", "C0909", "C1109", "C1210", "C1010"].map((x) => E.touching("C1010", x)), [false, false, false, false, false]); is([E.touching("E3613", "E3714"), E.touching("E1730", "E1829"), E.touching("C1010", "D1010")], [true, true, null]); });
+    test("24.61-24.67: railroads", () => {
+      const nz = (o) => unit("n", NZ, o), nz2 = (o) => unit("m", NZ2, o); const a = begin(field([nz()]), "rail", ["n"]); clean(a); is([a.need, a.cost.stores], [2, 1]); is(begin(field([nz(), nz2()]), "rail", ["n", "m"]).need, 1); no(begin(field([hq()]), "rail", ["h"]), "cannot do this"); no(begin(field([nz()]), "road", ["n"]), "cannot do this");
+      let g = run(doit(field([nz(), nz2()]), begin(field([nz(), nz2()]), "rail", ["n", "m"])), 1); is([E.worksAt(g, "C1010").rail, E.have(g, "C1010", "water")], ["built", Infinity]); g = run(doit(g, begin(g, "cutrail", ["n"])), 1); is([E.worksAt(g, "C1010").rail, E.have(g, "C1010", "water")], ["cut", 500]);
+      no(E.railMove(g, { from: "C1010", to: "E3613", s: "stores", n: 10, dir: "east" }), "destroyed"); const f3 = begin(g, "railfix", ["n"], { more: ["C1011", "C1009"] }); clean(f3); is(f3.cost.stores, 3); g = run(doit(g, f3), 1); is([E.worksAt(g, "C1010").rail, E.piped(g, "C1010")], ["built", true]); clean(begin(field([inf()]), "cutrail", ["i"]));
+    });
+    test("52.2: water pipelines, one hex a stage", () => {
+      const g = field([hq({ hex: "C4808" }), unit("k", HQE, { hex: "C4809" })], { stocks: { C4808: { ammo: 0, fuel: 0, stores: 50, water: 0 }, C4809: { ammo: 0, fuel: 0, stores: 50, water: 0 } } }), a = E.startWork(g, { kind: "pipe", hex: "C4808", ids: ["h"] }); clean(a); is(a.issues.length, 0); has(E.startWork(g, { kind: "pipe", hex: "C4809", ids: ["k"] }), "must join");
+      let n = doit(g, a); is(n.stocks.C4808.stores, 40); no(E.startWork(n, { kind: "pipe", hex: "C4809", ids: ["k"] }), "Only one hex"); n = run(n, 1); is(E.have(n, "C4808", "water"), Infinity); const b = E.startWork(n, { kind: "pipe", hex: "C4809", ids: ["k"] }); clean(b); is(b.issues.length, 0); no(E.startWork(n, { kind: "pipe", hex: "C4808", ids: ["h"] }), "already has water");
+    });
+    test("24.8: repair facilities", () => {
+      const v = (o = {}) => field([hq()], { places: { C1010: { dump: "real", kind: "village" }, ...o } }); no(begin(field([hq()]), "shop", ["h"]), "Major City or a village"); no(begin(v({ C2020: { repair: "temp" }, C2021: { repair: "temp" } }), "shop", ["h"]), "more than two");
+      const a = begin(v(), "shop", ["h"]); clean(a); is([a.need, a.cost.stores, a.cost.fuel], [3, 250, 150]); let g = run(doit(v(), a), 3); is(E.facilityAt(g, "C1010"), "temp"); g = doit(g, E.setWork(g, "C1010", "hit", "yes")); is(E.facilityAt(g, "C1010"), ""); no(begin(g, "shopfix", ["h"]), "Only a facility in a Major City"); g = run(g, 1); is(E.facilityAt(g, "C1010"), "temp");
+      const was = E.clone(g.stocks.C1010); g = doit(g, begin(g, "strip", ["h"], { zoc: true })); is(E.facilityAt(g, "C1010"), ""); g = run(g, 1); is([E.facilityAt(g, "C1010"), g.stocks.C1010.stores - was.stores, g.stocks.C1010.fuel - was.fuel], ["", 120, 25]);
+      let t = field([hq({ hex: "C4807" })], { stocks: { C4807: { ammo: 0, fuel: 100, stores: 100, water: 0 } } }); t = doit(t, E.setWork(t, "C4807", "fort", 1)); const fix = (x) => E.startWork(x, { kind: "shopfix", hex: "C4807", ids: ["h"], zoc: true }); is([E.facilityAt(t, "C4807"), E.cityLoss(t, "C4807")], ["major", 1]); no(fix(t), "First rebuild the city"); t = doit(t, E.setWork(t, "C4807", "fort", 0)); is(E.cityLoss(t, "C4807"), 2); t = doit(t, E.setWork(t, "C4807", "fort", 2)); is(E.cityLoss(t, "C4807"), 1); const f1 = fix(t); clean(f1); is([f1.cost.stores, f1.cost.fuel], [50, 30]); t = run(doit(t, f1), 1); is([E.cityLoss(t, "C4807"), E.works(t).hexes], [0, {}]);
+    });
+    test("24.7: air facilities", () => {
+      const a = begin(field([hq()]), "airfield", ["h"]); clean(a); is([a.need, a.cost.stores, a.cost.fuel], [3, 100, 50]); no(begin(field([hq()]), "landing", ["h"]), "cannot do this"); no(begin(field([hq()]), "basin", ["h"]), "coastal"); clean(begin(field([hq()]), "basin", ["h"], { coast: true })); no(begin(field([unit("g", GCO)]), "airfield", ["g"]), "cannot do this"); clean(begin(field([unit("g", GCO)]), "landing", ["g"]));
+      let g = run(doit(field([hq()]), a), 3); is(E.worksAt(g, "C1010").air, { type: "airfield", level: 6 }); no(begin(g, "airfield", ["h"]), "already has an airfield"); g = field([unit("g", GER)], { works: { hexes: { C1010: { air: { type: "airfield", level: 0 } } }, jobs: [] } }); g = run(doit(g, begin(g, "airfix", ["g"])), 1); is(E.worksAt(g, "C1010").air.level, 1);
+      g = doit(g, E.setWork(g, "C1010", "boat", { type: "basin", level: 0 })); is(E.worksAt(g, "C1010").boat, undefined);
+    });
+    test("Moves know about recorded minefields and broken roads", () => {
+      const g = field([inf()], { works: { hexes: { C1011: { mine: "enemy", road: "cut" } }, jobs: [] } }); const r = E.planMove(g, plan(["i"], [{ hex: "C1011", path: "road" }])); has(r, "an enemy minefield"); has(r, "counts as a track"); is(E.planMove(g, plan(["i"], [{ hex: "C1011", mine: "enemy" }])).issues.some((i) => /minefield\. Set/.test(i.text)), false);
+    });
+    test("Construction can be undone, and the start of a scenario recorded", () => {
+      const g = field([hq()]), n = doit(g, begin(g, "mine", ["h"])), e = run(n, 1); is(E.undo(E.undo(e)).works, undefined); is(E.undo(e).works.jobs.length, 1); is(E.undo(e).units.h.flags.working, true);
+      const s = doit(g, E.setOpening(g, "60")); is(E.facilityAt(s, "D3714"), "temp"); is(E.setOpening(s, "60").blocked, true); is(Object.keys(E.REF.building.start), ["60", "61", "62", "63"]);
+    });
+    const half = (rule) => { const g = field([hq(), inf()]); Object.assign(g.rulings, rule); return run(doit(g, begin(g, "fort", ["h", "i"])), 1); }, stop = (g) => doit(g, E.stopWork(g, g.works.jobs[0].n));
+    test("24.22, 24.42: stopping first dodges neither the storm nor the unbroken run", () => {
+      let g = sky(half(), "sandstorm", ["C"]); has(E.stopWork(g, g.works.jobs[0].n), "There is a storm"); g = stop(g); is(run(g, 1).works.jobs[0].done, 1); g.units.i.hex = "C1011"; is(E.resumeWork(g, g.works.jobs[0].n, ["h"]).blocked, true); is(left(run(g, 1)), 0);
+      g = half({ fortRun: "restart" }); has(E.stopWork(g, g.works.jobs[0].n), "start again"); g = stop(g); is(run(g, 1).works.jobs[0].done, 0); g = doit(g, E.resumeWork(g, g.works.jobs[0].n, ["h", "i"])); is(run(g, 1).works.jobs[0].done, 2);
+    });
+    test("24.12, 24.22, 24.42: relief crews and losses do not rescue a spoiled stage", () => {
+      const two = (rule) => { const g = half(rule); g.units.k = unit("k", HQE); g.units.j = unit("j", INF10, { groups: [{ w: null, toe: 6 }] }); return g; }, relieve = (g) => E.resumeWork(g, g.works.jobs[0].n, ["k", "j"]);
+      let g = stop(E.spendCp(two(), ["i"], 3, "enemy", "x")); has(relieve(g), "will not count"); g = doit(g, relieve(g)); is(E.worksDue(g).some((x) => /will not count/.test(x[1])), true); is(run(g, 1).works.jobs[0].done, 1); is(run(g, 2).works.jobs[0].done, 2);
+      g = stop(E.spendCp(two({ fortRun: "restart" }), ["i"], 3, "enemy", "x")); is(run(doit(g, relieve(g)), 1).works.jobs[0].done, 0); g = stop(two()); has(relieve(g), "earlier crew"); is(run(doit(g, relieve(g)), 1).works.jobs[0].done, 2);
+      g = stop(sky(two(), "sandstorm", ["C"])); g = doit(g, relieve(g)); g.units.i.hex = "C1011"; is(left(run(g, 1)), 0);
+      g = half(); g.units.i.groups[0].toe = 0; is(E.worksDue(g).some((x) => /will not count/.test(x[1])), true); g = run(g, 1); is([g.works.jobs[0].done, g.works.jobs[0].at, g.units.h.flags.working], [1, "", false]);
+      g = field([hq()]); g.units.h.name = "x"; g = run(doit(g, begin(g, "fort", ["h"])), 3); is(E.fortAt(g, "C1010").level, 1, "forced crew");
+    });
+    test("52.24, 24.86: the same pipeline resumed twice, and a facility gone before it is dismantled", () => {
+      let g = run(stop(doit(field([hq()]), begin(field([hq()]), "pipe", ["h"]))), 1); const go = (x) => E.resumeWork(x, x.works.jobs[0].n, ["h"]); g = stop(doit(g, go(g))); clean(go(g));
+      let s = field([hq()], { places: { C1010: { dump: "real", kind: "village", repair: "temp" } } }); s = doit(s, begin(s, "strip", ["h"])); s.places.C1010.repair = "none"; is(run(s, 1).stocks.C1010.stores, 1000);
+    });
+    test("24.23: a pin spoils the stage even after its Combat Segment", () => { const g = half(); g.units.i.stage.pin = g.units.i.stage.wasPinned = true; const n = E.commit(g, "x", [], (x) => E.newSegment(x)); is([n.units.i.stage.pin, run(n, 1).works.jobs[0].done], [undefined, 1]); });
+    test("24.46: nothing beside a fortification, in any of the hexes, nor a dump", () => {
+      let g = field([hq(), inf(), unit("k", HQE, { hex: "C1011" }), unit("d", INF10)]); g.stocks.C1011 = { ammo: 0, fuel: 0, stores: 50, water: 0 }; g.places.C1010.dump = "none"; const road = (x) => E.startWork(x, { kind: "road", hex: "C1011", ids: ["k"], own: false, more: ["C1010"] }); clean(road(g)); const f0 = doit(g, begin(g, "fort", ["h", "i"])); no(road(f0), "nothing may be built beside"); no(E.buildDump(f0, { id: "d", hex: "C1010" }), "nothing else may be built");
+      g = stop(doit(g, road(g))); const a = begin(g, "fort", ["h", "i"]); clean(a); has(a, "Halted work"); no(E.resumeWork(doit(g, a), g.works.jobs[0].n, ["k"]), "beside a fortification"); no(E.resumeWork(g, g.works.jobs[0].n, ["k"], true), "enemy-controlled");
+    });
+    test("26.13, 24.66: storms and pins leave demolition alone, unless the house rule says otherwise", () => { const g = sky(field([hq()], { works: { hexes: { C1010: { mine: "enemy" } }, jobs: [] } }), "sandstorm", ["C"]); clean(begin(g, "clear", ["h"])); is(E.worksAt(run(doit(g, begin(g, "clear", ["h"])), 1), "C1010").mine, undefined); g.rulings.wreckStorm = "stop"; no(begin(g, "clear", ["h"]), "may not start"); });
+    test("52.22: the water line follows the track, there and back", () => {
+      const water = (g) => E.piped(g, "C1010"), set = (g, v) => doit(g, E.setWork(g, "C1010", "rail", v)); let g = set(field([hq()]), "built"); is(water(g), true); is(water(set(g, "")), false); is(water(set(set(g, "cut"), "")), false); is(water(set(set(g, "cut"), "built")), true); is(water(doit(g, E.clearWorks(g, "C1010"))), false);
+      g = field([hq()]); g.places.C1010.pipe = "rail"; g = set(g, "cut"); is(water(g), false); is(water(set(g, "")), true); is(water(set(set(g, "built"), "")), true); is(water(doit(g, E.clearWorks(g, "C1010"))), true);
+      const a = field([unit("g", GER)], {}, 90); a.places.C1010.pipe = "rail"; const p = begin(a, "pipe", ["g"]); clean(p); is([water(a), water(run(doit(a, p), 1)), E.worksAt(run(doit(a, p), 1), "C1010").rail], [false, true, "built"]);
+    });
+    test("Forced or outdated work never writes an impossible value", () => {
+      let g = field([unit("g", GER)], { works: { hexes: { C1010: { air: { type: "airfield", level: 3 } } }, jobs: [] } }); g = doit(g, begin(g, "airfix", ["g"])); g = run(doit(g, E.setWork(g, "C1010", "air", { type: "strip", level: 1 })), 1); is(E.worksAt(g, "C1010").air, { type: "strip", level: 1 });
+      const A = "E3613"; g = field([hq({ hex: A }), inf({ hex: A })]); g = run(doit(g, E.startWork(g, { kind: "fort", hex: A, ids: ["h", "i"] })), 3); is(E.fortAt(g, A).level, 3);
+    });
+    test("Small construction slips: own hex typed twice, two pipelines, two jobs for one unit, own dummies", () => {
+      is(begin(field([unit("g", GER)]), "road", ["g"], { more: ["C1010"] }).cost.stores, 2);
+      let g = field([hq(), unit("k", HQE, { hex: "C1011" })]); g.stocks.C1011 = { ammo: 0, fuel: 0, stores: 50, water: 0 }; g = run(stop(doit(g, begin(g, "pipe", ["h"]))), 1); const first = g.works.jobs[0].n; g = doit(g, E.startWork(g, { kind: "pipe", hex: "C1011", ids: ["k"] })); g = run(E.spendCp(g, ["k"], 2, "enemy", "x"), 1); no(E.resumeWork(g, first, ["h"]), "Only one hex");
+      g = field([hq()]); g = doit(g, begin(g, "mine", ["h"])); g = doit(g, begin(g, "road", ["h"])); g = doit(g, E.stopWork(g, g.works.jobs[1].n, true)); is(g.units.h.flags.working, true); g = doit(g, E.stopWork(g, g.works.jobs[0].n, true)); is(g.units.h.flags.working, false);
+      has(E.planMove(field([inf()], { works: { hexes: { C1011: { mine: "dummy" } }, jobs: [] } }), plan(["i"], [{ hex: "C1011" }])), "our own minefield");
+      let s = field([hq()], { places: { C1010: { dump: "real", kind: "village", repair: "temp" } } }); s = doit(s, begin(s, "strip", ["h"])); is(E.facilityAt(s, "C1010"), ""); is(E.facilityAt(stop(s), "C1010"), "temp");
+    });
+    test("23.15: tanks with Scorpions count as Engineers for mines only", () => { const s = unit("t", TANKS, { groups: [{ w: "cw|Scorpion", toe: 6 }] }), g = field([s], { works: { hexes: { C1010: { mine: "real" } }, jobs: [] } }); clean(begin(g, "clear", ["t"])); clean(begin(field([s]), "mine", ["t"])); no(begin(field([s]), "road", ["t"]), "cannot do this"); s.groups[0].toe = 5; no(begin(g, "clear", ["t"]), "cannot do this"); });
+  }
+
   const bad = results.filter((r) => !r[0]);
   document.getElementById("sum").textContent = `${results.length - bad.length} of ${results.length} tests passed`;
   document.title = bad.length ? "FAILED" : "PASSED";

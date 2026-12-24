@@ -203,7 +203,7 @@
   /** A battalion in the hex that may instruct this unit (17.35). */
   function teacherFor(game, u) {
     const at = placeOf(game, u), tanks = u.cls === "tank" || u.groups.some((g) => g.w && g.toe > 0 && REF.weapons[g.w].cat === "tank");
-    const fit = (t) => t.id !== u.id && E.isCombat(t) && placeOf(game, t) === at && !needsTraining(t) && (t.code ? !E.codeOf(t).company : !/\b(Coy|Company)\b/i.test(t.name)) && E.toeOf(t) > 0 && E.toeOf(t) >= Math.ceil((t.max || 0) / 3) && (tanks ? t.cls === "tank" : u.cls !== "infantry" || t.cls === "infantry");
+    const fit = (t) => t.id !== u.id && !(t.flags.working && !t.stage.train) && E.isCombat(t) && placeOf(game, t) === at && !needsTraining(t) && (t.code ? !E.codeOf(t).company : !/\b(Coy|Company)\b/i.test(t.name)) && E.toeOf(t) > 0 && E.toeOf(t) >= Math.ceil((t.max || 0) / 3) && (tanks ? t.cls === "tank" : u.cls !== "infantry" || t.cls === "infantry");
     if (u.train && u.train.need === P.training.commando) { const t = game.units[u.forId]; return t && placeOf(game, t) === at && E.toeOf(t) > 0 ? t : null; }
     const all = Object.values(game.units).filter(fit); return all.find((t) => t.stage.teach) || all.find((t) => t.coh >= 0) || all[0] || null;
   }
@@ -212,6 +212,7 @@
     const out = [], at = placeOf(game, u), onMap = validHex(at), commando = u.train && u.train.need === P.training.commando, gun = GUNS.includes(u.cls) && !!u.train;
     if (!needsTraining(u)) out.push(["stop", `${u.name} needs no training.`]);
     if (game.side === "cw" ? !P.camps.includes(at) : !(at === "Tripoli" || (onMap && E.placeAt(game, at).kind === "city"))) out.push(["illegal", game.side === "cw" ? `${u.name} is not at a training area: Cairo, Helwan, Alexandria, Amiriya or Abouqir. Deghelia is one too, but its hex is not printed.` : `${u.name} is not in Tripoli or a major city.`, "17.32, 20.43"]);
+    if (u.flags.working && !u.stage.train) out.push(["illegal", `${u.name} is building this stage.`, "24.15"]);
     if (spent(u) > 0) out.push(["illegal", `${u.name} has spent ${fmt(spent(u))} CP this stage, so the stage does not count.`, "17.33"]);
     if (!teacherFor(game, u) && !gun && (commando || !u.rp || rulesOf(game).rpTeacher === "units")) {
       const tank = u.cls === "tank" || u.groups.some((g) => g.w && REF.weapons[g.w].cat === "tank");

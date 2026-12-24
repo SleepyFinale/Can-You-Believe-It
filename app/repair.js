@@ -79,9 +79,14 @@
 
   /* ---------- repair (22) ---------- */
   /** The repair facility in a hex: major, temp or "" (22.31). What is set on the hex page wins. */
-  function facilityAt(game, hex) {
+  function facilityRaw(game, hex) {
     const p = (game.places || {})[hex] || {}; if (p.repair) return p.repair === "none" ? "" : p.repair;
     return MAJOR.has(hex) && (game.side === "cw" || TOBRUK.includes(hex)) ? "major" : "";
+  }
+  /** The facility that can be used now: not in the stage it was neutralized, nor while being dismantled (22.34b, 24.88). */
+  function facilityAt(game, hex) {
+    const w = game.works; if (w && ((w.hexes[hex] || {}).hit === stageKey(game) || w.jobs.some((j) => j.kind === "strip" && j.hex === hex && j.at === stageKey(game)))) return "";
+    return facilityRaw(game, hex);
   }
   /** Percent of `size` points, rounded up. A single point ignores 10% where the chart says so (22.25). */
   const share = (size, pct, lone) => (!pct || !size || (size === 1 && lone) ? 0 : pct === 33 ? Math.ceil(size / 3) : Math.ceil(size * pct / 100 - 1e-9));
@@ -95,7 +100,7 @@
     const where = o.where, free = sum(g.lots.filter((m) => fresh(game, m, where)), (m) => m.n), quick = where === "field" && !g.dead && (g.cat === "truck" || g.cat === "recce");
     const n = quick ? free : Math.min(free, Math.max(0, Math.round(o.n === "" || o.n == null ? free : Number(o.n) || 0)));
     const each = quick ? { fuel: 0, stores: 0 } : where === "field" && !g.dead ? { fuel: 1, stores: 0 } : g.dead ? { fuel: 2, stores: 2 } : { fuel: 1, stores: 1 }, cost = { fuel: each.fuel * n, stores: each.stores * n };
-    const all = where === "field" && !o.alone ? squadsFor(game, o.hex, g) : [], squads = all.filter((u) => !squadBar(game, u)).sort((a, b) => !!b.stage.helped - !!a.stage.helped).slice(0, 1), city = E.placeAt(game, o.hex).kind === "city", bombed = Number(o.bombed) || 0;
+    const all = where === "field" && !o.alone ? squadsFor(game, o.hex, g) : [], squads = all.filter((u) => !squadBar(game, u)).sort((a, b) => !!b.stage.helped - !!a.stage.helped).slice(0, 1), city = E.placeAt(game, o.hex).kind === "city", bombed = Math.max(Number(o.bombed) || 0, city ? E.cityLoss(game, o.hex) : 0);
     const mod = g.dead ? (where === "temp" ? 1 : 0) : where === "field" ? (squads.length ? -1 : 0) : city ? bombed : 0;
     const heavy = sum(g.lots.filter((m) => fresh(game, m, where) && info(m).truck === "heavy"), (m) => m.n), small = free - heavy;
     /** Points repaired and junked on one die. For trucks in the field the choice of size matters. */
@@ -128,6 +133,7 @@
     if (o.zoc && where !== "major" && !(where === "temp" && r.city)) add("illegal", "No repairs in an enemy-controlled hex, even with friendly units there.", "22.13a, 22.37");
     if (where !== "major" && weather !== "normal" && weather !== "hot") add("illegal", `No repairs in a ${weather}, except at a Major Repair Facility.`, "22.13d");
     if (Number(o.bombed) && where !== "field" && !r.city) add("illegal", "A facility outside a Major City that was hit hard enough to lose a level repairs nothing this stage.", "22.34b");
+    if (r.city && where !== "field" && E.cityLoss(game, hex) && !g.dead) add("note", `The record shows damage to this city: +${E.cityLoss(game, hex)} on the die.`, "22.34a");
     if (Number(o.bombed) && g.dead && r.city && where !== "field") add("note", "The rules add bombing to the die only for broken-down vehicles, so it is left out here.", "22.34a");
     for (const s of ["fuel", "stores"]) { const got = have(game, hex, s) + sum(payers, (u) => u.cargo[s] || 0); if (got < cost[s]) add("illegal", `${hex} needs ${fmt(cost[s])} ${s} and has ${fmt(got)}. Only points paid for may be tried.`, g.dead ? "22.42" : "22.26, 22.35"); }
     if (points && (g.dead ? dice.length !== points || !dice.every(die) : !die(o.die))) add("stop", g.dead ? `Roll one die for each tank: ${points} in all.` : "Roll one die.", g.dead ? "22.43" : null);
@@ -224,5 +230,5 @@
   /** What could be worked on now, for the turn page. */
   const repairable = (game) => sum(game.markers.filter((m) => fresh(game, m, facilityAt(game, m.hex) ? "facility" : "field")), (m) => m.n);
 
-  Object.assign(E, { markerInfo: info, repairGroups: groupsAt, addMarker, addSquad, squadBar, facilityAt, repairPlan, recordRepair, tow, repairable, natNames: NAT });
+  Object.assign(E, { markerInfo: info, repairGroups: groupsAt, addMarker, addSquad, squadBar, facilityAt, facilityRaw, repairPlan, recordRepair, tow, repairable, natNames: NAT });
 })(typeof window !== "undefined" ? window : globalThis);

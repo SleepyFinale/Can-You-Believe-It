@@ -5,7 +5,7 @@ window.CNATurnUI = function (h) {
   const SIDE = { cw: "Commonwealth", ax: "Axis" }, PIP = [["", "\u2013"], ...[1, 2, 3, 4, 5, 6].map((d) => [d, d])];
   let dice = [], last = null, hold = {}, free = {}, seen = {};
   /* Where in the app a step is done: [button text, action, id]. */
-  const GO = { IV: ["Weekly stores", "go", "stores"], "V.B": ["Set weather", "weather"], "V.C.1": ["Issue water", "go", "water"], "V.C.2": ["Forces", "tab", "forces"], "V.C.4b": ["Dumps", "go", "hexes"], "V.C.6": ["Trucks", "go", "trucks"],
+  const GO = { IV: ["Weekly stores", "go", "stores"], "V.B": ["Set weather", "weather"], "V.C.1": ["Issue water", "go", "water"], "V.C.2": ["Forces", "tab", "forces"], "V.C.4a": ["See the work", "go", "works"], "V.C.4b": ["Construction", "go", "works"], "V.C.6": ["Trucks", "go", "trucks"],
     "III.A": ["Order replacements", "go", "replace"], "V.C.7": ["Ports", "go", "sea"], "V.C.5a": ["See training", "go", "replace"], "V.C.5b": ["Training", "go", "replace"], "V.D": ["See arrivals", "go", "arrivals"], "V.H.1": ["Plan a move", "tab", "plan"], "V.G": ["Choose reserves", "go", "reserve"], "V.H.4": ["Release", "go", "reserve"], "V.L.1": ["Tow", "go", "repair"], "V.L.2": ["Repair", "go", "repair"], "V.H.3b": ["Barrage", "go", "barrage"], "V.H.3c": ["Plan a retreat", "tab", "plan"], "V.H.3e": ["Anti-armor", "go", "armor"], "V.H.3f": ["Close Assault", "go", "assault"], "V.J": ["Plan a move", "tab", "plan"], "V.K": ["Railroad", "go", "rail"], IX: ["End the stage", "end"] };
   /* The Axis does these in the Ports tab as well. */
   const SEA = { "III.A": ["Plan convoys", "go", "sea-plan"], "III.B.3": ["Record losses", "go", "sea-plan"], "V.D": ["Land convoys", "go", "sea-land"] };

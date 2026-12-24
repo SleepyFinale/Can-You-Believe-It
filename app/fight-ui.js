@@ -69,9 +69,16 @@ window.CNAFightUI = function (h) {
         <div class="chips">${us ? `${tick("noDef", "Nobody there can defend")}${tick("pinnedAll", "All defenders pinned")}${tick("noFuel", "Defending tanks have no fuel")}${tick("dry", "Defenders have no water")}` : ""}${game().side === "cw" ? tick("foeRommel", "Rommel is with them") : ""}</div>
         ${us ? `<div class="row">${num("foePinned", "Raw points pinned", 'min="0"')}${num("foeRest", "Raw points held back", 'min="0"')}<span class="soft small">These count only for losses.${cite("15.83")}</span></div>` : ""}` : ""}`;
   }
+  /** What the Construction record says about our own hexes in this fight. */
+  function standing() {
+    const g = game(), hexes = Object.keys(s.hexes).filter((x) => s.hexes[x]), def = s.kind === "assault" ? s.role === "def" : s.dir === "in"; if (!hexes.length) return null;
+    const f0 = def && hexes.length === 1 ? E.fortAt(g, hexes[0]).level : null, mines = s.kind !== "barrage" && hexes.some((x) => E.worksAt(g, x).mine === (def ? "real" : "enemy"));
+    return (f0 != null && f0 !== +s.fort) || (mines && !s.mines) ? { fort: f0, mines, text: `${hexes.join(", ")}: ${[f0 != null ? `Fortification Level ${f0}` : "", mines ? `${def ? "our own" : "an enemy"} minefield` : ""].filter(Boolean).join(", ")}` } : null;
+  }
+  const known = () => { const k = standing(); return k ? `<p class="small">On record at ${esc(k.text)}. <button data-act="f-ground" data-k="fground">Use it</button></p>` : ""; };
   function ground() {
     const bar = s.kind === "barrage";
-    return `<div class="row">${sel("terrain", "Hex", HEXES)}${sel("fort", "Fortification", [[0, "None"], [1, "Level 1"], [2, "Level 2"], [3, "Level 3"]])}${s.terrain === "major_city" ? `<span class="soft small">Major Cities are Level 2; Alexandria and Cairo are Level 3.</span>` : ""}</div>
+    return `<div class="row">${sel("terrain", "Hex", HEXES)}${sel("fort", "Fortification", [[0, "None"], [1, "Level 1"], [2, "Level 2"], [3, "Level 3"]])}${s.terrain === "major_city" ? `<span class="soft small">Major Cities are Level 2; Alexandria and Cairo are Level 3.</span>` : ""}</div>${known()}
       ${bar ? `<p class="soft small">Hexsides never matter for barrage.</p>` : `<div class="chips">${SIDES.map(([k, t]) => check(`data-fside="${k}" data-k="fs${k}"`, s.sides.includes(k), esc(t))).join("")}</div>
       <div class="chips">${tick("mines", "Minefield")}${s.kind === "armor" ? tick("road", "A road or track crosses the hexside") : tick("eng", "Engineers with the attacker, not pinned")}</div>`}`;
   }
@@ -120,6 +127,7 @@ window.CNAFightUI = function (h) {
     act: {
       "f-kind": (k) => { s.kind = k; used(); s.use = {}; h.render(); }, "f-clear": () => { s = E.newFight(); h.render(); },
       "f-roll": (k) => { s[k] = roll(); h.render(); },
+      "f-ground": () => { const k = standing(); if (k) { if (k.fort != null) { s.fort = k.fort; if (E.placeAt(game(), Object.keys(s.hexes).find((x) => s.hexes[x])).kind === "city") s.terrain = "major_city"; } if (k.mines) s.mines = true; } h.render(); },
       "f-foe": () => { s.foe.push({ k: E.foeList(game().side === "cw" ? "ax" : "cw").find((x) => x.group === "Infantry").k, toe: 1 }); h.render(); }, "f-foe-del": (i) => { s.foe.splice(+i, 1); h.render(); },
       "f-all": () => { for (const x of E.ours(game(), s)) if (x.rate && !x.idle && !x.pin) s.use[x.id] = x.g.toe; h.render(); }, "f-none": () => { s.use = {}; h.render(); },
       "f-segment": () => { if (!Object.values(game().units).some((u) => u.stage.seg || u.stage.pin || u.stage.segBy)) return toast("Nothing has fought in this Combat Segment yet."); edit("New Combat Segment", (n) => E.newSegment(n), ["Pins end. Fighting costs CP again."]); used(); s.use = {}; },

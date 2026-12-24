@@ -33,8 +33,8 @@ label.c { display: inline-flex; gap: .4rem; align-items: center; }
 
 header.top { background: var(--panel); border-bottom: 1px solid var(--line); padding: .6rem 1.1rem; display: flex; gap: .5rem 1.6rem; align-items: center; flex-wrap: wrap; }
 header.top .date { line-height: 1.25; } header.top .date b { font-family: var(--head); font-size: 1.1rem; }
-nav { display: flex; gap: .2rem; padding: 0 1.1rem; background: var(--panel); border-bottom: 1px solid var(--line); overflow-x: auto; }
-nav button { border: 0; background: none; border-bottom: 3px solid transparent; border-radius: 0; padding: .5rem .8rem; white-space: nowrap; }
+nav { display: flex; gap: .2rem; padding: 0 .9rem; background: var(--panel); border-bottom: 1px solid var(--line); overflow-x: auto; }
+nav button { border: 0; background: none; border-bottom: 3px solid transparent; border-radius: 0; padding: .5rem .6rem; white-space: nowrap; }
 nav button[aria-current=page] { border-bottom-color: var(--accent); font-weight: 600; }
 main { padding: 1rem 1.1rem 4rem; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1rem; }

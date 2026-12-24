@@ -472,7 +472,38 @@ sea = {"ports": ports, "work": work, "capacity": capacity, "levels": levels, "se
        "ships": {r["ship"]: r["capacity_tons"] for r in rows(f"{PORT}/56.3-axis-coastal-ships.json")}}
 if not all(l["to"] in ports for l in sea["lanes"]):
     problems.append("a shipping lane leads to an unknown port")
-ref = {"version": 1, "sea": sea, "combat": combat, "production": production, "repair": repair, "sequence": sequence, "initiative": initiative, "schedule": schedule, "events": events, "supply": supply, "scenarios": scenarios, "units": units, "codes": codes, "weapons": weapons, "terrain": terrain, "trucks": trucks,
+# ---------------------------------------------------------------- construction (24, 52.2)
+ENG = "06-engineers-construction-misc"
+def ground(names):
+    return [{"sand_gravel": "gravel"}.get(t, t) for t in names or []]
+jobs = {}
+for r in rows(f"{ENG}/24.17-construction-chart.json"):
+    if r["item"].startswith("Port") or "dump" in r["item"].lower():
+        continue
+    t = r["terrain"]
+    jobs[r["id"]] = {"any": r["unit_options"], "need": r["construction_segments_per_unit_option"] if r.get("construction_segments_per_unit_option") else [r["construction_segments"]] * len(r["unit_options"]),
+                     "hexes": r.get("max_hexes_per_unit_option") or [r["max_hexes_per_segment"]] * len(r["unit_options"]),
+                     "cost": {s: r[s] for s in ("ammo", "fuel", "stores")}, "water": r["hot_weather_water"], "yes": ground(t["allowed"]), "no": ground(t["prohibited"]),
+                     "zoc": bool(r["allowed_in_enemy_controlled_hex"]), "cases": r["cases"]}
+WRECK = {("real minefield", "clear"): "clear", ("railroad hex", "destroy"): "cut_rail", ("temporary repair facility", "dismantle"): "dismantle", ("water pipeline", "destroy"): "cut_pipe"}
+for r in rows(f"{ENG}/24.18-demolition-chart.json"):
+    k = WRECK.get((r["item"], r["action"]))
+    if k:
+        n = len(r["unit_options"])
+        jobs[k] = {"any": r["unit_options"], "need": [r["operations_stages"]] * n, "hexes": [1] * n, "cost": {"ammo": 0, "fuel": 0, "stores": 0}, "water": 0, "yes": [], "no": [], "zoc": True,
+                   "cases": {"clear": "24.38, 26.13", "cut_rail": "24.66", "dismantle": "24.86", "cut_pipe": "52.25, 24.18"}[k]}
+if len(jobs) != 22:
+    problems.append(f"{len(jobs)} construction projects, not 22")
+hexes_of = {p["name"]: p["hexes"] for p in places}
+begin = {}
+for r in rows("11-scenarios/construction.json"):
+    if r["kind"] == "port":
+        continue
+    name = re.sub(r" \(.*", "", r["where"])
+    begin.setdefault(str(r["scenario_group"]), []).append({"side": {"Axis": "ax", "Commonwealth": "cw"}.get(r["side"], ""), "kind": r["kind"], "what": r["what"], "where": r["where"], "note": r["note"], "case": r["case"],
+                                                       **({"hexes": hexes_of[name]} if r["kind"] == "repair_facility" and hexes_of.get(name) else {})})
+building = {"jobs": jobs, "start": begin}
+ref = {"version": 1, "building": building, "sea": sea, "combat": combat, "production": production, "repair": repair, "sequence": sequence, "initiative": initiative, "schedule": schedule, "events": events, "supply": supply, "scenarios": scenarios, "units": units, "codes": codes, "weapons": weapons, "terrain": terrain, "trucks": trucks,
        "breakdown": breakdown, "seasons": seasons, "places": places, "cohesion": cohesion, "turns": turns}
 
 print(f"{len(units)} units, {len(weapons)} weapons, {len(codes)} unit codes, {len(turns)} game-turns")

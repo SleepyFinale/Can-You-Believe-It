@@ -298,6 +298,7 @@
   function buildDump(game, { id, hex, dummy }) {
     const [issues, add] = issueList(), u = presence(game, id, hex, add), p = placeAt(game, hex);
     if (u) {
+      if (E.jobsAt(game, hex).some((j) => j.kind === "fort" && E.jobActive(game, j))) add("illegal", `A fortification is going up at ${hex}, and nothing else may be built there.`, "24.46");
       if (p.kind === "city") add("illegal", `${hex} is a Major City, which is already a dump.`, "54.11");
       else if (p.dump === "real") add("illegal", `${hex} already has a dump.`, null);
       if (E.toeOf(u) < 1) add("illegal", `${u.name} has no TOE point to do the work.`, "24.9");
@@ -517,6 +518,8 @@
     const cw = game.side === "cw", tons = cw ? 1500 : Math.min(1500, 300 * (sup.sets || 0)), most = Math.floor(tons / S.tons[s] + 1e-9);
     if (!validHex(from) || !validHex(to) || from === to) add("stop", "Enter two different railroad hexes.");
     if (!(points > 0)) add("stop", "Enter how much to send.");
+    for (const h of [from, to]) if (E.worksAt(game, h).rail === "cut") add("illegal", `The railroad at ${h} is destroyed.`, "24.6");
+    const cut = Object.entries(E.works(game).hexes).filter(([h, w]) => w.rail === "cut" && h !== from && h !== to).map(([h]) => h); if (cut.length) add("cost", `The railroad is destroyed at ${cut.join(", ")}. Trains may not pass there.`, "24.6");
     if (s === "water") add("stop", "Water does not go by rail. Working railroad hexes are pipelines.", "54.33");
     if (!cw && !sup.sets) add("illegal", "The Axis needs rolling stock: 250 stores and 100 fuel for each 300 tons.", "54.43");
     if (closed === key) add("illegal", "The railroad is closed this stage.", "54.34");

@@ -27,6 +27,23 @@ MOVE, CORE = "02-movement-stacking-zoc", "01-core-sequence-capability"
 
 # ---------------------------------------------------------------- weapons
 weapons = {}
+RATED = [("aa", "anti_air"), ("bar", "barrage"), ("at", "anti_armor"), ("vul", "vulnerability"),
+         ("prot", "armor_protection"), ("off", "close_assault_off"), ("def", "close_assault_def")]
+
+
+def ratings(r):
+    """Combat ratings per TOE point. A printed dash is left out."""
+    out = {k: r[long] for k, long in RATED if r[long] is not None}
+    paren = list(r.get("parenthesized") or [])
+    if r.get("close_assault_def_parenthesized"):
+        paren.append("close_assault_def")
+    if paren:
+        out["paren"] = [k for k, long in RATED if long in paren]
+    if "Anti-Armor is 0 until" in (r.get("note") or ""):
+        out["atFrom"] = 63
+    if r.get("halftracks_when_motorized"):
+        out["half"] = True
+    return out
 
 
 def add_weapons(nat, path):
@@ -35,7 +52,7 @@ def add_weapons(nat, path):
             "name": r["type"], "cat": r["category"], "sp": r["self_propelled"], "cpa": r["cpa"],
             "zeroPlus": str(r.get("cpa_printed") or "").endswith("+"),
             "fuel": r["fuel_rate"], "bar": r["bar_column_shift"],
-            "barEarly": r.get("bar_column_shift_before_gt_31"),
+            "barEarly": r.get("bar_column_shift_before_gt_31"), "r": ratings(r),
         }
 
 
@@ -46,7 +63,8 @@ add_weapons("de", f"{AX}/4.49-german-tank-gun-characteristics.json")
 # An Italian HQ holds one armored car point; its values are those of unit code vv.
 RECCE_POINT = "Autoblinda 41 recce point (ID Code vv)"
 weapons[f"it|{RECCE_POINT}"] = {"name": "Autoblinda 41", "cat": "recce", "sp": True, "cpa": 45,
-                                "zeroPlus": False, "fuel": 1, "bar": -1, "barEarly": None}
+                                "zeroPlus": False, "fuel": 1, "bar": -1, "barEarly": None,
+                                "r": {"at": 1, "prot": 1, "off": 3, "def": 2}}
 
 
 def weapon_key(nat, name):
@@ -90,7 +108,13 @@ for nat, path in (("cw", f"{CW}/4.46a-unit-characteristics.json"),
             "paren": bool(r["max_toe_parenthesized"]), "armored": r["armor_protection"] is not None
             and not r.get("halftracks_when_motorized"),
             "company": "company" in r["unit_type"].lower() or "coy" in r["unit_type"].lower(),
+            "r": ratings(r),
         }
+        # Weapon points a headquarters may hold, and the lower maximum of a battalion with only US tanks.
+        if cls == "hq" and r.get("assignable_weapon_toe"):
+            codes[key]["holds"] = sorted({{"light_aa": "anti_air", "heavy_aa": "anti_air"}.get(k, k) for k in r["assignable_weapon_toe"]})
+        if r.get("max_toe_if_all_us_tanks"):
+            codes[key]["maxUS"] = r["max_toe_if_all_us_tanks"]
 
 # ------------------------------------------------------------------ units
 units = {}
@@ -253,7 +277,202 @@ turns = {r["game_turn"]: r["label"] for r in rows(f"{CORE}/game-turn-record-trac
 
 scenarios = [{"id": r["id"], "name": r["name"], "gt": r["start"]["gt"], "ops": r["start"]["ops"]} for r in rows("11-scenarios/scenarios.json")]
 
-ref = {"version": 1, "scenarios": scenarios, "units": units, "codes": codes, "weapons": weapons, "terrain": terrain, "trucks": trucks,
+SUP, TRK = "09-logistics-fuel-ammo-stores-water", "10-trucks-supply-ports-convoys"
+dump_cap = {r["location"]: None if r["unlimited"] else {k: r[k] for k in ("ammo", "fuel", "stores", "water")}
+            for r in rows(f"{TRK}/54.13-supply-dump-capacity.json")}
+wells = {}
+for r in rows(f"{SUP}/52.7-water-availability.json"):
+    if r["die"]:
+        wells.setdefault(r["source_type"], {})[r["die"]] = [r["water_points"], bool(r["depletion_check"])]
+for kind in ("village", "bir"):
+    if sorted(wells.get(kind, {})) != [1, 2, 3, 4, 5, 6]:
+        problems.append(f"52.7: {kind} does not cover rolls 1 to 6")
+evaporation = [{"trigger": r["trigger"], "side": {"axis": "ax", "commonwealth": "cw"}.get(r["side"]), "from": r["game_turn_from"],
+                "to": r.get("game_turn_to"), "pct": r["percent"]} for r in rows(f"{SUP}/49.3-evaporation-rates.json")]
+supply = {"dumpCap": dump_cap, "wells": wells, "evaporation": evaporation,
+          "demolition": {r["modified_die"]: r["percent_destroyed"] for r in rows(f"{TRK}/54.17-supply-dump-demolition.json")},
+          "tons": {r["item"]: r["tons"] for r in rows(f"{TRK}/54.5-equivalent-weights.json") if r["item"] in ("ammo", "fuel", "stores", "water")},
+          "unlimited": sorted(h for r in rows(f"{TRK}/57-commonwealth-supply-sources.json") for h in r["hexes"])}
+
+# ----------------------------------------------------------------- combat
+FIGHT = "03-combat"
+barrage = {}
+for r in rows(f"{FIGHT}/12.6-barrage-crt.json"):
+    cols = barrage.setdefault(r["targetClass"], [])
+    while len(cols) <= r["columnIndex"]:
+        cols.append([])
+    cols[r["columnIndex"]].append([r["diceMin"], r["diceMax"], r["toeLost"], int(r["pinned"])])
+for name, cols in barrage.items():
+    for i, col in enumerate(cols):
+        if any(sum(lo <= x <= hi for lo, hi, *_ in col) != 1 for x in ROLLS):
+            problems.append(f"12.6 {name} column {i}: a roll is not covered exactly once")
+anti_armor = [r["damage"] for r in sorted(rows(f"{FIGHT}/14.6-anti-armor-crt.json"), key=lambda r: r["rowIndex"])]
+if len(anti_armor) != 18 or any(len(r) != 17 for r in anti_armor):
+    problems.append("14.6: expected 18 rows of 17 columns")
+assault = []
+for r in rows(f"{FIGHT}/15.79-close-assault-crt.json"):
+    a, d = r["attacker"], r["defender"]
+    loss = lambda s: [[x["diceMin"], x["diceMax"], x["lossPercent"]] for x in s["losses"]]
+    for s in (a, d):
+        if any(sum(lo <= x <= hi for lo, hi, _ in loss(s)) != 1 for x in ROLLS):
+            problems.append(f"15.79 {r['label']}: a roll is not covered exactly once")
+    assault.append({"label": r["label"].replace("-", "\u2212").replace("+0", "0"), "min": r["differentialMin"], "max": r["differentialMax"],
+                    "a": {"loss": loss(a), "cap": a["capturedSums"], "eng": a["engagedSums"]},
+                    "d": {"loss": loss(d), "cap": d["capturedSums"], "ret": [d[f"retreat{n}Sums"] for n in (1, 2, 3)]}})
+shifts = {r["terrain"]: {"kind": r["kind"], "bar": r["barrageShift"], "at": r["antiArmorShift"], "ca": r["closeAssaultShift"],
+                         "never": r["antiArmorProhibited"]} for r in rows(f"{FIGHT}/8.37-combat-shifts.json")}
+morale = {r["cohesion"]: [["s" if x["result"] == "surrender" else x["result"], x["dice_from"], x["dice_to"]] for x in r["results"]]
+          for r in rows("04-patrols-morale-organization/17.4-morale-modification.json")}
+if sorted(morale) != list(range(-17, 9)):
+    problems.append("17.4: Cohesion rows are not -17 to 8")
+combat = {"barrage": barrage, "antiArmor": anti_armor, "assault": assault, "shifts": shifts, "morale": morale,
+          "size": [[r["largerSP"], r["smallerSP"], r["shift"]] for r in rows(f"{FIGHT}/15.53-organization-size.json")],
+          "captured": {r["die"]: r["percentCaptured"] for r in rows(f"{FIGHT}/15.89-prisoners-captured.json")}}
+
+# ------------------------------------------------- turn sequence and schedule
+sequence = [{"id": r["id"], "name": r["name"], "who": r["actor"], "module": r["module"], "scope": r["scope"], "text": r["summary"] or ""}
+            for r in sorted(rows(f"{CORE}/sequence-of-play.json"), key=lambda r: r["order"]) if r["level"] != "instruction"]
+ids = [r["id"] for r in sequence]
+sequence = [r for r in sequence if not any(o != r["id"] and o.startswith(r["id"] + ".") for o in ids)
+            and not (r["id"] == "V")]
+initiative = [{"side": "cw" if r["side"] == "Commonwealth" else "ax", "from": r["gt_from"], "to": r["gt_to"], "rommel": r["rommel_on_map"],
+               "german": r["german_combat_units_on_map"], "rating": r["rating"]} for r in rows(f"{CORE}/initiative-ratings.json")]
+
+
+def truck_text(t):
+    if not t:
+        return ""
+    return "; ".join(", ".join(f"{x[k]} {k}" for k in ("light", "medium", "heavy") if x.get(k))
+                     + (f" for {x['for']}" if x.get("for") else "") for x in (t if isinstance(t, list) else [t]))
+
+
+schedule = []
+for r in rows(f"{CW}/4.43a-reinforcement-withdrawal-schedule.json"):
+    t = truck_text(r["trucks"])
+    if r["event"] == "withdraw" and r["tpt_truck_value"]:
+        t = f"take at least {r['tpt_truck_value']} Truck Value Points"
+    schedule.append({"side": "cw", "gt": r["gt"], "ops": r["ops"], "what": r["event"], "text": r["units"], "trucks": t})
+for r in rows(f"{AX}/4.43b-axis-reinforcement-schedule.json"):
+    names = []
+    for u in r["units"] or []:
+        n = f"{u['unit']}{' HQ only' if u['hq_only'] else ''}"
+        if u["arrives_attached"]:
+            n += f" with {', '.join(map(str, u['arrives_attached']))}"
+        if u["arrives_without"]:
+            n += f" without {', '.join(map(str, u['arrives_without']))}"
+        names.append(n)
+    schedule.append({"side": "ax", "gt": r["gt"], "ops": r["ops"], "what": "arrive", "trucks": truck_text(r["trucks"]),
+                     "text": "; ".join(names) or f"Trucks for {r['trucks_alone_for'] or 'any unit'}"})
+PLAIN = {"squadron_withdrawal": "Withdraw the air squadrons listed on chart 34.84", "fleet_reinforcement": "Ships arrive (30.0)"}
+events = []
+for r in rows("14-record-sheets/turn-track-events.json"):
+    text = PLAIN.get(r["type"], r["action"])
+    if "data/" in (r["note"] or "") or "docs/" in text:
+        text = "The 21st Panzer HQ replaces the 5th Light HQ"
+    if r["type"] == "squadron_withdrawal" and r["rule_agrees"] is False:
+        continue  # the chart has none for that turn
+    events.append({"side": {"Axis": "ax", "Commonwealth": "cw"}.get(r["side"], "both"), "gt": r["game_turn"], "ops": r["op_stage"], "text": text})
+if any("data/" in e["text"] or "docs/" in e["text"] for e in events):
+    problems.append("a turn-track event names a project file")
+
+FIX = "05-reinforcement-breakdown-repair"
+repair = {"broken": [{"min": r["die_min"], "max": r["die_max"], "trucks": r["field_truck_units"], "recce": r["field_recce"],
+                      "field": [r["field_tank_percent"], r["field_tank_ignore_if_single"]], "temp": [r["temporary_percent"], r["temporary_ignore_if_single"]],
+                      "major": [r["major_percent"], r["major_ignore_if_single"]]} for r in rows(f"{FIX}/22.8-broken-down-repair.json")],
+          "destroyed": {r["die"]: {"field": r["field"], "de": r["axis_german"], "it": r["axis_italian"], "axcw": r["axis_commonwealth"], "cw": r["cw_facility"]}
+                        for r in rows(f"{FIX}/22.44-destroyed-tank-repair.json")}}
+# ------------------------------------------------- Replacement Points (20.6, 20.7)
+PER = {"game_turn": "turn", "calendar_month": "month", "month": "month", "two_weeks": "half", None: None}
+RENAME = {("cw", "Light AA"): "Light AA (Bofors 40mm)", ("cw", "Heavy AA"): 'Heavy AA (3.7")'}
+items = {}
+
+
+def pool_item(nat, r, periods, tons=None, delay=2):
+    name, truck, w, cat = r["item"], None, None, None
+    if name.endswith(" Truck"):
+        nat, truck, cat = "ax", name.split()[0].lower(), "truck"
+    elif name == "Infantry":
+        cat = "infantry"
+    elif re.match(r"(Armou?red|Armed) Rec", name):
+        cat, name = "recce", "Armored recce and armored cars"
+        w = f"it|{RECCE_POINT}" if nat == "it" else None
+    else:
+        w = f"{nat}|{RENAME.get((nat, name), name)}"
+        if w not in weapons:
+            problems.append(f"replacement pool: unknown weapon {w}")
+            return
+        name, cat = weapons[w]["name"], weapons[w]["cat"]
+    items[f"{nat}:{truck or w and w.split('|')[1] or cat}"] = {
+        "side": "cw" if nat == "cw" else "ax", "nat": nat, "name": f"{name}s" if truck else name, "cat": cat, "w": w, "truck": truck, "tons": tons, "delay": delay, "periods": periods}
+
+
+for r in rows(f"{CW}/20.78C-production-chart.json"):
+    pool_item("cw", r, [{"n": r["total"], "max": r["max_per_period"], "per": PER[r["period"]], "from": r["first_gt"], "to": r["last_gt"]}])
+for r in rows(f"{AX}/20.66-axis-replacement-pool.json"):
+    pool_item({"German": "de", "Italian": "it"}.get(r["chart"].split()[-1], "ax"), r,
+              [{"n": p["number"], "max": p["max"], "per": PER[p["max_per"]], "from": p["first_planning_gt"], "to": p["last_planning_gt"]} for p in r["periods"]],
+              r["tonnage_per_point"], 0 if "no two-turn delay" in (r["note"] or "") else 2)
+    if sum(p["number"] or 0 for p in r["periods"]) != r["total_number"]:
+        problems.append(f"replacement pool: {r['item']} numbers do not add up")
+items.update({f"cw:{k}": {"side": "cw", "nat": "cw", "name": n, "cat": c, "w": None, "truck": k if c == "truck" else None, "tons": None, "delay": 4, "periods": None}
+              for k, n, c in [("light", "Light Trucks", "truck"), ("medium", "Medium Trucks", "truck"), ("heavy", "Heavy Trucks", "truck"), ("infantry", "Infantry", "infantry")]})
+
+
+def dated(path, key):
+    """Tables with one column per range of Game-Turns: [{from, to, by roll}]."""
+    table = rows(path)
+    return [{"from": int(c.split("_")[1]), "to": int(c.split("_")[2]), "by": {r[key]: r[c] for r in table}} for c in table[0] if c.startswith("gt_")]
+
+
+tiger = [r for r in rows(f"{CW}/4.43a-reinforcement-withdrawal-schedule.json") if r["event"] == "replacement_points"]
+if len(tiger) != 1 or not all(t in tiger[0]["units"] for t in ("4 x Mk VI Light", "13 x Crusader I", "27 x Matilda", "3 x A13")):
+    problems.append("the scheduled Replacement Points are not the Tiger Convoy as expected")
+production = {"items": items, "trucks": dated(f"{CW}/20.78A-truck-production.json", "die"), "infantry": dated(f"{CW}/20.78B-infantry-production.json", "dice"),
+              "extra": [{"name": "Tiger Convoy", "side": "cw", "gt": 32, "ops": 3, "place": "Alexandria",
+                         "lots": [["cw|Mark VI Light", 4], ["cw|Crusader Mk.I", 13], ["cw|Matilda Mk.II", 27], ["cw|A13 Cruiser", 3]]}],
+              "training": {r["id"]: r["ops_stages"] for r in rows("04-patrols-morale-organization/17.6-training.json")},
+              "camps": sorted(h for r in rows("04-patrols-morale-organization/17.32-training-locations.json") if r["side"] == "Commonwealth" for h in r["hexes"] or [])}
+# ---------------------------------------------------------------- ports and convoys (55, 56)
+PORT = "10-trucks-supply-ports-convoys"
+NATURAL = {"Tripoli": "ax", "Bizerta": "ax", "Alexandria": "cw", "Aboukir": "cw", "Rosetta": "cw"}
+ports = {r["port"]: {"hexes": r["hexes"] or [], "box": {"Tripoli": "Tripoli", "Bizerta": "Tunis"}.get(r["port"]), "max": r["max_efficiency"],
+                     "in": r["stacking_points_in"], "out": r["stacking_points_out"], "tons": r["max_tonnage"], "block": r["blockable"], "home": NATURAL.get(r["port"])}
+         for r in rows(f"{PORT}/55.3-port-capacity.json")}
+known = {p["name"]: p["hexes"] for p in places}
+for name, p in ports.items():
+    if p["hexes"] and p["hexes"] != known.get(name, p["hexes"]):
+        problems.append(f"{name}: port hexes {p['hexes']} are not those of the place list {known.get(name)}")
+    if not p["hexes"] and not p["box"]:
+        problems.append(f"{name}: a port with no hex and no box")
+work = {}
+for r in rows(f"{PORT}/55.2-harbor-blocking.json"):
+    work.setdefault(r["action"], {})[r["port"]] = {"ammo": r["ammo"], "stores": r["stores"], "units": r["engineer_units"], "die": r["die_success_max"]}
+capacity = {r["level"]: {"fixed": r["fixed_tons"], "per": r["variable_tons_per_pip"], "by": r["tons_by_die"]} for r in rows(f"{PORT}/56.5-axis-convoy-capacity.json")}
+for k, c in capacity.items():
+    if c["by"] != [-(-(c["fixed"] + c["per"] * d) // 1000) * 1000 for d in range(1, 7)]:
+        problems.append(f"convoy level {k}: tons by die do not match the formula")
+levels = {str(gt): r["level"] for r in rows(f"{PORT}/56.4-axis-convoy-level.json") for gt in r["game_turns"]}
+if sorted(map(int, levels)) != list(range(1, 111)) or not all(v in capacity for v in levels.values()):
+    problems.append("convoy levels do not cover Game-Turns 1 to 110")
+equal = {r["item"]: r["stacking_points"] for r in rows(f"{PORT}/54.5-equivalent-stacking-points.json")}
+start = {str(r["scenario_group"]): {} for r in rows(f"{PORT}/55-port-starting-efficiency.json")}
+for r in rows(f"{PORT}/55-port-starting-efficiency.json"):
+    start[str(r["scenario_group"])][r["port"]] = r["efficiency_by_rule"]
+stock = {str(r["scenario_group"]): {s: r[s] for s in ("ammo", "fuel", "stores", "water")}
+         for r in rows("11-scenarios/initial-supply.json") if r["name"] == "Tripoli box" and r["kind"] == "fixed"}
+# Who holds the ports between the lines follows the land set-ups (60.31, 60.41, 61.31, 61.41, 62.31, 62.41, 63.41).
+COAST = ["Nofilia", "Ras el Ali", "Zuetina", "Benghazi", "Derna", "Tobruk", "Bardia", "Sollum", "Mersa Matruh"]
+SETUP = [("60", "September 1940", 1, 7, []), ("61", "March 1941, the Race for Tobruk", 26, 2, []), ("62", "November 1941, Crusader", 57, 8, ["Tobruk"]), ("63", "October 1942, El Alamein", 102, 9, [])]
+setups = [{"id": g, "name": name, "gt": gt, "ax": [p for i, p in enumerate(COAST) if i < n and p not in less], "levels": start.get(g, {}), "box": stock.get(g)} for g, name, gt, n, less in SETUP]
+sea = {"ports": ports, "work": work, "capacity": capacity, "levels": levels, "setups": setups,
+       "sp": {"truck": equal["truck_or_motorization_point"], "point": equal["replacement_point"]}, "truckTons": 50,
+       "budget": {r["level"]: r["months_available"] for r in rows(f"{PORT}/56.29-optional-level-budget.json")},
+       "lanes": [{"id": r["lane"], "from": r["origin"], "to": r["destination"], "gt": r["first_game_turn"] or 1,
+                  "air": {k: r[k] for k in ("sicily", "italy", "crete", "malta", "rally_benghazi", "rally_derna", "rally_tobruk")}} for r in rows(f"{PORT}/56.18-shipping-lanes.json")],
+       "ships": {r["ship"]: r["capacity_tons"] for r in rows(f"{PORT}/56.3-axis-coastal-ships.json")}}
+if not all(l["to"] in ports for l in sea["lanes"]):
+    problems.append("a shipping lane leads to an unknown port")
+ref = {"version": 1, "sea": sea, "combat": combat, "production": production, "repair": repair, "sequence": sequence, "initiative": initiative, "schedule": schedule, "events": events, "supply": supply, "scenarios": scenarios, "units": units, "codes": codes, "weapons": weapons, "terrain": terrain, "trucks": trucks,
        "breakdown": breakdown, "seasons": seasons, "places": places, "cohesion": cohesion, "turns": turns}
 
 print(f"{len(units)} units, {len(weapons)} weapons, {len(codes)} unit codes, {len(turns)} game-turns")

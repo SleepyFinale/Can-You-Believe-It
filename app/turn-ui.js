@@ -25,7 +25,7 @@ window.CNATurnUI = function (h) {
   }
   function watch(g) {
     const list = E.attention(g);
-    return `<section class="panel"><h2>Needs attention</h2>${list.length ? `<ul class="issues">${list.map((x) => `<li class="${x.level}">${esc(x.text)}${cite(x.cite)} ${x.unit ? button(["Open", "t-unit", x.unit]) : x.view ? button(["Do it", "go", x.view]) : x.act ? button([x.act === "add" ? "Add them" : "Set it", x.act, x.id]) : ""}</li>`).join("")}</ul>` : `<p class="empty">Nothing stands out.</p>`}</section>`;
+    return `<section class="panel"><h2>Needs attention</h2>${list.length ? `<ul class="issues">${list.map((x) => `<li class="${x.level}">${esc(x.text)}${cite(x.cite)} ${x.ids && x.ids.length > 1 ? button(["See them", "arm-only", x.ids.join()]) : x.unit ? button(["Open", "t-unit", x.unit]) : x.view ? button(["Do it", "go", x.view]) : x.act ? button([x.act === "add" ? "Add them" : "Set it", x.act, x.id]) : ""}</li>`).join("")}</ul>` : `<p class="empty">Nothing stands out.</p>`}</section>`;
   }
   /* ---------- Reserve (18) ---------- */
   const LEVEL = { stop: "Needed", illegal: "Not allowed", cost: "Limit", note: "Limit" }, bad = (a) => a.issues.filter((i) => i.level === "illegal").map((i) => i.text).join("|");

@@ -261,6 +261,22 @@
   const dieMod = (g, t, by, s) => { const nat = rulesOf(g).refitNat === "sgsu" ? by.nat : planeOf(t).nat; return ({ de: 1, it: 2 }[nat] || 0) + (by.id === s.id ? 0 : 1); };
   const refitShare = (die, mod) => A.refit[Math.min(9, die + mod)] / 100;
   /** o: sq (whose planes), by (the SGSU at work, itself if left out), jobs { lot: {row, fuel: n, fit: n, load: kind, loads: n} }, gun, die, one, good (planes refitted, when rolled plane by plane). */
+  /** The work that would make every plane of a squadron at `at` ready: fuel, refit, bombs, guns. */
+  function fullJob(game, q, at) {
+    const out = { jobs: {}, gun: false }, key = phaseKey(game, phaseOf(game, q));
+    q.lots.forEach((l, i) => { if (l.at !== at || !usable(game, l)) return; const r = planeOf(l.t).rows[l.row || 0] || {}; if (!l.gun) out.gun = true; out.jobs[i] = { row: l.row || 0, fuel: l.fuel ? 0 : l.n, fit: l.fit || l.tried === key ? 0 : l.n, load: r.bomb ? "bomb" : "torp", loads: q.role === "bomber" && !l.load && (r.bomb || r.torp) ? l.n : 0 }; });
+    return out;
+  }
+  /** Squadrons at a base that could be readied now by their own ground crews, with what each still needs. */
+  function baseWork(game, base) {
+    return squads(game).filter((q) => q.base === base && !q.dead && (phaseOf(game, q) === "t" || game.ops === 3)).map((q) => { const j = fullJob(game, q, base), l = Object.values(j.jobs), a = readyPlanes(game, { sq: q.id, by: "", ...j, die: 6 }); return { q, ...j, fuel: a.r.fuel, fit: a.r.fit, load: a.r.load, cost: a.r.cost, any: l.some((x) => x.fuel || x.fit || x.loads) || j.gun }; }).filter((x) => x.any);
+  }
+  /** Ready several squadrons at one base, one after the other, each paid from what the one before left. */
+  function readyBase(game, { base, rows }) {
+    const [issues, add] = E.issueList(), out = []; let g = E.clone({ ...game, log: [] }); if (!rows.length) add("stop", "Choose at least one squadron.");
+    for (const x of rows) { const q = air(g).sq[x.sq], a = readyPlanes(g, { by: "", ...fullJob(g, q, base), ...x }); for (const i of a.issues) add(i.level, `${q.name}: ${i.text}`, i.cite); if (a.blocked) continue; const n = E.clone(g); a.change(n); g = n; out.push(`${q.name}. ${a.lines.join(". ")}`); }
+    return E.action(game, `Planes readied at ${placeName(base)}: ${out.length} squadron${out.length === 1 ? "" : "s"}`, issues, (n, lines) => { n.air = E.clone(g.air); for (const h of Object.keys(g.stocks)) n.stocks[h] = E.clone(g.stocks[h]); n.fresh = E.clone(g.fresh || {}); lines.push(...out); });
+  }
   function readyPlanes(game, o) {
     const [issues, add] = E.issueList(), a = air(game), rules = rulesOf(game), s = a.sq[o.sq], crew = /^@/.test(o.by || "") ? o.by.slice(1) : "", by = crew ? s : a.sq[o.by || o.sq], r = { cost: { fuel: 0, ammo: 0, stores: 0 }, fit: 0, fuel: 0, load: 0, armed: 0 }; if (!s || !by) { add("stop", "Choose the squadron."); return E.action(game, "Ready planes", issues, () => {}, { r }); }
     if (crew && !fieldCrew(game, crew)) add("stop", `${placeName(crew)} has no crews of its own.`, "8.87");
@@ -570,5 +586,5 @@
     const over = all.filter((s) => { const z = sizeOf(g, s); return z && countOf(s.lots) > z.all; }); if (over.length) out.push(["illegal", `Over capacity: ${over.map((s) => s.name).join(", ")}.`, "35.23", "air-sq"]); return out;
   }
 
-  Object.assign(E, { airKit: { spendGuns, split, tidy, drop, airRef, lotKey }, AIR_NAT: NAT, AIR_ROLES: ROLES, MISSIONS, missionsFor, air, squads, everyone, planeOf, skyDist, airDist, airField: fieldAt, airBases: bases, airPlace: placeName, squadSize: sizeOf, planeFits: fits, sgsuLimit, sgsuFree, bareOk, fieldCrew, raiseSquad, addPlanes, fixLot, assignPlanes, moveSquad, loseSquad, setDuty, dutyOf, giveSgsu, aims, airUpkeep: upkeep, paidUp, readyPlanes, fuelNeed, servedBy, phaseOf, needAll, dusty, sandstorm, airReach: reach, flyMission, flownNow, crewsOf, comeHome, airUpgrade, escape, pilotName, pilotsDue, pilotRoll, addPilots, postPilots, marseille, arrivals, toLeave, withdraw, openFields, setFields, setOff, openForce, airCrew, airCrews, airEnd, airDue, seaBombers, maneuverOf: manOf, ordOf: ord, ordText, planesAt, squadBoat: isBoat, LEAVE_WORDS: QUAL });
+  Object.assign(E, { airKit: { spendGuns, split, tidy, drop, airRef, lotKey }, AIR_NAT: NAT, AIR_ROLES: ROLES, MISSIONS, missionsFor, air, squads, everyone, planeOf, skyDist, airDist, airField: fieldAt, airBases: bases, airPlace: placeName, squadSize: sizeOf, planeFits: fits, sgsuLimit, sgsuFree, bareOk, fieldCrew, raiseSquad, addPlanes, fixLot, assignPlanes, moveSquad, loseSquad, setDuty, dutyOf, giveSgsu, aims, airUpkeep: upkeep, paidUp, readyPlanes, fullJob, baseWork, readyBase, fuelNeed, servedBy, phaseOf, needAll, dusty, sandstorm, airReach: reach, flyMission, flownNow, crewsOf, comeHome, airUpgrade, escape, pilotName, pilotsDue, pilotRoll, addPilots, postPilots, marseille, arrivals, toLeave, withdraw, openFields, setFields, setOff, openForce, airCrew, airCrews, airEnd, airDue, seaBombers, maneuverOf: manOf, ordOf: ord, ordText, planesAt, squadBoat: isBoat, LEAVE_WORDS: QUAL });
 })(typeof window !== "undefined" ? window : globalThis);

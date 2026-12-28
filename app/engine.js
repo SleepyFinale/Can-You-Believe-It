@@ -41,8 +41,11 @@
     { key: "evapTanks", title: "Weekly evaporation from vehicle fuel tanks", cases: "49.3, 29.34",
       why: "Fuel evaporates \"regardless of where it is kept\", but the hot-weather rule leaves out fuel in tanks.",
       options: [["no", "Fuel in tanks is exempt"], ["yes", "It evaporates too, except from hot weather"]] },
+    { key: "shells", title: "Weak formations in stacking", cases: "9.26 to 9.28",
+      why: "A battalion below half its TOE (artillery below a quarter), a brigade with too few battalions and a division with too few brigades are shells and count as the next smaller size. The limits come from how many units may be assigned, which the app takes from chart 19.3.",
+      options: [["yes", "Shells count less"], ["no", "Every unit counts its printed Stacking Points"]] },
     { key: "axisRail", title: "Water from working railroad hexes", cases: "52.22, 52.23, 54.46, 63.73",
-      why: "Case 52.22 names only the Commonwealth, but bars the Axis from one line alone, and 54.46 gives the Axis the same use of the railroad. The hex must be working, connected to a source and controlled: the app does not check that.",
+      why: "Case 52.22 names only the Commonwealth, but bars the Axis from one line alone, and 54.46 gives the Axis the same use of the railroad. The hex must be working, connected to a Major City and controlled. The app checks that once the line is recorded on the Railroad page.",
       options: [["both", "Both sides"], ["cw", "Commonwealth only, plus the Axis from GT 102"]] },
     { key: "fort2", title: "Level 2 fortification in Close Assault", cases: "8.37, 15.35",
       why: "The Terrain Effects Chart gives 3 columns. The example in 15.35 uses 2.",
@@ -251,7 +254,7 @@
   /** A pipeline or working railroad hex gives water without limit (52.22, 52.23). */
   function piped(game, hex) {
     const pipe = placeAt(game, hex).pipe;
-    return pipe === "pipe" || (pipe === "rail" && railWater(game));
+    return pipe === "pipe" || (railWater(game) && root.CNA.railWet(game, hex));
   }
   /** Points of a supply usable in a hex, not counting trucks. */
   function have(game, hex, s) {
@@ -339,6 +342,7 @@
     const motorized = mot.applies ? mot.ok : u.mob !== "foot" && u.mob !== "camel";
     let cpa = base;
     if (mot.applies && mot.ok && u.cpaSet == null) { cpa = mot.cpa; why = "carried by its trucks (8.92)"; }
+    if (cpa && u.stage && u.stage.rommel && u.cpaSet == null && u.cls !== "convoy") { cpa += 5; why += ", and Rommel stays with it: +5 (31.0)"; }
     const vehicles = u.mob === "motorized" || weaponGroups.length > 0 || truckTotal(u) > 0;
     return { cpa, base, why, motorized, motorizing: mot, vehicles,
       immobile: cpa === 0, foot: !motorized, code };
@@ -353,8 +357,8 @@
   }
   const topOf = (game, u) => { while (u.parent && game.units[u.parent]) u = game.units[u.parent]; return u; };
   const isCombat = (u) => !u.rp && !["hq", "engineer", "convoy", "squad"].includes(u.cls);       // rp: Replacement Points not yet in a unit
-  /** Stacking Points a counter takes: a bare HQ is 0 (3.33). Shells (9.26) are not worked out. */
-  const spOf = (game, u) => (u.hq && !membersOf(game, u.id).some(isCombat) ? 0 : u.rp ? Math.ceil(toeOf(u) / 5) : u.sp);
+  /** Stacking Points a counter takes: a bare HQ is 0 (3.33), and a shell counts as the next smaller size (9.26). */
+  const spOf = (game, u) => (u.hq && !membersOf(game, u.id).some(isCombat) ? 0 : u.rp ? Math.ceil(toeOf(u) / 5) : (root.CNA.shellOf(game, u) || u).sp);
 
   /** Is this unit an infantry-type unit now riding on trucks? */
   const rides = (m) => m.u.mob === "foot" && m.p.motorized;
@@ -878,7 +882,7 @@
 
   /* ---------- committing: every change is one undoable log entry ---------- */
   const clone = (x) => JSON.parse(JSON.stringify(x));
-  const FIELDS = ["gt", "ops", "weather", "rulings", "routes", "markers", "seq", "name", "side", "note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air", "fleet"];
+  const FIELDS = ["gt", "ops", "weather", "rulings", "routes", "markers", "seq", "name", "side", "note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air", "fleet", "rail", "gone", "score", "rommel", "scenario"];
   function commit(game, title, lines, change) {
     const next = clone({ ...game, log: [] });
     change(next);
@@ -893,7 +897,7 @@
     return next;
   }
   function undo(game) {
-    if (!game.log.length) return game;
+    if (!game.log.length || !game.log[game.log.length - 1].undo) return game;
     const next = clone({ ...game, log: [] }), last = game.log[game.log.length - 1];
     for (const box of ["units", "stocks"]) for (const [k, v] of Object.entries(last.undo[box])) { if (v === null) delete next[box][k]; else next[box][k] = clone(v); }
     for (const [f, v] of Object.entries(last.undo.fields)) { if (v === null) delete next[f]; else next[f] = clone(v); }
@@ -901,6 +905,11 @@
     return next;
   }
 
+  /** The log keeps every line, but only the last stages keep what Undo needs, so a long campaign does not grow without end. */
+  function trimLog(game, stages = 3) {
+    const now = 3 * game.gt + game.ops; let last = -1; game.log.forEach((e, i) => { if (now - (3 * e.gt + e.ops) > stages) last = i; });
+    return last < 0 || !game.log[last].undo ? game : { ...game, log: game.log.map((e, i) => (i <= last && e.undo ? { ...e, undo: null } : e)) };
+  }
   /** Our next Movement Segment starts: those just released may move in it, and Reserve II can no longer be released as Reserve I (18.13, 18.25). */
   function segmentBegins(n) { for (const u of Object.values(n.units)) { if (u.stage.freed === "next") u.stage.freed = true; delete u.stage.wasI; } }
   /** What a marker needs to remember so the vehicles can be repaired: type and nationality. */
@@ -1053,6 +1062,6 @@
     return { format: 1, id: o.id, name: o.name, side: o.side, gt: o.gt, ops: o.ops || 1, weather: { kind: "normal", maps: [], set: false }, rulings: defaultRulings(), units: {}, stocks: {}, markers: [], routes: [], places: {}, supply: {}, fresh: {}, seq: 0, log: [] };
   }
 
-  root.CNA = { airPinned, cohLoss, segmentBegins, madeOf, names, legsOf, ceilingFor, sum, ownToe, walks, codeOf, draw, placeAt, endless, railWater, piped, have, noStock, takeStock, stageKey, perFive, fuelFor, REF, RULINGS, TRUCKS, SUPPLIES, ROLLS, defaultRulings, makeUnit, profile, formation, inPlace, rides, membersOf, childrenOf, topOf, spOf, isCombat, stepCost, planMove, commitMove, commit, undo, spendCp, endStage, newGame, newStep, newPlan,
+  root.CNA = { trimLog, airPinned, cohLoss, segmentBegins, madeOf, names, legsOf, ceilingFor, sum, ownToe, walks, codeOf, draw, placeAt, endless, railWater, piped, have, noStock, takeStock, stageKey, perFive, fuelFor, REF, RULINGS, TRUCKS, SUPPLIES, ROLLS, defaultRulings, makeUnit, profile, formation, inPlace, rides, membersOf, childrenOf, topOf, spOf, isCombat, stepCost, planMove, commitMove, commit, undo, spendCp, endStage, newGame, newStep, newPlan,
     odds, columnFor, percentFor, lossFor, spreadLoss, breakdownGroups, tankCapacity, fuelRates, waterFor, motorizing, truckLoad, parentRef, workCpa, barOf, ratingName, toeOf, dpFor, restsNeeded, seasonOf, dateOf, weatherAt, truckTotal, normHex, validHex, fmt, clone, emptyStage, emptyFlags };
 })(typeof window !== "undefined" ? window : globalThis);

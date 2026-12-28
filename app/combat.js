@@ -14,7 +14,7 @@
   const isD66 = (r) => R36.includes(r);
 
   const newFight = () => ({ kind: "assault", role: "att", dir: "out", hexes: {}, use: {}, lose: {}, foe: [], extra: "", terrain: "clear", fort: 0, sides: [], road: false, mines: false, eng: false,
-    probe: false, target: "infantry", unit: "", roll: "", truckRoll: "", foeSize: 1, foeMorale: 0, foeCoh: 0, foeMoraleRoll: "", foeRommel: false, mySize: "", myMorale: "", myCoh: "", myMoraleRoll: "", rommel: false,
+    probe: false, target: "infantry", unit: "", roll: "", truckRoll: "", foeSize: 1, foeMorale: 0, foeCoh: 0, foeMoraleRoll: "", foeRommel: false, mySize: "", myMorale: "", myCoh: "", myMoraleRoll: "", rommel: null, gotMen: "", gotHex: "", tookTanks: "",
     noFuel: false, dry: false, noDef: false, pinnedAll: false, foePinned: "", foeRest: "", at: "", ships: {}, hitOn: "", boat: false, guns: "", full: "", elsewhere: "", rollA: "", rollD: "", capDie: "", stay: 0, won: false, after: "" });
 
   /* ---------- ratings ---------- */
@@ -87,6 +87,18 @@
   function mostUnder(h, gt) {
     if (h.side === "cw") return /support/i.test(h.name) ? (gt < 19 ? 5 : gt < 71 ? 3 : 4) : /^7th motor/i.test(h.name) ? (gt > 70 && gt < 92 ? 4 : 3) : /^18th aus|^1st free french|^polish/i.test(h.name) ? 8 : /^2nd free french|greek/i.test(h.name) ? 5 : /armou?red bde/i.test(h.name) ? (gt < 19 ? 3 : gt > 70 && gt < 92 ? 5 : 4) : 3;
     return /panzer reg|361st/i.test(h.name) ? 2 : /aresca|trivioli|ramcke/i.test(h.name) ? 5 : 3;
+  }
+  /** Is this unit a shell (9.26, 9.27)? Then its Stacking Points and why, else null. */
+  function shellOf(game, u) {
+    if ({ ...E.defaultRulings(), ...game.rulings }.shells === "no" || u.rp || !(u.sp >= 1) || ["convoy", "squad"].includes(u.cls)) return null;
+    const own = (x) => sum(x.groups, (g) => (x.cls === "infantry" && g.w && REF.weapons[g.w].cat === "anti_tank" ? 0 : g.toe));       // added guns never matter (19.98)
+    if (!u.hq) { const part = u.max > 0 ? own(u) / u.max : 1, need = u.cls === "artillery" ? 0.25 : 0.5; return part < need - 1e-9 ? { sp: u.sp > 1 ? 1 : 0, why: `${fmt(own(u))} of ${fmt(u.max)} TOE` } : null; }
+    const kids = E.childrenOf(game, u.id).filter((x) => !["convoy", "squad", "engineer"].includes(x.cls) && !x.rp), whole = kids.filter((x) => !shellOf(game, x) && !(x.hq && !membersOf(game, x.id).some(E.isCombat)));
+    if (u.sp >= 5) { const bare = kids.filter((x) => x.hq && x.sp >= 2 && !membersOf(game, x.id).some(E.isCombat)).length, loose = whole.filter((x) => !x.hq && x.cls === "infantry" && x.sp >= 1).length;     // regiments whose battalions hang on the division
+      const n = whole.filter((x) => x.sp >= 2 && x.sp < 5).length + Math.min(bare, Math.floor(loose / 3)); return n > 1 || (n && /5th light/i.test(u.name)) ? null : { sp: 3, why: `${n} full brigade${n === 1 ? "" : "s"} attached` }; }
+    if (u.sp < 2) return null;
+    const most = mostUnder(u, game.gt), here = kids.filter((x) => x.sp >= 1).length, n = whole.filter((x) => x.sp >= 1 || most > 4).length, need = Math.ceil(2 * most / 3), full = most === 2 ? here >= 2 && n >= 1 : n >= need;
+    return full ? null : { sp: 1, why: `${n} full battalion${n === 1 ? "" : "s"} attached of the ${need} it needs` };
   }
   /** The largest unit equivalents among the points used, counting under-strength ones as shells (9.26, 15.53). */
   function sizeOf(game, used) {
@@ -191,6 +203,8 @@
     return { ret, retreat: any, engaged: chance((s) => a.eng.includes(s)) * (1 - any), capA: chance((s) => a.cap.includes(s)), capD: chance((s) => d.cap.includes(s)), lossA: mean(a), lossD: mean(d) };
   }
 
+  /** Is Rommel in one of our hexes in this fight? A tick by hand wins. */
+  const rommelIn = (game, f) => (f.rommel == null ? !!E.rommelHex && !!E.rommelHex(game) && !!f.hexes[E.rommelHex(game)] : f.rommel);
   function assault(game, f) {
     const rulings = { ...E.defaultRulings(), ...game.rulings }, list = ours(game, f), mine = list.filter(counts), foe = theirs(game, f), att = f.role === "att";
     const stacks = [...new Set(mine.map((x) => x.hex))].map((h) => { const at = mine.filter((x) => x.hex === h); return { tanks: sum(at.filter((x) => x.cat === "tank"), (x) => x.used), foot: sum(at.filter((x) => x.cat === "infantry"), (x) => x.used) }; });
@@ -208,7 +222,7 @@
     const basicMe = f.myMorale === "" ? mean((u) => u.morale) : +f.myMorale, cohMe = f.myCoh === "" ? cohNow : +f.myCoh, basicFoe = Number(f.foeMorale) || 0, cohFoe = Number(f.foeCoh) || 0;
     const a = att ? me : them, d = att ? them : me, sizes = att ? { a: mySize, d: +f.foeSize } : { a: +f.foeSize, d: mySize };
     const noFuelTanks = att ? f.noFuel : mine.some((x) => x.cat === "tank" && dryTanks(game, x)), g = { ...f, noFuelTanks }, col = column(a, d, g, sizes, rulings), dRaw = f.noDef || f.pinnedAll ? 0 : d.raw;
-    const myOdds = moraleOdds({ basic: basicMe, coh: cohMe, roll: +f.myMoraleRoll, rommel: f.rommel, weak: !att && a.raw >= 3 * dRaw }, rulings), foeOdds = moraleOdds({ basic: basicFoe, coh: cohFoe, roll: +f.foeMoraleRoll, rommel: f.foeRommel, weak: att && a.raw >= 3 * dRaw }, rulings);
+    const myOdds = moraleOdds({ basic: basicMe, coh: cohMe, roll: +f.myMoraleRoll, rommel: rommelIn(game, f), weak: !att && a.raw >= 3 * dRaw }, rulings), foeOdds = moraleOdds({ basic: basicFoe, coh: cohFoe, roll: +f.foeMoraleRoll, rommel: f.foeRommel, weak: att && a.raw >= 3 * dRaw }, rulings);
     const spread = new Map(), t = { ret: [0, 0, 0], retreat: 0, engaged: 0, capA: 0, capD: 0, lossA: 0, lossD: 0 }; let yieldA = 0, yieldD = 0, off = 0;
     for (const [m, p] of att ? myOdds : foeOdds) for (const [n, q] of att ? foeOdds : myOdds) {
       const w = p * q; if (m === "s" || n === "s") { if (m === n) off += w; else if (m === "s") yieldA += w; else yieldD += w; continue; }
@@ -330,7 +344,9 @@
     if (f.kind === "armor" && f.dir === "in" && r.result > gone.armor && gone.hasArmor) add("note", `Remove armor with a total Protection of at least ${fmt(r.result)}, as far as there is any. Entered so far: ${fmt(gone.armor)}.${gone.halftracks ? " Halftracks alone count double, and at most 2 are lost in a segment (14.48)." : ""}`, "14.4");
     if (f.kind === "barrage" && f.dir === "in" && r.result && r.result.toe > gone.toe) add("note", `Remove ${fmt(r.result.toe)} TOE from the target. Entered so far: ${fmt(gone.toe)}. Motorized infantry also loses a Truck Point for each.`, "12.46");
     const from = [...hexes, ...fleet.map((x) => x.name)].join(", "), title = f.kind === "assault" ? `${att ? "We attack" : "We defend"}${probe ? " (Probe)" : ""} from ${hexes.join(", ")}` : `${f.kind === "barrage" ? "Barrage" : "Anti-armor fire"} ${f.dir === "out" ? "from" : "on"} ${from}${r.aim ? ` at ${E.AIMS[r.aim].name.toLowerCase()}${salvo.at ? `, ${E.airPlace(salvo.at)}` : ""}` : ""}`;
+    const foe = f.kind === "assault" ? (att ? r.D : r.A) : null, men = foe && foe.captured && Number(f.gotMen) > 0 ? E.takePrisoners(game, { n: Math.round(Number(f.gotMen)), hex: f.gotHex, from: hexes, reach: 4 }) : null; if (men) for (const i of men.issues) add(i.level, i.text, i.cite);
     return E.action(game, att || f.kind !== "assault" ? title : title.replace("from", "at"), issues, (n, lines) => {
+      let taken = f.kind === "assault" && res && res.captured ? Math.max(0, Math.round(Number(f.tookTanks) || 0)) : 0;
       if (over) { newSegment(n); lines.push("A new Combat Segment: pins from the other half of the stage end"); }
       const paid = new Map();
       for (const [id, p] of plan) {
@@ -345,6 +361,8 @@
       if (f.kind !== "barrage") for (const x of used) { const st = n.units[x.u.id].stage; st.shot = { ...st.shot, [x.i]: ((st.shot || {})[x.i] || 0) + x.used }; st.segBy = f.role; if (x.r && x.r.bar && st.aim !== "ship") st.aim = "land"; }
       if (r.left) { for (const u of units) n.units[u.id].coh -= 3; lines.push("No defender committed: 3 Disorganization for every unit in the hex, and a retreat of three hexes"); }
       if (f.kind === "assault" && r.final != null && !r.left) lines.push(`Column ${C.assault[r.final].label}.${r.A ? ` Attacker rolled ${f.rollA}: ${fmt(r.A.pct)}%, ${fmt(r.A.lost)} Raw points lost.` : ""}${r.D ? ` Defender rolled ${f.rollD}: ${fmt(r.D.pct)}%, ${fmt(r.D.lost)} Raw points lost${r.D.retreat ? `, retreat ${r.D.retreat}` : ""}.` : ""}${r.A && r.A.engaged ? " Engaged." : ""}`);
+      if (f.kind === "assault" && !r.left) for (const [who, x] of [["Attacker", r.A], ["Defender", r.D]]) if (x && x.captured) lines.push(`${who}: some of the losses are captured${x.prisoners != null ? `, worth ${fmt(x.prisoners)} Raw points` : ""} (15.85)`);
+      if (men) { men.change(n); lines.push(...men.lines); }
       if (f.kind === "armor" && r.result != null) lines.push(`Rolled ${f.roll}: ${fmt(r.result)} Damage Points`);
       if (fleet.length) { const b = n.fleet; for (const x of fleet) if (b && b.ships[x.name]) Object.assign(b.ships[x.name], { fired: E.stageKey(n), alx: E.FLEET_LIMITS.rest }); lines.push(`Ships firing: ${fleet.map((x) => `${x.name} ${fmt(x.points)}`).join(", ")}${game.side === "cw" ? ". They must spend the next two stages in Alexandria (30.25)" : ""}`); }
       if (guns) for (const x of used) n.units[x.u.id].stage.aim = r.aim === "ship" ? "ship" : "land";
@@ -352,7 +370,8 @@
       else if (f.kind === "barrage" && r.result) lines.push(`Rolled ${f.roll} against ${r.cls}: ${r.result.toe ? `${r.result.toe} TOE lost` : r.result.pin ? "pinned" : "no effect"}${r.result.toe && r.result.pin ? ", pinned" : ""}`);
       if (f.kind === "barrage" && f.dir === "in" && r.result && r.result.pin) Object.assign(n.units[f.unit].stage, { pin: true, wasPinned: true, segBy: f.role });
       for (const x of list) if (x.lost) { const u = n.units[x.u.id]; u.groups[x.i].toe -= x.lost; u.fuel = Math.min(u.fuel, Math.max(0, E.tankCapacity(u, rulings))); lines.push(`${u.name}: ${fmt(x.lost)} TOE of ${x.name} lost`);
-        if (x.cat === "tank" && x.g.w) { n.markers.push({ id: ++n.seq, hex: x.hex, what: REF.weapons[x.g.w].name, n: x.lost, from: u.name, side: u.side, gt: n.gt, ops: n.ops, ...E.madeOf(u, null, x.i), dead: true }); lines.push(`Destroyed Tank Marker at ${x.hex}: ${fmt(x.lost)} ${REF.weapons[x.g.w].name} (14.5)`); } }
+        const took = x.cat === "tank" && x.g.w ? Math.min(x.lost, taken) : 0; if (took) { taken -= took; lines.push(`${fmt(took)} of the ${REF.weapons[x.g.w].name} are captured, so they leave no marker of ours (15.86)`); }
+        if (x.cat === "tank" && x.g.w && x.lost > took) { n.markers.push({ id: ++n.seq, hex: x.hex, what: REF.weapons[x.g.w].name, n: x.lost - took, from: u.name, side: u.side, gt: n.gt, ops: n.ops, ...E.madeOf(u, null, x.i), dead: true }); lines.push(`Destroyed Tank Marker at ${x.hex}: ${fmt(x.lost - took)} ${REF.weapons[x.g.w].name} (14.5)`); } }
       if (heavy) { const all = new Set(), hurt = new Set([...fought, ...list.filter((x) => x.lost || (!att && (x.pin || r.noDef))).map((x) => x.u.id)]); for (const id of hurt) for (let u = n.units[id]; u; u = n.units[u.parent]) all.add(u.id); for (const id of all) n.units[id].coh -= 3; lines.push(`3 Disorganization for ${all.size} unit${all.size > 1 ? "s" : ""}: losses of 30% or more`); }
       if (f.kind === "assault" && att && f.won) { for (const id of fought) n.units[id].coh = Math.max(n.units[id].coh, Math.min(10, n.units[id].coh + 3)); lines.push("The defender left the hex: 3 Reorganization for each unit in the assault (6.24)"); }
       if (f.after) { for (const u of units) n.units[u.id].stage.contact = f.after; lines.push(f.after === "none" ? "No longer in contact" : f.after === "engaged" ? "Engaged" : "In contact"); }
@@ -385,5 +404,5 @@
   /** A new Combat Segment: pins end and the CP of the fighting start again (11.25, 12.44). */
   function newSegment(n) { for (const u of Object.values(n.units)) { delete u.stage.seg; delete u.stage.pin; delete u.stage.segBy; delete u.stage.shot; } }
 
-  Object.assign(E, { newFight, ratingsOf, ours, theirs, foeList, classOf, barrage, barrageLabel, armor, assault, reach, removed, recordFight, newSegment, columnOdds, moraleOdds, sizeOf, assaultColumns: C.assault, unitsIn });
+  Object.assign(E, { newFight, ratingsOf, ours, theirs, foeList, classOf, barrage, barrageLabel, armor, assault, reach, removed, recordFight, newSegment, columnOdds, moraleOdds, sizeOf, shellOf, rommelIn, assaultColumns: C.assault, unitsIn });
 })(typeof window !== "undefined" ? window : globalThis);

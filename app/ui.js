@@ -13,9 +13,10 @@
   const PATHS = [["none", "Off road"], ["road", "Road"], ["track", "Track"], ["rail", "Railroad"]];
   const SIDE = { cw: "Commonwealth", ax: "Axis" };
   const WEATHER = [["normal", "Normal"], ["hot", "Hot"], ["sandstorm", "Sandstorm"], ["rainstorm", "Rainstorm"]];
-  const TABS = [["turn", "This turn"], ["plan", "Plan a move"], ["forces", "Forces"], ["fight", "Fight"], ["supply", "Supplies"], ["repair", "Repair"], ["replace", "Replacements"], ["sea", "Ports"], ["works", "Construction"], ["patrol", "Patrols"], ["air", "Air"], ["log", "Log"], ["rules", "House rules"]];
+  const TABS = [["turn", "This turn"], ["plan", "Plan a move"], ["forces", "Forces"], ["fight", "Fight"], ["supply", "Supplies"], ["repair", "Repair"], ["replace", "Replacements"], ["sea", "Ports"], ["works", "Construction"], ["patrol", "Patrols"], ["air", "Air"], ["campaign", "Campaign"], ["log", "Log"], ["rules", "House rules"]];
 
-  let games = [], game = null, tab = "plan", plan = E.newPlan([]), rolls = {}, optionA = null, picked = null, saveError = false, conflict = false;
+  let games = [], game = null, tab = "plan", plan = E.newPlan([]), rolls = {}, optionA = null, picked = null, saveError = false, conflict = false, table = false, lastRoute = null, lastStart = "", logq = "";
+  const openUnit = (id) => { picked = id; tab = "forces"; table = false; render(); };
 
   /* ---------- state ---------- */
   function toast(t) {
@@ -47,7 +48,7 @@
   async function reload() { try { games = await CNAStore.list(); note(); } catch { /* keep the list in memory */ } }
   function setGame(g) { g.rev = (game.rev || 0) + 1; game = g; rolls = {}; for (const p of [plan, optionA && optionA.plan]) if (p) p.ids = p.ids.filter((id) => g.units[id]); save(); later(); }
   const edit = (title, change, lines = []) => setGame(E.commit(game, title, lines, change));
-  function openGame(g) { g.rulings = { ...E.defaultRulings(), ...g.rulings }; E.airUpgrade(g); game = g; conflict = false; plan = E.newPlan([]); rolls = {}; optionA = null; picked = null; tab = Object.keys(g.units).length ? "turn" : "forces"; render(); }
+  function openGame(g) { g.rulings = { ...E.defaultRulings(), ...g.rulings }; E.airUpgrade(g); game = g; conflict = false; plan = E.newPlan([]); rolls = {}; optionA = null; lastRoute = null; logq = ""; picked = null; tab = Object.keys(g.units).length ? "turn" : "forces"; render(); }
   const roll2 = () => 10 * (1 + Math.floor(Math.random() * 6)) + 1 + Math.floor(Math.random() * 6);
 
   /* ---------- rendering, keeping the cursor where it was ---------- */
@@ -81,8 +82,8 @@
       <p>Bookkeeping and planning for a game of The Campaign for North Africa. Say where a stack is going and see what it takes: Capability Points, fuel, water and the odds of breakdown. It works out the odds of a fight, issues stores and water, runs dumps and convoys, and keeps the turn sequence. You need the game itself; there is no map here.</p>
       <div class="row"><button class="main" data-act="new">New game</button><button data-act="import">Import a saved file</button></div>
       <h2 style="margin-top:2rem">Saved games</h2>
-      ${games.length ? games.map((g) => `<div class="game"><div class="grow"><b>${esc(g.name)}</b><br><span class="soft small">${SIDE[g.side]}, ${esc(E.dateOf(g.gt))} (GT ${g.gt}), Operations Stage ${g.ops}. ${Object.keys(g.units).length} units.</span></div>
-        <button class="main" data-act="open" data-id="${esc(g.id)}">Open</button><button data-act="export" data-id="${esc(g.id)}">Export</button><button class="danger" data-act="delete" data-id="${esc(g.id)}">Delete</button></div>`).join("") : `<p class="empty">None yet. Games are saved in this browser. Export one to move it or back it up.</p>`}</div>`;
+      ${games.length ? games.map((g) => `<div class="game"><div class="grow"><b>${esc(g.name)}</b><br><span class="soft small">${SIDE[g.side]}, ${esc(E.dateOf(g.gt))} (GT ${g.gt}), Operations Stage ${g.ops}. ${Object.keys(g.units).length} units. ${esc(backupText(g))}</span></div>
+        <button class="main" data-act="open" data-id="${esc(g.id)}">Open</button><button data-act="export" data-id="${esc(g.id)}">Export</button><button data-act="copies" data-id="${esc(g.id)}">Earlier copies</button><button class="danger" data-act="delete" data-id="${esc(g.id)}">Delete</button></div>`).join("") : `<p class="empty">None yet. Games are saved in this browser. Export one to move it or back it up.</p>`}</div>`;
   }
 
   function shell() {
@@ -91,9 +92,9 @@
       <div class="date"><b>${esc(E.dateOf(game.gt))}</b><br><span class="soft small">Game-Turn ${esc(game.gt)}, Operations Stage ${esc(game.ops)}</span></div>
       <button data-act="weather" data-k="weather">Weather: ${esc(WEATHER.find((x) => x[0] === w.kind)[1])}${w.maps.length ? ` on ${w.maps.join(", ")}` : ""}${w.set ? "" : " (not rolled)"}</button>
       <div class="grow"></div>
-      <div class="row"><button data-act="undo" ${game.log.length ? `title="${esc(game.log[game.log.length - 1].title)}"` : "disabled"}>Undo</button><button data-act="end">End Operations Stage</button><button data-act="home">All games</button></div></header>
+      <div class="row"><button data-act="undo" ${game.log.length && game.log[game.log.length - 1].undo ? `title="${esc(game.log[game.log.length - 1].title)}"` : "disabled"}>Undo</button><button data-act="end">End Operations Stage</button><button data-act="home">All games</button></div></header>
       <nav>${TABS.map(([k, t]) => `<button data-act="tab" data-id="${k}"${tab === k ? ' aria-current="page"' : ""}>${t}${k === "supply" && E.dueNow(game).length ? ` (${E.dueNow(game).length} due)` : ""}</button>`).join("")}</nav>
-      <main>${{ turn: turnUI.tab, fight: fightUI.tab, plan: planTab, forces: forcesTab, supply: supplyTab, repair: repairUI.tab, replace: replaceUI.tab, sea: portUI.tab, works: buildUI.tab, patrol: patrolUI.tab, air: airUI.tab, log: logTab, rules: rulesTab }[tab]()}</main>`;
+      <main>${{ turn: turnUI.tab, fight: fightUI.tab, plan: planTab, forces: forcesTab, supply: supplyTab, repair: repairUI.tab, replace: replaceUI.tab, sea: portUI.tab, works: buildUI.tab, patrol: patrolUI.tab, air: airUI.tab, campaign: campaignUI.tab, log: logTab, rules: rulesTab }[tab]()}</main>`;
   }
 
   /* ---------- unit lists ---------- */
@@ -132,7 +133,7 @@
       ${saved.length ? `<div class="row" style="margin-top:.6rem"><label class="f">Saved routes<select id="route" data-hold data-k="route">${opts(saved.map((x, i) => [i, x.name]), 0)}</select></label><button data-act="route-use">Use</button><button data-act="route-del">Remove</button></div>` : ""}
       <h3>Hexes, in order</h3><p class="soft small">One line can cover several hexes of the same kind. Read the terrain from your map.</p>
       ${plan.steps.map((s, i) => stepRow(s, i, r && r.steps.length === plan.steps.length ? r.steps[i] : null)).join("")}
-      <div class="row" style="margin-top:.6rem"><button data-act="step-add" data-k="stepadd">Add hexes</button><button data-act="route-save">Save this route</button><button data-act="plan-clear">Clear</button></div>
+      <div class="row" style="margin-top:.6rem"><button data-act="step-add" data-k="stepadd">Add hexes</button>${lastRoute ? `<button data-act="route-last">Last route again</button>` : ""}<button data-act="route-back">Turn it round</button><button data-act="route-save">Save this route</button><button data-act="plan-clear">Clear</button></div>
       <h3>Other settings</h3><div class="row">
         <label class="f">Extra CP, such as detaching<input type="number" min="0" step="0.5" data-plan="extraCp" data-k="extraCp" value="${esc(plan.extraCp)}"></label>
         <label class="f">Fuel comes from<select data-plan="fuelOrder" data-k="fuelOrder">${opts([["hex", "Dump first, then tanks"], ["tanks", "Tanks first, then dump"]], plan.fuelOrder)}</select></label>
@@ -212,13 +213,14 @@
   /* ---------- forces ---------- */
   function forcesTab() {
     if (picked && !game.units[picked]) picked = null;
-    return `<div class="cols forces"><section class="panel"><div class="row"><h2 class="grow" style="margin:0">Units</h2><button class="main" data-act="add">Add units</button></div>
+    const views = `<div class="row views"><button data-act="army-table" data-id="0" aria-pressed="${!table}">By hex</button><button data-act="army-table" data-id="1" aria-pressed="${table}">As a table</button></div>`; if (table) return views + armyUI.table();
+    return `${views}<div class="cols forces"><section class="panel"><div class="row"><h2 class="grow" style="margin:0">Units</h2><button class="main" data-act="add">Add units</button></div>
       ${Object.keys(game.units).length ? unitTree((u) => `<button class="unit${picked === u.id ? " on" : ""}" data-act="pick" data-id="${u.id}" data-k="p${u.id}"><span class="name">${esc(u.name)}</span>${cohText(u)}${cpText(u)}</button>`) : `<p class="empty">Add units one at a time, or a whole formation with its headquarters.</p>`}</section>
       <section class="panel">${picked ? unitPage(game.units[picked]) : `<p class="empty">Choose a unit to see and change its details.</p>`}</section></div>`;
   }
   const inp = (path, v, o = "") => `<input type="number" data-u="${path}" data-k="u${path}" value="${v == null ? "" : esc(v)}" ${o}>`;
   function unitPage(u) {
-    const here = E.inPlace(game, u.id), p = here.find((x) => x.u.id === u.id).p, slow = lowest(here), ref = REF.units[u.ref], m = p.motorizing, hqs = Object.values(game.units).filter((h) => h.hq && h.id !== u.id && E.normHex(E.topOf(game, h).hex) === E.normHex(E.topOf(game, u).hex) && !E.membersOf(game, u.id).some((x) => x.id === h.id));
+    const here = E.inPlace(game, u.id), p = here.find((x) => x.u.id === u.id).p, slow = lowest(here), ref = REF.units[u.ref], m = p.motorizing, hqs = Object.values(game.units).filter((h) => h.hq && h.id !== u.id && E.campOf(game, h) === E.campOf(game, u) && ["done", "need"].every((k) => (E.topOf(game, h).trip || {})[k] === (E.topOf(game, u).trip || {})[k]) && !E.membersOf(game, u.id).some((x) => x.id === h.id));
     const code = u.code ? REF.codes[u.code] : null, parent = u.parent && game.units[u.parent];
     return `<div class="row"><h2 class="grow" style="margin:0">${esc(u.name)}</h2><button class="danger" data-act="remove-unit">Remove</button></div>
       <p class="soft small">${esc(ref ? `${ref.nat}, ${ref.sheet}.` : "")} ${esc(code ? code.type : E.isConvoy(u) ? "Truck convoy" : u.rp ? "Replacement Points: see the Replacements tab" : u.cls === "squad" ? "Tank squadron" : "No printed unit code")}. ${E.needsTraining(u) ? `Needs training: ${f(E.stagesLeft(u))} more stages${u.rp ? "" : ` to reach Morale ${f(ref.morale)}`}. <button class="link" data-act="go" data-id="replace">Training</button>` : ""}</p>
@@ -247,7 +249,7 @@
 
   function addDialog(only) {
     const st = { q: "", sheet: "", all: false, form: !only, hex: "", ids: new Set(only || []) };
-    const mine = Object.entries(REF.units).filter(([, u]) => u.side === game.side), have = new Set(Object.values(game.units).map((u) => u.ref));
+    const mine = Object.entries(REF.units).filter(([, u]) => u.side === game.side), have = new Set([...Object.values(game.units), ...E.goneOf(game).list.flatMap((x) => Object.values(x.units))].map((u) => u.ref));      // units withdrawn come back on the Campaign tab
     const arrived = (u) => u.arr === "D" || (Array.isArray(u.arr) && (u.arr[0] < game.gt || (u.arr[0] === game.gt && u.arr[1] <= game.ops)));
     const list = () => { const q = st.q.toLowerCase(); return mine.filter(([k, u]) => !have.has(k) && (!only || only.includes(k)) && (st.all || arrived(u)) && (!st.sheet || u.sheet === st.sheet) && (!q || `${u.name} ${u.sheet}`.toLowerCase().includes(q))); };
     const under = (k) => [k, ...mine.filter(([c]) => E.parentRef(c, game.gt, game.ops) === k).flatMap(([c]) => under(c))];
@@ -282,24 +284,27 @@
   /* ---------- supplies, log, rules ---------- */
   const markersPanel = () => (game.markers.length ? `<p style="margin-top:1rem">${f(game.markers.reduce((t, m) => t + m.n, 0))} broken-down or destroyed vehicle points are on the map. <button class="link" data-act="go" data-id="repair">Tow or repair them</button></p>` : "");
   const supplyUI = CNASupplyUI({ esc, cap, opts, cite, check, place, toast, edit, setGame, later: () => later(), render: () => render(), markers: markersPanel, game: () => game,
-    isOpen: (k) => (openSet.has(k) ? " open" : ""), openUnit: (id) => { picked = id; tab = "forces"; render(); } });
+    isOpen: (k) => (openSet.has(k) ? " open" : ""), openUnit });
   const supplyTab = () => supplyUI.tab();
   /* Keep something that is not part of the log, such as a tick on the turn list. */
   const quiet = (g) => { g.rev = (game.rev || 0) + 1; game = g; save(); later(); };
-  const shared = { esc, opts, cite, check, place, toast, edit, setGame, quiet, later: () => later(), render: () => render(), game: () => game, isOpen: (k) => (openSet.has(k) ? " open" : ""), openUnit: (id) => { picked = id; tab = "forces"; render(); } };
-  const fightUI = CNAFightUI(shared), turnUI = CNATurnUI(shared), repairUI = CNARepairUI(shared), replaceUI = CNAReplaceUI(shared), portUI = CNAPortUI(shared), buildUI = CNABuildUI(shared), patrolUI = CNAPatrolUI(shared), airUI = CNAAirUI(shared);
+  const shared = { esc, opts, cite, check, place, toast, edit, setGame, quiet, later: () => later(), render: () => render(), game: () => game, isOpen: (k) => (openSet.has(k) ? " open" : ""), openUnit };
+  const fightUI = CNAFightUI(shared), turnUI = CNATurnUI(shared), repairUI = CNARepairUI(shared), replaceUI = CNAReplaceUI(shared), portUI = CNAPortUI(shared), buildUI = CNABuildUI(shared), patrolUI = CNAPatrolUI(shared), airUI = CNAAirUI(shared), campaignUI = CNACampaignUI({ ...shared, addUnits: (keys) => addDialog(keys) }), armyUI = CNAArmyUI({ ...shared, showArmy: () => { tab = "forces"; table = true; } });
   const go = (to) => {
     if (to === "arrivals" || to === "reserve") { const box = $(`#${to}`); if (to === "reserve") { openSet.add("hold"); render(); } return ($(`#${to}`) || box).scrollIntoView(); }
-    if (to === "repair" || to === "replace" || to === "works" || to === "patrol") { tab = to; return render(); }
+    if (to === "repair" || to === "replace" || to === "works" || to === "patrol" || to === "campaign") { tab = to; return render(); }
     if (/^air/.test(to)) { if (to !== "air") airUI.show(to.slice(4)); tab = "air"; return render(); }
     if (/^sea/.test(to)) { if (to !== "sea") portUI.show(to.slice(4)); tab = "sea"; return render(); }
     if (["barrage", "armor", "assault"].includes(to)) { fightUI.show(to); tab = "fight"; return render(); }
     tab = "supply"; supplyUI.act["s-view"](to);
   };
-  const logTab = () => `<section class="panel"><h2>Log</h2>${game.log.length ? [...game.log].reverse().map((e) => `<div class="log"><b>${esc(e.title)}</b> <span class="soft small">GT ${e.gt}/${e.ops}</span>${e.lines.length ? `<ul class="small">${e.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}</div>`).join("") : `<p class="empty">Everything you commit or change is listed here. Undo works back through it.</p>`}</section>`;
+  function logTab() {
+    const words = logq.toLowerCase().split(/\s+/).filter(Boolean), all = [...game.log].reverse().filter((e) => words.every((w) => `${e.title} ${e.lines.join(" ")} gt ${e.gt}/${e.ops}`.toLowerCase().includes(w))), most = 300; let at = "";
+    return `<section class="panel"><div class="row"><h2 class="grow" style="margin:0">Log</h2><label class="f">Find<input type="search" data-logq data-k="logq" value="${esc(logq)}" placeholder="a unit, a hex, GT 12/2"></label></div>${all.length ? all.slice(0, most).map((e) => { const k = `${e.gt}/${e.ops}`, head = k === at ? "" : `<div class="hexhead"><span>Game-Turn ${e.gt}, stage ${e.ops}</span><span class="soft">${esc(E.dateOf(e.gt))}</span></div>`; at = k; return `${head}<div class="log"><b>${esc(e.title)}</b>${e.lines.length ? `<ul class="small">${e.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}</div>`; }).join("") + (all.length > most ? `<p class="soft small">${all.length - most} older entries. Search to find them.</p>` : "") : `<p class="empty">${words.length ? "Nothing in the log fits." : "Everything you commit or change is listed here. Undo works back through the last three stages."}</p>`}</section>`;
+  }
   const rulesTab = () => `<section class="panel"><h2>House rules</h2><p>The rulebook is silent or contradicts itself on these points. Each starts at a suggested default. A change applies from now on.</p>
     ${E.RULINGS.map((r) => `<h3>${esc(r.title)}${cite(r.cases)}</h3><p class="soft small">${esc(r.why)}</p><div class="chips">${r.options.map(([k, t], i) => `<label class="c"><input type="radio" name="${r.key}" data-rule="${r.key}" data-k="q${r.key}${k}" value="${k}"${game.rulings[r.key] === k ? " checked" : ""}> ${esc(t)}${i ? "" : " (default)"}</label>`).join("")}</div>`).join("")}
-    <h2 style="margin-top:1.6rem">What this version does not work out</h2><p>The app does not know the coast: check that a ship stands in a sea or coastal hex, and that a sea hexside lies between the San Giorgio and her target. Raiders carried by warships are left to you. In the air game, squadrons, bases, readying planes, missions, air combat, flak, bombing, strafing, reconnaissance, cargo carried by air, raids on Malta and attacks on convoys are. Planes that join a raid on Malta from outside the game fly from Italy and Sicily in the same proportion as the planes there. Airdrops do not check the terrain. Commonwealth planes the enemy captures are left to you. The scenario limits on convoys and on early Commonwealth production (cases 63.47 and 20.7), travel off the map, and Axis units diverted to Benghazi are left to you. Personnel by rail is left to you. Shell units count at full Stacking Points, and hexes where two maps overlap are treated as two hexes. In a fight, which guns are Forward or Back, prisoners and captured equipment are left to you. The app does not know when an enemy captures broken-down vehicles, or that a tank squadron can hold 3 tank points at no Stacking Points. Check those by hand.</p></section>`;
+    <h2 style="margin-top:1.6rem">What this version does not work out</h2><p>The coast: check that a ship stands in a sea or coastal hex, that a sea hexside lies between the San Giorgio and her target, and that a railroad you record is the one printed on the map. Raiders carried by warships are left to you, and so is the terrain of an airdrop. Planes that join a raid on Malta from outside the game fly from Italy and Sicily in the same proportion as the planes there. Commonwealth planes the enemy captures are left to you. Which guns are Forward or Back in a fight is left to you, and so are captured guns, trucks and tanks: add them to a unit by hand. Hexes where two maps overlap are treated as two hexes, so use one number for each. The app does not know when an enemy captures broken-down vehicles, or that a tank squadron can hold 3 tank points at no Stacking Points. It does not yet set up a scenario from its printed deployment, or check that an attachment fits the formation charts.</p></section>`;
 
   /* ---------- dialogs ---------- */
   function dialog(html) { const d = $("#dialog"); d.innerHTML = html; if (!d.open) d.showModal(); }
@@ -319,16 +324,17 @@
     $("#gok").onclick = () => {
       const gt = +$("#ggt").value, ops = +$("#gops").value;
       if (!(Number.isInteger(gt) && gt >= 1 && gt <= 111 && [1, 2, 3].includes(ops))) return toast("Game-Turns run from 1 to 111, with stages 1 to 3.");
-      const g = E.newGame({ id: `g${Date.now().toString(36)}`, name: $("#gname").value.trim() || "Our campaign", side: $("#gside").value, gt, ops });
-      closeDialog(); games.push(g); openGame(g); save();
+      const g = E.newGame({ id: `g${Date.now().toString(36)}`, name: $("#gname").value.trim() || "Our campaign", side: $("#gside").value, gt, ops }); if ($("#gsc").value) g.scenario = $("#gsc").value;
+      closeDialog(); games.push(g); openGame(g); save(); CNAStore.keep();
     };
   }
   function weatherDialog() {
     const w = game.weather, season = E.seasonOf(game.gt), row = REF.seasons.find((s) => s.season === season);
     const maps = () => `<div class="chips">${"ABCDE".split("").map((m) => check(`value="${m}" class="wm"`, w.maps.includes(m), `Map ${m}`)).join("")}</div>`;
     dialog(`<h2>Weather</h2><p>${season ? `${season}.` : ""} Enter your two-dice roll, larger die first, or set the result directly.</p><div class="row"><label class="f">Roll<input id="wr" type="number" min="11" max="66"></label><button id="wroll">Roll</button><label class="f">Result<select id="wk">${opts(WEATHER, w.kind)}</select></label></div>
-      <div id="wmaps"><h3>Maps with the storm</h3><p class="soft small">Roll on the location table for these.</p>${maps()}</div><div class="row end" style="margin-top:1rem"><button data-close>Cancel</button><button class="main" id="wok">Set weather</button></div>`);
+      <div id="wmaps"><h3>Maps with the storm</h3><p class="soft small">One die gives the maps. Change them if your table says otherwise.${cite("29.0")}</p><div class="row"><label class="f">Location die<select id="ws">${opts([["", "Not rolled"], ...Object.entries(REF.campaign.storm).map(([d, m]) => [d, `${d}: maps ${m.join(", ")}`])], "")}</select></label><button id="wsroll">Roll</button></div>${maps()}</div><div class="row end" style="margin-top:1rem"><button data-close>Cancel</button><button class="main" id="wok">Set weather</button></div>`);
     const show = () => { $("#wmaps").hidden = !$("#wk").value.endsWith("storm"); }, read = () => { const v = +$("#wr").value, hit = row && ["normal", "hot", "sandstorm", "rainstorm"].find((k) => row[k] && v >= row[k][0] && v <= row[k][1]); if (E.ROLLS.includes(v) && hit) $("#wk").value = hit; show(); };
+    const spot = () => { const on = REF.campaign.storm[$("#ws").value]; if (on) for (const x of document.querySelectorAll(".wm")) x.checked = on.includes(x.value); }; $("#ws").onchange = spot; $("#wsroll").onclick = () => { $("#ws").value = 1 + Math.floor(Math.random() * 6); spot(); };
     show(); $("#wk").onchange = show; $("#wr").oninput = read; $("#wroll").onclick = () => { $("#wr").value = roll2(); read(); };
     $("#wok").onclick = () => {
       const kind = $("#wk").value, on = kind.endsWith("storm") ? [...document.querySelectorAll(".wm:checked")].map((x) => x.value) : [];
@@ -338,7 +344,23 @@
   }
 
   /* ---------- actions ---------- */
+  /** When a game was last exported, for the reminder on the first page. */
+  const exported = (g) => { try { return localStorage.getItem(`cna-export:${g.id}`); } catch { return null; } };
+  const backupText = (g) => { const x = exported(g); return x ? `Last exported in Game-Turn ${x.split("/").join(", stage ")}.` : "Never exported."; };
+  function endDialog() {
+    if (game.gt === 111 && game.ops === 3) return toast("This is the last stage of the campaign.");
+    const left = E.attention(game).filter((x) => x.level !== "note"), day = game.ops === 3;
+    dialog(`<h2>End Operations Stage ${game.ops}?</h2><p>Units that spent no CP recover up to 5 Cohesion. Then CP, Breakdown Points and stage markers are cleared.</p>${left.length ? `<h3>Still open</h3><ul class="issues">${left.slice(0, 10).map((x) => `<li class="${x.level}">${esc(x.text)}${cite(x.cite)}</li>`).join("")}</ul>${left.length > 10 ? `<p class="soft small">${left.length - 10} more on This turn.</p>` : ""}` : ""}
+      <p>${check('id="backup"', day, "Download a backup file")}</p><p class="soft small">${esc(backupText(game))} The app also keeps the last twelve stages as copies in this browser, and Undo reaches back three stages.</p><div class="row end"><button data-close>Cancel</button><button class="main" id="yes">End the stage</button></div>`);
+    $("#yes").onclick = () => { const was = game; if ($("#backup").checked) download(was); closeDialog(); rolls = {}; CNAStore.snap(was).catch(() => toast("No copy of this stage could be kept in the browser. Export the game.")); setGame(E.trimLog(E.endStage(game))); };
+  }
+  async function copiesDialog(id) {
+    let list = []; try { list = await CNAStore.snaps(id); } catch { /* none */ } const g = games.find((x) => x.id === id);
+    dialog(`<h2>Earlier copies of ${esc(g.name)}</h2>${list.length ? `<p class="soft small">One is kept at the end of each stage. Opening one makes a new game and leaves the present one alone.</p>${list.map((x, i) => `<div class="game"><div class="grow">Game-Turn ${x.gt}, stage ${x.ops}<br><span class="soft small">${esc(E.dateOf(x.gt))}, kept ${esc(new Date(x.at).toLocaleString())}</span></div><button data-copy="${i}">Open as a new game</button></div>`).join("")}` : `<p class="empty">None yet. One is kept each time you end a stage.</p>`}<div class="row end" style="margin-top:1rem"><button data-close>Close</button></div>`);
+    for (const b of document.querySelectorAll("[data-copy]")) b.onclick = () => { const x = list[+b.dataset.copy], c = E.clone(x.game); c.id = `g${Date.now().toString(36)}`; c.rev = 0; c.name = `${c.name} (copy, GT ${x.gt}/${x.ops})`; closeDialog(); games.push(c); openGame(c); save(); };
+  }
   function download(g) {
+    try { localStorage.setItem(`cna-export:${g.id}`, `${g.gt}/${g.ops}`); } catch { /* only a reminder */ }
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(g)], { type: "application/json" }));
     a.download = `${g.name.replace(/[^\w -]/g, "").trim() || "game"} GT${g.gt}-${g.ops}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
@@ -350,15 +372,15 @@
     const unit = (k, u) => {
       need(/^u\d+$/.test(k) && obj(u) && u.id === k && (REF.units[u.ref] || (u.ref === null && (["convoy", "squad"].includes(u.cls) || (u.rp === true && ["infantry", "tank", "recce", "artillery", "anti_tank", "anti_air"].includes(u.cls))))) && str(u.cls) && (u.towedAt == null || str(u.towedAt)) && SIDE[u.side] && str(u.name) && str(u.nat) && str(u.hex) && (u.code === null || REF.codes[u.code]) && (u.parent === null || /^u\d+$/.test(u.parent)));
       need(Array.isArray(u.groups)); u.groups.forEach((x) => need(obj(x) && num(x.toe) && (x.w === null || REF.weapons[x.w])));
-      nums(u, ["coh", "fuel", "sp"]); need([u.school, u.cpaFor].every((x) => x == null || num(x)) && [u.camp, u.forId, u.commando, u.stage && u.stage.train].every((x) => x == null || str(x)) && [undefined, true].includes(u.up)); if (u.train != null) { nums(u.train, ["done", "need"]); need(u.train.ready == null || str(u.train.ready)); }
+      nums(u, ["coh", "fuel", "sp"]); need((u.want == null || (obj(u.want) && Object.values(u.want).every(num))) && [undefined, true, false].includes(u.stage && u.stage.rommel) && (u.trip == null || (obj(u.trip) && str(u.trip.from) && str(u.trip.to) && int(u.trip.need) && int(u.trip.done)))); need([u.school, u.cpaFor].every((x) => x == null || num(x)) && [u.camp, u.forId, u.commando, u.stage && u.stage.train].every((x) => x == null || str(x)) && [undefined, true].includes(u.up)); if (u.train != null) { nums(u.train, ["done", "need"]); need(u.train.ready == null || str(u.train.ready)); }
       need([u.max, u.morale, u.cpaSet].every((x) => x == null || num(x)));
       nums(u.trucks, E.TRUCKS); nums(u.cargo, E.SUPPLIES); nums(u.stage, ["own", "enemy", "bp", "bpLight"]); need(obj(u.stage.cols) && obj(u.flags) && [undefined, "lift", "drop"].includes(u.stage.flown) && [u.dropped, u.short, u.dry, u.stage.lag, u.stage.cargoCap, u.stage.moveCp, u.stage.wateredTrucks, u.stage.waterPaid, u.stage.assaults, u.stage.probes, u.stage.towN].every((x) => x == null || num(x)) && [undefined, "I", "II"].includes(u.stage.reserve) && [undefined, "ship", "land"].includes(u.stage.aim) && [undefined, true, false, "next"].includes(u.stage.freed) && ["none", "I", "II", undefined].includes(u.flags.release) && (u.stage.legs == null || (Array.isArray(u.stage.legs) && u.stage.legs.every((g) => obj(g) && num(g.n) && num(g.cp)))) && (u.stage.seg == null || num(u.stage.seg)) && (u.stage.shot == null || (obj(u.stage.shot) && Object.values(u.stage.shot).every(num))));
     };
     const marks = (list) => { need(Array.isArray(list)); list.forEach((m) => { nums(m, ["id", "n", "gt", "ops"]); need(int(m.id) && str(m.what) && str(m.from) && str(m.hex) && SIDE[m.side] && (m.w == null || REF.weapons[m.w]) && (m.truck == null || E.TRUCKS.includes(m.truck)) && (m.code == null || REF.codes[m.code]) && ["", "cw", "de", "it", undefined].includes(m.nat) && [m.towed, m.tried, m.towBy].every((x) => x == null || str(x)) && (m.towCp == null || num(m.towCp))); need(!m.cargo || (obj(m.cargo) && Object.values(m.cargo).every(num))); }); };
     const texts = (o, keys) => keys.forEach((k) => need(o[k] == null || str(o[k]))), maybe = (o, keys) => keys.forEach((k) => need(o[k] == null || num(o[k])));
     const extra = (x) => {
-      if (x.places != null) { need(obj(x.places)); Object.entries(x.places).forEach(([h, p]) => { need(E.validHex(h) && obj(p) && ["", "village", "bir", "oasis", undefined].includes(p.kind) && ["real", "none", "dummy", undefined].includes(p.dump) && ["ok", "depleted", "poisoned", undefined].includes(p.well) && ["", "pipe", "rail", undefined].includes(p.pipe) && ["", "none", "temp", "major", undefined].includes(p.repair) && (!p.feed || (str(p.feed) && E.validHex(p.feed)))); maybe(p, ["guards", "prisoners", "drawn"]); texts(p, ["tried", "blown"]); }); }
-      if (x.supply != null) { const p = x.supply; need(obj(p)); maybe(p, ["week", "sets"]); texts(p, ["water", "hot", "prisoners"]); need(p.closed == null || (obj(p.closed) && Object.values(p.closed).every(str))); need(p.rail == null || (obj(p.rail) && str(p.rail.at))); }
+      if (x.places != null) { need(obj(x.places)); Object.entries(x.places).forEach(([h, p]) => { need(E.validHex(h) && obj(p) && ["", "village", "bir", "oasis", undefined].includes(p.kind) && ["real", "none", "dummy", undefined].includes(p.dump) && ["ok", "depleted", "poisoned", undefined].includes(p.well) && ["", "pipe", "rail", undefined].includes(p.pipe) && ["", "none", "temp", "major", undefined].includes(p.repair) && (!p.feed || (str(p.feed) && E.validHex(p.feed)))); maybe(p, ["guards", "prisoners", "drawn"]); texts(p, ["tried", "blown", "walked"]); }); }
+      if (x.supply != null) { const p = x.supply; need(obj(p)); maybe(p, ["week", "sets", "sent"]); texts(p, ["water", "hot", "prisoners"]); need(p.closed == null || (obj(p.closed) && Object.values(p.closed).every(str))); need(p.rail == null || (obj(p.rail) && str(p.rail.at))); }
       if (x.fresh != null) { need(obj(x.fresh)); Object.entries(x.fresh).forEach(([h, list]) => { need(E.validHex(h) && Array.isArray(list)); list.forEach((b) => { need(obj(b) && E.SUPPLIES.includes(b.s)); nums(b, ["n", "cp", "cap"]); }); }); }
     };
     // Checks whichever game-level fields are there: all of them for the game, a few for an undo entry.
@@ -412,21 +434,30 @@
         need(obj(v) && ["", "60", "61", "62", "63", "camp", "other"].includes(v.grp) && obj(v.ships) && (v.from == null || int(v.from)) && (v.raid == null || (obj(v.raid) && (v.raid.at == null || n0(v.raid.at)) && (v.raid.done == null || str(v.raid.done)))));
         Object.entries(v.ships).forEach(([k, x]) => need(E.FLEET.includes(k) && obj(x) && (spots.includes(x.at) || (str(x.at) && E.validHex(x.at))) && [x.hit, x.sea, x.owe, x.alx, x.fix].every(n0) && x.hit <= REF.fleet.ships[k].gun && [undefined, true, false].includes(x.held) && [x.set, x.fired, x.hurt].every((y) => y == null || str(y)))); return true;
       },
+      rail: (v) => { const hexes = (l) => Array.isArray(l) && l.every((h) => str(h) && E.validHex(h)); return obj(v) && Array.isArray(v.line) && v.line.every(hexes) && hexes(v.foe); },
+      gone: (v) => {
+        const strs = (l) => Array.isArray(l) && l.every(str); need(obj(v) && obj(v.picks) && Object.values(v.picks).every(strs) && strs(v.skip) && strs(v.trucks) && Array.isArray(v.list) && Array.isArray(v.vol));
+        v.list.forEach((x) => { need(obj(x) && [x.n, x.gt, x.ops].every(int) && (x.key == null || str(x.key)) && [x.lost, x.vol].every((y) => y == null || y === true) && obj(x.units)); Object.entries(x.units).forEach(([k, u]) => unit(k, u)); kin(x.units); });
+        return v.vol.every((x) => obj(x) && /^u\d+$/.test(x.id) && str(x.name) && int(x.gt) && (x.back == null || int(x.back)));
+      },
+      score: (v) => obj(v) && obj(v.hold) && Object.entries(v.hold).every(([k, w]) => REF.campaign.hold.some((p) => p.name === k) && ["", "cw", "ax"].includes(w)) && obj(v.rp) && Object.entries(v.rp).every(([k, n]) => ["cw", "ax"].includes(k) && (n == null || num(n))) && (v.vol == null || num(v.vol)),
+      rommel: (v) => obj(v) && str(v.hex) && E.validHex(v.hex) && str(v.at) && num(v.cp), scenario: (v) => REF.scenarios.some((x) => x.id === v),
       mend: (v) => obj(v) && str(v.at) && Array.isArray(v.keys) && v.keys.every(str),
     };
     if (g && g.guide != null) need(obj(g.guide) && (g.guide.done == null || (Array.isArray(g.guide.done) && g.guide.done.every(str))) && (g.guide.dice == null || (obj(g.guide.dice) && Object.values(g.guide.dice).every((d) => d === "" || (int(d) && d >= 1 && d <= 6)))));
-    const OPTIONAL = ["note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air", "fleet"];
+    const OPTIONAL = ["note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air", "fleet", "rail", "gone", "score", "rommel", "scenario"];
     need(obj(g) && g.format === 1 && obj(g.units) && Array.isArray(g.log));
     for (const k of Object.keys(TEST)) need(g[k] == null ? OPTIONAL.includes(k) : TEST[k](g[k]));
     Object.entries(g.units).forEach(([k, u]) => unit(k, u)); kin(g.units); stocks(g.stocks);
-    g.log.forEach((e) => {
-      need(obj(e) && num(e.gt) && num(e.ops) && str(e.title) && Array.isArray(e.lines) && e.lines.every(str) && obj(e.undo) && obj(e.undo.units) && obj(e.undo.fields)); stocks(e.undo.stocks, true);
+    g.log.forEach((e, i) => {
+      need(obj(e) && num(e.gt) && num(e.ops) && str(e.title) && Array.isArray(e.lines) && e.lines.every(str)); if (e.undo === null) return need(!i || g.log[i - 1].undo === null);        // too old to undo
+      need(obj(e.undo) && obj(e.undo.units) && obj(e.undo.fields)); stocks(e.undo.stocks, true);
       Object.entries(e.undo.units).forEach(([k, u]) => { need(/^u\d+$/.test(k)); if (u !== null) unit(k, u); });
       Object.entries(e.undo.fields).forEach(([k, v]) => need(Object.prototype.hasOwnProperty.call(TEST, k) && (v === null ? OPTIONAL.includes(k) : TEST[k](v))));
     });
     // Undo must lead only to games whose attachments make sense.
     const back = { ...g.units };
-    for (const e of [...g.log].reverse()) { for (const [k, u] of Object.entries(e.undo.units)) { if (u === null) delete back[k]; else back[k] = u; } kin(back); }
+    for (const e of [...g.log].reverse()) { if (!e.undo) break; for (const [k, u] of Object.entries(e.undo.units)) { if (u === null) delete back[k]; else back[k] = u; } kin(back); }
     for (const r of E.RULINGS) if (!r.options.some((o) => o[0] === g.rulings[r.key])) g.rulings[r.key] = r.options[0][0];
   }
   function importFile() {
@@ -438,22 +469,24 @@
     };
     i.click();
   }
-  const moveTree = (n, id, hex) => { for (const m of E.membersOf(n, id)) { n.units[m.id].hex = hex; n.units[m.id].stage.contact = "none"; } };
+  const moveTree = (n, id, hex) => { for (const m of E.membersOf(n, id)) { const u = n.units[m.id]; u.hex = hex; u.stage.contact = "none"; if (hex) { delete u.trip; delete u.camp; } } };
   function charge(n, id, cp) { const u = n.units[id], m = E.inPlace(n, id).find((x) => x.u.id === id), dp = E.dpFor(E.workCpa(n, id), u.stage.own + u.stage.enemy, cp); u.stage.own += cp; u.coh -= dp; if (E.rides(m)) u.stage.rode = (u.stage.rode || 0) + cp; }
 
   const ACT = {
-    ...supplyUI.act, ...fightUI.act, ...turnUI.act, ...repairUI.act, ...replaceUI.act, ...portUI.act, ...buildUI.act, ...patrolUI.act, ...airUI.act, go,
+    ...supplyUI.act, ...fightUI.act, ...turnUI.act, ...repairUI.act, ...replaceUI.act, ...portUI.act, ...buildUI.act, ...patrolUI.act, ...airUI.act, ...campaignUI.act, ...armyUI.act, go, "army-table": (x) => { table = x === "1"; render(); },
     new: newDialog, import: importFile, add: (id) => addDialog(id ? E.arriving(game, id) : null), weather: weatherDialog,
     open: async (id) => { const mine = games.find((g) => g.id === id); if (!saveError) await reload(); openGame(games.find((g) => g.id === id) || mine); },
     export: async (id) => { const mine = games.find((g) => g.id === id); if (!saveError) await reload(); download(games.find((g) => g.id === id) || mine); },
-    delete: (id) => confirmBox("Delete this game?", "It is removed from this browser and cannot be brought back. Export it first if you may want it.", "Delete", async () => { await CNAStore.remove(id); games = games.filter((g) => g.id !== id); render(); }),
+    delete: (id) => confirmBox("Delete this game?", "It is removed from this browser with its earlier copies and cannot be brought back. Export it first if you may want it.", "Delete", async () => { await CNAStore.remove(id); try { await CNAStore.dropSnaps(id); localStorage.removeItem(`cna-export:${id}`); } catch { /* copies are extra */ } games = games.filter((g) => g.id !== id); render(); }),
     home: async () => { await queue; games = games.map((g) => (g.id === game.id && !conflict ? game : g)); if (!saveError) await reload(); game = null; render(); },
     tab: (id) => { tab = id; render(); },
     undo: () => { rolls = {}; toast(`Undone: ${game.log[game.log.length - 1].title}`); setGame(E.undo(game)); },
-    end: () => confirmBox(`End Operations Stage ${game.ops}?`, "Units that spent no CP recover up to 5 Cohesion. Then CP, Breakdown Points and stage markers are cleared." + (E.dueNow(game).length ? ` Not yet recorded: ${E.dueNow(game).map((x) => ({ stores: "weekly stores and evaporation", water: "water, or stores for prisoners" }[x])).join(", and ")}.` : ""), "End the stage", () => { rolls = {}; if (game.gt === 111 && game.ops === 3) return toast("This is the last stage of the campaign."); setGame(E.endStage(game)); }),
+    end: endDialog, copies: copiesDialog,
     "step-add": () => { const last = plan.steps[plan.steps.length - 1]; plan.steps.push({ ...E.newStep(), ...(last ? { path: last.path } : {}) }); rolls = {}; render(); },
     "step-del": (i) => { plan.steps.splice(+i, 1); if (!plan.steps.length) plan.steps.push(E.newStep()); rolls = {}; render(); },
     "plan-clear": () => { plan = E.newPlan(plan.ids); rolls = {}; render(); },
+    "route-last": () => { Object.assign(plan, E.clone(lastRoute)); rolls = {}; render(); toast("Check enemy Zones of Control and mines again."); },
+    "route-back": () => { const r = E.wayBack({ steps: plan.steps, startTerrain: plan.startTerrain, start: (lastRoute && JSON.stringify(lastRoute.steps) === JSON.stringify(plan.steps) ? lastStart : "") || (E.planMove(game, plan) || {}).start || "" }); plan.steps = r.steps; plan.startTerrain = r.startTerrain; rolls = {}; render(); toast(r.turned.length ? "Turned round. Slopes and escarpments now run the other way: check them." : "Turned round. Check enemy Zones of Control and mines again."); },
     "route-save": () => { dialog(`<h2>Save this route</h2><label class="f">Name<input id="rn" autofocus placeholder="Matruh to Sidi Barrani by road"></label><div class="row end" style="margin-top:1rem"><button data-close>Cancel</button><button class="main" id="rok">Save</button></div>`); $("#rok").onclick = () => { const name = $("#rn").value.trim(); if (!name) return toast("Give the route a name."); closeDialog(); edit(`Saved route: ${name}`, (n) => { n.routes.push({ name, startTerrain: plan.startTerrain, steps: plan.steps.map((s) => ({ ...s, zoc: false, friend: false, onRoad: 0, open: false })) }); }); }; },
     "route-use": () => { const r = game.routes[+$("#route").value]; plan.steps = E.clone(r.steps); plan.startTerrain = r.startTerrain; rolls = {}; render(); },
     "route-del": () => { const i = +$("#route").value; edit(`Removed route: ${game.routes[i].name}`, (n) => { n.routes.splice(i, 1); }); },
@@ -464,19 +497,20 @@
     commit: () => {
       try {
         const next = E.commitMove(game, plan, rolls), entry = next.log[next.log.length - 1];
+        const was = E.planMove(game, plan); lastStart = (was && was.start) || ""; lastRoute = { startTerrain: plan.startTerrain, steps: plan.steps.map((s) => ({ ...s, zoc: false, friend: false, onRoad: 0, open: false })) };
         plan = E.newPlan(plan.ids); rolls = {}; optionA = null; setGame(next);
         const lost = entry.lines.filter((l) => /^(Breakdown,|Left with)/.test(l)).map((l) => l.replace(/^Breakdown, /, "")).join(". "); toast(lost || `Moved. ${entry.title}`);
       } catch (e) { toast(e.message); }
     },
     train: () => { const r = REF.units[game.units[picked].ref]; edit(`${r.name} is trained`, (n) => { const u = n.units[picked], c = REF.codes[r.trainedCode]; Object.assign(u, { code: r.trainedCode, cls: c.cls, mob: c.mob, max: r.trainedMax, morale: r.morale, school: 0 }); }, ["Set its TOE points if they change"]); },
     pick: (id) => { picked = id; render(); },
-    "remove-unit": () => { const ids = E.membersOf(game, picked).map((u) => u.id), name = game.units[picked].name; confirmBox(`Remove ${name}?`, ids.length > 1 ? `${ids.length - 1} attached units go with it. Undo brings them back.` : "Undo brings it back.", "Remove", () => edit(`Removed ${name}`, (n) => ids.forEach((i) => delete n.units[i]))); },
+    "remove-unit": () => { const ids = E.membersOf(game, picked).map((u) => u.id), name = game.units[picked].name; confirmBox(`Remove ${name}?`, ids.length > 1 ? `${ids.length - 1} attached units go with it. Undo brings them back.` : "Undo brings it back.", "Remove", () => edit(`Removed ${name}`, (n) => { E.forget(n, ids.map((i) => n.units[i])); ids.forEach((i) => delete n.units[i]); })); },
     "group-add": () => { const w = $("#weapon").value || null; edit(`${game.units[picked].name}: added ${w ? REF.weapons[w].name : "own points"}`, (n) => { n.units[picked].groups.push({ w, toe: 1 }); }); },
     "group-del": (i) => edit(`${game.units[picked].name}: removed a TOE type`, (n) => { n.units[picked].groups.splice(+i, 1); }),
     fill: () => { const u = game.units[picked], h = E.normHex(u.hex), x = Math.min(Math.max(0, E.tankCapacity(u, game.rulings) - u.fuel), E.have(game, h, "fuel")); if (x <= 0) return toast("The tanks are full, or there is no fuel in this hex."); edit(`${u.name}: took ${f(x)} fuel at ${h}`, (n) => { E.takeStock(n, h, "fuel", x); n.units[picked].fuel += x; }); },
     spend: () => { const [label, usual, half] = SPEND[+$("#cpwhat").value], typed = $("#cpn").value, cp = typed === "" ? usual : +typed; if (!(cp > 0)) return toast("Enter the CP spent."); setGame(E.spendCp(game, [picked], cp, half, label.replace(/, (our|enemy's) half$/, "").toLowerCase())); $("#cpn").value = ""; $("#cpwhat").value = "0"; },
-    attach: () => { const hq = $("#hq").value, id = picked, pay = $("#charge").checked, h = game.units[hq], u = game.units[id], cp = E.parentRef(u.ref, game.gt, game.ops) === h.ref ? 1 : 2; edit(`${u.name} attached to ${h.name}`, (n) => { if (pay) { charge(n, hq, cp); charge(n, id, cp); } n.units[id].parent = hq; }, pay ? [`${cp} CP to each`] : ["No CP charged"]); $("#charge").checked = true; },
-    detach: () => { const u = game.units[picked], h = game.units[u.parent], pay = $("#charge").checked; edit(`${u.name} detached from ${h.name}`, (n) => { if (pay) { charge(n, h.id, 1); charge(n, u.id, 1); } n.units[u.id].parent = null; }, pay ? ["1 CP to each"] : ["No CP charged"]); $("#charge").checked = true; },
+    attach: () => { const hq = $("#hq").value, id = picked, pay = $("#charge").checked, h = game.units[hq], u = game.units[id], cp = E.parentRef(u.ref, game.gt, game.ops) === h.ref ? 1 : 2; edit(`${u.name} attached to ${h.name}`, (n) => { if (pay) { charge(n, hq, cp); charge(n, id, cp); } n.units[id].parent = hq; delete n.units[id].trip; }, pay ? [`${cp} CP to each`] : ["No CP charged"]); $("#charge").checked = true; },
+    detach: () => { const u = game.units[picked], h = game.units[u.parent], pay = $("#charge").checked; edit(`${u.name} detached from ${h.name}`, (n) => { if (pay) { charge(n, h.id, 1); charge(n, u.id, 1); } n.units[u.id].parent = null; const t = E.topOf(game, u).trip; if (t) n.units[u.id].trip = { ...t }; }, pay ? ["1 CP to each"] : ["No CP charged"]); $("#charge").checked = true; },
     "stock-add": () => { const h = E.normHex($("#newhex").value); if (!E.validHex(h)) return toast("Hex numbers are a map letter A to E and four digits, such as C4807."); if (game.stocks[h]) return toast(`${h} is already listed.`); edit(`Supply hex ${h} added`, (n) => { n.stocks[h] = E.noStock(); }); supplyUI.show(h); $("#newhex").value = ""; },
     "marker-del": (id) => edit(`Removed: ${f(game.markers.find((m) => m.id === +id).n)} ${game.markers.find((m) => m.id === +id).what}`, (n) => { n.markers = n.markers.filter((m) => m.id !== +id); }),
   };
@@ -508,8 +542,9 @@
     if (d.mover) { plan.ids = el.checked ? [...plan.ids, d.mover] : plan.ids.filter((x) => x !== d.mover); rolls = {}; render(); }
     else if (d.roll != null) { /* handled while typing */ }
     else if (readPlan(el)) later();                            // after focus has moved on
+    else if (d.logq != null) { logq = el.value; later(); }
     else if (d.rule) edit(`House rule: ${E.RULINGS.find((r) => r.key === d.rule).title}`, (n) => { n.rulings[d.rule] = el.value; });
-    else if (supplyUI.change(el) || fightUI.change(el) || turnUI.change(el) || repairUI.change(el) || replaceUI.change(el) || portUI.change(el) || buildUI.change(el) || patrolUI.change(el) || airUI.change(el)) { /* done */ }
+    else if (supplyUI.change(el) || fightUI.change(el) || turnUI.change(el) || repairUI.change(el) || replaceUI.change(el) || portUI.change(el) || buildUI.change(el) || patrolUI.change(el) || airUI.change(el) || campaignUI.change(el) || armyUI.change(el)) { /* done */ }
     else if (d.stock) { const v = numeric(el); edit(`${cap(d.s)} at ${d.stock}: ${f((game.stocks[d.stock] || {})[d.s] || 0)} to ${f(v)}`, (n) => { n.stocks[d.stock] = n.stocks[d.stock] || { ammo: 0, fuel: 0, stores: 0, water: 0 }; n.stocks[d.stock][d.s] = v; }); }
     else if (d.u) editUnit(el);
   });

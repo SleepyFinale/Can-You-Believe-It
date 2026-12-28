@@ -213,7 +213,7 @@ for r in rows(f"{AX}/4.45-missing-italian-divisions.json"):
     units[key] = {
         "name": f"{r['name']}" if "Div" in r["name"] else f"{r['name']} ({r['division']})", "side": "ax",
         "nat": "Italian", "sheet": f"{r['division']} (no printed ratings)",
-        "parent": f"{r['division']}|{r['division']} Div HQ" if r["counter_parent"] else None, "code": None,
+        "parent": (f"{r['division']}|{bn[1]} Infantry Regt HQ" if (bn := re.fullmatch(r"[IVX]+/(\d+) Infantry Bn", r["name"])) else f"{r['division']}|{r['division']} Div HQ") if r["counter_parent"] else None, "code": None,
         "hq": "HQ" in symbol, "eng": "engineer" in symbol.lower(), "morale": None, "max": None,
         "sp": r["stacking_points"], "spDerived": False,
         "arr": arrival(r["arrival"]), "groups": [], "gap": True,
@@ -430,7 +430,13 @@ def dated(path, key):
 tiger = [r for r in rows(f"{CW}/4.43a-reinforcement-withdrawal-schedule.json") if r["event"] == "replacement_points"]
 if len(tiger) != 1 or not all(t in tiger[0]["units"] for t in ("4 x Mk VI Light", "13 x Crusader I", "27 x Matilda", "3 x A13")):
     problems.append("the scheduled Replacement Points are not the Tiger Convoy as expected")
-production = {"items": items, "trucks": dated(f"{CW}/20.78A-truck-production.json", "die"), "infantry": dated(f"{CW}/20.78B-infantry-production.json", "dice"),
+# The shorter campaign (64.53, 64.54): totals that replace those above. Other Italian items lose half of what could be planned through GT 24.
+SHORT = {"Armored Recce/Armored Car": "cw:recce", "Light AA": "cw:Light AA (Bofors 40mm)", "25-pounders": "cw:25-pounder Gun", "2-pounders": "cw:2-pounder", "Mark VI Light": "cw:Mark VI Light", "A9 Cruiser": "cw:A9 Cruiser",
+         "A10 Cruiser": "cw:A10 Cruiser", "A13 Cruiser": "cw:A13 Cruiser", "Matilda": "cw:Matilda Mk.II", "Light trucks": "ax:light", "Medium trucks": "ax:medium", "Heavy trucks": "ax:heavy", "CV L.3 and CV 33/35 tanks": "it:CV33 (L3/35)"}
+short = {SHORT.get(r["item"], r["item"]): r["new_total"] for r in rows("11-scenarios/64-short-campaign-production.json")}
+if len(short) != 13 or any(k not in items for k in short):
+    problems.append(f"64.53: an item of the shorter campaign is not in the production charts: {[k for k in short if k not in items]}")
+production = {"short": short, "items": items, "trucks": dated(f"{CW}/20.78A-truck-production.json", "die"), "infantry": dated(f"{CW}/20.78B-infantry-production.json", "dice"),
               "extra": [{"name": "Tiger Convoy", "side": "cw", "gt": 32, "ops": 3, "place": "Alexandria",
                          "lots": [["cw|Mark VI Light", 4], ["cw|Crusader Mk.I", 13], ["cw|Matilda Mk.II", 27], ["cw|A13 Cruiser", 3]]}],
               "training": {r["id"]: r["ops_stages"] for r in rows("04-patrols-morale-organization/17.6-training.json")},
@@ -653,7 +659,16 @@ if len(fleet["ships"]) != 20 or sorted(fleet["chariot"]) != list(range(1, 7)) or
     problems.append("fleet: a ship, die roll or scenario is missing")
 if [r[1] for r in fleet["facility"]] != air["heads"]["bomb"] or [r[0] for r in fleet["facility"]] != list(range(1, 22, 2)):
     problems.append("fleet: the facility barrage columns do not match table 41.5")
-ref = {"version": 1, "fleet": fleet, "air": air, "patrol": patrol, "building": building, "sea": sea, "combat": combat, "production": production, "repair": repair, "sequence": sequence, "initiative": initiative, "schedule": schedule, "events": events, "supply": supply, "scenarios": scenarios, "units": units, "codes": codes, "weapons": weapons, "terrain": terrain, "trucks": trucks,
+# ------------------------------------------------------------------ the campaign: storms, off-map travel, victory
+SCN = "11-scenarios"
+campaign = {"storm": {r["die"]: r["map_sections"] for r in rows(f"{ENG}/29.7-foul-weather-location.json")},
+            "offMap": [{"from": r["from"], "to": "the map" if r["to"] == "Nofilia" else r["to"], "stages": [r["opstages_cpa_25_plus"], r["opstages_cpa_15_to_20"], r["opstages_cpa_under_15"]]}
+                       for r in rows(f"{MOVE}/8.89-off-map-land-movement.json")],
+            "hold": [{"name": r["place"], "hex": r["hexes"][0], "ax": r["axis_points"], "cw": r["commonwealth_points"]} for r in rows(f"{SCN}/victory-points.json") if r["scenario"] == "campaign"],
+            "levels": [{"level": r["level"], "max": r["test"]["max"]} for r in rows(f"{SCN}/victory-levels.json") if r["scenario"] == "campaign" and r["test"]]}
+if sorted(campaign["storm"]) != list(range(1, 7)) or len(campaign["offMap"]) != 10 or len(campaign["hold"]) != 10 or [x["level"] for x in campaign["levels"]] != ["Draw", "Marginal", "Decisive", "Smashing"]:
+    problems.append("campaign: a storm roll, off-map distance or victory row is missing")
+ref = {"version": 1, "campaign": campaign, "fleet": fleet, "air": air, "patrol": patrol, "building": building, "sea": sea, "combat": combat, "production": production, "repair": repair, "sequence": sequence, "initiative": initiative, "schedule": schedule, "events": events, "supply": supply, "scenarios": scenarios, "units": units, "codes": codes, "weapons": weapons, "terrain": terrain, "trucks": trucks,
        "breakdown": breakdown, "seasons": seasons, "places": places, "cohesion": cohesion, "turns": turns}
 
 print(f"{len(units)} units, {len(weapons)} weapons, {len(codes)} unit codes, {len(turns)} game-turns")

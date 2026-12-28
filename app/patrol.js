@@ -94,9 +94,9 @@
     for (let u = n.units[id]; u && k > 0; u = n.units[u.parent]) { if (u.id !== id && !u.carry) continue; for (const t of E.TRUCKS) { const x = Math.min(k, Math.floor(u.trucks[t])); if (x > 0) { u.trucks[t] -= x; k -= x; lines.push(`${u.name}: ${fmt(x)} ${t} Truck Point${x > 1 ? "s" : ""} lost with them`); } } trimTrucks(n, u); }
   }
   const holds = (n, hex, k, lines) => { const p = E.placeOf(n, hex); p.prisoners = (p.prisoners || 0) + k; lines.push(`${fmt(k)} Prisoner Point${k > 1 ? "s" : ""} held at ${hex} (28.1)`); };
-  function checkHold(game, hex, from, add) {
+  function checkHold(game, hex, from, add, most = 3) {
     if (!validHex(hex)) return add("stop", "Enter the hex where the prisoners are held.");
-    const far = Math.min(...from.map((h) => { const d = hexDist(h, hex); return d == null ? 0 : d; })); if (far > 3) add("illegal", "New prisoners may be moved up to three hexes.", "28.12");
+    const far = Math.min(...from.map((h) => { const d = hexDist(h, hex); return d == null ? 0 : d; })); if (far > most) add("illegal", "New prisoners may be moved up to three hexes.", "28.12");
     if ((placeAt(game, hex).prisoners || 0) >= 40) add("illegal", `${hex} already holds 40 Prisoner Points, the most allowed.`, "28.14");
   }
   const jail = (game, k, men) => (k && (men || rulesOf(game).patrolPow === "all") ? k : 0);
@@ -226,5 +226,5 @@
   /** A fight in these hexes ends the pretence (16.46). */
   function exposeDummies(n, hexes, lines) { if (!recon(n).dummies.length) return; const r = reconRef(n); r.dummies = r.dummies.filter((d) => { if (!hexes.includes(d.hex)) return true; lines.push(`${d.name} at ${d.hex} is eliminated (16.46)`); return false; }); }
 
-  Object.assign(E, { dropToe, dropTruck, trimTrucks, PATROL_TYPES: TYPES, recon, hexDist, scouts, patrolOdds, sendPatrol, facePatrol, mayTell, mayLose, bareHex, markFight, patrolBarred: barred, sentNow, noteEnemy, forgetEnemy: forget, enemyNamed, patrolType: typeName, placeDummy, dropDummy, exposeDummies });
+  Object.assign(E, { checkHold, holdPrisoners: holds, dropToe, dropTruck, trimTrucks, PATROL_TYPES: TYPES, recon, hexDist, scouts, patrolOdds, sendPatrol, facePatrol, mayTell, mayLose, bareHex, markFight, patrolBarred: barred, sentNow, noteEnemy, forgetEnemy: forget, enemyNamed, patrolType: typeName, placeDummy, dropDummy, exposeDummies });
 })(typeof window !== "undefined" ? window : globalThis);

@@ -163,7 +163,7 @@
     if (o.kind === "pipe") {
       if (p.kind === "city" || p.pipe === "pipe" || E.piped(game, hex)) add("illegal", `${hex} already has water from ${p.kind === "city" ? "the city" : p.pipe === "rail" ? "the railroad" : "a pipeline"}.`, "52.21");
       if (works(game).jobs.some((j) => j.kind === "pipe" && active(game, j)) || works(game).piped === stageKey(game)) add("illegal", "Only one hex of pipeline may be built in a stage.", "52.24");
-      const from = Object.entries(game.places || {}).some(([h, x]) => x.pipe && E.piped(game, h) && touching(hex, h)) || REF.places.some((x) => x.city && x.hexes.some((h) => touching(hex, h)));
+      const from = Object.entries(game.places || {}).some(([h, x]) => x.pipe && E.piped(game, h) && touching(hex, h)) || (E.railRecorded(game) && E.railWater(game) && [...E.railNet(game).wet].some((h) => touching(hex, h))) || REF.places.some((x) => x.city && x.hexes.some((h) => touching(hex, h)));
       if (!from) add("note", `It must join a Major City${E.railWater(game) ? ", a working railroad" : ""} or the end of a pipeline. None is recorded next to ${hex}.`, "52.21, 52.22");
     }
     if (o.kind === "cutpipe" && p.pipe !== "pipe") add("note", `No pipeline is recorded at ${hex}.`, "52.25");

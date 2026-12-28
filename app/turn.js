@@ -94,13 +94,14 @@
   function attention(game) {
     const out = [], add = (level, text, cite, go) => out.push({ level, text, cite, ...go }), units = Object.values(game.units), rulings = { ...E.defaultRulings(), ...game.rulings };
     const many = (list) => (list.length > 4 ? `${list.slice(0, 3).map((u) => u.name).join(", ")} and ${list.length - 3} more` : list.map((u) => u.name).join(", "));
-    const group = (list, level, text, cite) => { if (list.length) add(level, `${many(list)}: ${text}`, cite, { unit: list[0].id }); };
+    const group = (list, level, text, cite) => { if (list.length) add(level, `${many(list)}: ${text}`, cite, { unit: list[0].id, ids: list.map((u) => u.id) }); };
     const hexOf = (u) => normHex(topOf(game, u).hex);
     if (!game.weather.set) add("cost", "The weather for this stage is not set.", "29.0", { act: "weather" });
     for (const k of E.dueNow(game)) add("cost", k === "stores" ? "Weekly stores and evaporation are not recorded for this Game-Turn." : "Water, or stores for prisoners, is not issued for this stage.", k === "stores" ? "51.1" : "52.4", { view: k });
     const now = upcoming(game, 0).filter((g) => g.gt === game.gt && g.ops === game.ops); const due = sum(now, (g) => g.units.length);
     if (due) add("note", `${due} unit${due > 1 ? "s" : ""} arrive${due > 1 ? "" : "s"} this stage.`, null, { act: "add", id: `${game.gt}/${game.ops}` });
-    for (const g of now) for (const s of g.printed) if (s.what === "withdraw") add("cost", `Withdraw this stage: ${s.text}.`, "4.43");
+    for (const [level, text, cite, go] of E.campaignDue(game)) add(level, text, cite, { view: go });
+    for (const [level, text, cite, go] of E.captiveDue(game)) add(level, text, cite, { view: go });
     group(units.filter((u) => u.coh <= -26), "illegal", "Cohesion \u221226 or worse. Surrenders if an enemy combat unit moves adjacent, and may not spend CP by choice.", "6.26");
     group(units.filter((u) => u.coh <= -17 && u.coh > -26), "illegal", "Cohesion \u221217 or worse. Surrenders if assaulted.", "15.88");
     group(units.filter((u) => u.coh <= -7 && u.coh > -17 && E.isCombat(u)), "cost", "Cohesion \u22127 or worse. A bad morale roll can make it surrender when it fights.", "17.4");

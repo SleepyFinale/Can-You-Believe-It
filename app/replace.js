@@ -24,9 +24,17 @@
   const periodAt = (item, at) => item.periods.findIndex((p) => at >= p.from && (p.to == null || at <= p.to));
   const itemsOf = (game) => Object.entries(P.items).filter(([, x]) => x.side === game.side && x.periods);
 
+  /** The periods of an item in this game. The shorter campaign starts with smaller totals (64.53, 64.54). */
+  function periodsOf(game, key) {
+    const x = P.items[key]; if (game.scenario !== "desert-fox-campaign" || !x.periods) return x.periods;
+    const total = P.short[key]; if (total != null) return x.periods.map((p, i) => (i ? p : { ...p, n: total }));
+    return x.nat === "it" || key.startsWith("it:") ? x.periods.map((p) => (p.n && p.to != null && p.to <= 24 ? { ...p, n: Math.floor(p.n / 2) } : p)) : x.periods;
+  }
+  /** Points allotted over the whole game and never ordered (64.74). */
+  function unusedPoints(game, key) { const b = book(game); return Math.max(0, sum(periodsOf(game, key), (p) => p.n || 0) - (b.before[key] || 0) - sum(b.plans.filter((p) => p.item === key), (p) => p.n)); }
   /** What the pool still allows for an item in the column turn `at`: this period and in all. */
   function poolLeft(game, key, at) {
-    const x = P.items[key], b = book(game), mine = b.plans.filter((p) => p.item === key), i = periodAt(x, at), before = b.before[key] || 0; if (i < 0) return { open: false, now: 0, all: 0 };
+    const x = { ...P.items[key], periods: periodsOf(game, key) }, b = book(game), mine = b.plans.filter((p) => p.item === key), i = periodAt(x, at), before = b.before[key] || 0; if (i < 0) return { open: false, now: 0, all: 0 };
     const cap = (j) => sum(x.periods.slice(0, j + 1), (p) => p.n || 0), per = x.periods[i];
     // Two printed numbers add up, but no more than the first may be planned in the first period. Unused points carry over.
     let all = Infinity; for (let j = i; j < x.periods.length; j++) all = Math.min(all, cap(j) - before - sum(mine.filter((p) => x.periods[j].to == null || p.at <= x.periods[j].to), (p) => p.n));
@@ -49,6 +57,8 @@
     const [issues, add] = E.issueList(), x = P.items[item];
     if (!x || !x.periods || x.side !== game.side) add("stop", "Choose what to order."); if (!whole(count)) add("stop", "Enter how many points.");
     if (x) timing(game, gt, x.delay, add, early);
+    const lim = E.limits(game); if (lim.none) add("illegal", "This scenario has no replacements.", "63.38, 63.47"); if (lim.from && gt < lim.from[0]) add("illegal", `In this scenario no Replacement Points arrive before Game-Turn ${lim.from[0]}.`, lim.from[0] === 7 ? "60.47" : "63.38");
+    if (lim.share < 1 && x && x.periods && whole(count)) { const all = sum(x.periods, (p) => p.n || 0), most = game.side === "cw" ? Math.ceil(all * lim.share - 1e-9) : Math.floor(all * lim.share + 1e-9), had = sum(book(game).plans.filter((p) => p.item === item), (p) => p.n); if (count + had > most) add("illegal", `This scenario cuts the pool to ${fmt(most)} of these${had ? `, and ${fmt(had)} are ordered` : ""}.`, game.side === "cw" ? "63.38" : "63.47"); }
     const at = columnGt(game, gt, early, x ? x.delay : 2);
     if (x && x.periods && whole(count) && gt >= 1) {
       const left = poolLeft(game, item, at), first = x.periods[0].from, end = x.periods[x.periods.length - 1].to;
@@ -68,6 +78,7 @@
   function rollProduction(game, { gt, light, medium, heavy, inf1, inf2, early = false }) {
     const [issues, add] = E.issueList(), at = columnGt(game, gt), col = (t) => t.find((c) => at >= c.from && at <= c.to) || (at > t[t.length - 1].to ? t[t.length - 1] : undefined), dice = { light, medium, heavy };
     if (game.side !== "cw") add("stop", "Only the Commonwealth rolls for production."); timing(game, gt, 4, add, early);
+    const lim = E.limits(game); if (lim.none) add("illegal", "This scenario has no replacements.", "63.38"); if (lim.from && gt < lim.from[0]) add("illegal", `In this scenario no Replacement Points arrive before Game-Turn ${lim.from[0]}.`, lim.from[0] === 7 ? "60.47" : "63.38");
     if (book(game).rolled[gt]) add("illegal", `Production for Game-Turn ${gt} was already rolled.`, "20.73");
     if (![light, medium, heavy, inf1, inf2].every(die)) add("stop", "Roll one die for each truck type and two dice for infantry.");
     const trucks = col(P.trucks), men = col(P.infantry), got = [];
@@ -457,6 +468,6 @@
     return { arrive, extra: extras(game), plan: plan ? k : 0, idle, ready, orphan };
   }
 
-  Object.assign(E, { replacements: book, planItem, poolLeft, itemsOf, columnGt, nextMonth, monthStarts, tonsFor, rollProduction, dropPlan, setBefore, arrivingPlans, shareNow, suggestArrivals: suggest, extras, receive, receiveExtra, addPoints, planRest: rest, tonsOf, campOf: placeOf,
+  Object.assign(E, { replacements: book, planItem, poolLeft, periodsOf, unusedPoints, itemsOf, columnGt, nextMonth, monthStarts, tonsFor, rollProduction, dropPlan, setBefore, arrivingPlans, shareNow, suggestArrivals: suggest, extras, receive, receiveExtra, addPoints, planRest: rest, tonsOf, campOf: placeOf,
     needsTraining, stagesLeft, trainProblems: problems, teacherFor, train, stopTraining, trainingEnds, graduate, untrain, infantryRate, notReady, absorb, assign, splitPoints, toTripoli, commando, canUpgrade, takes, mostToe, ownStrength, gunRoom, addedGuns, inParen, upgrade, upgraded, replaceDue: due });
 })(typeof window !== "undefined" ? window : globalThis);

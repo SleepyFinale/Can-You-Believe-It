@@ -65,7 +65,7 @@
     const total = { fuel: 0, water: 0 }, dumps = [];
     const cut = (o) => { const out = {}; for (const s of ["fuel", "water"]) { const x = lossAt(Number(o[s]) || 0, pct); if (x) { o[s] -= x; total[s] += x; out[s] = x; } } return out; };
     for (const [hex, st] of Object.entries(n.stocks)) { if (E.endless(n, hex)) continue; const x = cut(st); if (x.fuel || x.water) dumps.push(`${hex}: ${amount(x)}`); }
-    for (const u of Object.values(n.units)) { if (spare && box[E.campOf(n, u)]) continue; cut(u.cargo); if (tanks) { const x = lossAt(u.fuel || 0, pct); u.fuel -= x; total.fuel += x; } }
+    for (const u of Object.values(n.units)) { const camp = E.campOf(n, u); if (spare && camp && !validHex(camp)) continue; cut(u.cargo); if (tanks) { const x = lossAt(u.fuel || 0, pct); u.fuel -= x; total.fuel += x; } }
     for (const m of n.markers) if (m.cargo) cut(m.cargo);
     if (!spare) for (const [name, st] of Object.entries(box)) { const x = cut(st); if (x.fuel || x.water) dumps.push(`${name}: ${amount(x)}`); }
     lines.push(total.fuel || total.water ? `Evaporation ${pct}%: ${amount(total)} lost in all${dumps.length ? `. Dumps: ${dumps.join("; ")}` : ""}` : `Evaporation ${pct}%: nothing lost`);
@@ -517,18 +517,12 @@
   /* ---------- railroad (54.3, 54.4) ---------- */
   const monthOf = (gt) => E.dateOf(gt).replace(/\s+[IV]+\s+/, " ");
   function railMove(game, { from, to, s, n: points, dir }) {
-    const [issues, add] = issueList(), key = stageKey(game), sup = game.supply || {}, used = sup.rail && sup.rail.at === key ? sup.rail : { at: key }, month = monthOf(game.gt), closed = (sup.closed || {})[month];
+    const [issues, add] = issueList(), sup = game.supply || {}, used = E.railUsed(game);
     const cw = game.side === "cw", tons = cw ? 1500 : Math.min(1500, 300 * (sup.sets || 0)), most = Math.floor(tons / S.tons[s] + 1e-9);
     if (!validHex(from) || !validHex(to) || from === to) add("stop", "Enter two different railroad hexes.");
     if (!(points > 0)) add("stop", "Enter how much to send.");
-    for (const h of [from, to]) if (E.worksAt(game, h).rail === "cut") add("illegal", `The railroad at ${h} is destroyed.`, "24.6");
-    const cut = Object.entries(E.works(game).hexes).filter(([h, w]) => w.rail === "cut" && h !== from && h !== to).map(([h]) => h); if (cut.length) add("cost", `The railroad is destroyed at ${cut.join(", ")}. Trains may not pass there.`, "24.6");
+    E.trainIssues(game, from, to, dir, add);
     if (s === "water") add("stop", "Water does not go by rail. Working railroad hexes are pipelines.", "54.33");
-    if (!cw && !sup.sets) add("illegal", "The Axis needs rolling stock: 250 stores and 100 fuel for each 300 tons.", "54.43");
-    if (closed === key) add("illegal", "The railroad is closed this stage.", "54.34");
-    else if (!closed && game.ops === 3 && monthOf(game.gt + 1) !== month) add("illegal", `This is the last stage of ${month}, and the railroad has not been closed for a stage this month.`, "54.34");
-    if (used[dir]) add("illegal", `The railroad already ran ${dir === "east" ? "east" : "west"} this stage.`, "54.31");
-    if (!cw && (used.east || used.west) && !used[dir]) add("illegal", "The Axis may use one direction in a stage.", "54.43");
     if (points > most) add("illegal", `The limit is ${fmt(most)} ${NAMES[s]} (${fmt(tons)} tons).`, "54.32");
     if (validHex(from) && have(game, from, s) < points) add("stop", `${from} has ${fmt(have(game, from, s))} ${NAMES[s]}.`);
     const brought = validHex(from) && points > 0 && have(game, from, s) !== Infinity ? pickBatches(game, from, s, points) : [];
@@ -557,7 +551,8 @@
     if (game.side === "cw") add("stop", "Only the Axis has to buy rolling stock.");
     if (!validHex(hex)) add("stop", "Enter the hex the supplies come from.");
     else if (have(game, hex, "stores") < 250 || have(game, hex, "fuel") < 100) add("stop", `This takes 250 stores and 100 fuel. ${hex} has ${fmt(have(game, hex, "stores"))} and ${fmt(have(game, hex, "fuel"))}.`, "54.43");
-    add("note", "The Axis must control at least five railroad hexes in a row. The app cannot see the map, so check that yourself.", "54.41");
+    if (!E.railRecorded(game)) add("note", "The Axis must control at least five railroad hexes in a row. No line is recorded, so check that on your map.", "54.41");
+    else { const net = E.railNet(game); if (net.run < 5) add("illegal", `The Axis must control at least five railroad hexes in a row. It holds ${net.run}.`, "54.41"); if (validHex(hex) && !net.partOf(hex)) add("illegal", `Bring the supplies to a working railroad hex you hold. ${hex} is not one.`, "54.43"); }
     return action(game, `Rolling stock from ${hex}`, issues, (n, lines) => { E.takeStock(n, hex, "stores", 250); E.takeStock(n, hex, "fuel", 100); const x = supplyOf(n); x.sets = (x.sets || 0) + 1; lines.push(`The Axis railroad can now carry ${fmt(Math.min(1500, 300 * x.sets))} tons a stage`); });
   }
 

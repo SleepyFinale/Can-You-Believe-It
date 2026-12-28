@@ -288,11 +288,13 @@
   }
 
   /* ---------- dumps (24.9, 54.1) ---------- */
+  /** A constructed dump, or a working air facility of ours, which serves as one (36.17, 36.2). */
+  const isDump = (game, hex) => placeAt(game, hex).dump === "real" || [false, true].some((boat) => ((E.airField(game, hex, boat) || {}).level || 0) > 0);
   /** Points a hex may hold, or null for no limit (54.13). */
   function capacity(game, hex) {
     const p = placeAt(game, hex);
     if (p.kind === "city" || E.endless(game, hex)) return null;
-    if (p.dump !== "real") return p.kind === "oasis" ? { ...S.dumpCap.non_dump, stores: S.dumpCap.other_terrain.stores, water: S.dumpCap.other_terrain.water } : S.dumpCap.non_dump;
+    if (!isDump(game, hex)) return p.kind === "oasis" ? { ...S.dumpCap.non_dump, stores: S.dumpCap.other_terrain.stores, water: S.dumpCap.other_terrain.water } : S.dumpCap.non_dump;
     return p.kind === "village" ? S.dumpCap.village : S.dumpCap.other_terrain;
   }
   function buildDump(game, { id, hex, dummy }) {
@@ -314,7 +316,7 @@
   const GUNS = ["artillery", "anti_tank", "anti_air"];
   /** Blow a dump. `extra` is 0, 1 or 2 further thirds of the CPA, announced before rolling (54.14, 54.17). */
   function blowDump(game, { id, hex, extra = 0, division = false, captured = false, far = false, die }) {
-    const [issues, add] = issueList(), u = presence(game, id, hex, add), p = placeAt(game, hex), st = game.stocks[hex] || E.noStock(), total = sum(SUPPLIES, (s) => st[s] || 0);
+    const [issues, add] = issueList(), u = presence(game, id, hex, add), p = placeAt(game, hex), st = game.stocks[hex] || E.noStock(), total = sum(SUPPLIES, (s) => (st[s] || 0) + E.landedOf(game, hex, s));
     let cost = 0, mod = 0; const mods = [];
     const m = (x, why) => { mod += x; mods.push(`${x > 0 ? "+" : "\u2212"}${Math.abs(x)} ${why}`); };
     if (u) {
@@ -336,7 +338,7 @@
       const cpa = E.workCpa(game, id); for (const m of E.membersOf(game, id)) workCp(n, game, m.id, cost, lines, cpa);
       const pct = pctOf(die), s0 = stockOf(n, hex), gone = {};
       for (const s of SUPPLIES) { const x = Math.min(s0[s], Math.ceil(s0[s] * pct / 100 - 1e-9)); if (x) { gone[s] = x; E.takeStock(n, hex, s, x); } }
-      placeOf(n, hex).blown = stageKey(n);
+      E.loseLanded(n, hex, pct, lines); placeOf(n, hex).blown = stageKey(n);
       lines.push(`Roll ${die}, ${mod >= 0 ? "+" : "\u2212"}${Math.abs(mod)}: ${pct}% destroyed${pct ? `, ${amount(gone)}` : ""}`);
     }, { cost, mods, results, average: sum(results) / 6 });
   }
@@ -381,8 +383,8 @@
         const cap = capacity(game, hex);
         for (const s of list) {
           if ((u.cargo[s] || 0) < amounts[s]) add("stop", `${u.name} carries ${fmt(u.cargo[s] || 0)} ${NAMES[s]}.`);
-          const there = Number((game.stocks[hex] || {})[s]) || 0;
-          if (cap && there + amounts[s] > cap[s]) add("illegal", `${hex} may hold ${fmt(cap[s])} ${NAMES[s]}${p.dump === "real" ? "" : " without a dump"}; it would have ${fmt(there + amounts[s])}.`, "54.13");
+          const there = (Number((game.stocks[hex] || {})[s]) || 0) + E.landedOf(game, hex, s);
+          if (cap && there + amounts[s] > cap[s]) add("illegal", `${hex} may hold ${fmt(cap[s])} ${NAMES[s]}${isDump(game, hex) ? "" : " without a dump"}; it would have ${fmt(there + amounts[s])}.`, "54.13");
         }
         if (u.stage.lag != null && spent(u) + cp + u.stage.lag > u.stage.cargoCap) add("illegal", "Unloading would take this cargo past the CPA of the first truck that carried it.", "53.25");
       }
@@ -503,7 +505,7 @@
       if (what === "sweeten") { if (die <= 3) { q.well = "ok"; lines.push(`Roll ${die}: the water is good again`); } else lines.push(`Roll ${die}: failed`); return; }
       if (p.well !== "ok") { lines.push(`The well is ${p.well}. No water`); return; }
       const st = stockOf(n, hex);
-      const cap = capacity(n, hex), limit = placeAt(n, hex).dump === "real" && cap ? cap.water : Infinity, kept = E.piped(n, hex) ? 0 : Math.max(0, Math.min(table[0], limit - (st.water || 0)));
+      const cap = capacity(n, hex), limit = isDump(n, hex) && cap ? cap.water : Infinity, kept = E.piped(n, hex) ? 0 : Math.max(0, Math.min(table[0], limit - (st.water || 0)));
       st.water = (st.water || 0) + kept; q.drawn = (q.drawn || 0) + kept;
       lines.push(`Roll ${die}: ${table[0]} water${kept < table[0] ? `, ${fmt(kept)} kept (the dump is full)` : ""}`);
       if (placeAt(n, hex).dump !== "real") lines.push("There is no dump here. Use it or load it this stage; the rest is lost");
@@ -530,7 +532,7 @@
     if (validHex(from) && have(game, from, s) < points) add("stop", `${from} has ${fmt(have(game, from, s))} ${NAMES[s]}.`);
     const brought = validHex(from) && points > 0 && have(game, from, s) !== Infinity ? pickBatches(game, from, s, points) : [];
     if (brought.some(({ b }) => b.cap === 0)) add("illegal", "Supplies that came by rail may not move again this stage.", "54.35");
-    const cap = validHex(to) ? capacity(game, to) : null, there = Number((game.stocks[to] || {})[s]) || 0;
+    const cap = validHex(to) ? capacity(game, to) : null, there = (Number((game.stocks[to] || {})[s]) || 0) + E.landedOf(game, to, s);
     if (cap && there + points > cap[s]) add("illegal", `${to} may hold ${fmt(cap[s])} ${NAMES[s]}; it would have ${fmt(there + points)}.`, "54.13");
     return action(game, `Railroad ${dir}: ${fmt(points)} ${NAMES[s]}, ${from} to ${to}`, issues, (n, lines) => {
       for (const { b, n: k } of brought) { const x = n.fresh[from].find((y) => y.s === b.s && y.cp === b.cp && y.cap === b.cap); x.n -= k; }
@@ -617,5 +619,5 @@
     return out;
   }
 
-  Object.assign(E, { action, issueList, pay, stockOf, supplyOf, placeOf, nextConvoy, freeName, enact, storesNeed, storesWeek, waterStage, setWeather, capacity, buildDump, blowDump, transfer, trucksFor, makeConvoy, newConvoy, reassign, wellAction, railMove, closeRail, rollingStock, capture, convoyPlan, monthOf, forecast, dueNow, rateFor, eatsPasta, isConvoy, supplyNames: NAMES });
+  Object.assign(E, { action, issueList, pay, stockOf, supplyOf, placeOf, nextConvoy, freeName, enact, storesNeed, storesWeek, waterStage, setWeather, capacity, isDump, buildDump, blowDump, transfer, trucksFor, makeConvoy, newConvoy, reassign, wellAction, railMove, closeRail, rollingStock, capture, convoyPlan, monthOf, forecast, dueNow, rateFor, eatsPasta, isConvoy, supplyNames: NAMES });
 })(typeof window !== "undefined" ? window : globalThis);

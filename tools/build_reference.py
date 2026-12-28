@@ -610,6 +610,21 @@ air = {"planes": planes, "comes": comes, "start": based, "crews": crews, "fields
        "flak": {k: [[c["min"], [[o["dice_min"], o["dice_max"], o["result"]] for o in c["outcomes"]]] for c in r["columns"]] for r in rows(f"{AIR}/46.3-anti-aircraft-crt.json")
                 for k in [{"other_missions destroyed": "down", "other_missions aborted": "back"}.get(f'{r["section"]} {r.get("roll")}', "fight")]},
        "boxFlak": {r["box"]: r["aa_points"] for r in rows(f"{AIR}/41.85-axis-off-map-boxes.json")}}
+def outs(c):
+    return [[o["dice_min"], o["dice_max"], o["result"]] for o in c["outcomes"]]
+air["strafe"] = [[c["min"], outs(c)] for c in rows(f"{AIR}/40.8-strafing.json")]
+air["bomb"] = {r["target"]: [outs(c) for c in r["columns"]] for r in rows(f"{AIR}/41.5-air-bombardment.json")}
+air["heads"] = {k: [r[f"{k}_min"] for r in rows(f"{AIR}/41.5-column-headings.json")] for k in ("bomb", "torpedo")}
+air["mining"] = [[r["average_bombload_min"], r["mined_max"]] for r in rows(f"{AIR}/41.39-mining-harbor.json")]
+air["scout"] = [[r["modified_die_min"], None if r["revealed"] == "all" else r["revealed"]] for r in rows(f"{AIR}/42.27-air-reconnaissance-land.json")]
+air["find"] = [[r["planes_min"], r["respond_max"]] for r in rows(f"{AIR}/42.53-air-reconnaissance-convoys.json")]
+for k, cols in [("strafing", [c[1] for c in air["strafe"]]), *air["bomb"].items()]:
+    if len(cols) != (10 if k == "strafing" else 11) or any(sum(1 for a in range(1, 7) for b in range(1, 7) for x in c if x[0] <= 10 * a + b <= x[1]) != 36 for c in cols):
+        problems.append(f"air: the attack table {k} does not cover every roll once")
+for k, tops in (("bomb", None), ("torpedo", None)):
+    hs = rows(f"{AIR}/41.5-column-headings.json")
+    if any(hs[i][f"{k}_max"] + 1 != hs[i + 1][f"{k}_min"] for i in range(10)):
+        problems.append(f"air: the {k} column headings have a gap")
 for k, cols in air["flak"].items():
     if len(cols) != 10 or any(sum(1 for a in range(1, 7) for b in range(1, 7) for x in c[1] if x[0] <= 10 * a + b <= x[1]) != 36 for c in cols):
         problems.append(f"air: the flak table {k} does not cover every roll once")

@@ -2,11 +2,11 @@
 window.CNAAirUI = function (h) {
   "use strict";
   const E = window.CNA, REF = E.REF, A = REF.air, f = E.fmt, { esc, opts, cite, check, toast, setGame } = h, game = () => h.game(), D6 = () => 1 + Math.floor(Math.random() * 6);
-  const LEVEL = { stop: "Needed", illegal: "Not allowed", cost: "Limit", note: "Note", unknown: "Check" }, VIEWS = [["sq", "Squadrons"], ["ready", "Ready planes"], ["fly", "Missions"], ["war", "Combat"], ["base", "Bases"], ["come", "Arrivals and pilots"]];
+  const LEVEL = { stop: "Needed", illegal: "Not allowed", cost: "Limit", note: "Note", unknown: "Check" }, VIEWS = [["sq", "Squadrons"], ["ready", "Ready planes"], ["fly", "Missions"], ["war", "Combat"], ["hit", "Results"], ["base", "Bases"], ["come", "Arrivals and pilots"]];
   const LOAD = { bomb: "bombs", torp: "torpedoes", mine: "mines" }, some = (n, one, more = `${one}s`) => `${f(n)} ${n === 1 ? one : more}`, count = (l) => E.sum(l, (x) => x.n);
   const fresh = (g) => ({ view: "sq", pick: "", raise: { nat: g.side === "cw" ? "cw" : "it", name: "", role: "fighter", base: "", boat: false, sgsu: true, start: null }, add: { t: "", n: "", fit: "", mode: "", row: 0, as: "" }, move: { to: "", cp: "" }, give: { i: "", to: "", n: "" }, fix: { i: "", what: "n", n: "", part: "" },
     ready: { sq: "", by: "", jobs: {}, gun: true, die: "", one: false, good: "" }, fly: { what: "bUnits", to: "", night: false, coast: false, join: "", take: {}, near: {}, crew: {} }, home: {}, esc: { from: "", to: "", saved: {} }, pil: { nat: "", dice: "", n: 1, r: 1, ids: {}, sq: "" }, leave: {}, off: {}, gets: "", way: { a: "", b: "" }, group: "" });
-  const war = window.CNAAirWarUI(h);
+  const war = window.CNAAirWarUI(h), hit = window.CNAAirHitUI(h);
   let s = null, last = "", seen = {}, want = "", mark = "", len = 0, workMark = "";
   const at = (p) => `data-af="${esc(p)}" data-k="a${esc(p)}"`, atk = (p, k) => `data-af="${esc(p)}" data-afkey="${esc(k)}" data-k="a${esc(p)}:${esc(k)}"`, val = (p) => p.split(".").reduce((o, k) => (o == null ? o : o[k]), s);
   const sel = (p, label, list) => `<label class="f">${label}<select ${at(p)}>${opts(list, val(p) == null ? "" : val(p))}</select></label>`, tick = (p, label) => check(at(p), val(p), label), num = (p, label, o = "") => `<label class="f">${label}<input type="number" min="0" ${at(p)} ${o} value="${esc(val(p) == null ? "" : val(p))}"></label>`;
@@ -100,8 +100,8 @@ window.CNAAirUI = function (h) {
   /* ---------- missions ---------- */
   function flyView(g) { const outs = E.air(g).out; return `${outs.length ? outs.map((x) => homePanel(g, x)).join("") : ""}<div class="cols two">${planner(g)}</div>`; }
   function homePanel(g, x) {
-    const list = E.crewsOf(g, x.id), men = E.air(g).pilots.filter((p) => p.out === x.id), M = E.MISSIONS[x.what], key = `home:${x.id}`; s.home[x.id] = s.home[x.id] || { lost: {}, dead: {}, to: {}, search: true }; const now = E.flightNow(g, x), back = now.all - now.n, aim = M.load || M.gun;
-    return `<section class="panel" style="margin-bottom:1rem"><h2>In the air: ${esc(M.name)}${x.to === "Malta" ? "" : `, ${esc(E.airPlace(x.to))}`}${x.night ? ", at night" : ""}</h2><p class="small">${some(now.n, "plane")} on the mission${back ? `, ${f(back)} turned back` : ""}. ${M.load ? `${f(now.bomb)} Bomb Points. ` : ""}${now.tac ? `TacAir ${f(now.tac)}. ` : ""}Work out air combat and flak on the Combat page.${aim ? " Resolve the attack itself with the charts." : ""} Then bring them home, with any losses not recorded yet.${cite("37.23")}</p><p><button class="link" data-act="a-view" data-id="war">Open Combat</button></p>
+    const list = E.crewsOf(g, x.id), men = E.air(g).pilots.filter((p) => p.out === x.id), M = E.MISSIONS[x.what], key = `home:${x.id}`; s.home[x.id] = s.home[x.id] || { lost: {}, dead: {}, to: {}, search: true }; const now = E.flightNow(g, x), back = now.all - now.n, todo = E.isRaid(x) || ["recon", "lift", "drop"].includes(x.what);
+    return `<section class="panel" style="margin-bottom:1rem"><h2>In the air: ${esc(M.name)}${x.to === "Malta" ? "" : `, ${esc(E.airPlace(x.to))}`}${x.night ? ", at night" : ""}</h2><p class="small">${some(now.n, "plane")} on the mission${back ? `, ${f(back)} turned back` : ""}. ${M.load ? `${f(now.bomb)} Bomb Points. ` : ""}${now.tac ? `TacAir ${f(now.tac)}. ` : ""}Work out air combat and flak on the Combat page.${x.what === "sPort" ? (x.hit ? " They were counted with the bombing of the port." : " Their TacAir counts when you work out the bombing of this port. Without a bombing raid they do nothing.") : ""}${todo ? (x.hit ? " Their result is recorded." : ` Then ${x.what === "recon" ? "roll for what they see" : M.lift ? "record their cargo" : x.kind === "s" ? "resolve the attack" : "work out their attack"} on the Results page.`) : ""} Then bring them home, with any losses not recorded yet.${cite("37.23")}</p><p><button class="link" data-act="a-view" data-id="war">Open Combat</button>${todo ? ` <button class="link" data-act="a-view" data-id="hit">Open Results</button>` : ""}</p>
       <div class="scroll"><table><tr><th>Squadron</th><th>Planes</th><th class="n">Lost</th><th>Land elsewhere</th></tr>${list.map((y) => `<tr><td>${esc(y.s.name)}</td><td>${f(y.l.n)} ${esc(E.planeOf(y.l.t).name)}${y.l.back ? ` <span class="soft small">turned back</span>` : ""}</td><td class="n"><input type="number" min="0" max="${y.l.n}" ${atk(`home.${x.id}.lost`, y.key)} aria-label="${esc(y.s.name)}: planes lost" value="${esc(s.home[x.id].lost[y.key] || "")}"></td><td><input list="fields" maxlength="24" style="width:9rem" ${atk(`home.${x.id}.to`, y.key)} aria-label="${esc(y.s.name)}: land at another base" placeholder="${esc(E.airPlace(y.l.at))}" value="${esc(s.home[x.id].to[y.key] || "")}"></td></tr>`).join("")}</table></div>
       ${men.length ? `<div class="chips">${men.map((p) => check(atk(`home.${x.id}.dead`, String(p.id)), s.home[x.id].dead[p.id], `${esc(E.pilotName(p))} is ${s.home[x.id].search === false ? "lost" : "shot down"}`)).join("")}</div>` : ""}${list.some((y) => E.planeOf(y.l.t).pilot && +s.home[x.id].lost[y.key] > 0) ? check(at(`home.${x.id}.search`), s.home[x.id].search !== false, `Roll afterwards for fighters that limp home and pilots who bail out ${cite("45.6")}`) : ""}${doing(key, "They are home")}</section>`;
   }
@@ -115,6 +115,7 @@ window.CNAAirUI = function (h) {
       ${not.length ? `<details data-keep="anot"${shown.length ? h.isOpen("anot") : " open"}><summary>${some(not.length, "group")} in range but not able to go now</summary><div class="scroll"><table>${not.slice(0, 40).map((x) => line(x, false)).join("")}</table></div>${not.length > 40 ? `<p class="soft small">And ${not.length - 40} more.</p>` : ""}</details>` : ""}</section>
       <section class="panel"><h2>What it would be</h2>${r.n ? `<div class="big"><div>Planes<span class="num">${f(r.n)}</span></div><div>Bomb Points<span class="num">${f(r.crowd || 0)}</span></div><div>TacAir, total<span class="num">${f(r.tac)}</span></div><div>Fuel used<span class="num">${f(r.fuel)}</span></div></div>
       <p class="small">Maneuver ${r.slow === r.fast ? f(r.slow) : `${f(r.slow)} to ${f(r.fast)}`}.${r.torps ? " Bomb Points include a quarter more for torpedoes." : F.night && M.load ? " Bomb Points are halved at night." : ""}${r.need ? ` Scramble: ${Object.entries(r.need).map(([k, n]) => (n < 1 ? `no squadron from ${esc(E.airPlace(k))} can get there` : `each squadron from ${esc(E.airPlace(k))} gets there on ${f(n)} or less, one die for the whole squadron`)).join("; ")}.${cite("40.34")}` : ""} ${M.any ? "They need fuel again afterwards, and a refit." : "Afterwards every plane needs fuel and a refit again, and its guns and bombs are used up."}</p>
+      ${known ? hit.preview(g, F.what, o.to, r.crowd || 0, r.tac) : ""}
       ${from.filter((k) => E.validHex(k)).length ? `<div class="chips">${from.filter((k) => E.validHex(k)).map((k) => check(atk("fly.near", k), F.near[k], `An enemy combat unit is next to ${esc(k)}`)).join("")}</div>` : ""}
       ${M.any || M.move ? `<div class="row">${sel("fly.join", "They join", [["", "No other squadron"], ...E.squads(g).filter((q) => q.base === o.to && !q.dead).map((q) => [q.id, q.name])])}</div>` : ""}
       ${men.length ? `<h3>Rated pilots who fly${cite("40.1")}</h3><div class="chips">${men.map((p) => check(atk("fly.crew", String(p.id)), F.crew[p.id], `${esc(E.pilotName(p))}, ${esc((squad(p.sq) || {}).name || "")}`)).join("")}</div><p class="soft small">All other planes that need one fly with a pilot rated 0.</p>` : ""}` : `<p class="empty">Choose planes to see their Bomb Points, TacAir and pilots.</p>`}
@@ -144,8 +145,8 @@ window.CNAAirUI = function (h) {
   }
 
   function tab() {
-    const g = game(); sync(g); war.sync(g); const outs = E.air(g).out.length;
-    return `<datalist id="fields">${E.airBases(g).map((b) => `<option value="${esc(b.key)}">${esc(b.name)}</option>`).join("")}</datalist><div class="row views">${VIEWS.map(([k, t]) => `<button data-act="a-view" data-id="${k}" data-k="aw${k}" aria-pressed="${s.view === k}">${t}${k === "fly" && outs ? ` (${outs} in the air)` : ""}</button>`).join("")}</div>${{ sq: squadsView, ready: readyView, fly: flyView, war: war.view, base: basesView, come: comeView }[s.view](g)}`;
+    const g = game(); sync(g); war.sync(g); hit.sync(g); const outs = E.air(g).out.length;
+    return `<datalist id="fields">${E.airBases(g).map((b) => `<option value="${esc(b.key)}">${esc(b.name)}</option>`).join("")}</datalist><div class="row views">${VIEWS.map(([k, t]) => `<button data-act="a-view" data-id="${k}" data-k="aw${k}" aria-pressed="${s.view === k}">${t}${k === "fly" && outs ? ` (${outs} in the air)` : ""}</button>`).join("")}</div>${{ sq: squadsView, ready: readyView, fly: flyView, war: war.view, hit: hit.view, base: basesView, come: comeView }[s.view](g)}`;
   }
   const show = (k) => { want = { home: "fly" }[k] || k; };
   const safe = (fn) => (x) => { try { fn(x); } catch (e) { toast(e.message); } };
@@ -153,7 +154,7 @@ window.CNAAirUI = function (h) {
   return {
     tab, show,
     act: {
-      ...war.act,
+      ...war.act, ...hit.act,
       "a-view": (k) => { s.view = k; h.render(); }, "a-pick": (id) => { s.pick = id; wipe(game()); h.render(); }, "a-ready": (id) => { s.view = "ready"; s.ready = { ...fresh(game()).ready, sq: id, jobs: null }; h.render(); },
       "a-roll": (x) => { const [p, n] = x.split(":"); setAt(p, +n === 1 ? D6() : D6() + D6()); h.render(); }, "a-all": (x) => { const [k, n] = x.split(":"); s.fly.take[k] = +n; h.render(); }, "a-escape": (x) => { const [k, n, odds] = x.split(":"); let got = 0; for (let i = 0; i < +n; i++) if (D6() <= +odds) got++; s.esc.saved[k] = got; h.render(); },
       "a-do": safe((k) => {
@@ -163,7 +164,7 @@ window.CNAAirUI = function (h) {
       }),
     },
     change(el) {
-      const d = el.dataset, g = game(); if (d.aw) return war.change(el); if (!d.af) return false;
+      const d = el.dataset, g = game(); if (d.aw) return war.change(el); if (d.ab) return hit.change(el); if (!d.af) return false;
       const v = el.type === "checkbox" ? el.checked : el.type === "number" ? (el.value === "" ? "" : Math.max(0, +el.value || 0)) : el.value;
       if (d.af === "duty") { try { const a = E.setDuty(g, s.pick, v); if (broken(a)) { toast(a.issues.find((i) => i.level === "illegal").text); h.later(); return true; } if (v) setGame(E.enact(g, a)); } catch (e) { toast(e.message); } return true; }
       if (/^leave\./.test(d.af)) { const k = d.af.slice(6).replace("_", "."); (s.leave[k] = s.leave[k] || {})[d.afkey] = v; h.later(); return true; }

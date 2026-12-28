@@ -226,5 +226,5 @@
   /** A fight in these hexes ends the pretence (16.46). */
   function exposeDummies(n, hexes, lines) { if (!recon(n).dummies.length) return; const r = reconRef(n); r.dummies = r.dummies.filter((d) => { if (!hexes.includes(d.hex)) return true; lines.push(`${d.name} at ${d.hex} is eliminated (16.46)`); return false; }); }
 
-  Object.assign(E, { PATROL_TYPES: TYPES, recon, hexDist, scouts, patrolOdds, sendPatrol, facePatrol, mayTell, mayLose, bareHex, markFight, patrolBarred: barred, sentNow, noteEnemy, forgetEnemy: forget, enemyNamed, patrolType: typeName, placeDummy, dropDummy, exposeDummies });
+  Object.assign(E, { dropToe, dropTruck, trimTrucks, PATROL_TYPES: TYPES, recon, hexDist, scouts, patrolOdds, sendPatrol, facePatrol, mayTell, mayLose, bareHex, markFight, patrolBarred: barred, sentNow, noteEnemy, forgetEnemy: forget, enemyNamed, patrolType: typeName, placeDummy, dropDummy, exposeDummies });
 })(typeof window !== "undefined" ? window : globalThis);

@@ -129,7 +129,7 @@
   }
   function roomAt(game, name, amounts, add) {
     const R = S.ports[name], hex = R.hexes[0], cap = R.box ? null : E.capacity(game, hex); if (!cap) return;
-    for (const s of SUPPLIES) if (amounts[s]) { const all = (Number((game.stocks[hex] || {})[s]) || 0) + amounts[s]; if (all > cap[s]) add("illegal", `${name} may hold ${fmt(cap[s])} ${NAMES[s]}${E.placeAt(game, hex).dump === "real" ? "" : " without a dump"}; it would have ${fmt(all)}.`, "54.13"); }
+    for (const s of SUPPLIES) if (amounts[s]) { const all = (Number((game.stocks[hex] || {})[s]) || 0) + E.landedOf(game, hex, s) + amounts[s]; if (all > cap[s]) add("illegal", `${name} may hold ${fmt(cap[s])} ${NAMES[s]}${E.isDump(game, hex) ? "" : " without a dump"}; it would have ${fmt(all)}.`, "54.13"); }
   }
   function boxCheck(game, box, id, dir, amounts, add) {
     const u = game.units[id], list = SUPPLIES.filter((s) => amounts[s] > 0); if (!u || E.campOf(game, u) !== box) add("stop", `Choose trucks that are in ${box}.`); if (!list.length) add("stop", "Enter how much to move.");
@@ -252,7 +252,7 @@
   /** Commonwealth bombers hit a convoy: a percentage of every type of cargo, rounded up (41.66, 41.67). */
   function raid(game, { gt, lane, pct }) {
     const [issues, add] = E.issueList(), list = lots(game, gt, lane), key = `${gt}/${lane}`, types = new Map(); if (!list.length) add("stop", "There is no convoy in this lane.");
-    if (!(Number.isInteger(pct) && pct >= 0 && pct <= 100)) add("stop", "Enter the percentage lost."); else if (pct % 10) add("illegal", "The table gives losses in tens of percent.", "41.66");
+    if (!(Number.isInteger(pct) && pct >= 0 && pct <= 100)) add("stop", "Enter the percentage lost."); else if (![0, 5, 10, 20, 25, 30, 40, 50].includes(pct)) add("illegal", "The table gives losses of 5, 10, 20, 25, 30, 40 or 50 percent.", "41.66");
     if (gt !== game.gt) add("illegal", "Convoys are bombed in the Game-Turn in which they arrive.", "41.66"); else if (game.ops > 1) add("illegal", "Convoys are bombed before the first stage.", "41.65"); if (book(game).raids[key] != null) add("illegal", "This convoy was already bombed this Game-Turn.", "41.66");
     const put = (type, c, k, set) => { if (k > 0) types.set(type, [...(types.get(type) || []), { c, k, set }]); };
     for (const c of list) { for (const s of KINDS) put(NAMES[s], c.id, c[s], [s]); for (const [id, k] of Object.entries(menOf(game, c))) put(typeOf(P.items[planOf(game, id).item]), c.id, k, ["rp", id]); }

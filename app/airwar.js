@@ -215,13 +215,13 @@
   }
 
   /* ---------- planes and pilots shot down (45.6) ---------- */
-  /** o.bail {id: die}. 1: plane and pilot return. 2: the pilot alone. */
+  /** o.bail {id: die}. 1: plane and pilot return. 2: the pilot alone. A plane strafed on the ground can be repaired on 1 or 2 (45.62). */
   function bailOut(game, o) {
-    const [issues, add] = E.issueList(), list = E.air(game).shot || [], got = list.filter((x) => isD6(Number(o.bail[x.id]))); if (!list.length) add("stop", "No fighters are waiting for this roll."); else if (!got.length) add("stop", "Roll one die for each fighter.", "45.63"); else if (got.length < list.length) add("note", `${some(list.length - got.length, "fighter")} not rolled for yet.`);
-    return E.action(game, `Looking for ${some(got.length, "fighter")} shot down`, issues, (n, lines) => {
+    const [issues, add] = E.issueList(), list = E.air(game).shot || [], got = list.filter((x) => isD6(Number(o.bail[x.id]))); if (!list.length) add("stop", "No planes are waiting for this roll."); else if (!got.length) add("stop", "Roll one die for each plane.", "45.6"); else if (got.length < list.length) add("note", `${some(list.length - got.length, "plane")} not rolled for yet.`);
+    return E.action(game, got.every((x) => x.ground) ? `Looking over ${some(got.length, "strafed plane")}` : `Looking for ${some(got.length, "lost plane")}`, issues, (n, lines) => {
       const a = K.airRef(n); let gone = 0; a.shot = a.shot.filter((x) => !got.some((y) => y.id === x.id));
-      for (const x of got) { const d = Number(o.bail[x.id]), s = a.sq[x.sq], name = E.planeOf(x.t).name; if (x.man && d <= 2) { a.pilots = [...a.pilots, { ...x.man, sq: s ? s.id : "", ready: Math.max(x.man.ready || 0, E.ordOf(n) + 3) }]; delete a.pilots[a.pilots.length - 1].out; } if (d === 1 && s) { s.lots.push({ t: x.t, n: 1, row: x.row, at: x.at, ...(x.as ? { as: x.as } : {}), hurt: x.kind }); lines.push(`${s.name}: a ${name} limps back to ${E.airPlace(x.at)} and needs repair`); } else if (d === 1) lines.push(`A ${name} comes back, but its squadron is gone`); else gone++; if (x.man) lines.push(`${E.pilotName(x.man)} ${d <= 2 ? `is safe, and flies again from ${E.ordText(E.ordOf(n) + 3)}` : "is lost"}`); }
-      if (gone) lines.push(`${some(gone, "fighter")} lost for good`); settle(n, got.map((x) => x.sq));
+      for (const x of got) { const d = Number(o.bail[x.id]), s = a.sq[x.sq], name = E.planeOf(x.t).name, ok = d === 1 || (x.ground && d === 2); if (x.man && d <= 2) { a.pilots = [...a.pilots, { ...x.man, sq: s ? s.id : "", ready: Math.max(x.man.ready || 0, E.ordOf(n) + 3) }]; delete a.pilots[a.pilots.length - 1].out; } if (ok && s) { s.lots.push({ t: x.t, n: 1, row: x.row, at: x.at, ...(x.as ? { as: x.as } : {}), hurt: x.kind }); lines.push(x.ground ? `${s.name}: a ${name} at ${E.airPlace(x.at)} can be repaired` : `${s.name}: a ${name} limps back to ${E.airPlace(x.at)} and needs repair`); } else if (ok) lines.push(`A ${name} comes back, but its squadron is gone`); else gone++; if (x.man) lines.push(`${E.pilotName(x.man)} ${d <= 2 ? `is safe, and flies again from ${E.ordText(E.ordOf(n) + 3)}` : "is lost"}`); }
+      if (gone) lines.push(`${some(gone, "plane")} lost for good`); settle(n, got.map((x) => x.sq));
     }, { list });
   }
   const limping = (g) => E.squads(g).flatMap((s) => s.lots.map((l, i) => ({ s, l, i }))).filter((x) => x.l.hurt);

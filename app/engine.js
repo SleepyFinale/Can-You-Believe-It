@@ -176,6 +176,12 @@
     { key: "airLimp", title: "Shot-down planes that limp home and are not repaired", cases: "45.6, 45.64",
       why: "The chart allows a repair only in the first Maintenance Segment after the loss. The rulebook sets no time limit.",
       options: [["first", "Lost if not repaired at the end of that stage"], ["keep", "They wait until they are repaired"]] },
+    { key: "strafeOpen", title: "Strafing infantry outside fortifications", cases: "40.8",
+      why: "The chart moves one column left for infantry in a hex of Fortification Level 0 or 1. Only a Major City can be at Level 0, and there strafing is not allowed, so Level 0 may mean any open hex.",
+      options: [["fort", "No column shift in the open"], ["all", "One column left in the open as well"]] },
+    { key: "bombFort", title: "Bombing units in a Level 2 fortification", cases: "25.23, 41.31",
+      why: "Case 25.23 gives the same column shifts as artillery barrage, which is two columns for a Level 2 fortification and none for armor. The clarification to case 41.31 says one column left.",
+      options: [["note", "One column left, for every kind of unit"], ["barrage", "As for barrage: two columns left, none for armor"]] },
   ];
   const defaultRulings = () => Object.fromEntries(RULINGS.map((r) => [r.key, r.options[0][0]]));
 
@@ -475,6 +481,9 @@
 
   const pastaBroken = (u) => u.flags.noPasta && u.nat === "Italian" && u.coh <= -10 && isCombat(u);
 
+  /** Does a bombing pin still bind this unit in this half of the stage? One on the first player ends with their own half (41.91, 41.92). */
+  const airPinned = (game, u, half) => !!u.flags.pinned && !(half === "enemy" && ((game.guide || {}).firsts || {})[stageKey(game)] === "us");
+
   /** The most CP a unit may choose to spend, with the reason. null = no limit. */
   function ceilingFor(u, p, cpa, rulings, work) {                           // work: spending CP on the spot, not moving
     const s = u.stage, spent = s.own + s.enemy, out = [], rode = Math.min(s.rode || 0, s.own), rodeEnemy = Math.min(s.rodeEnemy || 0, s.enemy);
@@ -497,6 +506,7 @@
       if (u.flags.release === "I") add(cpa, spent, "Released from Reserve I: CPA only (18.23)");
       if (u.flags.release === "II") add(Math.floor(cpa / 2), spent, "Released from Reserve II: half CPA (18.24)");
       if (u.flags.pinned) add(Math.floor(cpa / 2), spent, "Pinned by bombing: half CPA (41.91)");
+      if (s.flown) add(cpa, spent, s.flown === "drop" ? "Dropped by air: CPA only (42.47)" : "Flown in by air: CPA only (42.34)");
       if (u.flags.halfRations) add(cpa, spent, "Half rations: CPA only (51.23)");
       if (u.flags.noWater) add(cpa, spent, "No water: CPA only (52.52)");
       if (u.flags.noPasta) add(cpa, spent, "No Pasta Point: CPA only this Game-Turn (52.6)");
@@ -669,6 +679,9 @@
     if (tops.some((id) => normHex(topOf(game, game.units[id]).hex) !== start)) add("illegal", "These units are in different hexes. A stack must start together.", "8.1");
     for (const m of form.members) {
       if (m.u.stage.pin && m.u.stage.segBy !== "att" && plan.half === "enemy") add("illegal", `${m.u.name} is pinned and may not move in this Combat Segment.`, "12.44");
+      if (plan.half === "enemy" && m.u.flags.pinned && airPinned(game, m.u, "enemy")) add((game.guide && (game.guide.firsts || {})[stageKey(game)]) ? "illegal" : "cost", `${m.u.name} is pinned by bombing. If the enemy goes first this stage, it may not move by choice in his half.`, "41.92");
+      if (plan.half === "own" && m.u.flags.pinned && /^(contact|engaged|engagedFree)$/.test(plan.breakOff || "")) add("illegal", `${m.u.name} was pinned by bombing in an enemy Zone of Control and may not leave it by choice.`, "41.91");
+      if (m.u.stage.flown === "lift") add(plan.half === "own" ? "illegal" : "note", `${m.u.name} was flown in this stage and may not move by choice.`, "42.34");
       if (m.p.cpa == null) add("unknown", m.u.rp ? `${m.u.name} have no CPA yet. Assign them to a unit on the Replacements tab.` : `${m.u.name} has no CPA. Enter one on its unit page.`, m.u.rp ? "20.41, 20.42" : "4.46");
       if (m.u.gap && m.u.cpaSet == null) add("unknown", `${m.u.name}: the charts leave some ratings blank.`, "4.45");
     }
@@ -708,6 +721,7 @@
         if (step.n > 1) add("illegal", `Step ${i + 1}: a unit must stop in the first hex of an enemy Zone of Control. Give that hex its own step.`, "8.14");
         else if (i < active.length - 1) add("illegal", `Step ${i + 1}: entering an enemy Zone of Control ends the move.`, "8.14");
         if (i === 0 && (plan.breakOff === "contact" || plan.breakOff === "engaged")) add("illegal", "A unit may not move directly from one enemy Zone of Control into another, unless combat or a retreat has just emptied the hex.", "8.15, 10.24");
+        if (plan.half === "own" && form.members.some((m) => m.u.flags.pinned)) add("illegal", "Units pinned by bombing may not enter an enemy Zone of Control by choice.", "41.91");
         if (form.members.some((m) => m.u.flags.halfRations)) add("illegal", "Units on half rations may not enter an enemy Zone of Control.", "51.23");
         if (!form.members.some((m) => isCombat(m.u))) add("illegal", "Non-combat units may not enter an enemy Zone of Control on their own.", "10.29");
       }
@@ -739,7 +753,7 @@
     const units = form.members.map(({ u, p }) => {
       const x = partOf.get(u.id), before = u.stage.own + u.stage.enemy, dp = cohLoss(u, x.cpa, x.total), after = u.coh - dp;
       if (u.rp && dp) add("cost", `${u.name}: Replacement Points that go over their CPA, for any reason, count as Cohesion \u221226.`, "20.42");
-      const limit = plan.half === "own" ? ceilingFor(u, p, x.cpa, rulings) : (u.coh <= -26 || pastaBroken(u) || p.immobile || (u.flags.noWater && p.vehicles) ? ceilingFor(u, p, x.cpa, rulings) : null);
+      const limit = plan.half === "own" ? ceilingFor(u, p, x.cpa, rulings) : (u.coh <= -26 || pastaBroken(u) || p.immobile || (u.flags.noWater && p.vehicles) || u.stage.flown ? ceilingFor(u, p, x.cpa, rulings) : null);
       if (limit && x.total > limit.left && !(u.stage.reserve === "I" && limit.total > 0)) add("illegal", `${u.name} may spend ${fmt(limit.left)} more CP; this move needs ${fmt(x.total)}. ${limit.why}`, null);
       return { id: u.id, name: u.name, cpa: p.cpa, why: p.why, before, cpaUsed: x.cpa, rides: rides({ u, p }), after: before + x.total, dp, coh: u.coh, cohAfter: after, limit, crossed: crossed(u, u.coh, after), rests: restsNeeded(after) };
     });
@@ -995,7 +1009,7 @@
       const teaching = new Set(Object.values(n.units).map((u) => u.stage.train)), building = n.works ? root.CNA.worksEnd(n, `${gt}/${ops}`, lines) : [];
       for (const u of Object.values(n.units)) {
         const s = u.stage;
-        const rests = !u.flags.working && !u.flags.rail && !s.train && !teaching.has(u.id);                            // 6.24
+        const rests = !s.flown && !u.flags.working && !u.flags.rail && !s.train && !teaching.has(u.id);                            // 6.24
         if (u.train || s.train) root.CNA.trainingEnds(n, u, `${gt}/${ops}`, lines, rulings);
         if (s.own + s.enemy === 0 && u.coh < 0 && rests) {
           const to = Math.min(0, u.coh + 5);
@@ -1010,7 +1024,7 @@
       for (const [hex, p] of Object.entries(n.places || {})) {
         if (!p.drawn) continue;
         const left = Math.min(p.drawn, (n.stocks[hex] || {}).water || 0); delete p.drawn;
-        if (left && placeAt(n, hex).dump !== "real") { n.stocks[hex].water -= left; lines.push(`${fmt(left)} water drawn at ${hex} is lost: there is no dump to keep it in (54.13)`); }
+        if (left && !root.CNA.isDump(n, hex)) { n.stocks[hex].water -= left; lines.push(`${fmt(left)} water drawn at ${hex} is lost: there is no dump to keep it in (54.13)`); }
       }
       if (n.air) root.CNA.airEnd(n, lines);
       for (const id of building) root.CNA.crewOf(n, id).flags.working = true;
@@ -1027,6 +1041,6 @@
     return { format: 1, id: o.id, name: o.name, side: o.side, gt: o.gt, ops: o.ops || 1, weather: { kind: "normal", maps: [], set: false }, rulings: defaultRulings(), units: {}, stocks: {}, markers: [], routes: [], places: {}, supply: {}, fresh: {}, seq: 0, log: [] };
   }
 
-  root.CNA = { cohLoss, segmentBegins, madeOf, names, legsOf, ceilingFor, sum, ownToe, walks, codeOf, draw, placeAt, endless, piped, have, noStock, takeStock, stageKey, perFive, fuelFor, REF, RULINGS, TRUCKS, SUPPLIES, ROLLS, defaultRulings, makeUnit, profile, formation, inPlace, rides, membersOf, childrenOf, topOf, spOf, isCombat, stepCost, planMove, commitMove, commit, undo, spendCp, endStage, newGame, newStep, newPlan,
+  root.CNA = { airPinned, cohLoss, segmentBegins, madeOf, names, legsOf, ceilingFor, sum, ownToe, walks, codeOf, draw, placeAt, endless, piped, have, noStock, takeStock, stageKey, perFive, fuelFor, REF, RULINGS, TRUCKS, SUPPLIES, ROLLS, defaultRulings, makeUnit, profile, formation, inPlace, rides, membersOf, childrenOf, topOf, spOf, isCombat, stepCost, planMove, commitMove, commit, undo, spendCp, endStage, newGame, newStep, newPlan,
     odds, columnFor, percentFor, lossFor, spreadLoss, breakdownGroups, tankCapacity, fuelRates, waterFor, motorizing, truckLoad, parentRef, workCpa, barOf, ratingName, toeOf, dpFor, restsNeeded, seasonOf, dateOf, weatherAt, truckTotal, normHex, validHex, fmt, clone, emptyStage, emptyFlags };
 })(typeof window !== "undefined" ? window : globalThis);

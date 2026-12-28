@@ -285,6 +285,8 @@
       if (u.rp && !(f.kind === "assault" && !att)) once("illegal", `${u.name}: Replacement Points may only defend against Close Assault.`, "20.42");
       if (att && u.stage.reserve) once("note", `${u.name} is still in Reserve ${u.stage.reserve}. The rules do not say whether such a unit may fight. Release it first if you want it to.`, "18.0");
       if (f.kind === "assault" && att && u.flags.release !== "none" && ((u.stage.assaults || 0) > 0 && !(probe && u.flags.release === "I") || (u.flags.release === "II" && u.stage.probes))) once("illegal", `${u.name} was released from Reserve ${u.flags.release} and has already made its one assault this stage.`, u.flags.release === "II" ? "18.24" : "18.23");
+      if ((att || f.kind === "barrage") && E.airPinned(game, u, att ? "own" : "enemy")) once("illegal", `${u.name} is pinned by bombing and may not fight by choice.`, "41.91, 41.92");
+      if (att && u.stage.flown === "lift") once("illegal", `${u.name} was flown in this stage and may not attack.`, "42.34");
       if (x.pin && f.kind !== "barrage") once("illegal", `${u.name} is pinned and may not fight in this Combat Segment.`, "12.44");
       if (f.kind === "assault" && att) {
         if (u.flags.noWater) once("illegal", `${u.name} has no water and may not attack.`, "52.51, 52.52");

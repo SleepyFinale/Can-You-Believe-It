@@ -146,6 +146,36 @@
     { key: "hqWater", title: "Water for headquarters and Engineers without weapons", cases: "52.41, 52.42",
       why: "They are neither infantry battalions nor vehicle TOE points.",
       options: [["none", "None"], ["one", "1 per unit when it moves"]] },
+    { key: "airOff", title: "SGSUs at the fields off the map", cases: "35.17, 36.5",
+      why: "Only an SGSU can ready planes. The fields off the map work like the others except for supplies, limits and bombing. Malta and the Mediterranean bases are said to need none.",
+      options: [["sgsu", "Needed, as on the map"], ["none", "Not needed"]] },
+    { key: "airNew", title: "Newly arrived planes", cases: "34.81, 38.31",
+      why: "All planes start a scenario refitted. The rules do not say in what state later arrivals come.",
+      options: [["fit", "Refitted, with no fuel or ammunition"], ["none", "They need everything"]] },
+    { key: "airUpkeep", title: "An SGSU without its own supplies", cases: "35.14",
+      why: "It \"may not repair\" planes, while \"maintaining\" them takes other supplies. The rule does not say whether it may still fuel and arm them.",
+      options: [["refit", "No refits or repairs, but it may fuel and arm"], ["all", "It may do nothing"]] },
+    { key: "refitNat", title: "Nationality for the refit roll", cases: "38.35, 38.38",
+      why: "The rulebook adds for Italian and German planes. The chart adds for the nationality of the SGSU. They differ for German planes in Italian squadrons and for captured planes.",
+      options: [["plane", "The planes"], ["sgsu", "The SGSU"]] },
+    { key: "airArm", title: "How long ammunition for TacAir lasts", cases: "38.43",
+      why: "Each squadron needs 1 Ammunition Point to use its TacAir Ratings. The rule does not say when it is used up.",
+      options: [["mission", "One mission. A transfer uses none"], ["fight", "Until the planes fire. You mark it"]] },
+    { key: "bf110", title: "Bombing by the Bf 110", cases: "4.44, 34.18",
+      why: "The chart gives its bomber version 5 Bomb Points but only the capability for reconnaissance.",
+      options: [["bomb", "It may bomb by day"], ["no", "Reconnaissance only"]] },
+    { key: "capAfrica", title: "Commonwealth fighters from Africa over the convoy lanes", cases: "40.24, 41.63",
+      why: "One rule forbids planes based in Africa to fly CAP against convoys. The convoy rule allows Commonwealth fighters over any lane in range.",
+      options: [["any", "Allowed, within range"], ["none", "Only from Malta"]] },
+    { key: "airLeave", title: "Where a withdrawn Commonwealth squadron may stand", cases: "34.85",
+      why: "The rulebook says Malta or map E. The scanned chart allows any base.",
+      options: [["book", "Malta, map E, or the fields beyond it"], ["any", "Any base"]] },
+    { key: "jan41", title: "Commonwealth planes for January 1941", cases: "34.84",
+      why: "The example in the rulebook has 59 planes, with 2 Wellingtons and a Maryland. The schedule in the scan has 57, with 1 Wellington and no Maryland.",
+      options: [["book", "59, as in the rulebook"], ["scan", "57, as in the schedule"]] },
+    { key: "airLimp", title: "Shot-down planes that limp home and are not repaired", cases: "45.6, 45.64",
+      why: "The chart allows a repair only in the first Maintenance Segment after the loss. The rulebook sets no time limit.",
+      options: [["first", "Lost if not repaired at the end of that stage"], ["keep", "They wait until they are repaired"]] },
   ];
   const defaultRulings = () => Object.fromEntries(RULINGS.map((r) => [r.key, r.options[0][0]]));
 
@@ -823,7 +853,7 @@
 
   /* ---------- committing: every change is one undoable log entry ---------- */
   const clone = (x) => JSON.parse(JSON.stringify(x));
-  const FIELDS = ["gt", "ops", "weather", "rulings", "routes", "markers", "seq", "name", "side", "note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon"];
+  const FIELDS = ["gt", "ops", "weather", "rulings", "routes", "markers", "seq", "name", "side", "note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air"];
   function commit(game, title, lines, change) {
     const next = clone({ ...game, log: [] });
     change(next);
@@ -982,7 +1012,8 @@
         const left = Math.min(p.drawn, (n.stocks[hex] || {}).water || 0); delete p.drawn;
         if (left && placeAt(n, hex).dump !== "real") { n.stocks[hex].water -= left; lines.push(`${fmt(left)} water drawn at ${hex} is lost: there is no dump to keep it in (54.13)`); }
       }
-      for (const id of building) n.units[id].flags.working = true;
+      if (n.air) root.CNA.airEnd(n, lines);
+      for (const id of building) root.CNA.crewOf(n, id).flags.working = true;
       if (n.sea) root.CNA.portsEnd(n, lines);
       n.fresh = {};
       n.gt = gt; n.ops = ops; n.weather = { kind: "normal", maps: [], set: false };

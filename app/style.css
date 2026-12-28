@@ -72,7 +72,7 @@ ul.issues li.illegal { background: var(--bad-tint); } ul.issues li.cost, ul.issu
 ul.issues b { margin-right: .3rem; } li.illegal b { color: var(--bad); } li.cost b, li.unknown b { color: var(--warn); }
 .case { color: var(--soft); font-size: .84rem; white-space: nowrap; }
 table { border-collapse: collapse; width: 100%; } th { text-align: left; font-weight: 600; font-size: .86rem; color: var(--soft); } th, td { padding: .26rem .5rem .26rem 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
-.scroll { overflow-x: auto; }
+.scroll { overflow-x: auto; } .scroll + .row, table + .row, .scroll + .chips { margin-top: .5rem; }
 .empty { padding: 1.2rem 0; color: var(--soft); }
 dialog { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); padding: 1.1rem 1.2rem; width: min(46rem, 94vw); max-height: 88vh; } dialog::backdrop { background: rgb(10 16 12 / .5); }
 .pick { max-height: 46vh; overflow: auto; border: 1px solid var(--line); border-radius: 5px; margin: .6rem 0; } .pick label { display: flex; gap: .5rem; padding: .3rem .6rem; border-bottom: 1px solid var(--line); align-items: baseline; }

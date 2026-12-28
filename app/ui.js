@@ -13,7 +13,7 @@
   const PATHS = [["none", "Off road"], ["road", "Road"], ["track", "Track"], ["rail", "Railroad"]];
   const SIDE = { cw: "Commonwealth", ax: "Axis" };
   const WEATHER = [["normal", "Normal"], ["hot", "Hot"], ["sandstorm", "Sandstorm"], ["rainstorm", "Rainstorm"]];
-  const TABS = [["turn", "This turn"], ["plan", "Plan a move"], ["forces", "Forces"], ["fight", "Fight"], ["supply", "Supplies"], ["repair", "Repair"], ["replace", "Replacements"], ["sea", "Ports"], ["works", "Construction"], ["patrol", "Patrols"], ["log", "Log"], ["rules", "House rules"]];
+  const TABS = [["turn", "This turn"], ["plan", "Plan a move"], ["forces", "Forces"], ["fight", "Fight"], ["supply", "Supplies"], ["repair", "Repair"], ["replace", "Replacements"], ["sea", "Ports"], ["works", "Construction"], ["patrol", "Patrols"], ["air", "Air"], ["log", "Log"], ["rules", "House rules"]];
 
   let games = [], game = null, tab = "plan", plan = E.newPlan([]), rolls = {}, optionA = null, picked = null, saveError = false, conflict = false;
 
@@ -47,7 +47,7 @@
   async function reload() { try { games = await CNAStore.list(); note(); } catch { /* keep the list in memory */ } }
   function setGame(g) { g.rev = (game.rev || 0) + 1; game = g; rolls = {}; for (const p of [plan, optionA && optionA.plan]) if (p) p.ids = p.ids.filter((id) => g.units[id]); save(); later(); }
   const edit = (title, change, lines = []) => setGame(E.commit(game, title, lines, change));
-  function openGame(g) { g.rulings = { ...E.defaultRulings(), ...g.rulings }; game = g; conflict = false; plan = E.newPlan([]); rolls = {}; optionA = null; picked = null; tab = Object.keys(g.units).length ? "turn" : "forces"; render(); }
+  function openGame(g) { g.rulings = { ...E.defaultRulings(), ...g.rulings }; E.airUpgrade(g); game = g; conflict = false; plan = E.newPlan([]); rolls = {}; optionA = null; picked = null; tab = Object.keys(g.units).length ? "turn" : "forces"; render(); }
   const roll2 = () => 10 * (1 + Math.floor(Math.random() * 6)) + 1 + Math.floor(Math.random() * 6);
 
   /* ---------- rendering, keeping the cursor where it was ---------- */
@@ -93,7 +93,7 @@
       <div class="grow"></div>
       <div class="row"><button data-act="undo" ${game.log.length ? `title="${esc(game.log[game.log.length - 1].title)}"` : "disabled"}>Undo</button><button data-act="end">End Operations Stage</button><button data-act="home">All games</button></div></header>
       <nav>${TABS.map(([k, t]) => `<button data-act="tab" data-id="${k}"${tab === k ? ' aria-current="page"' : ""}>${t}${k === "supply" && E.dueNow(game).length ? ` (${E.dueNow(game).length} due)` : ""}</button>`).join("")}</nav>
-      <main>${{ turn: turnUI.tab, fight: fightUI.tab, plan: planTab, forces: forcesTab, supply: supplyTab, repair: repairUI.tab, replace: replaceUI.tab, sea: portUI.tab, works: buildUI.tab, patrol: patrolUI.tab, log: logTab, rules: rulesTab }[tab]()}</main>`;
+      <main>${{ turn: turnUI.tab, fight: fightUI.tab, plan: planTab, forces: forcesTab, supply: supplyTab, repair: repairUI.tab, replace: replaceUI.tab, sea: portUI.tab, works: buildUI.tab, patrol: patrolUI.tab, air: airUI.tab, log: logTab, rules: rulesTab }[tab]()}</main>`;
   }
 
   /* ---------- unit lists ---------- */
@@ -287,10 +287,11 @@
   /* Keep something that is not part of the log, such as a tick on the turn list. */
   const quiet = (g) => { g.rev = (game.rev || 0) + 1; game = g; save(); later(); };
   const shared = { esc, opts, cite, check, place, toast, edit, setGame, quiet, later: () => later(), render: () => render(), game: () => game, isOpen: (k) => (openSet.has(k) ? " open" : ""), openUnit: (id) => { picked = id; tab = "forces"; render(); } };
-  const fightUI = CNAFightUI(shared), turnUI = CNATurnUI(shared), repairUI = CNARepairUI(shared), replaceUI = CNAReplaceUI(shared), portUI = CNAPortUI(shared), buildUI = CNABuildUI(shared), patrolUI = CNAPatrolUI(shared);
+  const fightUI = CNAFightUI(shared), turnUI = CNATurnUI(shared), repairUI = CNARepairUI(shared), replaceUI = CNAReplaceUI(shared), portUI = CNAPortUI(shared), buildUI = CNABuildUI(shared), patrolUI = CNAPatrolUI(shared), airUI = CNAAirUI(shared);
   const go = (to) => {
     if (to === "arrivals" || to === "reserve") { const box = $(`#${to}`); if (to === "reserve") { openSet.add("hold"); render(); } return ($(`#${to}`) || box).scrollIntoView(); }
     if (to === "repair" || to === "replace" || to === "works" || to === "patrol") { tab = to; return render(); }
+    if (/^air/.test(to)) { if (to !== "air") airUI.show(to.slice(4)); tab = "air"; return render(); }
     if (/^sea/.test(to)) { if (to !== "sea") portUI.show(to.slice(4)); tab = "sea"; return render(); }
     if (["barrage", "armor", "assault"].includes(to)) { fightUI.show(to); tab = "fight"; return render(); }
     tab = "supply"; supplyUI.act["s-view"](to);
@@ -298,7 +299,7 @@
   const logTab = () => `<section class="panel"><h2>Log</h2>${game.log.length ? [...game.log].reverse().map((e) => `<div class="log"><b>${esc(e.title)}</b> <span class="soft small">GT ${e.gt}/${e.ops}</span>${e.lines.length ? `<ul class="small">${e.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}</div>`).join("") : `<p class="empty">Everything you commit or change is listed here. Undo works back through it.</p>`}</section>`;
   const rulesTab = () => `<section class="panel"><h2>House rules</h2><p>The rulebook is silent or contradicts itself on these points. Each starts at a suggested default. A change applies from now on.</p>
     ${E.RULINGS.map((r) => `<h3>${esc(r.title)}${cite(r.cases)}</h3><p class="soft small">${esc(r.why)}</p><div class="chips">${r.options.map(([k, t], i) => `<label class="c"><input type="radio" name="${r.key}" data-rule="${r.key}" data-k="q${r.key}${k}" value="${k}"${game.rulings[r.key] === k ? " checked" : ""}> ${esc(t)}${i ? "" : " (default)"}</label>`).join("")}</div>`).join("")}
-    <h2 style="margin-top:1.6rem">What this version does not work out</h2><p>Barrage of facilities and ships, the Commonwealth fleet, and the air game are not built yet. Air units cannot build their own facilities yet, and damage to works is entered by hand. Enter the results of air attacks on ports and convoys by hand. The scenario limits on convoys and on early Commonwealth production (cases 63.47 and 20.7), travel off the map, and Axis units diverted to Benghazi are left to you. Personnel by rail and supplies carried by air are left to you. Shell units count at full Stacking Points, and hexes where two maps overlap are treated as two hexes. In a fight, which guns are Forward or Back, prisoners and captured equipment are left to you. The app does not know when an enemy captures broken-down vehicles, or that a tank squadron can hold 3 tank points at no Stacking Points. Check those by hand.</p></section>`;
+    <h2 style="margin-top:1.6rem">What this version does not work out</h2><p>Barrage of facilities and ships and the Commonwealth fleet are not built yet. In the air game, squadrons, bases, readying planes, missions, air combat and flak are. Bombing, strafing, reconnaissance, cargo carried by air, raids on Malta and attacks on convoys are not: resolve them with the charts, and enter damage to works, ports and convoys by hand. A plane that flies two missions in one flight (case 39.2) and Commonwealth planes the enemy captures are left to you. The scenario limits on convoys and on early Commonwealth production (cases 63.47 and 20.7), travel off the map, and Axis units diverted to Benghazi are left to you. Personnel by rail is left to you. Shell units count at full Stacking Points, and hexes where two maps overlap are treated as two hexes. In a fight, which guns are Forward or Back, prisoners and captured equipment are left to you. The app does not know when an enemy captures broken-down vehicles, or that a tank squadron can hold 3 tank points at no Stacking Points. Check those by hand.</p></section>`;
 
   /* ---------- dialogs ---------- */
   function dialog(html) { const d = $("#dialog"); d.innerHTML = html; if (!d.open) d.showModal(); }
@@ -387,10 +388,24 @@
         need(v.seen.every((x) => hexed(x) && E.PATROL_TYPES.some((t) => t[0] === x.type) && typeof x.mot === "boolean" && (x.toe === null || num(x.toe)) && int(x.gt) && int(x.ops)) && v.dummies.every(hexed));
         need(v.sent == null || (obj(v.sent) && str(v.sent.at) && [v.sent.from, v.sent.to].every((o) => obj(o) && Object.entries(o).every(([k, n]) => E.validHex(k) && int(n))))); need(v.fights == null || (obj(v.fights) && str(v.fights.at) && [v.fights.own, v.fights.any, v.fights.all].every((x) => x == null || x === true))); return true;
       },
+      air: (v) => {
+        const M = E.MISSIONS, spot = (x) => str(x) && (E.validHex(x) || !!REF.air.off[x]), flag = (x) => x == null || typeof x === "boolean", stamp = (x) => x == null || (obj(x) && str(x.at) && int(x.n)), counts = (o) => obj(o) && Object.values(o).every(int), own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+        need(obj(v) && [v.sq, v.off, v.came, v.rolled, v.left].every(obj) && [v.out, v.pilots, v.lost].every(Array.isArray) && (v.begun == null || str(v.begun)));
+        Object.entries(v.sq).forEach(([k, q]) => {
+          need(/^s\d+$/.test(k) && obj(q) && q.id === k && str(q.name) && own(E.AIR_NAT, q.nat) && own(E.AIR_ROLES, q.role) && num(q.cpa) && spot(q.base) && [q.sgsu, q.dead, q.boat].every(flag) && obj(q.flags) && flag(q.flags.working) && Array.isArray(q.lots) && (q.cp == null || (obj(q.cp) && str(q.cp.at) && num(q.cp.n))) && stamp(q.gone) && (q.gone == null || q.gone.from == null || str(q.gone.from)));
+          q.lots.forEach((l) => need(obj(l) && own(REF.air.planes, l.t) && int(l.n) && l.n > 0 && spot(l.at) && int(l.row || 0) && !!REF.air.planes[l.t].rows[l.row || 0] && [l.fuel, l.fit, l.gun, l.armed, l.met, l.back, l.jet, l.short].every(flag) && [undefined, "", "bomb", "torp", "mine"].includes(l.with) && [undefined, "t", "s"].includes(l.hurt) && [undefined, "", "bomb", "torp", "mine"].includes(l.load) && [l.out, l.wait, l.usedGt].every((x) => x == null || int(x)) && [l.used, l.tried, l.as, l.home, l.by, l.fresh, l.filled].every((x) => x == null || str(x)) && (l.out == null || v.out.some((o) => o.id === l.out))));
+          need(q.duty == null || (obj(q.duty) && int(q.duty.gt) && ["", "t", "s"].includes(q.duty.kind))); need(q.flew == null || (obj(q.flew) && int(q.flew.gt))); need(q.paid == null || (obj(q.paid) && (q.paid.gt == null || int(q.paid.gt)) && (q.paid.at == null || str(q.paid.at)))); need(q.served == null || (obj(q.served) && Object.values(q.served).every((x) => obj(x) && str(x.at) && [x.fuel, x.fit, x.load].every(int) && (x.armed == null || int(x.armed)) && Array.isArray(x.guns) && x.guns.every(str) && (x.rolled == null || (Array.isArray(x.rolled) && x.rolled.every(str))))));
+        });
+        need(v.out.every((o) => obj(o) && [o.id, o.gt, o.ops].every(int) && own(M, o.what) && (o.to === "Malta" || spot(o.to) || REF.sea.lanes.some((l) => `lane:${l.id}` === o.to)) && flag(o.night) && ["t", "s"].includes(o.kind) && [o.bomb, o.tac].every((x) => x == null || num(x)) && flag(o.flak) && (o.far == null || (obj(o.far) && Object.values(o.far).every(num))) && (o.fought == null || (Array.isArray(o.fought) && o.fought.every(str)))));
+        need(v.shot == null || (Array.isArray(v.shot) && v.shot.every((x) => obj(x) && [x.id, x.o].every(int) && own(REF.air.planes, x.t) && !!REF.air.planes[x.t].rows[x.row || 0] && int(x.row || 0) && str(x.sq) && spot(x.at) && ["t", "s"].includes(x.kind) && (x.as == null || str(x.as)) && (x.man == null || (obj(x.man) && int(x.man.id) && int(x.man.r) && own(E.AIR_NAT, x.man.nat) && str(x.man.sq) && [x.man.t, x.man.name].every((y) => y == null || str(y)))))));
+        need(v.pilots.every((p) => obj(p) && int(p.id) && int(p.r) && own(E.AIR_NAT, p.nat) && str(p.sq) && (p.sq === "" || own(v.sq, p.sq)) && flag(p.back) && [p.ready, p.out].every((x) => x == null || int(x)) && (p.t == null || p.t === "" || own(REF.air.planes, p.t)) && [p.name, p.used].every((x) => x == null || str(x))));
+        need(v.lost.every((x) => obj(x) && str(x.name) && own(E.AIR_NAT, x.nat) && int(x.gt)) && counts(v.off) && Object.keys(v.off).every((k) => own(REF.air.off, k)) && Object.values(v.came).every((c) => obj(c) && counts(c.by) && int(c.malta)) && counts(v.rolled) && counts(v.left));
+        need((v.dust == null || (obj(v.dust) && str(v.dust.at) && Array.isArray(v.dust.hexes) && v.dust.hexes.every(str))) && (v.crete == null || (obj(v.crete) && int(v.crete.from) && Array.isArray(v.crete.used) && v.crete.used.every(str)))); return true;
+      },
       mend: (v) => obj(v) && str(v.at) && Array.isArray(v.keys) && v.keys.every(str),
     };
     if (g && g.guide != null) need(obj(g.guide) && (g.guide.done == null || (Array.isArray(g.guide.done) && g.guide.done.every(str))) && (g.guide.dice == null || (obj(g.guide.dice) && Object.values(g.guide.dice).every((d) => d === "" || (int(d) && d >= 1 && d <= 6)))));
-    const OPTIONAL = ["note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon"];
+    const OPTIONAL = ["note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air"];
     need(obj(g) && g.format === 1 && obj(g.units) && Array.isArray(g.log));
     for (const k of Object.keys(TEST)) need(g[k] == null ? OPTIONAL.includes(k) : TEST[k](g[k]));
     Object.entries(g.units).forEach(([k, u]) => unit(k, u)); kin(g.units); stocks(g.stocks);
@@ -417,7 +432,7 @@
   function charge(n, id, cp) { const u = n.units[id], m = E.inPlace(n, id).find((x) => x.u.id === id), dp = E.dpFor(E.workCpa(n, id), u.stage.own + u.stage.enemy, cp); u.stage.own += cp; u.coh -= dp; if (E.rides(m)) u.stage.rode = (u.stage.rode || 0) + cp; }
 
   const ACT = {
-    ...supplyUI.act, ...fightUI.act, ...turnUI.act, ...repairUI.act, ...replaceUI.act, ...portUI.act, ...buildUI.act, ...patrolUI.act, go,
+    ...supplyUI.act, ...fightUI.act, ...turnUI.act, ...repairUI.act, ...replaceUI.act, ...portUI.act, ...buildUI.act, ...patrolUI.act, ...airUI.act, go,
     new: newDialog, import: importFile, add: (id) => addDialog(id ? E.arriving(game, id) : null), weather: weatherDialog,
     open: async (id) => { const mine = games.find((g) => g.id === id); if (!saveError) await reload(); openGame(games.find((g) => g.id === id) || mine); },
     export: async (id) => { const mine = games.find((g) => g.id === id); if (!saveError) await reload(); download(games.find((g) => g.id === id) || mine); },
@@ -484,7 +499,7 @@
     else if (d.roll != null) { /* handled while typing */ }
     else if (readPlan(el)) later();                            // after focus has moved on
     else if (d.rule) edit(`House rule: ${E.RULINGS.find((r) => r.key === d.rule).title}`, (n) => { n.rulings[d.rule] = el.value; });
-    else if (supplyUI.change(el) || fightUI.change(el) || turnUI.change(el) || repairUI.change(el) || replaceUI.change(el) || portUI.change(el) || buildUI.change(el) || patrolUI.change(el)) { /* done */ }
+    else if (supplyUI.change(el) || fightUI.change(el) || turnUI.change(el) || repairUI.change(el) || replaceUI.change(el) || portUI.change(el) || buildUI.change(el) || patrolUI.change(el) || airUI.change(el)) { /* done */ }
     else if (d.stock) { const v = numeric(el); edit(`${cap(d.s)} at ${d.stock}: ${f((game.stocks[d.stock] || {})[d.s] || 0)} to ${f(v)}`, (n) => { n.stocks[d.stock] = n.stocks[d.stock] || { ammo: 0, fuel: 0, stores: 0, water: 0 }; n.stocks[d.stock][d.s] = v; }); }
     else if (d.u) editUnit(el);
   });

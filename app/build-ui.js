@@ -11,7 +11,7 @@ window.CNABuildUI = function (h) {
   const broken = (a) => a.issues.filter((i) => i.level === "illegal").map((i) => i.text).join("|");
   const say = (list) => (list.length ? `<ul class="issues">${list.map((i) => `<li class="${i.level === "stop" ? "unknown" : i.level}"><b>${LEVEL[i.level]}</b>${esc(i.text)}${cite(i.cite)}</li>`).join("")}</ul>` : "");
   const doing = (name, label) => { const a = jobOf(name); seen[name] = broken(a); return `${say(a.issues)}${a.lines.length ? `<ul class="small">${a.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}<div class="row"><button class="main" data-act="b-do" data-id="${name}" data-k="bdo${name}"${a.blocked ? " disabled" : ""}>${a.legal || a.blocked ? label : "Do it anyway"}</button>${a.legal || a.blocked ? "" : `<span class="soft small">The log will say it broke the rules.</span>`}</div>`; };
-  const hexNow = () => E.normHex(s.hex), names = (ids) => ids.map((id) => (game().units[id] || { name: "a unit no longer here" }).name).join(" and ");
+  const hexNow = () => E.normHex(s.hex), names = (ids) => ids.map((id) => (E.crewOf(game(), id) || { name: "a unit no longer here" }).name).join(" and ");
   function sync(g) { if (g.id !== last) { last = g.id; s = fresh(); seen = {}; } }
 
   /* ---------- what each button does ---------- */

@@ -45,8 +45,11 @@
   }
 
   /* ---------- who may build ---------- */
+  /** A member of a building crew: a land unit, or an SGSU of the air force. */
+  const crewOf = (g, id) => g.units[id] || E.airCrew(g, id);
   /** What a unit counts as on the Construction Chart. */
   function skills(g, u) {
+    if (u.cls === "sgsu") return u.side === "cw" ? ["sgsu", "commonwealth_sgsu"] : ["sgsu"];                          // 24.72, 35.16
     const out = [], toe = E.toeOf(u), code = E.codeOf(u); if (E.isConvoy(u) || u.rp || u.cls === "squad") return out;
     if (toe >= 1) out.push("any_unit_1plus_toe");
     if (/RR Construction/i.test(u.name)) { if (toe >= 1) out.push("nzrrc_company"); return out; }
@@ -59,7 +62,7 @@
     return out;
   }
   const WHO = { any_engineer: "an engineer unit or a headquarters with engineers", engineer_battalion: "an engineer battalion", engineer_company: "an engineer company", hq_with_engineering: "a headquarters with engineers", commonwealth_hq_with_engineering: "a Commonwealth headquarters with engineers",
-    infantry_battalion_3plus_toe: "an infantry battalion of 3 or more TOE points", nzrrc_company: "a New Zealand railroad construction company", any_unit_1plus_toe: "any unit with a TOE point", tank_battalion_6plus_scorpion_toe: "a battalion with 6 or more Scorpions", sgsu: "", commonwealth_sgsu: "" };
+    infantry_battalion_3plus_toe: "an infantry battalion of 3 or more TOE points", nzrrc_company: "a New Zealand railroad construction company", any_unit_1plus_toe: "any unit with a TOE point", tank_battalion_6plus_scorpion_toe: "a battalion with 6 or more Scorpions", sgsu: "an SGSU", commonwealth_sgsu: "a Commonwealth SGSU" };
   /** May this unit fill this place on the chart, for this kind of work? */
   function fills(g, u, want, kind) {
     const s = skills(g, u);
@@ -77,7 +80,7 @@
   /** Units in a hex that could take part in this kind of work, alone or with another. */
   function workers(g, hex, kind) {
     const row = B.jobs[idOf(g, kind, hex)], wants = [...new Set(row.any.flat())];
-    return Object.values(g.units).filter((u) => hexOf(g, u) === hex && wants.some((w) => fills(g, u, w, kind))).sort((a, b) => a.name.localeCompare(b.name));
+    return [...Object.values(g.units), ...E.airCrews(g)].filter((u) => hexOf(g, u) === hex && wants.some((w) => fills(g, u, w, kind))).sort((a, b) => a.name.localeCompare(b.name));
   }
   const idOf = (g, kind, hex) => (typeof KINDS[kind].id === "function" ? KINDS[kind].id(g, hex) : KINDS[kind].id);
   const whoText = (row) => [...new Set(row.any.map((o) => o.map((w) => WHO[w]).filter(Boolean)).filter((o) => o.length).map((o) => (o.length === 2 && o[0] === o[1] ? "both New Zealand railroad construction companies" : o.join(" together with "))))].join(", or ");
@@ -119,7 +122,7 @@
   /* ---------- starting work ---------- */
   /** `o`: kind, hex, ids (the crew), more (adjacent hexes, for roads and railroads), own (work in the crew's own hex too), terrain, coast, zoc. */
   function startWork(game, o) {
-    const [issues, add] = E.issueList(), hex = normHex(o.hex), K = KINDS[o.kind], ok = validHex(hex), id = K && ok ? idOf(game, o.kind, hex) : null, row = id && B.jobs[id], crew = [...new Set(o.ids || [])].map((x) => game.units[x]).filter(Boolean);
+    const [issues, add] = E.issueList(), hex = normHex(o.hex), K = KINDS[o.kind], ok = validHex(hex), id = K && ok ? idOf(game, o.kind, hex) : null, row = id && B.jobs[id], crew = [...new Set(o.ids || [])].map((x) => crewOf(game, x)).filter(Boolean);
     if (!K) add("stop", "Choose what to do."); if (!ok) add("stop", "Enter the hex.");
     if (!row) return E.action(game, "Construction", issues, () => {}, { row: null });
     const p = placeAt(game, hex), w = worksAt(game, hex), f = fortAt(game, hex), ground = p.kind === "city" ? "major_city" : o.terrain || "clear", others = jobsAt(game, hex), hexes = K.many ? [...new Set([...(o.own === false ? [] : [hex]), ...(o.more || []).map(normHex).filter(Boolean)])] : [hex];
@@ -183,7 +186,7 @@
     return E.action(game, `${E.names(crew.map((u) => ({ u })))}: ${K.name.toLowerCase()} at ${hexes.join(", ")}`, issues, (n, lines) => {
       payAll(n, hex, all); const ws = worksRef(n), at = stageKey(n);
       ws.jobs.push({ id, fit: !!fit && fit.hexes >= hexes.length, n: ++n.seq, kind: o.kind, hex, hexes, crew: crew.map((u) => u.id), need, done: 0, at, wet: wet ? at : "", from: at }); if (o.kind === "pipe") ws.piped = at;
-      for (const u of crew) n.units[u.id].flags.working = true;
+      for (const u of crew) crewOf(n, u.id).flags.working = true;
       const paid = costText(all); if (paid) lines.push(`Used at once: ${paid}`);
       lines.push(`Done at the start of ${later(game, need + (spoiled ? 1 : 0))} if the crew stays and ${o.kind === "clear" ? "does not move" : "spends no CP"}`);
     }, { row, need, cost: all, hexes, fit });
@@ -193,13 +196,13 @@
   const findJob = (g, k) => works(g).jobs.find((j) => j.n === +k);
   /** Everyone who worked on a job this stage, also those relieved by another crew: what they do still counts (24.12, 24.22). */
   const hands = (g, j) => [...new Set([...j.crew, ...(j.was && j.was.at === stageKey(g) ? j.was.ids : [])])];
-  const strayed = (g, j) => hands(g, j).some((id) => !g.units[id] || hexOf(g, g.units[id]) !== j.hex);
-  const spoiledBy = (g, j) => hands(g, j).map((id) => g.units[id]).filter((u) => u && (j.kind === "clear" ? u.stage.went : worked(u)));
+  const strayed = (g, j) => hands(g, j).some((id) => !crewOf(g, id) || hexOf(g, crewOf(g, id)) !== j.hex);
+  const spoiledBy = (g, j) => hands(g, j).map((id) => crewOf(g, id)).filter((u) => u && (j.kind === "clear" ? u.stage.went : worked(u)));
   /** Halted this stage in a storm, and part of the crew has left since. */
   const deserted = (g, j) => !active(g, j) && j.off === stageKey(g) && !hardy(g, j.kind) && stormy(g, j.hex) && strayed(g, j);
   /** The crew was right for the job when it began, and no longer is, through losses. */
-  const tooWeak = (g, j) => { if (!j.fit) return false; const m = match(g, B.jobs[j.id], j.crew.map((id) => g.units[id]).filter(Boolean), j.kind); return !m || m.hexes < j.hexes.length; };
-  function free(n, j) { for (const id of j.crew) if (n.units[id] && !n.units[id].stage.train && !works(n).jobs.some((x) => x !== j && active(n, x) && x.crew.includes(id))) n.units[id].flags.working = false; }
+  const tooWeak = (g, j) => { if (!j.fit) return false; const m = match(g, B.jobs[j.id], j.crew.map((id) => crewOf(g, id)).filter(Boolean), j.kind); return !m || m.hexes < j.hexes.length; };
+  function free(n, j) { for (const id of j.crew) if (crewOf(n, id) && !crewOf(n, id).stage.train && !works(n).jobs.some((x) => x !== j && active(n, x) && x.crew.includes(id))) crewOf(n, id).flags.working = false; }
   /** Stop for now, or give the work up for good (24.16). */
   function stopWork(game, k, drop) {
     const [issues, add] = E.issueList(), j = findJob(game, k); if (!j) { add("stop", "Choose the work."); return E.action(game, "Stop work", issues, () => {}); }
@@ -211,7 +214,7 @@
     return E.action(game, `${KINDS[j.kind].name} at ${j.hex}: ${drop ? "given up" : "work halted"}`, issues, (n) => { const x = findJob(n, k); if (active(n, x)) free(n, x); if (drop) n.works.jobs = n.works.jobs.filter((y) => y !== x); else { x.was = { at: x.at, ids: hands(n, x) }; x.off = x.at; x.at = ""; } });
   }
   function resumeWork(game, k, ids, zoc) {
-    const [issues, add] = E.issueList(), j = findJob(game, k), crew = [...new Set(ids || [])].map((x) => game.units[x]).filter(Boolean); if (!j) { add("stop", "Choose the work."); return E.action(game, "Resume work", issues, () => {}); }
+    const [issues, add] = E.issueList(), j = findJob(game, k), crew = [...new Set(ids || [])].map((x) => crewOf(game, x)).filter(Boolean); if (!j) { add("stop", "Choose the work."); return E.action(game, "Resume work", issues, () => {}); }
     const row = B.jobs[j.id], fit = crew.length ? match(game, row, crew, j.kind) : null, wet = wetCost(game, j); if (active(game, j)) add("stop", "This work is already going on.");
     if (deserted(game, j)) add("stop", "A unit of the crew left during the storm. All progress is lost: give this up and start again.", "24.22");
     if (zoc && !row.zoc) add("illegal", "Not in an enemy-controlled hex.", row.cases);
@@ -226,7 +229,7 @@
     }
     return E.action(game, `${KINDS[j.kind].name} at ${j.hex}: work resumed`, issues, (n, lines) => {
       const x = findJob(n, k); x.at = stageKey(n); x.off = ""; x.crew = crew.map((u) => u.id); x.fit = !!fit && fit.hexes >= x.hexes.length; if (fit) x.need = Math.max(x.done + 1, fit.need); if (wet) { payAll(n, j.hex, { water: wet }); x.wet = stageKey(n); lines.push(`${fmt(wet)} water for the hot weather`); }
-      if (j.kind === "pipe") n.works.piped = stageKey(n); for (const u of crew) n.units[u.id].flags.working = true; lines.push(`${x.done} of ${x.need} stages done before this one`);
+      if (j.kind === "pipe") n.works.piped = stageKey(n); for (const u of crew) crewOf(n, u.id).flags.working = true; lines.push(`${x.done} of ${x.need} stages done before this one`);
     });
   }
   /** Active work that still lacks its hot-weather water this stage (24.21). */
@@ -274,8 +277,8 @@
         else if (j.kind === "fort" && j.done && rules.fortRun === "restart") { j.done = 0; lines.push(`${KINDS[j.kind].name} at ${j.hex}: no work this stage, so the three stages start again`); }
         continue;
       }
-      const K = KINDS[j.kind], what = `${K.name} at ${j.hex}`, crew = j.crew.map((id) => n.units[id]).filter(Boolean), here = crew.filter((u) => hexOf(n, u) === j.hex), gone = here.length < j.crew.length, sky = weatherAt(n, j.hex), storm = stormy(n, j.hex) && !hardy(n, j.kind);
-      const cp = spoiledBy(n, j).length > 0, pinned = !hardy(n, j.kind) && hands(n, j).some((id) => n.units[id] && pinnedNow(n.units[id])), weak = !gone && tooWeak(n, j), dry = wetCost(n, j) > 0;
+      const K = KINDS[j.kind], what = `${K.name} at ${j.hex}`, crew = j.crew.map((id) => crewOf(n, id)).filter(Boolean), here = crew.filter((u) => hexOf(n, u) === j.hex), gone = here.length < j.crew.length, sky = weatherAt(n, j.hex), storm = stormy(n, j.hex) && !hardy(n, j.kind);
+      const cp = spoiledBy(n, j).length > 0, pinned = !hardy(n, j.kind) && hands(n, j).some((id) => crewOf(n, id) && pinnedNow(crewOf(n, id))), weak = !gone && tooWeak(n, j), dry = wetCost(n, j) > 0;
       if (storm && strayed(n, j)) { n.works.jobs = n.works.jobs.filter((x) => x !== j); lines.push(`${what}: a unit left during the ${sky}. All progress is lost, and the work must be started again (24.22)`); continue; }
       const why = gone ? "the crew is no longer there" : weak ? "losses left the crew unable to do this work" : cp ? (j.kind === "clear" ? "the crew moved" : "the crew spent CP") : storm ? `of the ${sky}` : pinned ? "the crew was pinned" : dry ? "it had no water in the hot weather" : "";
       if (why) {
@@ -324,7 +327,7 @@
     const out = [], ws = works(game), many = (l) => l.map((j) => j.hex).join(", "), dry = thirsty(game), halted = ws.jobs.filter((j) => !active(game, j)), on = ws.jobs.filter((j) => active(game, j));
     if (dry.length) out.push(["cost", `Work at ${many(dry)} needs ${fmt(sum(dry, (j) => wetCost(game, j)))} water in this heat, or the stage does not count.`, "24.21"]);
     if (halted.length) out.push(["note", `Work has halted at ${many(halted)}. Resume it or give it up.`, "24.12"]);
-    const bad = on.filter((j) => j.crew.some((id) => { const u = game.units[id]; return !u || hexOf(game, u) !== j.hex || (j.kind === "clear" ? u.stage.went : worked(u)); }) || spoiledBy(game, j).length || tooWeak(game, j)); if (bad.length) out.push(["cost", `This stage will not count for the work at ${many(bad)}: the crew spent CP, left or lost too many points.`, "24.12"]);
+    const bad = on.filter((j) => j.crew.some((id) => { const u = crewOf(game, id); return !u || hexOf(game, u) !== j.hex || (j.kind === "clear" ? u.stage.went : worked(u)); }) || spoiledBy(game, j).length || tooWeak(game, j)); if (bad.length) out.push(["cost", `This stage will not count for the work at ${many(bad)}: the crew spent CP, left or lost too many points.`, "24.12"]);
     if (on.length > bad.length) out.push(["note", `Under construction at ${many(on.filter((j) => !bad.includes(j)))}.`, "24.11"]);
     return out;
   }
@@ -334,5 +337,5 @@
     if ((["real", "dummy"].includes(w.mine) && step.mine !== "friendly") || (w.mine === "enemy" && step.mine !== "enemy")) add("cost", `${t}${hex} is recorded as ${w.mine === "enemy" ? "an enemy" : "our own"} minefield. Set that in the step's details.`, "26.2");
     if (w.road === "cut" && step.path === "road") add("illegal", `${t}the road at ${hex} is destroyed and counts as a track.`, "24.52");
   }
-  Object.assign(E, { KINDS, cityLoss, works, worksAt, fortAt, jobsAt, touching, skills, workers, startWork, stopWork, resumeWork, thirsty, waterWork, worksEnd, setWork, clearWorks, openingWorks, setOpening, worksDue, warnStep, workRow: (g, kind, hex) => B.jobs[idOf(g, kind, hex)], workersNeeded: (g, kind, hex) => whoText(B.jobs[idOf(g, kind, hex)]), jobActive: active, workStock: avail, workWater: wetCost, saidWork: said, AIR_SIZE: SIZE });
+  Object.assign(E, { crewOf, KINDS, cityLoss, works, worksAt, fortAt, jobsAt, touching, skills, workers, startWork, stopWork, resumeWork, thirsty, waterWork, worksEnd, setWork, clearWorks, openingWorks, setOpening, worksDue, warnStep, workRow: (g, kind, hex) => B.jobs[idOf(g, kind, hex)], workersNeeded: (g, kind, hex) => whoText(B.jobs[idOf(g, kind, hex)]), jobActive: active, workStock: avail, workWater: wetCost, saidWork: said, AIR_SIZE: SIZE });
 })(typeof window !== "undefined" ? window : globalThis);

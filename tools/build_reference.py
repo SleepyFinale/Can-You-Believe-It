@@ -511,7 +511,111 @@ patrol = {"survival": {r["modified_die"]: [r["killed"], r["captured"]] for r in 
           "objective": {d: [r["killed"], r["captured"]] for r in rows(f"{PAT}/16.8-objective-loss.json") for d in range(r["die_min"], r["die_max"] + 1)}}
 if [len(patrol[k]) for k in ("survival", "recon", "objective")] != [7, 6, 6]:
     problems.append("16.6 to 16.8: a die roll is missing")
-ref = {"version": 1, "patrol": patrol, "building": building, "sea": sea, "combat": combat, "production": production, "repair": repair, "sequence": sequence, "initiative": initiative, "schedule": schedule, "events": events, "supply": supply, "scenarios": scenarios, "units": units, "codes": codes, "weapons": weapons, "terrain": terrain, "trucks": trucks,
+# ---------------------------------------------------------------- the air game (33 to 46)
+AIR = "08-air-game"
+CAN = {"day": 1, "day_and_night": 2, "night_only": 3}            # by day, by both, by night only
+planes = {}
+for nat, path in (("cw", f"{AIR}/34.6-commonwealth-aircraft.json"), ("", f"{AX}/4.44-axis-aircraft-characteristics.json")):
+    for r in rows(path):
+        who = nat or {"Italian": "it", "German": "de"}[r["nationality"]]
+        name = re.sub(r" \((fighter|bomber)\)$", "", r["type"])     # the two Bf. 110 lines are one plane
+        p = planes.setdefault(f"{who}|{name}", {"nat": who, "name": name, "pilot": bool(r["requires_pilot"]), "rows": []})
+        t = r.get("transport")
+        p["rows"].append({"range": r["range"], "tac": r["tac_air"], "init": bool(r["may_initiate_air_combat"]), "man": r["maneuver"], "fuel": r["fuel"],
+                          "can": {k: CAN[v] for k, v in r["mission_capability"].items() if v},
+                          **({"manNight": r["maneuver_night"]} if r.get("maneuver_night") else {}), **({"bomb": r["bombload"]} if r["bombload"] else {}), **({"torp": r["torpedo_capacity"]} if r.get("torpedo_capacity") else {}),
+                          **({"tanks": True} if r.get("drop_tanks") else {}), **({"only": True} if r.get("transfer_only_range") else {}), **({"armor": True} if r.get("strafes_armor") else {}),
+                          **({"lift": {"toe": t["toe_or_replacement_points"], "tons": t["supply_tons"], **({"drop": True} if t.get("paradrop_only") else {})}} if t else {}),
+                          **({"as": m.group(1)} if (m := re.search(r"\((fighter|bomber)\)$", r["type"])) else {})})
+        if "lying boat" in (r.get("note") or ""):
+            p["boat"] = True
+if not any(x.get("armor") for x in planes["cw|Hurricane Mk. IID"]["rows"]):
+    planes["cw|Hurricane Mk. IID"]["rows"][1]["armor"] = True
+for k, p in planes.items():
+    if any(x["range"] is None or x["fuel"] is None or x["man"] is None or x["tac"] is None for x in p["rows"]):
+        problems.append(f"{k}: a plane rating is missing")
+# The charts and scenarios spell plane names their own way.
+SPELL = {"Fulmar": "Fulmar Mk. II", "Skua II": "Skua Mk. II", "Gladiator II": "Gladiator Mk. II", "Gladiator": "Gladiator Mk. II", "Sea Gladiator": "Sea Gladiator", "B17D": "B-17/D Flying Fortress", "B24": "B-24/PB4y Liberator III", "B25": "B-25 Mitchell II",
+         "Mitchell II": "B-25 Mitchell II", "B26": "B-26 Marauder", "Baltimore I": "A-30 Baltimore I", "Beaufort I": "Beaufort Mk. I", "Bombay": "Bombay Mk. I", "Boston III": "Boston Mk. III", "Halifax II": "Halifax Mk. II", "Hudson": "A-28 Hudson", "Lysander": "Lysander Mk. I",
+         "Lysander I": "Lysander Mk. I", "Maryland": "167 Maryland", "Potez": "63.11 (Potez)", "Potez 63/11": "63.11 (Potez)", "Tiger Moth II": "Tiger Moth Mk. II", "Tomahawk": "P-40 Tomahawk", "Wildcat": "F4F Wildcat (Marlet I)", "Caudron": "C.714", "Dewoitine": "D.520", "Morane 406": "MS406",
+         "Swordfish": "Swordfish Mk. I", "Anson I": "Anson Mk. I", "Beaufighter VI": "Beaufighter Mk. VIF", "Albacore": "Albacore", "Sunderland": "Sunderland", "Valentia": "Valentia",
+         "CR 42": "C.R. 42 Falco", "CR 32": "C.R. 32", "Ba 65": "Ba 65", "Ba 88": "Ba 88 Lince", "SM 79": "S.M. 79 Sparviero", "SM 81": "S.M. 81 Pipistrello", "Ca 309": "Ca 309 Ghibli", "Ro 37bis": "Ro 37bis", "Z 501": "Cant Z. 501 Gabbiano", "G 50": "G. 50 Freccia", "BR 20": "B.R. 20 Cicogna",
+         "Z 1007bis": "Cant Z. 1007bis Alcione", "Z 1007": "Cant Z. 1007bis Alcione", "MC 200": "C 200 Saetta", "MC 202": "C 202 Folgore", "Ju 87D": "Ju. 87D", "Ju 88D": "Ju. 88D", "He 111": "He. 111", "Bf 109E": "Bf. 109E", "Bf 109F": "Bf. 109F", "Bf 109G": "Bf. 109G", "Bf 110C": "Bf. 110"}
+# Printed names with no line on the charts, and the nearest plane that has one. The player may choose another.
+STAND_IN = {"Wellington": "Wellington Mk. I", "Wellington IC": "Wellington Mk. I", "Wellington II": "Wellington Mk. IV", "Wellington V": "Wellington Mk. IV", "Beaufighter": "Beaufighter Mk. IF", "Beaufighter IC": "Beaufighter Mk. IF", "Boston": "Boston Mk. III",
+            "Hurricane IIE": "Hurricane Mk. IID", "Baltimore": "A-30 Baltimore I", "Baltimore II": "A-30 Baltimore I", "Baltimore III": "A-30 Baltimore I", "Ju 88": "Ju. 88D"}
+
+
+def plane_of(printed, side):
+    """The plane a printed name means, and whether that is a stand-in."""
+    guess = printed in STAND_IN
+    name = STAND_IN.get(printed) or SPELL.get(printed, printed)
+    for who in (["cw"] if side == "cw" else ["it", "de"]):
+        for n in (name, re.sub(r"^(\w+) ([IV]+[A-F]?)$", r"\1 Mk. \2", name), re.sub(r"^(\w+) ([IV]+[A-F]?)$", r"P-40 \1 \2", name)):
+            if f"{who}|{n}" in planes:
+                return f"{who}|{n}", guess
+    problems.append(f"no plane called {printed!r}")
+    return None, guess
+
+
+def lot(printed, n, owner, **more):
+    t, guess = plane_of(printed, owner)
+    return {"t": t, "n": n, **({"as": printed} if guess else {}), **more}
+
+
+comes = []
+for r in rows(f"{CW}/34.84-airplane-reinforcement-withdrawal.json"):
+    comes.append({"side": "cw", "month": r["month"], "gt": [r["gt_from"], r["gt_to"]], "planes": [lot(p["type"], p["number"], "cw") for p in r["planes"]],
+                  **({"leave": [{"n": w["squadrons"], "role": w["role"], **({"q": {"*": "beau", "**": "nine"}.get(w["qualifier"], "one")} if w["qualifier"] else {})} for w in r["squadron_withdrawals"]]} if r["squadron_withdrawals"] else {})})
+for r in rows(f"{AIR}/34.87-axis-airplane-reinforcement.json"):
+    comes.append({"side": "ax", "month": r["month"], "gt": [r["gt_from"], r["gt_to"]], "planes": [lot(p["type"], p["number"], "ax", **({"torp": p["operated_as_torpedo_bombers"]} if p["operated_as_torpedo_bombers"] else {})) for p in r["german"] + r["italian"]]})
+based = {}
+for r in rows("11-scenarios/air-strengths.json"):
+    side = "cw" if r["side"] == "Commonwealth" else "ax"
+    based.setdefault(str(r["scenario_group"]), []).append(lot(r["plane"], r["available"], side, side=side, fit=r["refitted"], where=r["based"]))
+crews = {}
+for r in rows("11-scenarios/pilots-and-sgsu.json"):
+    crews.setdefault(str(r["scenario_group"]), []).append({"side": "cw" if r["side"] == "Commonwealth" else "ax", "nat": {"Axis (German)": "de", "Axis (Italian)": "it"}.get(r["side"], "cw"), "where": r["based"], "sgsu": r["sgsu"], "pilots": r["pilots"], "note": r["note"]})
+FIELD = {"airfield": ["air", "airfield"], "landing_strip": ["air", "strip"], "flying_boat_basin": ["boat", "basin"], "flying_boat_alighting_area": ["boat", "alighting area"]}
+fields = {}
+for r in rows("11-scenarios/air-facilities.json"):
+    fields.setdefault(str(r["scenario_group"]), []).append({"side": {"Axis": "ax", "Commonwealth": "cw"}.get(r["side"], ""), "box": FIELD[r["type"]][0], "type": FIELD[r["type"]][1], "name": r["name"], "hexes": r["hexes"], "off": r["off_map"],
+                                                            **({"choice": r["choice"]} if r["choice"] else {}), **({"note": r["note"]} if r["note"] else {})})
+off = {r["facility"]: {"side": "cw", "kind": "off", "type": "basin" if "basin" in r["type"] else "airfield", "entry": r["entry_hex"], "far": r["distance"], "max": r["max_squadrons"], **({"from": 35} if r["facility"] == "Ethiopia" else {})} for r in rows(f"{AIR}/36.53-allied-off-map-facilities.json")}
+for r in rows(f"{AIR}/44-malta-facilities.json"):
+    off[r["facility"]] = {"side": "cw", "kind": "malta", "type": {"airfield": "airfield", "flying boat basin": "basin"}.get(r["type"], "alighting area"), "at": "Malta", "max": r["printed_level"]}
+for r in rows(f"{AIR}/41.85-axis-off-map-boxes.json"):
+    off[r["box"]] = {"side": "ax", "kind": "box", "type": "airfield", "at": r["box"], "max": None}
+for name in ("Italy", "Sicily", "Crete"):
+    off[name] = {"side": "ax", "kind": "sea", "type": "airfield", "at": name, "max": None}
+chart = {}
+for r in rows(f"{AIR}/37.4-air-distance.json"):
+    if not r["prohibited"]:
+        for a, b in ((r["from"], r["to"]), (r["to"], r["from"])):
+            chart.setdefault(a, {})[b] = r["hexes"]
+for t in {b for a in chart.values() for b in a} - {x.get("at") for x in off.values()}:
+    if t not in {p["name"] for p in places}:
+        problems.append(f"air distance: {t} is not a known place")
+pilots = {k: {r["dice"]: [r[w] for w in ("one", "two", "three", "four")] for r in rows(f"{AIR}/{f}")}
+          for k, f in (("cw", "34.88-commonwealth-pilots.json"), ("it", "34.89a-italian-pilots.json"), ("de", "34.89b-german-pilots.json"))}
+NATS = {"Commonwealth": "cw", "German": "de", "Italian": "it"}
+air = {"planes": planes, "comes": comes, "start": based, "crews": crews, "fields": fields, "off": off, "chart": chart, "pilots": pilots,
+       "sgsu": [{"id": r["id"], "nat": NATS[r["nationality"]], "cpa": r["cpa"], **({"from": r["available_from_gt"]} if r["available_from_gt"] else {})} for r in rows(f"{AIR}/35.1-sgsu-counters.json")],
+       "size": [{"nat": NATS[r["nationality"]], "from": r["gt_from"] or 1, "to": r["gt_to"], "ready": r["ready"], "all": r["total"]} for r in rows(f"{AIR}/35.23-squadron-capacity.json")],
+       "refit": {d: r["percent_refitted"] for r in rows(f"{AIR}/38.38-refit-by-squadron.json") for d in range(r["modified_die_min"], r["modified_die_max"] + 1)},
+       "refitOne": {NATS[r["nationality"]]: r["success_max"] for r in rows(f"{AIR}/38.38-refit-by-plane.json")},
+       "scramble": [[r["distance_max"], r["success_max"]] for r in rows(f"{AIR}/40.4-scramble.json")],
+       "agile": [[r["diff_max"], r["adjustment"]] for r in rows(f"{AIR}/45.4-maneuver-adjustment.json")],
+       "kill": [[r["differential_max"], r["kill_max"] or 0] for r in rows(f"{AIR}/45.5-tacair-kill.json")],
+       "flak": {k: [[c["min"], [[o["dice_min"], o["dice_max"], o["result"]] for o in c["outcomes"]]] for c in r["columns"]] for r in rows(f"{AIR}/46.3-anti-aircraft-crt.json")
+                for k in [{"other_missions destroyed": "down", "other_missions aborted": "back"}.get(f'{r["section"]} {r.get("roll")}', "fight")]},
+       "boxFlak": {r["box"]: r["aa_points"] for r in rows(f"{AIR}/41.85-axis-off-map-boxes.json")}}
+for k, cols in air["flak"].items():
+    if len(cols) != 10 or any(sum(1 for a in range(1, 7) for b in range(1, 7) for x in c[1] if x[0] <= 10 * a + b <= x[1]) != 36 for c in cols):
+        problems.append(f"air: the flak table {k} does not cover every roll once")
+if len(air["refit"]) != 9 or any(len(p) != 11 for p in pilots.values()):
+    problems.append("air: a die roll is missing from the refit or pilot tables")
+ref = {"version": 1, "air": air, "patrol": patrol, "building": building, "sea": sea, "combat": combat, "production": production, "repair": repair, "sequence": sequence, "initiative": initiative, "schedule": schedule, "events": events, "supply": supply, "scenarios": scenarios, "units": units, "codes": codes, "weapons": weapons, "terrain": terrain, "trucks": trucks,
        "breakdown": breakdown, "seasons": seasons, "places": places, "cohesion": cohesion, "turns": turns}
 
 print(f"{len(units)} units, {len(weapons)} weapons, {len(codes)} unit codes, {len(turns)} game-turns")

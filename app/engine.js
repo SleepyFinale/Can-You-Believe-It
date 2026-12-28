@@ -185,6 +185,12 @@
     { key: "bombFort", title: "Bombing units in a Level 2 fortification", cases: "25.23, 41.31",
       why: "Case 25.23 gives the same column shifts as artillery barrage, which is two columns for a Level 2 fortification and none for armor. The clarification to case 41.31 says one column left.",
       options: [["note", "One column left, for every kind of unit"], ["barrage", "As for barrage: two columns left, none for armor"]] },
+    { key: "fleetRange", title: "How far west the fleet may go", cases: "30.15, 30.23",
+      why: "The rule stops ships at column 29 of map B, 100 sea hexes from Alexandria. Its own example then sends two ships to Derna, which is in column 25.",
+      options: [["derna", "As far as Derna, column 25"], ["row", "No further than column 29"]] },
+    { key: "shellShift", title: "Cover against guns that fire at facilities", cases: "12.33, 12.52, 41.5",
+      why: "Barrage of a facility follows the rules of normal barrage, where terrain and fortifications move the column left. The same attack from the air is shifted only for dumps. Nothing says whether a fortification covers itself.",
+      options: [["own", "As in normal barrage, but a city or fortification is not covered by its own level"], ["all", "As in normal barrage, always"], ["bombs", "As from the air: only dumps in a fortification"]] },
   ];
   const defaultRulings = () => Object.fromEntries(RULINGS.map((r) => [r.key, r.options[0][0]]));
 
@@ -870,7 +876,7 @@
 
   /* ---------- committing: every change is one undoable log entry ---------- */
   const clone = (x) => JSON.parse(JSON.stringify(x));
-  const FIELDS = ["gt", "ops", "weather", "rulings", "routes", "markers", "seq", "name", "side", "note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air"];
+  const FIELDS = ["gt", "ops", "weather", "rulings", "routes", "markers", "seq", "name", "side", "note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air", "fleet"];
   function commit(game, title, lines, change) {
     const next = clone({ ...game, log: [] });
     change(next);
@@ -1032,6 +1038,7 @@
       if (n.air) root.CNA.airEnd(n, lines);
       for (const id of building) root.CNA.crewOf(n, id).flags.working = true;
       if (n.sea) root.CNA.portsEnd(n, lines);
+      if (n.fleet) root.CNA.shipsEnd(n, lines);
       n.fresh = {};
       n.gt = gt; n.ops = ops; n.weather = { kind: "normal", maps: [], set: false };
     });

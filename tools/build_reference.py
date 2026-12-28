@@ -194,6 +194,9 @@ for nat, label, f in (("de", "German", "german"), ("it", "Italian", "italian")):
                 "arr": arrival(u["arrival"]), "groups": groups_for(nat, code, toe.get("strength"), armed),
                 "gap": any(t is None for t, _ in wp) or not code,
             }
+            land = {weapon_key(nat, w["type"]): w["max_points_vs_land"] for w in toe.get("weapons") or [] if w.get("max_points_vs_land")}
+            if land:
+                units[key]["land"] = land            # emplaced guns: how many of them can bear on land targets
             if not code:
                 if "Tank" not in u["name"]:
                     problems.append(f"{key}: no unit code, and not a tank battalion")
@@ -639,7 +642,18 @@ for k, cols in air["flak"].items():
         problems.append(f"air: the flak table {k} does not cover every roll once")
 if len(air["refit"]) != 9 or any(len(p) != 11 for p in pilots.values()):
     problems.append("air: a die roll is missing from the refit or pilot tables")
-ref = {"version": 1, "air": air, "patrol": patrol, "building": building, "sea": sea, "combat": combat, "production": production, "repair": repair, "sequence": sequence, "initiative": initiative, "schedule": schedule, "events": events, "supply": supply, "scenarios": scenarios, "units": units, "codes": codes, "weapons": weapons, "terrain": terrain, "trucks": trucks,
+# ------------------------------------------------------------------ the fleet
+ENG = "06-engineers-construction-misc"
+warships = {r["name"]: {"type": r["type"], "gun": r["gun"], "aa": r["aa"], "far": bool(r["can_fire_adjacent"]), "side": "cw" if r["side"] == "Commonwealth" else "ax",
+                        "gt": r["arrives_gt"], "ops": r["arrives_ops"], **({"malta": r["valletta_group"]} if r["valletta_group"] else {})} for r in rows(f"{ENG}/30-commonwealth-fleet.json")}
+fleet = {"ships": warships, "chariot": {r["die"]: r["damage_dice"] for r in rows(f"{ENG}/30.46-chariot-raid.json")},
+         "setups": [{"id": str(r["scenario_group"]), "ships": "all" if isinstance(r["ships"], str) else r["ships"], "from": r["may_move_from"] and [r["may_move_from"]["gt"], r["may_move_from"]["ops"]]} for r in rows("11-scenarios/fleet.json")],
+         "facility": [[r["actualBarrageMin"], r["rawBarrageMin"]] for r in rows("03-combat/12.53-facility-barrage-columns.json")]}
+if len(fleet["ships"]) != 20 or sorted(fleet["chariot"]) != list(range(1, 7)) or [x["id"] for x in fleet["setups"]] != ["60", "61", "62", "63"]:
+    problems.append("fleet: a ship, die roll or scenario is missing")
+if [r[1] for r in fleet["facility"]] != air["heads"]["bomb"] or [r[0] for r in fleet["facility"]] != list(range(1, 22, 2)):
+    problems.append("fleet: the facility barrage columns do not match table 41.5")
+ref = {"version": 1, "fleet": fleet, "air": air, "patrol": patrol, "building": building, "sea": sea, "combat": combat, "production": production, "repair": repair, "sequence": sequence, "initiative": initiative, "schedule": schedule, "events": events, "supply": supply, "scenarios": scenarios, "units": units, "codes": codes, "weapons": weapons, "terrain": terrain, "trucks": trucks,
        "breakdown": breakdown, "seasons": seasons, "places": places, "cohesion": cohesion, "turns": turns}
 
 print(f"{len(units)} units, {len(weapons)} weapons, {len(codes)} unit codes, {len(turns)} game-turns")

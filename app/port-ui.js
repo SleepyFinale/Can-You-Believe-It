@@ -4,6 +4,7 @@ window.CNAPortUI = function (h) {
   const E = window.CNA, REF = E.REF, S = REF.sea, f = E.fmt, { esc, opts, cite, check, toast, setGame } = h, game = () => h.game(), PORTS = Object.keys(S.ports), ITEMS = REF.production.items;
   const LEVEL = { stop: "Needed", illegal: "Not allowed", cost: "Limit", note: "Note", unknown: "Check" }, SIDE = { cw: "Commonwealth", ax: "Axis" }, LOSS = { bomb: "bombs", block: "blocked", ship: "San Giorgio", mines: "mines" }, NAT = { de: "German ", it: "Italian " }, DICE = [["", "\u2013"], ...[1, 2, 3, 4, 5, 6].map((d) => [d, d])];
   const fresh = () => ({ view: "", port: "Tobruk", start: "", hl: "", hm: "", what: "unblock", crew: "", crew2: "", mines: {}, b1: "", b2: "", gt: "", die: "", letter: "", early: false, lane: "", ops: 1, amt: {}, rp: {}, rlane: "", pct: "", part: {}, over: {}, box: "Tripoli", truck: "", dir: "load", bamt: {}, wait: "", ship: "A", ss: "fuel", sn: "", sto: "", sh: "", sb: "", soff: "", splace: "", from: "Alexandria", to: "", camt: {}, move: {} });
+  const fleetUI = window.CNAFleetUI(h);
   let s = fresh(), last = "", seen = {};
   const d6 = () => 1 + Math.floor(Math.random() * 6), val = (p) => p.split(".").reduce((o, k) => (o == null ? o : o[k]), s), at = (p, o = "") => `data-pf="${esc(p)}" data-k="p${esc(p)}" ${o}`, cap = (t) => t[0].toUpperCase() + t.slice(1);
   const num = (p, label, o = "", ph = "") => `<label class="f">${label}<input type="number" min="0" ${at(p, o)} placeholder="${esc(ph)}" value="${esc(val(p) == null ? "" : val(p))}"></label>`;
@@ -19,7 +20,7 @@ window.CNAPortUI = function (h) {
     if (!last || last.split(" ")[0] !== g.id) s = fresh(); else Object.assign(s, { hl: "", hm: "", mines: {}, b1: "", b2: "", gt: "", die: "", amt: {}, rp: {}, pct: "", part: {}, over: {}, bamt: {}, sn: "", soff: "", sh: "", sb: "", camt: {}, move: {}, early: false, ops: 1 });
     last = now;
   }
-  const VIEWS = (g) => (g.side === "ax" ? [["ports", "Ports"], ["plan", "Plan convoys"], ["land", "Arrivals and Tripoli"], ["ships", "Coastal ships"]] : [["ports", "Ports"], ["coast", "Supplies by sea"], ["move", "Troops by sea"]]);
+  const VIEWS = (g) => (g.side === "ax" ? [["ports", "Ports"], ["plan", "Plan convoys"], ["land", "Arrivals and Tripoli"], ["ships", "Coastal ships"], ["fleet", "Warships"]] : [["ports", "Ports"], ["coast", "Supplies by sea"], ["move", "Troops by sea"], ["fleet", "Warships"]]);
 
   /* ---------- what each button does ---------- */
   const planGt = (g) => (s.gt === "" ? Math.min(111, g.gt + 1) : +s.gt), mineDice = () => { const p = E.portOf(game(), s.port); return Array.from({ length: p.mines }, (_, i) => +s.mines[i]); };
@@ -39,9 +40,9 @@ window.CNAPortUI = function (h) {
   const AFTER = { start: () => { s.view = "ports"; }, hit: () => { s.hl = s.hm = ""; }, work: () => { s.mines = {}; }, bizerta: () => { s.b1 = s.b2 = ""; }, letter: () => {}, roll: () => { s.die = ""; }, load: () => { s.amt = {}; s.rp = {}; }, raid: () => { s.pct = ""; }, box: () => { s.bamt = {}; }, wait: () => {}, sail: () => { s.sn = s.sh = s.sb = s.soff = ""; }, place: () => {}, coast: () => { s.camt = {}; }, move: () => { s.move = {}; } };
 
   function tab() {
-    const g = game(); sync(g); if (!ready(g)) return start(g);
-    const list = VIEWS(g); if (!list.some(([k]) => k === s.view)) s.view = "ports"; const due = E.dueLots(g).length;
-    return `<div class="row views">${list.map(([k, t]) => `<button data-act="p-view" data-id="${k}"${s.view === k ? ' aria-pressed="true"' : ""}>${t}${k === "land" && due ? ` (${due} due)` : ""}</button>`).join("")}</div>${{ ports, plan, land, ships, coast, move: troops }[s.view](g)}`;
+    const g = game(); sync(g); const list = VIEWS(g); if (!ready(g)) { const on = s.view === "fleet"; return `<div class="row views">${list.filter(([k]) => k === "ports" || k === "fleet").map(([k, t]) => `<button data-act="p-view" data-id="${k}" aria-pressed="${(k === "fleet") === on}">${t}</button>`).join("")}</div>${on ? fleetUI.view(g) : start(g)}`; }
+    if (!list.some(([k]) => k === s.view)) s.view = "ports"; const due = E.dueLots(g).length;
+    return `<div class="row views">${list.map(([k, t]) => `<button data-act="p-view" data-id="${k}"${s.view === k ? ' aria-pressed="true"' : ""}>${t}${k === "land" && due ? ` (${due} due)` : ""}</button>`).join("")}</div>${{ ports, plan, land, ships, coast, move: troops, fleet: fleetUI.view }[s.view](g)}`;
   }
   const setupFor = (g) => [...S.setups].reverse().find((x) => x.gt <= g.gt).id;
   function start(g) {
@@ -142,13 +143,13 @@ window.CNAPortUI = function (h) {
   return {
     tab, show(v) { sync(game()); s.view = v; },
     act: {
-      "p-do": safe((name) => run(jobOf(name)(), name)), "p-view": (v) => { s.view = v; h.render(); }, "p-port": (k) => { s.port = k; s.hl = s.hm = ""; s.mines = {}; h.render(); }, "p-box": (k) => { s.box = k; h.render(); }, "p-ship": (k) => { s.ship = k; s.sn = s.sh = s.sb = s.soff = s.sto = ""; h.render(); },
+      ...fleetUI.act, "p-do": safe((name) => run(jobOf(name)(), name)), "p-view": (v) => { s.view = v; h.render(); }, "p-port": (k) => { s.port = k; s.hl = s.hm = ""; s.mines = {}; h.render(); }, "p-box": (k) => { s.box = k; h.render(); }, "p-ship": (k) => { s.ship = k; s.sn = s.sh = s.sb = s.soff = s.sto = ""; h.render(); },
       "p-roll": (keys) => { for (const k of keys.split(",")) s[k] = d6(); h.render(); }, "p-mines": () => { mineDice().forEach((_, i) => { s.mines[i] = d6(); }); h.render(); },
       "p-fill": (k) => { const g = game(), room = E.roomFor(g, { gt: planGt(g), lane: +s.lane, ops: +s.ops, rp: ints(s.rp) }), other = E.cargoTons({ ...ints(s.amt), [k]: 0 }); s.amt[k] = Math.max(0, Math.floor((room - other) / REF.supply.tons[k] + 1e-6)); h.render(); },
       "p-allrp": () => { const g = game(); for (const [p, n] of E.loose(g, planGt(g))) s.rp[p.id] = n; h.render(); }, "p-off": safe((id) => run(E.unloadConvoy(game(), +id))), "p-cancel": safe((k) => { const [gt, lane] = k.split("/").map(Number); run(E.cancelConvoy(game(), gt, lane)); }),
     },
     change(el) {
-      const d = el.dataset, whole = () => (el.value === "" ? "" : Math.round(Math.max(0, Math.min(el.max === "" ? Infinity : +el.max, +el.value || 0))));
+      if (el.dataset.fl) return fleetUI.change(el); const d = el.dataset, whole = () => (el.value === "" ? "" : Math.round(Math.max(0, Math.min(el.max === "" ? Infinity : +el.max, +el.value || 0))));
       if (d.pmove) { s.move[d.pmove] = el.checked; h.later(); return true; }
       if (d.pfix) { const v = d.pfix === "held" ? el.value : whole() || 0; if (v !== E.portOf(game(), s.port)[d.pfix]) setGame(E.enact(game(), E.fixPort(game(), s.port, d.pfix, v))); else h.later(); return true; }
       if (d.pbox) { const v = whole() || 0, old = E.sea(game()).box[d.pbox][d.s] || 0; if (v !== old) h.edit(`${cap(d.s)} in ${d.pbox}: ${f(old)} to ${f(v)}`, (n) => { n.sea.box[d.pbox][d.s] = v; }); else h.later(); return true; }

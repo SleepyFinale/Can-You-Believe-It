@@ -15,7 +15,7 @@
     const own = game.supply || {}, auto = { IV: own.week === game.gt, "V.B": game.weather.set, "V.C.1": own.water === key(game) };
     const push = (s, part) => {
       if (s.module === "air" && !g.air) return;
-      if (/^(III\.B\.3|V\.E|V\.C\.7)/.test(s.id) && !g.sea && !(s.id === "III.B.3" && us === "ax" && game.sea)) return;
+      if (/^(III\.B\.3|V\.E|V\.C\.7)/.test(s.id) && !g.sea && !(s.id === "III.B.3" && us === "ax" && game.sea) && !(/^V\.E/.test(s.id) && us === "cw" && game.fleet)) return;
       if (s.id === "V.K" && part && part !== "cw") return;
       const id = `${s.scope === "game_turn" ? game.gt : key(game)}|${part ? `${part}|` : ""}${s.id}`;
       out.push({ ...s, part, id, step: s.id, done: g.done.includes(id) || !!auto[s.id], auto: !!auto[s.id] });
@@ -122,6 +122,7 @@
     const rp = E.replaceDue(game), view = { view: "replace" }, points = (n) => `${fmt(n)} Replacement Point${n === 1 ? "" : "s"}`;
     if (rp.arrive) add("note", `${points(rp.arrive)} may arrive this stage.`, "20.21, 20.74", view); for (const x of rp.extra) add("note", `The ${x.name} brings ${points(sum(x.lots, (l) => l[1]))} to ${x.place}.`, "4.43", view);
     for (const [level, text, cite, go] of E.seaDue(game)) add(level, text, cite, { view: go });
+    for (const [level, text, cite, go] of E.fleetDue(game)) add(level, text, cite, { view: go });
     for (const [level, text, cite] of E.worksDue(game)) add(level, text, cite, { view: "works" });
     for (const [level, text, cite, go] of E.airDue(game)) add(level, text, cite, { view: go });
     const alone = E.recon(game).dummies.filter((d) => !units.some((u) => E.isCombat(u) && hexOf(u) === d.hex)); if (alone.length) add("note", `Dummy Tanks stand alone at ${alone.map((d) => d.hex).join(", ")}. They fool nobody there.`, "16.45", { view: "patrol" });

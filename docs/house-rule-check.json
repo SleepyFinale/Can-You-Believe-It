@@ -1,0 +1,806 @@
+[
+ {
+  "rules": [
+   {
+    "key": "cpCap",
+    "status": "settled",
+    "evidence": "8.17 limits only voluntary CP spent during the unit's own portion of the stage. It then says that Reaction and Retreat Before Assault belong to the other player's portion and are not voluntary movement of your own. That excludes the enemy half, so the 'why' text (rule does not say) is too cautious.",
+    "recommend": "own",
+    "impact": "medium",
+    "example": "Infantry with CPA 10 spends 6 CP retreating before assault in the enemy half. Under 'own' it may still spend 15 CP in its own half; under 'all' only 9.",
+    "confidence": "high"
+   },
+   {
+    "key": "fuelRound",
+    "status": "settled",
+    "evidence": "49.13 charges the rate for every five CP or fraction; its example is 12 CP at rate 4 = 3 groups = 12 fuel. 49.16 has fuel paid for each Movement Segment before the unit moves, which supports rounding per segment. Only the 1979 fuel chart (also numbered 49.19) prorates 1 to 4 CP.",
+    "recommend": "up",
+    "impact": "medium",
+    "example": "8 tank points at rate 4 move 12 CP: 96 fuel rounded up, 76.8 prorated.",
+    "confidence": "high"
+   },
+   {
+    "key": "fuelUnrated",
+    "status": "settled",
+    "evidence": "49.12: every vehicle burns fuel when it moves unless specifically excepted; motorcycles and towing are the listed exceptions, engineers are not. So 0 has no support. The value 1 is an inference from the 49.13 and 49.18 additions, which set 1 for trucks and recce; no text names engineers.",
+    "recommend": "1",
+    "impact": "low",
+    "example": "A motorized engineer unit of 3 points moving 20 CP burns 12 fuel, against 0.",
+    "confidence": "medium"
+   },
+   {
+    "key": "mine",
+    "status": "settled",
+    "evidence": "Chart 6.3 gives +2 on foot and +4 motorized, plus terrain. 23.21 gives totals of 3 and 6; the 6 equals +4 in Clear (cost 2). 26.24 gives four extra 'rather than their listed cost', but the listed foot cost is already 4 (8.37), so read for foot units it would make Engineers useless. All three agree for vehicles; for foot units 23.21 and the chart both show a reduction. 23.21's foot total of 3 in Clear would be +1, so the foot figure is not exactly confirmed.",
+    "recommend": "chart",
+    "impact": "low",
+    "example": "Infantry with Engineers enters an enemy minefield in Clear: 4 CP by the chart, 6 by 26.24, 3 by 23.21. Vehicles pay 6 under either option.",
+    "confidence": "medium"
+   },
+   {
+    "key": "formation",
+    "status": "open",
+    "evidence": "6.15 and 3.32 give a formation the CPA of its slowest unit. 8.31 says cost depends on the type of unit. Nothing found names a column for a mixed formation. If each member paid its own column, no single cost could be lower than the dearest one, so 'highest' is the safe reading.",
+    "recommend": "highest",
+    "impact": "low",
+    "example": "A brigade of walking infantry and vehicles enters Rough: 4 CP (vehicle column) against 3. Across a Wadi hexside into Clear: 6 against 3.",
+    "confidence": "medium"
+   },
+   {
+    "key": "track",
+    "status": "settled",
+    "evidence": "The 2021 'important correction' at 8.37 says tracks do not cost 1 CP but halve the cost of the terrain; chart footnote 8 agrees. 8.46 (1 CP) is uncorrected older text, and equals half of Clear anyway. 8.46 also halves most hexside costs, which the app does.",
+    "recommend": "half",
+    "impact": "medium",
+    "example": "Vehicles on a track through Rough pay 2 CP a hex, not 1; through Mountain 3, not 1. In Clear both options give 1.",
+    "confidence": "high"
+   },
+   {
+    "key": "storm",
+    "status": "settled",
+    "evidence": "29.44 doubles ALL movement costs for hexes with a sandstorm. 'All' and the purpose of 29.4 (near standstill) favour including the hexsides crossed on entry. The case does not name hexsides, so a hex-only reading is not fully excluded.",
+    "recommend": "all",
+    "impact": "low",
+    "example": "A vehicle crosses a Wadi hexside into Clear in a sandstorm: 12 CP with both doubled, 8 with only the hex doubled.",
+    "confidence": "medium"
+   },
+   {
+    "key": "hqStores",
+    "status": "wrong",
+    "evidence": "51.11 sets 4 per TOE point 'except as noted below', and 51.13 is such an exception: HQ and engineer units require only one Stores Point per Game-Turn. It has no carve-out for assigned guns or tanks. Contrast 49.12, where the author does single out HQs with non-parenthesized points as fuel users. 3.34 and 3.35 treat such guns and tanks as part of the HQ. The default adds a charge the text does not contain.",
+    "recommend": "one",
+    "impact": "medium",
+    "example": "An Italian regimental HQ with 3 gun points eats 1 a Game-Turn by 51.13, but 13 under the default. Ten such HQs: 10 against 130 stores a week.",
+    "confidence": "medium"
+   },
+   {
+    "key": "attrition",
+    "status": "open",
+    "evidence": "51.22 says that units in a hex without stores lose 2% of their TOE points, rounded to the nearest whole, rising by 2% every second Game-Turn. The subject is plural and tied to the hex, and 51.21 speaks of formations too. Worked out unit by unit, the 2% and 4% steps do nothing, since a unit would need 25 or 13 points to lose one. That favours the hex reading, but no example settles it.",
+    "recommend": "hex",
+    "impact": "low",
+    "example": "Eight battalions of 7 points (56) without stores for two Game-Turns: 1.12, so 1 point lost by the hex; 0 unit by unit. Unit by unit a 7-point battalion first loses a point at 8%, after eight Game-Turns.",
+    "confidence": "medium"
+   },
+   {
+    "key": "evapTanks",
+    "status": "open",
+    "evidence": "49.3 says fuel is lost regardless of where it is kept, and cuts all fuel levels on the game-map by 6%; the only place it excepts is convoys at sea. 49.15 treats fuel in the tanks as a recorded level. Against this, 29.34 leaves tanks and radiators out, but only for the extra hot-weather loss, and 49.3 explains the losses by poor containers. The literal text of 49.3 favours 'yes'. The option text correctly keeps the hot-weather exemption.",
+    "recommend": "yes",
+    "impact": "medium",
+    "example": "A battalion holding 160 fuel in its tanks loses 9 a Game-Turn at 6%, or 14 for the Commonwealth at 9% until August 1941. Under the default it loses 0.",
+    "confidence": "medium"
+   },
+   {
+    "key": "axisRail",
+    "status": "wrong",
+    "evidence": "52.22 bars the Axis only from using the defunct Barce-Benghazi line for this purpose, which would be pointless if no rail hex could serve him. 52.23 makes any rail hex a water source like a Major City, without naming a side. 54.46 applies the rules on use of the railroad equally to the Axis. 63.73 shows the Axis drawing through rail hexes from Tobruk. No text sets a date of GT 102. The counter-argument is that the first sentence of 52.22 names only the Commonwealth. The line must be working, connected and controlled (52.22, 54.41).",
+    "recommend": "both",
+    "impact": "medium",
+    "example": "In 1941 or mid-1942 an Axis division holding a working, connected rail hex on map D draws unlimited water there. Under the default it must truck in, say, 60 Water Points a stage (120 in hot weather) until GT 102.",
+    "confidence": "medium"
+   },
+   {
+    "key": "fort2",
+    "status": "settled",
+    "evidence": "15.31 and 25.22 make the Terrain Effects Chart the source for all effects, and the chart runs 2, 3, 4 columns for Levels 1, 2, 3. The example in 15.35 uses 2 for Level 2, which is the Level 1 value; its Rough and Ridge values match the chart. The 2021 errata correct other parts of the chart but not this. An example slip is more likely than a chart error, but no erratum says so.",
+    "recommend": "three",
+    "impact": "medium",
+    "example": "Assault at +4 on a Level 2 city hex: resolved on the +1 column with 3 columns, +2 with 2 columns.",
+    "confidence": "medium"
+   },
+   {
+    "key": "combArms",
+    "status": "settled",
+    "evidence": "15.4 matches tanks to infantry hex by hex, but reduces the Actual Close Assault Strength, which 15.22 totals for the whole assault, and says that in no case may the reduction exceed four Actual Points. 'In no case' supports one cap for the assault. The multi-hex case is not discussed.",
+    "recommend": "all",
+    "impact": "low",
+    "example": "Two hexes each send 12 unsupported tank points: minus 4 Actual in all, against minus 8 with a cap for each hex.",
+    "confidence": "medium"
+   },
+   {
+    "key": "outFire",
+    "status": "wrong",
+    "evidence": "The chart printed with table 14.6 shifts left if the non-Phasing units are in Rough, a fortification and so on, without limiting it to one side's fire; it then says that 'the attacker only' shifts for fire down an escarpment, an exception that makes sense only if other shifts hold both ways. The worked example after 15.96 confirms it: the defender in Rough has 2 Actual points, rolls 55 and scores 3, which is column 1, not column 2 (5). Against this, 14.32 speaks only of the attacker's firepower being lessened. If 'both' is adopted, note that the app also shifts outgoing fire for minefields and down an escarpment, which chart note 13, 26.26 and the 14.6 note give only to the defender.",
+    "recommend": "both",
+    "impact": "medium",
+    "example": "Defenders in Rough with 2 Actual points roll 55: 3 Damage Points with the shift (as in the rulebook example), 5 without. In a Level 2 fortification 6 Actual points fire on column 4 instead of 6: 8 damage instead of 12.",
+    "confidence": "medium"
+   },
+   {
+    "key": "crtGap",
+    "status": "settled",
+    "evidence": "No erratum covers it (the 15.79 correction is for +4). The pattern of the table decides: the defender's 10% row covers 7 results at +1 and 9 at +3. Giving 34-36 to 10% makes 9 at +2 with 8 left for 5%, matching +3 exactly; giving them to 5% makes 6 and 11, which breaks the progression. So this is a likely misprint of 24-36. It is an inference from the table, not a printed answer.",
+    "recommend": "10",
+    "impact": "low",
+    "example": "Defender with 60 Raw points rolls 35 at +2: loses 6 Raw at 10%, 3 at 5%. It arises on 3 of 36 rolls in that column.",
+    "confidence": "medium"
+   },
+   {
+    "key": "moraleGap",
+    "status": "settled",
+    "evidence": "No erratum. In table 17.4 row -4 the -2 result is printed 42-55 and -3 starts at 61. With 56 as -2, results of -3 come up 0, 6 and 12 times in 36 at Cohesion -3, -4 and -5, an even progression; the printed start of 61 also stands unchanged. Inference from the table, not a printed answer.",
+    "recommend": "-2",
+    "impact": "low",
+    "example": "Units with Morale +1 at Cohesion -4 roll 56: adjusted to -1 rather than -2, one column in Close Assault, on 1 roll in 36.",
+    "confidence": "medium"
+   },
+   {
+    "key": "recceProbe",
+    "status": "open",
+    "evidence": "15.95 says losses to the Probing units are reduced by 10%. Plain English is a tenth, but close-assault rules count losses in table percentages: 15.82 adds an 'additional 10% loss' for each hex not retreated, meaning ten points, and 15.18 ignores the first 20%. A tenth, with the attacker rounding up (15.83c), would usually change nothing. No example.",
+    "recommend": "points",
+    "impact": "low",
+    "example": "Recce probing with 40 Raw points takes a 15% result: 2 Raw lost at 5%, but 6 lost at 13.5% (5.4 rounded up), the same as with no reduction.",
+    "confidence": "medium"
+   },
+   {
+    "key": "pak38",
+    "status": "settled",
+    "evidence": "The German gun chart 4.49 gives 1 and 1 to the neighbouring towed anti-tank guns (2.8cm, 3.7cm, 7.62cm). The Pak 38 entry is garbled but contains two 1s, so 'no rating' contradicts the print. The errata mention only the CPA of the 7.62cm. 1/1 is a well-founded reading rather than printed text.",
+    "recommend": "one",
+    "impact": "low",
+    "example": "6 points of Pak 38 add 6 Raw points to a Close Assault defence instead of 0, about half an Actual Point.",
+    "confidence": "high"
+   },
+   {
+    "key": "reserveHex",
+    "status": "open",
+    "evidence": "18.22 allows one hex regardless of CP expenditure. No text says the hex is free, and the general rule is that movement costs CP; where something is free the rules say so (18.26 for placing and releasing, 21.55 for captured vehicles). The 18.0 commentary also says that waiting units are still using up time. 'Regardless' then most naturally lifts the limit, not the cost. Not explicit.",
+    "recommend": "pay",
+    "impact": "low",
+    "example": "A foot unit in Reserve I moves one Rough hex (3 CP), then is released. It may not exceed its CPA of 10, so it has 7 CP left; if free, 10.",
+    "confidence": "medium"
+   },
+   {
+    "key": "squadTow",
+    "status": "settled",
+    "evidence": "21.63 says there are no towing vehicles, except as in 22.6 and 22.7, so the squadron itself is the towing vehicle. 22.65 has it tow at a rate of 20 CP and mentions its stacking value and Reserves while towing, so it travels with the load. That it charges these CP against its CPA of 25 (22.63) is implied, not stated.",
+    "recommend": "goes",
+    "impact": "low",
+    "example": "A squadron tows 3 tank points 10 Clear hexes (20 CP): it ends at the facility with 5 CP left. Under 'stays' it is still at the front with 25 CP.",
+    "confidence": "medium"
+   },
+   {
+    "key": "squadRest",
+    "status": "settled",
+    "evidence": "22.65 says 'turn', but the rulebook uses that word loosely for an Operations Stage: 30.18 calls a one-stage passage not a turn at sea, and the 30.57 correction says 'that turn' for a stage limit. The Repair Phase runs once a stage, towing before maintenance, and bars repair only of what was towed in that Phase (5.2, 21.62, 22.13c). 22.66, on the same units, counts in OpStages. When a whole Game-Turn is meant, the section says Game-Turns (22.63).",
+    "recommend": "stage",
+    "impact": "low",
+    "example": "A squadron tows in stage 1. It may help with -1 on repair rolls in stages 2 and 3; under 'turn' it loses both.",
+    "confidence": "medium"
+   },
+   {
+    "key": "prodDate",
+    "status": "settled",
+    "evidence": "20.72, marked as an important correction in 2021, says always to use the Production Table for the month in which the units are to arrive. This replaces the older sense of the printed charts (arrival four Game-Turns after the planning column). The erratum is later and explicit.",
+    "recommend": "arrive",
+    "impact": "medium",
+    "example": "Trucks arriving in GT 32 on a die roll of 3: column GT 31-107 gives 9 light, 44 medium, 6 heavy. Using the planning turn, GT 28, gives 3, 15 and 2.",
+    "confidence": "high"
+   },
+   {
+    "key": "trainReady",
+    "status": "wrong",
+    "evidence": "The description misstates the sequence. 5.2 C and 48.0 V.C both say the segments of the Organization Phase are undertaken in any order desired (also 33.0). The player may therefore do the Training Completion Step first and the Reorganization Segment (20.49) afterwards in the same phase. Points finishing their last stage of training can join in the very next stage; no extra stage is needed.",
+    "recommend": "next",
+    "impact": "medium",
+    "example": "Infantry points arriving in GT 50 stage 1 train in stages 1, 2 and 3. They may join a unit in GT 51 stage 1; the default makes them wait until GT 51 stage 2. That is one stage longer for every batch.",
+    "confidence": "high"
+   },
+   {
+    "key": "rpTeacher",
+    "status": "settled",
+    "evidence": "20.43 requires Replacement Points to train and refers to 17.3 for particulars, because the same rules apply as for reinforcements. 17.35, part of 17.3, demands an instructor battalion at full Basic Morale with a third of its points. The clarification at 17.3 says that Axis training centers serve exactly this purpose under 20.43. 61.38 also reminds the player that battalions are needed for training. Exempting guns is the app's own reading: the training chart calls it uncrating.",
+    "recommend": "units",
+    "impact": "medium",
+    "example": "To train 20 infantry points in Cairo, one trained infantry battalion must stay in the hex for 3 stages without spending CP. With 'none' it is free to go to the front.",
+    "confidence": "high"
+   },
+   {
+    "key": "trainBreak",
+    "status": "open",
+    "evidence": "17.33 says only that training has been interrupted. 17.34 counts six stages that a unit undergoes, without asking that they be consecutive, although 51.22 and 52.53 say 'consecutive' when that is meant. The parallel rule 24.12 says that a stage with CP spent simply does not count. All this favours keeping progress, but no text says so for training.",
+    "recommend": "keep",
+    "impact": "low",
+    "example": "A unit with 5 of 6 stages done reacts and spends 2 CP. It needs 1 more stage for +1 Morale if progress is kept, 6 if it starts again.",
+    "confidence": "medium"
+   },
+   {
+    "key": "tobruk",
+    "status": "settled",
+    "evidence": "55.12 and chart 55.3 give Tobruk 5, and 55.25 says the San Giorgio takes three levels away. The chart's own footnote says Tobruk begins the campaign with an efficiency below the listed five because of the ship, which rules out a working level of 7. 63.74 later has it at Five. The 7 in 60.7 and 61.6 is a leftover from a maximum of 10.",
+    "recommend": "five",
+    "impact": "high",
+    "example": "At the start Tobruk handles 2/5 of 1,700 = 680 tons a stage. With 7 of 10 it would be 1,190 tons. At 2 of 5 it is also below the two thirds needed to land troops (30.58).",
+    "confidence": "high"
+   },
+   {
+    "key": "portSpan",
+    "status": "settled",
+    "evidence": "The chart text of 55.3 defines both Stacking Points and tonnage for one Operations Stage. 55.14 gives Benghazi 2,500 tons per OpStage, 30.54 defines personnel capacity by OpStage, and the 30.57 correction speaks of the tonnage for that stage. 55.16 can be read as saying that every shipment counts, strategic or by stage. The clarification at 55.3 also expects ports to overflow only at level G, which fits stage capacity.",
+    "recommend": "stage",
+    "impact": "high",
+    "example": "Benghazi can take 7,500 tons in a Game-Turn over three stages, against 2,500 if the figure covers the whole Game-Turn.",
+    "confidence": "high"
+   },
+   {
+    "key": "portMix",
+    "status": "settled",
+    "evidence": "30.57 has an important 2021 correction: 10% off the maximum tonnage for each Stacking Point shipped in, and at least a third off the Stacking Points when half the tonnage comes in, except at ports of 1. 55.15 also says that landing troops may cut supply capacity. The sentence on the 1979 chart that they do not affect each other is older and is overruled.",
+    "recommend": "yes",
+    "impact": "medium",
+    "example": "One Stacking Point landed at Tobruk cuts its tonnage from 1,700 to 1,530 (the rule's own figures). By the chart it stays 1,700.",
+    "confidence": "high"
+   },
+   {
+    "key": "portPoints",
+    "status": "open",
+    "evidence": "The 30.57 correction cuts 10% for every Stacking Point transported in, without limiting the type. Chart 55.3 says that convoy Replacement Points are landed by the Stacking Point schedule, and 54.5 gives all of them Stacking Points. 55.15 exempts scheduled reinforcements 'as opposed to those which the Players plan', so planned replacements do count. It contrasts troops with supplies, not infantry with tanks. The one doubt is that both rules open by speaking of 'troops'. The text leans to all; nothing supports infantry only specifically.",
+    "recommend": "all",
+    "impact": "medium",
+    "example": "10 medium Truck Points (1 Stacking Point) and 5 tank points (1) land at Benghazi. Under 'all' the tonnage falls 20%, from 2,500 to 2,000; under 'men' it stays 2,500.",
+    "confidence": "medium"
+   },
+   {
+    "key": "overPort",
+    "status": "open",
+    "evidence": "56.27 forbids receiving more than capacity, and the clarification at 55.3 lets the excess of a level G Game-Turn come in at Tripoli. Neither says that anything is lost. 56.28 unloads cargo on arrival 'if possible', which hints that it can wait, and 56.25 lets the Axis spread tonnage over the stages. No rule covers cargo left over by a mistake or by bombing.",
+    "recommend": "wait",
+    "impact": "medium",
+    "example": "4,000 tons reach Benghazi in stage 1 after bombing has cut it to level 2 of 3 (1,667 tons). With 'wait' the other 2,333 tons may land in stages 2 and 3; with 'lost' they are gone.",
+    "confidence": "medium"
+   },
+   {
+    "key": "cutConvoy",
+    "status": "settled",
+    "evidence": "56.15 says the convoy is cancelled and never sails. Nothing is then lost at sea, so the points are still in Europe, where the pool is (20.6). No text penalises them. The return to the pool is a direct inference; only the wording is missing.",
+    "recommend": "pool",
+    "impact": "low",
+    "example": "Benghazi falls while a convoy with 10 Italian infantry points is planned for it. They can be planned again two Game-Turns ahead, instead of being removed from the pool total.",
+    "confidence": "medium"
+   },
+   {
+    "key": "convoyLevel",
+    "status": "settled",
+    "evidence": "56.21 and its example find the monthly level from chart 56.4. 56.29 is an addition offered to players who do not wish to follow the chart, so the chart is the standard rule and the choice is optional. The description matches 56.29: each letter as often as it appears, and none above B twice in succession.",
+    "recommend": "chart",
+    "impact": "high",
+    "example": "November 1941 is level E on the chart; a die roll of 4 gives 21,000 tons. With the option the Axis could spend one of its three G months there instead.",
+    "confidence": "high"
+   },
+   {
+    "key": "shipLoad",
+    "status": "settled",
+    "evidence": "56.34 charges 5 CP to load and 5 to unload. 56.35 lets a ship stop, unload and sail on only while it does not exceed its CPA, which has meaning only if these CP count. 'For movement only' in 56.31 says that the CPA is not for combat; it does not make loading free.",
+    "recommend": "counts",
+    "impact": "low",
+    "example": "A ship that loads, sails and unloads in one stage can cover 40 sea hexes, not 50.",
+    "confidence": "high"
+   }
+  ],
+  "verdicts": [
+   {
+    "key": "hqStores",
+    "agree": true,
+    "status": "wrong",
+    "recommend": "one",
+    "why": "51.11 sets 4 per TOE point only 'except as noted below', and 51.13 is a flat exception: an HQ or engineer unit needs 1 per Game-Turn, with no carve-out for weapons. 3.34 and 3.35 treat such guns and tanks as the HQ's own. I looked for a text that charges assigned weapons separately and found none. The only doubt is silence: 51.13 does not mention weapons at all. The arithmetic holds: an HQ with 3 gun points eats 13 under the default, 1 by the rule. Combat units attached to an HQ still pay for themselves. Impact medium, confidence medium."
+   },
+   {
+    "key": "axisRail",
+    "agree": true,
+    "status": "wrong",
+    "recommend": "both",
+    "why": "52.22 names the Commonwealth, but then bars the Axis only from the defunct Barce-Benghazi line, which implies other lines can serve him. 52.23 makes any 'RR hex' a source without naming a side. 54.46 (missing from the house rule's 'why') applies the Commonwealth rules on use of the railroad equally to the Axis, and the clarification at 8.71 confirms his access under 54.4. 63.73 has the Axis drawing through rail hexes from Tobruk. The GT 102 cut-off has no text behind it in a campaign game. Counter-argument: 63.73 could be a scenario-only grant. 63.73 and 52.25 tie the water to a connected source; the app's piped() checks neither connection nor control, so the option text should say 'working, connected and controlled'. The five-hex minimum in 54.41 is for transport, not water. Confidence medium."
+   },
+   {
+    "key": "outFire",
+    "agree": true,
+    "status": "wrong",
+    "recommend": "both",
+    "why": "I checked the worked example after 15.96 against table 14.6. The defender in Rough has 2 Actual points and rolls 55: column 1 gives 3 (the printed result), column 2 gives 5. The Axis tanks he fires at stand in Clear, so only his own terrain can cause the shift. The attacker's result (3 points, roll 51, result 4) also fits a one-column shift. The notes on chart 14.6 shift for non-Phasing units in terrain without limiting it to one side's fire, and say 'only the attacker' just for a down escarpment. Against this, 14.32 speaks only of the attacker's firepower. The caution is right: under 'both', combat.js also shifts the defender's outgoing fire for minefields and down an escarpment, which footnote 13 and the 14.6 note do not support. Fix that together with the default. Confidence medium."
+   },
+   {
+    "key": "trainReady",
+    "agree": true,
+    "status": "wrong",
+    "recommend": "next",
+    "why": "The 'why' text is false. The Organization Phase in 5.2 and both sequences in the Air and Logistics book say its segments are undertaken in any order desired. So the Training Completion Step can come before the Reorganization Segment (20.49) in the same phase. 20.43 lets the stage of arrival count. Points arriving in GT 50 stage 1 train in stages 1 to 3 and can join in GT 51 stage 1; the default makes them wait until stage 2. No text requires an extra stage. Confidence high."
+   },
+   {
+    "key": "cpCap",
+    "agree": true,
+    "status": "settled",
+    "recommend": "own",
+    "why": "8.17 limits voluntary CP spent during the unit's own portion, and says Reaction and Retreat Before Assault belong to the other player's portion. I tested this against 6.14, which counts CP from both portions; but that is about the CPA and Disorganization Points, not the 150% ceiling. The two fit together: CP spent in the enemy half still bring Disorganization sooner. The 'why' text can be made firmer. Confidence high."
+   },
+   {
+    "key": "fuelRound",
+    "agree": true,
+    "status": "settled",
+    "recommend": "up",
+    "why": "49.13 charges for every five CP 'or fraction thereof', and its example gives 12 CP at rate 4 = 12 fuel. 49.16 has the fuel paid at the start of each Movement Segment, which supports rounding per segment. Only the 1979 chart prorates 1 to 4 CP. The figures 96 and 76.8 are right. Confidence high."
+   },
+   {
+    "key": "track",
+    "agree": true,
+    "status": "settled",
+    "recommend": "half",
+    "why": "The 2021 important correction at 8.37 says tracks do not cost 1 CP but halve the terrain cost, and it confirms footnote 8. 8.46 is uncorrected text. By the chart, vehicles pay 4 in Rough and 6 in Mountain, so 2 and 3 on a track; Clear is 1 either way. Confidence high."
+   },
+   {
+    "key": "evapTanks",
+    "agree": false,
+    "status": "open",
+    "recommend": "no",
+    "why": "I agree that it is open, not that 'yes' is better. 49.3 is general: all fuel levels on the map, wherever kept. But 29.34 uses the same words, 'all Fuel and Water Levels', and then says not to count what is in radiators and gas tanks. It is the only text that addresses tanks directly, and 49.3 presents the hot-weather loss as an additional cut to the same levels. 49.3 also explains the loss by poor containers. Option 'yes' would tax tanks weekly but not in heat, a split no text explains. For 'yes': the 29.34 exception stands only in the hot-weather rule. Neither reading is proven, so I would keep the default. The numbers are right: 160 fuel loses 9 at 6% and 14 at 9%. Confidence low to medium."
+   },
+   {
+    "key": "fort2",
+    "agree": true,
+    "status": "settled",
+    "recommend": "three",
+    "why": "25.22 and 15.31 send the reader to the Terrain Effects Chart, which gives 2, 3 and 4 columns for Levels 1, 2 and 3. The 15.35 example (2 + 2 + 2 = 6) uses the Level 1 value. The 2 columns for Level 2 in 12.33 are for barrage and match the chart's barrage column, a likely source of the slip. The 2021 errata correct other chart entries but not this one. Confidence medium, because no erratum names the example as wrong."
+   },
+   {
+    "key": "prodDate",
+    "agree": true,
+    "status": "settled",
+    "recommend": "arrive",
+    "why": "The bold 2021 correction in 20.72 says always to use the table for the month in which the units are to arrive. 20.73, not cited by the first reader, independently says Infantry and Truck Points depend on the date of arrival. Only the 1979 chart headings use the planning turn. The example is right: a roll of 3 gives 9/44/6 trucks in the GT 31-107 column and 3/15/2 in the GT 1-30 column. Confidence high."
+   },
+   {
+    "key": "rpTeacher",
+    "agree": true,
+    "status": "settled",
+    "recommend": "units",
+    "why": "20.43 sends the player to 17.3 and says the same rules apply to Replacements, and 17.35 is part of 17.3. The clarification at 17.3 ties Axis training centers to 20.43. Two points weaken it, so confidence is medium, not high. A note in 20.43 says replacement training has nothing to do with Commonwealth training for Morale, which the first reader did not mention. And the 61.38 reminder is weak evidence, since that scenario allows no replacements in March 1941; it may mean only untrained units. The exemption for guns rests on the chart calling it uncrating and remains the app's own reading."
+   },
+   {
+    "key": "tobruk",
+    "agree": true,
+    "status": "settled",
+    "recommend": "five",
+    "why": "55.12 names 5 as Tobruk's level, chart 55.3 lists 5, and 55.25 takes away three. The chart footnote says Tobruk begins the campaign below the listed five because of the San Giorgio, which rules out a working level of 7. Counter-evidence: 60.7 and 61.6 say 7, and 63.74 lists Five as an exception to full efficiency, so it does not help the default; both look like leftovers from a maximum of 10. 2/5 of 1,700 is 680 tons, 7/10 is 1,190. At 2 of 5 the port is below the two thirds in 30.58. Confidence high."
+   },
+   {
+    "key": "portSpan",
+    "agree": true,
+    "status": "settled",
+    "recommend": "stage",
+    "why": "The text of chart 55.3 defines both Stacking Points and Maximum Tonnage for one Operations Stage. 55.14 gives Benghazi 2,500 tons per OpStage, 30.54 defines personnel capacity by OpStage, and the 30.57 correction speaks of the tonnage for that stage. The last sentence of 55.16 is the only text the other way, and it can be read as saying that every kind of shipment counts. 7,500 against 2,500 tons a Game-Turn is right. Confidence high."
+   },
+   {
+    "key": "portMix",
+    "agree": true,
+    "status": "settled",
+    "recommend": "yes",
+    "why": "The 30.57 important correction gives the exact cuts, with Tobruk's 1,700 falling to 1,530 for one Stacking Point. 55.15 also says that landing troops may reduce a port's capacity for supplies. The 1979 chart does say the two do not affect each other, but the later marked correction overrules it. Confidence high."
+   },
+   {
+    "key": "portPoints",
+    "agree": true,
+    "status": "open",
+    "recommend": "all",
+    "why": "The 30.57 correction cuts 10% for every Stacking Point transported in, whatever its type, and chart 55.3 lands convoy Replacement Points by the Stacking Point schedule. 55.15 exempts scheduled arrivals as opposed to planned ones. No text singles out infantry, so the default 'men' has the least support. Doubts: both rules open with 'troops', and 30.5 is written for Commonwealth transport. The example is flawed: Benghazi takes only 2 Stacking Points, and once half its tonnage lands that limit falls by a third, so 2 points and 2,500 tons cannot both land under either option. Better: 5 tank points (1 Stacking Point) cut Benghazi from 2,500 to 2,250 tons, or Tobruk from 1,700 to 1,530; under 'men' nothing is cut. Confidence medium."
+   },
+   {
+    "key": "overPort",
+    "agree": true,
+    "status": "open",
+    "recommend": "wait",
+    "why": "56.27 forbids receiving more than capacity, 56.28 unloads on arrival 'if possible', and the 55.3 clarification sends level G excess to Tripoli. None says that cargo is lost, and none says that it waits in Africa's waters. 56.16 covers losses only from bombing. So it is open, and waiting is the milder reading. The example needs correcting: 4,000 tons for one stage already exceeds Benghazi's 2,500. Better: 2,500 tons arrive after bombing has cut the port to level 2 of 3 (1,667 tons), so 833 tons wait or are lost. Confidence medium."
+   },
+   {
+    "key": "convoyLevel",
+    "agree": true,
+    "status": "settled",
+    "recommend": "chart",
+    "why": "56.21 and its example take the letter from the chart: November 1941 is E, and a roll of 4 gives 21,000 tons. 56.29 is an addition for players who do not wish to follow the chart, so it is optional. The house rule describes its limits correctly. The chart has three G months (June 1941, April and November 1942), so the example holds; G gives 35,000 to 50,000 tons a Game-Turn against 14,000 to 26,000 for E. Confidence high."
+   }
+  ]
+ },
+ {
+  "rules": [
+   {
+    "key": "evapBox",
+    "status": "open",
+    "evidence": "49.3: fuel is lost wherever it is kept; it reduces all levels on the game-map and excepts only convoys at sea. 29.34 names dumps and trucks and excepts only wells and vehicle tanks. 8.88 makes the boxes supply dumps. 8.81 puts the boxes on the western edge of map section A, and 28.16 speaks of the Sirte box on game-map A. Against that, 8.85 and 8.89 call the region off the map. No case exempts the boxes, so the text leans against the default.",
+    "recommend": "yes",
+    "impact": "high",
+    "example": "5,000 Fuel Points in Tripoli lose 300 a week at 6%, and another 5% in each hot stage. With the default they lose nothing, so the Axis can hoard fuel there for free.",
+    "confidence": "medium"
+   },
+   {
+    "key": "patrolBar",
+    "status": "settled",
+    "evidence": "16.21, the specific case, bars a Phasing Player who himself engaged in Anti-Armor or Close Assault, and expressly allows patrols after his own barrage. The Land sequence (5.0, Patrol Phase) likewise asks only whether the Phasing Player engaged in Assault. That rules out 'all' (48.0). Only the loose general rule 16.0 suggests 'any'.",
+    "recommend": "own",
+    "impact": "medium",
+    "example": "The enemy assaults one of our hexes in his half of the stage and we only defend. With the default we may still send patrols of up to 3 points at each enemy hex. With 'any' we may send none.",
+    "confidence": "high"
+   },
+   {
+    "key": "patrolLimit",
+    "status": "settled",
+    "evidence": "16.13 caps the points from any one hex at 2, however many units are there. 16.14 caps those sent to an enemy hex at 3, even when several hexes combine. Both caps are tied to the hex, not to a patrol. 16.21 (any number of patrols) still works, with other origin and target hexes. No text gives a per-patrol limit, though none says outright that the cap covers the whole phase.",
+    "recommend": "phase",
+    "impact": "medium",
+    "example": "A hex with 6 Recce points may send 2 in all. With 'each' it could send three patrols of 2 at the same enemy hex and roll three times for information and for the 1 in 3 chance of a loss.",
+    "confidence": "medium"
+   },
+   {
+    "key": "patrolOne",
+    "status": "open",
+    "evidence": "16.33 and table 16.6 do not cover one point facing one killed and one captured. The nearest parallel is 16.34: when the patrol is wiped out, a Captured result on the target becomes Eliminated. That concerns the other side's loss, so it is only a weak hint.",
+    "recommend": "killed",
+    "impact": "low",
+    "example": "A lone motorized infantry point rolls a 6. It is lost either way; the only difference is whether the enemy gets 1 Prisoner Point to feed and guard.",
+    "confidence": "low"
+   },
+   {
+    "key": "patrolPow",
+    "status": "open",
+    "evidence": "16.33 says without exception that captured points become Prisoner Points, and it is the patrol-specific case. 28.0 and 28.11 limit prisoners to infantry TOE and exclude tanks and guns. 15.86d does the same after assaults, giving captured guns and tanks to the captor. The specific case favours the default, the general system favours 'infantry'.",
+    "recommend": "all",
+    "impact": "low",
+    "example": "A captured armored car point becomes 1 Prisoner Point, or none. Five Prisoner Points cost the captor 1 Stores Point a stage (28.15).",
+    "confidence": "medium"
+   },
+   {
+    "key": "patrolTruck",
+    "status": "settled",
+    "evidence": "16.33 says the losses include trucks, so 'none' contradicts it. 12.46 and 40.61 remove the trucks that carry lost infantry. The amount is not printed there, but 6.17 and the example in 8.95 imply one Medium Truck Point per TOE point (two Light, or half a Heavy). 12.46 itself gives no number, so 'in a barrage it is one' is an inference.",
+    "recommend": "one",
+    "impact": "low",
+    "example": "Two motorized infantry points killed on patrol also cost 2 Medium Truck Points. In Light trucks the same men would ride in 4 points, which the flat rule undercounts.",
+    "confidence": "medium"
+   },
+   {
+    "key": "fortRun",
+    "status": "open",
+    "evidence": "24.12: a stage in which the crew spends CP is halted and does not count; nothing says earlier work is lost. 24.16: stopping has no penalty except the halt. 24.22 states a restart expressly, but only when a crew leaves during a storm. 24.42 wants three complete segments without spending CP and does not say they must be consecutive. The general rules lean to a pause.",
+    "recommend": "pause",
+    "impact": "medium",
+    "example": "A crew works two stages, moves in the third and returns. With 'pause' the level needs 1 more full stage; with 'restart' it needs 3.",
+    "confidence": "medium"
+   },
+   {
+    "key": "stormStart",
+    "status": "open",
+    "evidence": "24.22 says no construction may occur in a storm hex, yet the storm only keeps the stage from counting. 24.11 makes initiating part of construction, which favours not starting. No case speaks of starting in a storm.",
+    "recommend": "no",
+    "impact": "low",
+    "example": "Starting a fortification in a storm would spend 30 Stores now for a stage that does not count, so the three stages still begin after the storm. Only the time of payment changes.",
+    "confidence": "medium"
+   },
+   {
+    "key": "wreckStorm",
+    "status": "open",
+    "evidence": "26.13 and 24.66 give full conditions (one whole stage in the hex, and no CP on movement or none at all) and mention neither storms nor pins. 24.22 and 24.23 stop only construction, and demolition has its own chart (24.18). However, 24.38 and 24.66 stand inside section 24, and 24.23 aims at crews who cannot work.",
+    "recommend": "free",
+    "impact": "low",
+    "example": "An engineer sits on an enemy minefield through a sandstorm stage. With the default the field is gone at the end of that stage; with 'stop' it takes one stage more.",
+    "confidence": "low"
+   },
+   {
+    "key": "hotWork",
+    "status": "settled",
+    "evidence": "24.21 charges each site 10 Water Points during hot weather. 29.32 calls this a water ration for sites in hot weather, beside 29.35, which doubles unit needs in the same weather. Weather is rolled each stage and water is used by the stage (52.4), so the charge recurs with each hot stage. No text makes it a single payment.",
+    "recommend": "stage",
+    "impact": "low",
+    "example": "A fortification built through three hot stages needs 30 Water Points instead of 10, on top of the crew's own water.",
+    "confidence": "medium"
+   },
+   {
+    "key": "sarc",
+    "status": "wrong",
+    "evidence": "The default is right; the description is not. It says the rules do not give the unit's size, but the text of 24.5 itself calls it the 1st S.A. Road Construction Battalion, and the scenario book also lists it as a Bn. 24.53c gives an Engineer battalion three hexes per segment. Keep the default and correct the explanation; the rule is then settled.",
+    "recommend": "three",
+    "impact": "low",
+    "example": "Tarring 30 hexes of the Matruh to Siwa track takes 10 stages at three hexes, or 30 stages at one. Stores are the same: 2 per hex.",
+    "confidence": "high"
+   },
+   {
+    "key": "hqWater",
+    "status": "open",
+    "evidence": "52.41 charges infantry battalions and companies, 52.42 charges vehicle TOE points and Truck Points. 3.21 lists Headquarters and Engineers as types separate from Infantry. 51.13 names HQ and engineers for Stores, while section 52 has no such line. Silence favours no cost, but 3.22 counts engineers as infantry-class for attacks, and nothing expressly exempts them.",
+    "recommend": "none",
+    "impact": "low",
+    "example": "Ten bare HQs and Engineers that move would cost 10 Water Points a stage, 20 when hot. By default they cost 0, and their trucks still pay.",
+    "confidence": "medium"
+   },
+   {
+    "key": "airOff",
+    "status": "wrong",
+    "evidence": "Scenario 63.33 lists 32 bombers at Kabrit with a footnote that SGSUs are not needed at an off-map base. 8.87 gives the Tripoli/Tunisia boxes maintenance crews enough for every Axis plane. 34.82 also counts only planes at on-map facilities towards the SGSU limit. Against this stand only the general rules 35.17 and 36.5, whose exceptions do not mention SGSUs. The description omits 8.87 and 63.33.",
+    "recommend": "none",
+    "impact": "high",
+    "example": "The Axis has 60 planes in Tripoli and none on the map. The limit of 34.82 is then 0 SGSUs, so with the default none of the 60 can ever be readied there. By 8.87 all can be.",
+    "confidence": "high"
+   },
+   {
+    "key": "airNew",
+    "status": "open",
+    "evidence": "38.31 calls planes refitted only at the start of a scenario. 34.81 and 34.84 say where and when later planes arrive, not their state. 38.1 describes refit as repairing wear from the previous mission, which a new plane has not flown. 61.42 treats all German planes delivered before its start as refitted, but that is a scenario set-up.",
+    "recommend": "fit",
+    "impact": "medium",
+    "example": "15 new Hurricanes can fly after fuelling. With 'none' they need a refit roll first, which readies about 10 of the 15 on average and costs Stores.",
+    "confidence": "medium"
+   },
+   {
+    "key": "airUpkeep",
+    "status": "settled",
+    "evidence": "35.14 names one penalty for an SGSU without its own supplies: it may not repair planes. 38.1b defines refitting as repairing wear and tear, so refits are barred. Fuelling and arming are separate kinds of maintenance (38.1a and c). The bracket in 35.14 only says that maintaining planes costs more Fuel and Ammunition. The opening words, that supplies are needed to function, are the only support for 'all'.",
+    "recommend": "refit",
+    "impact": "medium",
+    "example": "An SGSU lacking its 1 Water Point holds 12 refitted Hurricanes. By default it may still fuel and arm them for one mission; with 'all' the 12 stay down.",
+    "confidence": "medium"
+   },
+   {
+    "key": "refitNat",
+    "status": "settled",
+    "evidence": "38.35 adds 2 if the planes are Italian, whether the player is Axis or Commonwealth, and 1 if the planes are German. The wording about either player only makes sense if the planes count. 38.39 also speaks of German planes and Italian planes. The 1979 chart alone names the SGSU.",
+    "recommend": "plane",
+    "impact": "low",
+    "example": "12 Bf 109s in their own Italian squadron, die roll 3: +1 for the planes gives 60%, 8 planes. +2 for the SGSU gives 50%, 6 planes.",
+    "confidence": "high"
+   },
+   {
+    "key": "airArm",
+    "status": "wrong",
+    "evidence": "50.15: ammunition is expended the instant it is used. The chart 50.2 links TacAir to engaging in air combat or strafing. 40.75 has planes expend ammunition when they fly flak suppression. By contrast 38.45, 39.33 and 41.13 say that bombs are lost even when unused, and say so only of bombs. So TacAir ammunition lasts until the planes fire. 38.43 is silent, and no text ends it with the mission.",
+    "recommend": "fight",
+    "impact": "medium",
+    "example": "A squadron flies CAP three times and meets nobody. By default it pays 3 Ammunition Points; by 50.15 it pays 1. For 20 squadrons that is 40 points a week.",
+    "confidence": "medium"
+   },
+   {
+    "key": "bf110",
+    "status": "open",
+    "evidence": "34.18 allows only missions for which a plane has the capability, and the bomber row prints R only. But that row carries 5 Bomb Points, which a reconnaissance plane may not carry, while D (strafe and bomb) is printed on the fighter row, which has no bombload. That points to a misplaced D. The errata 4.44c correct the Bf 109E and the fighter row of the Bf 110, but not this. 35.29 also has ZG squadrons as Fighter-Bombers.",
+    "recommend": "bomb",
+    "impact": "medium",
+    "example": "12 Bf 110s deliver 60 Bomb Points by day, or none at all. Thirty of them arrive in February 1941.",
+    "confidence": "medium"
+   },
+   {
+    "key": "maltaAa",
+    "status": "open",
+    "evidence": "40.74: light AA and ship AA can be suppressed, heavy AA cannot. 44.18: a light point sent to Malta gives 1 AA Point and a heavy one gives 4, but all become plain Malta AA Points. The sequence (33.0 and 48.0, II.D) has the Axis resolve flak suppression in the Malta Raid Phase, and 44.24 runs raids normally, so 'none' does not fit. Whether points from heavy guns should be exempt is not said; the origin of added points could be recorded.",
+    "recommend": "light",
+    "impact": "medium",
+    "example": "A field has 12 AA Points and 18 fighters fly suppression. By default 6 points are silenced and 6 fire. With 'heavy' all 12 fire.",
+    "confidence": "medium"
+   },
+   {
+    "key": "capAfrica",
+    "status": "open",
+    "evidence": "40.24 flatly bars planes based in Africa from CAP for or against convoys. 41.63 bars only Axis fighters there, allows Commonwealth fighters CAP or flak suppression over any lane in range, and then explains how to count range from North Africa. As Axis fighters in Africa are barred, that range note only has a use for Commonwealth fighters. It is the fuller convoy case, but the contradiction is real.",
+    "recommend": "any",
+    "impact": "medium",
+    "example": "Fighters at Tobruk may escort bombers over a lane if the distance to Derna plus the lane distance is within range. With 'none' only fighters on Malta could.",
+    "confidence": "medium"
+   },
+   {
+    "key": "airLeave",
+    "status": "settled",
+    "evidence": "34.85 allows withdrawal from any air facility on Malta or map section E. 36.5 describes the Commonwealth off-map fields, such as Deversoir, as on map E, which supports including the fields beyond it. Only the 1979 chart allows any place on the maps; the 2021 text kept its own wording.",
+    "recommend": "book",
+    "impact": "low",
+    "example": "A squadron of 12 Hurricanes due to leave stands at Tobruk on map C. It must first fly a transfer to map E, which costs 12 Fuel Points at 1 per plane.",
+    "confidence": "medium"
+   },
+   {
+    "key": "jan41",
+    "status": "open",
+    "evidence": "34.84 gives a worked example for January 1941: 59 planes, 44 Hurricanes, 12 Blenheims, 2 Wellingtons and 1 Maryland. The same case sends the reader to schedule 34.86, whose 1979 print has 57, with 1 Wellington and no Maryland. No errata settle it. The 2021 text keeps the example, and its numbers add up.",
+    "recommend": "book",
+    "impact": "low",
+    "example": "The Commonwealth gets 1 Wellington and 1 Maryland more, 2 planes out of 59, in one month of the campaign.",
+    "confidence": "low"
+   },
+   {
+    "key": "airLimp",
+    "status": "settled",
+    "evidence": "45.6 refers to its chart, and the chart allows the attempt only in the first eligible Maintenance Segment or Phase after the loss. 45.62 to 45.64 give the cost and the roll, and 45.64 says the player must attempt the repair once the fighter is back. The text sets no other time, so chart and rule do not conflict.",
+    "recommend": "first",
+    "impact": "low",
+    "example": "A fighter limps home on a roll of 1 to a base without the 1 Stores and 1 Fuel Point. By default it is lost at the end of that stage; with 'keep' it waits for supplies.",
+    "confidence": "high"
+   },
+   {
+    "key": "strafeOpen",
+    "status": "wrong",
+    "evidence": "The default option is right but the description is not. 25.16 says that major cities and also fortifications may be reduced to Level 0, and there refers to the Strafing Table 40.8. So Level 0 means a constructed fortification shot down to zero, not open ground. Such a hex should give infantry one column left. app/airhit.js gives 0 for it, and the form offers '0, or none' as one choice. Keep 'fort', correct the text and separate Level 0 from no fortification.",
+    "recommend": "fort",
+    "impact": "medium",
+    "example": "20 TacAir on infantry in the open: at least 1 TOE lost on 12 of 36 rolls (column 16 to 20). One column left makes it 9 of 36. Only the ruins of a fortification should get that.",
+    "confidence": "high"
+   },
+   {
+    "key": "bombFort",
+    "status": "settled",
+    "evidence": "The clarification to 41.31 deals with exactly this attack: units in Level 2 fortifications other than Major Cities may be bombed, one column left. 25.23 is the general rule, by which barrage shifts would give two columns (12.33). The later, specific clarification governs. It says 'units' without excepting armor, though it does not mention armor either.",
+    "recommend": "note",
+    "impact": "medium",
+    "example": "A bomber force attacking infantry in a Level 2 fortification rolls one column lower than in the open, not two. For tanks the default gives one column of cover, 'barrage' none.",
+    "confidence": "medium"
+   },
+   {
+    "key": "fleetRange",
+    "status": "settled",
+    "evidence": "30.15 sets the range at 100 sea hexes from Alexandria and adds column xx29 of map B only as an explanation. The Land Distance Chart 37.42 gives Derna (B5925) as 99 hexes from Alexandria, inside the range. The example in 30.23 places two ships there. Range, chart and example agree, so xx29 looks like a misprint. The description could cite the 99 hexes.",
+    "recommend": "derna",
+    "impact": "medium",
+    "example": "Valiant can stand at Derna and fire its Gun Rating at the port and the coast road. With 'row' it must stop 4 columns further east and cannot reach Derna at all.",
+    "confidence": "high"
+   },
+   {
+    "key": "shellShift",
+    "status": "open",
+    "evidence": "12.52 applies all the rules of normal barrage and changes only the target, which rules out 'bombs' and, read literally, supports 'all'. 12.33 and 12.34 shift for a target that is in the terrain, best cover only. A fortification or city is the cover rather than something inside it, so leaving out its own level is reasonable but not stated. 41.37 names no shift for bombing fortifications.",
+    "recommend": "own",
+    "impact": "medium",
+    "example": "12 Actual Points on a Level 2 fortification in clear terrain use the 11 to 12 column by default. With 'all' they use the 7 to 8 column, as in the example of 12.33.",
+    "confidence": "medium"
+   }
+  ],
+  "verdicts": [
+   {
+    "key": "evapBox",
+    "agree": true,
+    "status": "open",
+    "recommend": "yes",
+    "why": "The text leans against the default. 49.3 covers fuel wherever it is kept and excepts only convoys at sea. 8.88 makes the boxes supply dumps, and 8.81 puts them on map section A. Extra support: 32.57 counts the Tripolitania-Tunis boxes as on the map. Against it, 8.85, 8.89 and 21.15 call them off-map. One correction to the example: the note in 29.1 says weather never affects Tunisia/Tripoli, so the extra 5% in hot stages should not apply there, only the weekly 6% (300 of 5,000). In app/supply.js the option 'yes' also cuts the boxes in hot weather, because line 251 calls the same evaporate function. If 'yes' becomes the default, exempt the boxes from the hot-weather cut."
+   },
+   {
+    "key": "patrolBar",
+    "agree": true,
+    "status": "settled",
+    "recommend": "own",
+    "why": "16.21 is the specific case. It asks whether the Phasing Player himself engaged in Anti-Armor or Close Assault, and it allows patrols after his own barrage. The Land sequence and the sequence in 33.0 (Patrol Phase) also ask only about the Phasing Player and Assault. The wording 'no combat' in 48.0 contradicts 16.21 on barrage, so it is loose. The general rule 16.0 is the only support for 'any'."
+   },
+   {
+    "key": "patrolLimit",
+    "agree": true,
+    "status": "settled",
+    "recommend": "phase",
+    "why": "16.13 caps points from any one hex, and 16.14 caps points sent to an enemy hex, including several hexes combining. Neither names a patrol as the unit counted. The unlimited number of patrols in 16.21 still has meaning with other origin and target hexes. A cap per patrol would make both limits nearly empty. The text never says outright 'per phase', so confidence is medium to high."
+   },
+   {
+    "key": "patrolOne",
+    "agree": true,
+    "status": "open",
+    "recommend": "killed",
+    "why": "16.33 and table 16.6 are silent on one point facing one killed and one captured. 16.34 turns Captured into Eliminated when the patrol is wiped out, but only for the target's loss. That is a weak parallel for the default. The effect is one Prisoner Point at most."
+   },
+   {
+    "key": "fortRun",
+    "agree": true,
+    "status": "open",
+    "recommend": "pause",
+    "why": "The lean to 'pause' is stronger than stated. 24.22 distinguishes a stage that merely does not count from construction that has stopped completely and must start over, and gives the second only to a crew leaving in a storm. 24.12 says only that the stage does not count. 24.16 says stopping has no penalty beyond the halt. 24.42 asks for three complete segments without CP but does not say consecutive. The storm restart is already coded separately in app/build.js."
+   },
+   {
+    "key": "wreckStorm",
+    "agree": true,
+    "status": "open",
+    "recommend": "free",
+    "why": "26.13, 24.38 and 24.66 give full conditions and mention no storm or pin. 24.22 and 24.23 speak only of construction. Removing a minefield (24.38) stands inside the construction section, so 'stop' cannot be excluded. Low impact."
+   },
+   {
+    "key": "sarc",
+    "agree": true,
+    "status": "wrong",
+    "recommend": "three",
+    "why": "The default is right and the explanation is false. The text of 24.5 itself names the unit the 1st S.A. Road Construction Battalion, and the scenario book lists it as a Bn. 24.53c gives an Engineer battalion alone three road hexes per segment. Correct the 'why' text and cite 24.5. After that there is nothing left to choose."
+   },
+   {
+    "key": "airOff",
+    "agree": true,
+    "status": "wrong",
+    "recommend": "none",
+    "why": "I tried to defend the default. 36.5 treats these fields like others with three exceptions, none of which removes SGSUs, and exception (b) even speaks of the SGSU limit there. But the more specific texts go the other way. 8.87 gives the Tripoli/Tunisia boxes maintenance crews for every Axis plane. The footnote in 63.33 says SGSUs are not needed at an off-map base (Kabrit, 32 Wellingtons). 34.82 sets the number of SGSUs from planes at on-map facilities only, so 60 planes in Tripoli alone would earn 0 SGSUs and could never be readied. Keep the printed capacity of the Commonwealth fields and add 8.87, 34.82 and 63.33 to the cases."
+   },
+   {
+    "key": "airNew",
+    "agree": true,
+    "status": "open",
+    "recommend": "fit",
+    "why": "The lean to the default is strong. 38.31 says a plane needs refit once it has flown a mission other than transfer, and 38.1b defines refit as repairing wear from the previous mission. A new plane has flown none. 61.42 also treats delivered German planes as refitted. No text states the condition of later arrivals directly, so it stays open."
+   },
+   {
+    "key": "airUpkeep",
+    "agree": true,
+    "status": "settled",
+    "recommend": "refit",
+    "why": "35.14 names one penalty for missing own supplies: the SGSU may not repair its planes. 38.1 and 38.3 describe refit as repairing, and list fuelling and arming as separate kinds of maintenance. The phrase that supplies are needed to function is only the introduction to that penalty. Confidence medium."
+   },
+   {
+    "key": "airArm",
+    "agree": true,
+    "status": "wrong",
+    "recommend": "fight",
+    "why": "I looked for text that ends TacAir ammunition with the mission and found none. The general rule 50.0 says planes expend ammunition when they carry bombs or engage in air-to-air combat. 50.15 expends it the instant it is used, and 40.75 names it for flak suppression. By contrast 37.16 says all fuel goes with any flight, and 38.45, 39.33 and 41.13 say bombs are lost even unused. TacAir is left out of all of these. 38.43 is silent on duration, so confidence is medium. Strafing and flak suppression must count as firing."
+   },
+   {
+    "key": "bf110",
+    "agree": false,
+    "status": "settled",
+    "recommend": "bomb",
+    "why": "Same option, but the case is stronger than 'open'. The general rule 41.0 says any plane with a Bombload Capacity above zero may fly bombing missions, and the bomber row has 5. 34.24 says fighter-bombers on recon may not bomb, so with R alone the 5 points could never be used. In the Axis chart it is the only row with a bombload that lacks both B and D, while the fighter row without bombs has D. Only 34.18 (missions need the capability) stands against it. Day only is right, as no night capability is printed. Add 41.0 to the cases."
+   },
+   {
+    "key": "maltaAa",
+    "agree": true,
+    "status": "open",
+    "recommend": "light",
+    "why": "40.74 exempts heavy AA, and 44.18 turns light and heavy points into plain Malta AA Points without recording which is which. 60.46 gives Malta 17 AA Points with no type. The sequence has the Axis resolve flak suppression in the Malta Raid Phase and the mission summary 39.5 lists it, so 'heavy' (none can be suppressed) would make a listed mission useless. Whether points that came from heavy guns should be exempt is not settled."
+   },
+   {
+    "key": "capAfrica",
+    "agree": true,
+    "status": "open",
+    "recommend": "any",
+    "why": "The contradiction is real. 40.24 flatly bars CAP by planes based in Africa for or against Axis convoys. 41.63 bars only Axis fighters there, allows Commonwealth fighters over any lane in range, and explains how to count range from North Africa. As bombers have their own range text in 41.62, that note only helps Commonwealth fighters. 41.63 is the fuller convoy case. Also, 40.24 bars only CAP, not flak suppression, so the option 'none' should not forbid flak suppression from Africa."
+   },
+   {
+    "key": "jan41",
+    "agree": true,
+    "status": "open",
+    "recommend": "book",
+    "why": "The 2021 text of 34.84 states 59 planes, and its weekly split adds up to 44 Hurricanes, 12 Blenheims, 2 Wellingtons and 1 Maryland. It also refers to schedule 34.86, whose only available print has 57. No erratum chooses between them. The newer text is the better source. Two planes in one month."
+   },
+   {
+    "key": "strafeOpen",
+    "agree": true,
+    "status": "wrong",
+    "recommend": "fort",
+    "why": "The default is right, but the description is false where it says only a Major City can be at Level 0. 25.16 says major cities and fortifications may be reduced to zero and points to the Strafing Table 40.8 for the one effect of that level. 24.45 lets such a destroyed fortification be rebuilt. Level 0 is therefore a ruined fortification, not open ground. app/airhit.js line 24 gives 0 columns for level 0, so a ruined fortification wrongly gets no shift under 'fort'. The odds hold: 16 to 20 points hit on 12 of 36 rolls, one column left on 9 of 36. Correct the text and distinguish a fortification shot down to 0 from none."
+   },
+   {
+    "key": "bombFort",
+    "agree": true,
+    "status": "settled",
+    "recommend": "note",
+    "why": "The clarification to 41.31 covers exactly this attack: units in Level 2 fortifications other than Major Cities may be bombed, one column left. It is later and more specific than 25.23, which sends the player to the barrage shifts (two columns, 12.33). It says 'units' without excepting armor, so applying it to tanks is a fair literal reading but the weaker half of the ruling."
+   },
+   {
+    "key": "fleetRange",
+    "agree": true,
+    "status": "settled",
+    "recommend": "derna",
+    "why": "30.15 sets the range at 100 sea hexes from Alexandria, and column xx29 is only its explanation. Chart 37.42 gives Derna (B5925) as 99 hexes from Alexandria, and the hex formula agrees. The example in 30.23 places Valiant and Ajax in that hex. Column 29 would be only about 95 hexes away, so it does not match the stated range and looks like an error. Add the 99 hexes to the explanation."
+   },
+   {
+    "key": "shellShift",
+    "agree": true,
+    "status": "open",
+    "recommend": "own",
+    "why": "12.52 applies all normal barrage rules and changes only the target, which rules out 'bombs' for artillery and, read literally, allows 'all'. 12.33 and 12.34 give the shift to a target unit in the terrain, using the best cover only. A fortification is that cover, not something inside it, so excluding its own level is sensible but not written. 25.23 does list dumps inside fortifications as covered, which fits the default. 41.37 gives no shift for bombing a fortification."
+   }
+  ]
+ }
+]

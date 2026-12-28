@@ -15,7 +15,7 @@
 
   const newFight = () => ({ kind: "assault", role: "att", dir: "out", hexes: {}, use: {}, lose: {}, foe: [], extra: "", terrain: "clear", fort: 0, sides: [], road: false, mines: false, eng: false,
     probe: false, target: "infantry", unit: "", roll: "", truckRoll: "", foeSize: 1, foeMorale: 0, foeCoh: 0, foeMoraleRoll: "", foeRommel: false, mySize: "", myMorale: "", myCoh: "", myMoraleRoll: "", rommel: false,
-    noFuel: false, dry: false, noDef: false, pinnedAll: false, foePinned: "", foeRest: "", elsewhere: "", rollA: "", rollD: "", capDie: "", stay: 0, won: false, after: "" });
+    noFuel: false, dry: false, noDef: false, pinnedAll: false, foePinned: "", foeRest: "", at: "", ships: {}, hitOn: "", boat: false, guns: "", full: "", elsewhere: "", rollA: "", rollD: "", capDie: "", stay: 0, won: false, after: "" });
 
   /* ---------- ratings ---------- */
   /** Ratings per TOE point of a weapon ("cw|Matilda Mk.II") or of a unit code's own men or cars ("de:h"). */
@@ -131,13 +131,17 @@
     if (rs.length && u.cls !== "infantry" && rs.some((x) => x.r.prot != null)) return "armor";
     return rs.some((x) => ["artillery", "anti_tank", "anti_air"].includes(x.cat) || x.r.bar != null) ? "gun" : "infantry";
   }
+  /** Against a unit on table 12.6; against facilities and ships (12.5, 30.35) on table 41.5, with `part` the attack. Our ships add their Gun Ratings as Actual points (30.22). */
   function barrage(game, f) {
-    const raw = f.dir === "out" ? strength(ours(game, f)) : theirs(game, f).raw, points = actual(raw), cls = f.dir === "out" ? f.target : classOf(game, f.unit), city = f.terrain === "major_city";
+    const out = f.dir === "out", aim = out && E.AIMS[f.target] ? f.target : "", ships = out ? E.shipFire(game, f) : { list: [], used: [], points: 0 }, mine = out ? ours(game, f) : [];
+    const raw = !out ? theirs(game, f).raw : aim === "ship" ? E.againstShips(mine.filter(counts), ships.points) : strength(mine) + 10 * ships.points;
+    if (aim) { const part = E.shelling(game, { aim, raw, terrain: f.terrain, fort: f.fort, roll: f.roll }); return { raw, points: part.points, cls: aim, aim, part, ships, shift: part.shift, col: part.col, result: part.result, trucks: { result: null }, next: part.next }; }
+    const points = actual(raw), cls = out ? f.target : classOf(game, f.unit), city = f.terrain === "major_city";
     const fort = f.fort && (cls !== "armor" || city) ? C.shifts[`fortification_${f.fort}`].bar : 0, shift = Math.min(0, C.shifts[f.terrain].bar || 0, fort);
     const col = points ? Math.min(8, Math.floor((points - 1) / 2)) : -1, at = col < 0 ? -1 : col + shift, used = at < 0 ? -1 : at;
     const look = (table, c, roll) => { const r = c < 0 ? [0, 0, 0, 0] : hit(C.barrage[table][c], roll); return { toe: r[2], pin: !!r[3] && f.fort !== 3 }; };
     const odds = (table, c) => { const o = { none: 0, pin: 0, toe: [0, 0, 0, 0], expected: 0 }; for (const x of R36) { const r = look(table, c, x); o.toe[r.toe]++; if (r.pin) o.pin++; if (!r.toe && !r.pin) o.none++; o.expected += r.toe / 36; } return o; };
-    return { raw, points, cls, shift, col: used, columns: C.barrage[cls].length, odds: odds(cls, used), result: isD66(f.roll) ? look(cls, used, f.roll) : null,
+    return { raw, points, cls, shift, ships, col: used, columns: C.barrage[cls].length, odds: odds(cls, used), result: isD66(f.roll) ? look(cls, used, f.roll) : null,
       trucks: { odds: odds("truck", col), result: isD66(f.truckRoll) ? look("truck", col, f.truckRoll) : null }, next: points < 17 ? 10 * (2 * (col + 1) + 1) - 5 - raw : null };
   }
   const barrageLabel = (c) => (c < 0 ? "none" : c === 8 ? "17 or more" : `${2 * c + 1}\u2013${2 * c + 2}`);
@@ -270,12 +274,14 @@
   const needs = (list, f) => { const m = new Map(); for (const x of list) if (x.used > 0) m.set(x.hex, (m.get(x.hex) || 0) + x.used * ammoRate(f.kind, x.key || "cw:h", `${x.u.name} ${x.name}`)); return m; };
 
   function recordFight(game, f) {
-    const [issues, add] = E.issueList(), rulings = { ...E.defaultRulings(), ...game.rulings }, att = f.role === "att", list = ours(game, f), hexes = Object.keys(f.hexes).filter((h) => f.hexes[h]), used = list.filter((x) => x.used > 0), fire = fires(f);
+    const [issues, add] = E.issueList(), rulings = { ...E.defaultRulings(), ...game.rulings }, att = f.role === "att", list = ours(game, f), used = list.filter((x) => x.used > 0), fire = fires(f), guns = f.kind === "barrage" && f.dir === "out";
+    const salvo = guns ? E.shipFire(game, f) : { used: [], at: "" }, fleet = salvo.used, hexes = fleet.length && !used.length ? [] : Object.keys(f.hexes).filter((h) => f.hexes[h]);       // when only ships fire, no unit pays for it
     const r = f.kind === "assault" ? assault(game, f) : f.kind === "armor" ? armor(game, f) : barrage(game, f), probe = f.kind === "assault" && r.probe;
-    const units = hexes.flatMap((h) => unitsIn(game, h)), before = units.some((u) => segOf(u, f)), cost = r.left ? 0 : costOf(f, probe, before ? null : r.final), over = Object.values(game.units).some((u) => stale(u, f));
-    if (!hexes.length) add("stop", "Choose the hexes our units fight from.");
+    const units = hexes.flatMap((h) => unitsIn(game, h)), before = units.some((u) => segOf(u, f)), cost = r.left || (fleet.length && !used.length) ? 0 : costOf(f, probe, before ? null : r.final), over = Object.values(game.units).some((u) => stale(u, f));
+    if (fleet.length && !used.length) { /* ships need no units */ } else if (!hexes.length) add("stop", "Choose the hexes our units fight from.");
     else if (fire && !used.length && !(f.kind === "assault" && !att)) add("stop", "Enter how many TOE points we use.");
     if (f.kind === "barrage" && f.dir === "in" && !units.some((u) => u.id === f.unit)) add("stop", "Choose the unit being shelled.");
+    if (guns) shellRules(game, f, r, used, salvo, add);
     const seen = new Set(), once = (level, text, cite) => { if (!seen.has(text)) { seen.add(text); add(level, text, cite); } };
     for (const x of used) {
       const u = x.u;
@@ -296,7 +302,9 @@
       if (att && f.kind !== "barrage" && dryTanks(game, x)) { if (x.cat === "tank" || x.cat === "recce" && u.mob === "motorized") once("illegal", `${u.name} has no fuel and may not attack.`, "49.4"); else if (f.kind === "assault" && x.rides) once("illegal", `${u.name} has no fuel and must leave its trucks before it attacks.`, "49.4"); }
       if (att && u.flags.release === "II" && !u.stage.res2) once("cost", `${u.name} was released from Reserve II: 1 Disorganization for fighting.`, "18.24");
     }
-    if (f.kind === "barrage" && f.dir === "out" && new Set(used.map((x) => x.hex)).size > 1 && used.some((x) => x.u.nat === "Italian")) add("illegal", "Italian guns may combine a barrage only with units in the same hex. Record one barrage for each hex.", "12.14");
+    const wreck = fleet.find((x) => x.name === "San Giorgio"), aimed = f.kind === "barrage" ? [] : used.filter((x) => x.r && x.r.bar && x.u.stage.aim === "ship");
+    if (aimed.length) add("illegal", `${[...new Set(aimed.map((x) => x.u.name))].join(", ")} already fired at ships this stage. Guns that fire at ships may not fire at land units in the same stage.`, "30.35");
+    if (f.kind === "barrage" && f.dir === "out" && new Set([...used.map((x) => x.hex), ...(wreck ? [wreck.at] : [])]).size > 1 && (wreck || used.some((x) => x.u.nat === "Italian"))) add("illegal", "Italian guns may combine a barrage only with units in the same hex. Record one barrage for each hex.", "12.14");
     if (f.kind !== "barrage") for (const x of used) { const shot = stale(x.u, f) ? 0 : (x.u.stage.shot || {})[x.i] || 0; if (shot && shot + x.used > x.g.toe) once("cost", `${x.u.name} already used ${fmt(shot)} of these TOE points in this Combat Segment. A point fires anti-armor or assaults, not both, unless the target hex had no armor (up to half).`, "14.26, 14.23"); }
     if (!att && (f.kind === "assault" || (f.kind === "armor" && f.dir === "in"))) for (const h of hexes) if (unitsIn(game, h).some((u) => E.toeOf(u) > 0) && !have(game, h, "ammo") && !cargoAt(unitsIn(game, h), "ammo")) add("cost", `${h} has no ammunition. Units without ammunition surrender when they are assaulted or fired on by anti-armor.`, "15.15, 50.12");
     if (r.left) add("cost", "No defender is committed: every unit here retreats three hexes and takes 3 Disorganization, plus any from the move. Do not roll. Record the retreat under Plan a move.", "15.29");
@@ -320,7 +328,7 @@
     if (res && gone.hasGuns && res.guns > gone.guns) add("note", `Guns in the fight lose at least ${fmt(res.guns)} Vulnerability points as well. Entered so far: ${fmt(gone.guns)}.`, "15.84");
     if (f.kind === "armor" && f.dir === "in" && r.result > gone.armor && gone.hasArmor) add("note", `Remove armor with a total Protection of at least ${fmt(r.result)}, as far as there is any. Entered so far: ${fmt(gone.armor)}.${gone.halftracks ? " Halftracks alone count double, and at most 2 are lost in a segment (14.48)." : ""}`, "14.4");
     if (f.kind === "barrage" && f.dir === "in" && r.result && r.result.toe > gone.toe) add("note", `Remove ${fmt(r.result.toe)} TOE from the target. Entered so far: ${fmt(gone.toe)}. Motorized infantry also loses a Truck Point for each.`, "12.46");
-    const title = f.kind === "assault" ? `${att ? "We attack" : "We defend"}${probe ? " (Probe)" : ""} from ${hexes.join(", ")}` : `${f.kind === "barrage" ? "Barrage" : "Anti-armor fire"} ${f.dir === "out" ? "from" : "on"} ${hexes.join(", ")}`;
+    const from = [...hexes, ...fleet.map((x) => x.name)].join(", "), title = f.kind === "assault" ? `${att ? "We attack" : "We defend"}${probe ? " (Probe)" : ""} from ${hexes.join(", ")}` : `${f.kind === "barrage" ? "Barrage" : "Anti-armor fire"} ${f.dir === "out" ? "from" : "on"} ${from}${r.aim ? ` at ${E.AIMS[r.aim].name.toLowerCase()}${salvo.at ? `, ${E.airPlace(salvo.at)}` : ""}` : ""}`;
     return E.action(game, att || f.kind !== "assault" ? title : title.replace("from", "at"), issues, (n, lines) => {
       if (over) { newSegment(n); lines.push("A new Combat Segment: pins from the other half of the stage end"); }
       const paid = new Map();
@@ -333,11 +341,14 @@
       const fought = new Set(used.map((x) => x.u.id));
       for (const id of fought) { const u = n.units[id]; if (att && u.flags.release === "II" && !u.stage.res2) { u.stage.res2 = true; u.coh -= 1; lines.push(`${u.name}: 1 Disorganization, released from Reserve II`); } }
       if (f.kind === "assault" && att) for (const id of fought) { const st = n.units[id].stage, k = probe ? "probes" : "assaults"; st[k] = (st[k] || 0) + 1; }
-      if (f.kind !== "barrage") for (const x of used) { const st = n.units[x.u.id].stage; st.shot = { ...st.shot, [x.i]: ((st.shot || {})[x.i] || 0) + x.used }; st.segBy = f.role; }
+      if (f.kind !== "barrage") for (const x of used) { const st = n.units[x.u.id].stage; st.shot = { ...st.shot, [x.i]: ((st.shot || {})[x.i] || 0) + x.used }; st.segBy = f.role; if (x.r && x.r.bar && st.aim !== "ship") st.aim = "land"; }
       if (r.left) { for (const u of units) n.units[u.id].coh -= 3; lines.push("No defender committed: 3 Disorganization for every unit in the hex, and a retreat of three hexes"); }
       if (f.kind === "assault" && r.final != null && !r.left) lines.push(`Column ${C.assault[r.final].label}.${r.A ? ` Attacker rolled ${f.rollA}: ${fmt(r.A.pct)}%, ${fmt(r.A.lost)} Raw points lost.` : ""}${r.D ? ` Defender rolled ${f.rollD}: ${fmt(r.D.pct)}%, ${fmt(r.D.lost)} Raw points lost${r.D.retreat ? `, retreat ${r.D.retreat}` : ""}.` : ""}${r.A && r.A.engaged ? " Engaged." : ""}`);
       if (f.kind === "armor" && r.result != null) lines.push(`Rolled ${f.roll}: ${fmt(r.result)} Damage Points`);
-      if (f.kind === "barrage" && r.result) lines.push(`Rolled ${f.roll} against ${r.cls}: ${r.result.toe ? `${r.result.toe} TOE lost` : r.result.pin ? "pinned" : "no effect"}${r.result.toe && r.result.pin ? ", pinned" : ""}`);
+      if (fleet.length) { const b = n.fleet; for (const x of fleet) if (b && b.ships[x.name]) Object.assign(b.ships[x.name], { fired: E.stageKey(n), alx: E.FLEET_LIMITS.rest }); lines.push(`Ships firing: ${fleet.map((x) => `${x.name} ${fmt(x.points)}`).join(", ")}${game.side === "cw" ? ". They must spend the next two stages in Alexandria (30.25)" : ""}`); }
+      if (guns) for (const x of used) n.units[x.u.id].stage.aim = r.aim === "ship" ? "ship" : "land";
+      if (r.aim) { const p = r.part, A = E.AIMS[r.aim]; lines.push(`${fmt(p.points)} ${p.act ? "Actual" : "Bomb"} Points, ${p.col < 0 ? "too few for any effect" : `column ${p.label}, rolled ${p.roll}`}: ${E.hitWords(A.what, p.result || 0, null, "", r.aim)}`); if (p.result && ["fort", "road", "rail"].includes(r.aim)) E.hitWorks(n, A.what, salvo.at, p.result, { line: r.aim }, lines); else if (p.result) lines.push("Tell the enemy, who records the losses"); }
+      else if (f.kind === "barrage" && r.result) lines.push(`Rolled ${f.roll} against ${r.cls}: ${r.result.toe ? `${r.result.toe} TOE lost` : r.result.pin ? "pinned" : "no effect"}${r.result.toe && r.result.pin ? ", pinned" : ""}`);
       if (f.kind === "barrage" && f.dir === "in" && r.result && r.result.pin) Object.assign(n.units[f.unit].stage, { pin: true, wasPinned: true, segBy: f.role });
       for (const x of list) if (x.lost) { const u = n.units[x.u.id]; u.groups[x.i].toe -= x.lost; u.fuel = Math.min(u.fuel, Math.max(0, E.tankCapacity(u, rulings))); lines.push(`${u.name}: ${fmt(x.lost)} TOE of ${x.name} lost`);
         if (x.cat === "tank" && x.g.w) { n.markers.push({ id: ++n.seq, hex: x.hex, what: REF.weapons[x.g.w].name, n: x.lost, from: u.name, side: u.side, gt: n.gt, ops: n.ops, ...E.madeOf(u, null, x.i), dead: true }); lines.push(`Destroyed Tank Marker at ${x.hex}: ${fmt(x.lost)} ${REF.weapons[x.g.w].name} (14.5)`); } }
@@ -348,6 +359,27 @@
       if (!att && f.kind === "assault") E.exposeDummies(n, hexes, lines);
       if (f.kind === "armor" && f.dir === "in") E.exposeDummies(n, hexes.filter((h) => !list.some((x) => x.hex === h && x.r && x.r.prot != null && x.g.toe > x.lost)), lines);
     }, { r, cost, gone });
+  }
+  /** What guns and ships may fire at (12.23, 12.31, 12.5, 30.2, 30.35). */
+  function shellRules(game, f, r, used, salvo, add) {
+    const at = salvo.at, fleet = salvo.used, ship = r.aim === "ship", typed = normHex(f.at), names = (l) => [...new Set(l.map((x) => x.u.name))].join(", ");
+    if (!at) { if (r.aim || fleet.length || typed) add("stop", "Enter the hex they fire at."); }
+    else {
+      const far = [...new Set(used.map((x) => x.hex))].filter((h) => (ship ? h !== at : E.beside(h, at) === false));
+      if (far.length) add("illegal", ship ? `Guns fire only at ships in their own hex, not from ${far.join(", ")}.` : `Guns fire only at an adjacent hex. ${far.join(", ")} ${far.length > 1 ? "are" : "is"} not next to ${at}.`, ship ? "30.35" : "12.31");
+      if (r.aim === "fort" && (E.air(game).bombed || {})[at] === E.stageKey(game)) add("illegal", "A Fortification Level was already lost here this stage. One is the most allowed.", "41.37");
+      if (["road", "rail"].includes(r.aim) && E.worksAt(game, at)[r.aim] === "cut") add("stop", `The ${r.aim === "rail" ? "railroad" : "road"} at ${at} is already destroyed.`);
+    }
+    if (r.aim && r.part.col >= 0 && r.part.roll == null) add("stop", "Roll two dice, 11 to 66.", "41.5");
+    if (r.aim === "field") add("note", "Flying boat alighting areas cannot be hit by guns, only airfields, landing strips and basins.", "36.4"); if (r.aim && !r.part.act && !ship && fleet.length) add("note", "Ships have Actual points and this table wants Raw points: each Gun Point counts as 10.", "12.54, 30.22");
+    if (ship) { const weak = used.filter((x) => !E.emplaced(x.u) && !((x.r && x.r.vul) >= 6)); if (weak.length) add("illegal", `${names(weak)}: only guns with Vulnerability 6 or more, and emplaced guns, may fire at ships.`, "30.35"); if (game.side === "cw") add("illegal", "The Axis has no ships that guns can fire at.", "30.0"); }
+    const other = used.filter((x) => x.u.stage.aim === (ship ? "land" : "ship")); if (other.length) add("illegal", `${names(other)} already ${ship ? "fought land units or fired at land targets" : "fired at ships"} this stage. Guns that fire at ships may not fire at land units in the same stage.`, "30.35");
+    if (!ship) for (const x of used) { const most = ((REF.units[x.u.ref] || {}).land || {})[x.g.w]; if (most && x.used > most) add("illegal", `${x.u.name}: only ${fmt(most)} of its emplaced ${x.name} can fire at land targets.`, "4.45"); }
+    for (const x of fleet) {
+      if (x.fired) add("illegal", `${x.name} already bombarded this stage.`, "30.24"); if (at && x.reach === 0) add("illegal", `${x.name} at ${E.shipPlace(x.at)} cannot reach ${at}. ${x.name === "San Giorgio" ? (ship ? "She fires at ships in her own hex or the next one." : "She fires at land targets only in the next hex.") : x.s.far ? "It fires at its own hex or the next one." : "Only battleships and heavy cruisers fire into the next hex."}`, "30.21"); else if (x.blind) add("unknown", `${at} and ${E.shipPlace(x.at)} are on different maps. Check that they are adjacent.`, "30.21");
+      if (ship && game.side === "cw") add("illegal", "Ships do not fight ships.", "30.0"); if (x.name === "San Giorgio" && ship && at !== x.at) add("note", "The San Giorgio fires at ships in the next hex only through a sea hexside.", "30.17");
+    }
+    if (fleet.some((x) => x.name === "San Giorgio")) add("note", "The San Giorgio fires like an artillery unit: once in each Barrage Step.", "30.17");
   }
   /** A new Combat Segment: pins end and the CP of the fighting start again (11.25, 12.44). */
   function newSegment(n) { for (const u of Object.values(n.units)) { delete u.stage.seg; delete u.stage.pin; delete u.stage.segBy; delete u.stage.shot; } }

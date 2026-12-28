@@ -6,6 +6,9 @@ window.CNAFightUI = function (h) {
   const HEXES = Object.entries(REF.terrain).filter(([, t]) => t.kind === "hex").map(([k, t]) => [k, t.name]), SIDES = Object.entries(REF.terrain).filter(([, t]) => t.kind === "hexside").map(([k, t]) => [k, t.name]);
   const SIZES = [[5, "Division"], [3, "Super brigade or division shell"], [2, "Brigade"], [1, "Battalion or brigade shell"], [0, "Company or battalion shell"]];
   const LEVEL = { stop: "Needed", illegal: "Not allowed", cost: "Costs", note: "Note", unknown: "Check" };
+  const AIMS = Object.entries(E.AIMS).map(([k, x]) => [k, x.name]);
+  /** The enemy shells something of ours that is not a unit. */
+  const shelled = () => s.kind === "barrage" && s.dir === "in" && !!s.hitOn, job = (g) => (shelled() ? E.shellUs(g, s) : E.recordFight(g, s));
   let s = E.newFight(), last = null, seen = "";
   const broken = (a) => a.issues.filter((i) => i.level === "illegal").map((i) => i.text).join("|");
   const val = (path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), s);
@@ -20,21 +23,22 @@ window.CNAFightUI = function (h) {
   /* A new game starts a new form; a new stage keeps the set-up but not dice, losses or points used. */
   function sync(g) {
     const now = `${g.id} ${g.gt}/${g.ops}`; if (now === last) return;
-    if (!last || last.split(" ")[0] !== g.id) s = E.newFight(); else { used(); s.use = {}; }
+    if (!last || last.split(" ")[0] !== g.id) s = E.newFight(); else { used(); s.use = {}; s.ships = {}; }
     last = now;
   }
   function tab() {
     const g = game(); sync(g);
     const spots = [...new Set(Object.values(g.units).filter((u) => u.cls !== "convoy").map((u) => E.normHex(E.topOf(g, u).hex)).filter(E.validHex))].sort();
     for (const x of Object.keys(s.hexes)) if (!spots.includes(x)) delete s.hexes[x];
-    if (!spots.length) return `<section class="panel"><h2>Fight</h2><p class="empty">Place units in a hex first. Then work out barrages, anti-armor fire and assaults here.</p></section>`;
-    const list = E.ours(g, s), us = s.role === "att", a = E.recordFight(g, s), fires = s.kind === "assault" || s.dir === "out"; seen = broken(a);
+    if (!spots.length && !E.fleet(g).length && !E.giorgio(g)) return `<section class="panel"><h2>Fight</h2><p class="empty">Place units in a hex first. Then work out barrages, anti-armor fire and assaults here.</p></section>`;
+    const list = E.ours(g, s), us = s.role === "att", a = job(g), fires = s.kind === "assault" || s.dir === "out"; seen = broken(a);
     return `<div class="row views">${KINDS.map(([k, t]) => `<button data-act="f-kind" data-id="${k}" data-k="fk${k}" aria-pressed="${s.kind === k}">${t}</button>`).join("")}<span class="grow"></span><button data-act="f-segment" data-k="fseg">New Combat Segment</button><button data-act="f-clear" data-k="fclr">Clear</button></div>
       <div class="cols fight"><section class="panel">
         <div class="row">${sel("role", "Whose half", [["att", "Ours: we are phasing"], ["def", "Enemy's: they are phasing"]])}${s.kind === "assault" ? "" : sel("dir", "Who fires", [["out", "We fire"], ["in", "They fire at us"]])}</div>
-        <h2 style="margin-top:1rem">Our units</h2><div class="chips">${spots.map((x) => check(at(`hexes.${x}`), s.hexes[x], `${esc(x)} <span class="soft small">${esc(place(x))}</span>`)).join("")}</div>
-        ${ourTable(list, fires)}
-        ${s.kind === "barrage" && s.dir === "in" && list.length ? targetPick(g) : ""}
+        ${s.kind === "barrage" && s.dir === "in" ? `<div class="row" style="margin-top:.5rem">${sel("hitOn", "They fire at", [["", "A unit of ours"], ...AIMS.filter(([k]) => k !== "ship" || g.side === "cw")])}${shelled() ? hexBox("Its hex") : ""}${basinToo(g) ? tick("boat", "They fire at the flying boat basin") : ""}</div>` : ""}
+        ${shelled() ? "" : `<h2 style="margin-top:1rem">Our units</h2><div class="chips">${spots.map((x) => check(at(`hexes.${x}`), s.hexes[x], `${esc(x)} <span class="soft small">${esc(place(x))}</span>`)).join("")}</div>
+        ${ourTable(list, fires)}`}
+        ${s.kind === "barrage" && s.dir === "in" && !shelled() && list.length ? targetPick(g) : ""}${s.kind === "barrage" && s.dir === "out" ? shipPick(g) : ""}
         <h2 style="margin-top:1.2rem">The enemy</h2>${foePanel(us, fires)}
         <h2 style="margin-top:1.2rem">Ground${s.kind === "assault" ? " being attacked" : " of the target"}</h2>${ground()}</section>
       <section class="panel stick" id="result">${{ barrage: barrageResult, armor: armorResult, assault: assaultResult }[s.kind](a)}
@@ -42,7 +46,7 @@ window.CNAFightUI = function (h) {
         ${a.issues.length ? `<ul class="issues">${a.issues.map((i) => `<li class="${i.level === "stop" ? "unknown" : i.level}"><b>${LEVEL[i.level]}</b>${esc(i.text)}${cite(i.cite)}</li>`).join("")}</ul>` : ""}
         ${a.lines.length ? `<ul class="small">${a.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
         <button class="main" data-act="f-do" data-k="fdo"${a.blocked ? " disabled" : ""}>${a.legal || a.blocked ? "Record this" : "Record it anyway"}</button>
-        <p class="soft small">CP go to every unit in the chosen hexes, once for each Combat Segment at the dearest rate.${cite("11.2")}</p></section></div>`;
+        ${shelled() ? "" : `<p class="soft small">CP go to every unit in the chosen hexes, once for each Combat Segment at the dearest rate.${cite("11.2")}</p>`}</section></div>`;
   }
 
   function ourTable(list, fires) {
@@ -53,25 +57,33 @@ window.CNAFightUI = function (h) {
       ${fires ? `<td>${x.rate ? `<input type="number" min="0" max="${x.g.toe}" data-ff="use.${x.id}" data-k="fu${x.id}" aria-label="TOE points of ${esc(x.name)}, ${esc(x.u.name)}, used" value="${esc(s.use[x.id] || "")}">` : ""}</td>` : ""}
       <td><input type="number" min="0" max="${x.g.toe}" data-ff="lose.${x.id}" data-k="fl${x.id}" aria-label="TOE points of ${esc(x.name)}, ${esc(x.u.name)}, lost" value="${esc(s.lose[x.id] || "")}"></td></tr>`).join("")}</table></div>${fires ? `<div class="row" style="margin-top:.4rem"><button data-act="f-all" data-k="fall">Use everything</button><button data-act="f-none" data-k="fnone">Use none</button></div>` : ""}`;
   }
+  const hexBox = (label) => `<label class="f">${label}<input class="hex" maxlength="6" ${at("at")} value="${esc(s.at)}"></label>`;
+  /** Warships that can join the barrage. */
+  function shipPick(g) {
+    const l = E.shipFire(g, s).list; if (!l.length) return "";
+    const say = (x) => (x.fired ? "has fired" : x.reach == null ? `Gun Rating ${f(x.left)}` : x.reach ? `${f(x.points)} points${x.reach < 1 ? ", halved" : ""}` : "out of reach"), near = l.filter((x) => x.reach || s.ships[x.name] || x.reach == null);
+    return `<h3>Warships${cite("30.2")}</h3>${near.length ? `<div class="chips">${near.map((x) => check(at(`ships.${x.name}`), s.ships[x.name], `${esc(x.name)} <span class="soft small">${esc(E.shipPlace(x.at))}, ${say(x)}</span>`)).join("")}</div>` : `<p class="soft small">No ship of ours reaches this hex.</p>`}<p class="soft small">Gun Ratings count as Actual points. ${g.side === "cw" ? `Only battleships and heavy cruisers reach the next hex, at half strength. ` : ""}Ships cost no CP and no ammunition.</p>`;
+  }
+  const basinToo = (g) => { if (!shelled() || s.hitOn !== "field") return false; const x = E.shellFields(g, s.at); return x.land && x.basin; };
   function targetPick(g) {
     const units = Object.keys(s.hexes).filter((x) => s.hexes[x]).flatMap((x) => E.unitsIn(g, x)).filter((u) => E.toeOf(u) > 0);
     if (!units.some((u) => u.id === s.unit)) s.unit = units.length ? units[0].id : "";
     return units.length ? `<div class="row" style="margin-top:.6rem">${sel("unit", "Unit being shelled", units.map((u) => [u.id, u.name]))}<span class="soft small">Counts as ${{ infantry: "infantry", armor: "armor", gun: "guns" }[E.classOf(g, s.unit)]}</span></div>` : "";
   }
   function foePanel(us, fires) {
-    const foe = E.theirs(game(), s), needs = s.kind === "assault" || !fires, list = E.foeList(game().side === "cw" ? "ax" : "cw"), groups = [...new Set(list.map((x) => x.group))];
+    const ships = shelled() && s.hitOn !== "ship" && game().side === "ax" ? 10 * (+s.guns || 0) : 0, foe = E.theirs(game(), s), needs = s.kind === "assault" || !fires, list = E.foeList(game().side === "cw" ? "ax" : "cw"), groups = [...new Set(list.map((x) => x.group))];
     const pick = (i, v) => `<select data-ff="foe.${i}.k" data-k="ffk${i}" aria-label="Enemy type">${groups.map((q) => `<optgroup label="${q}">${opts(list.filter((x) => x.group === q).map((x) => [x.k, x.text]), v)}</optgroup>`).join("")}</select>`;
-    if (!needs) return s.kind === "barrage" ? `<div class="row">${sel("target", "The target is", [["infantry", "Infantry"], ["armor", "Armor"], ["gun", "Guns"]])}</div>` : `<p class="soft small">The enemy chooses which armor to lose.</p>`;
+    if (!needs) return s.kind === "barrage" ? `<div class="row">${sel("target", "The target is", [["infantry", "Infantry"], ["armor", "Armor"], ["gun", "Guns"], ...AIMS.filter(([k]) => k !== "ship" || game().side === "ax")])}${hexBox("Target hex")}</div>${s.target === "ship" ? `<p class="soft small">Guns in the same hex as the ships. Raw points are halved, except for emplaced guns and the San Giorgio.${cite("30.35, 30.39")}</p>` : ""}` : `<p class="soft small">The enemy chooses which armor to lose.</p>`;
     return `<p class="soft small">Your best estimate. Rows use the printed ratings; or type Raw points directly.</p>
       ${s.foe.map((x, i) => `<div class="row" style="margin-bottom:.35rem">${pick(i, x.k)}<input type="number" min="0" data-ff="foe.${i}.toe" data-k="fft${i}" aria-label="TOE points" value="${esc(x.toe)}"><span class="soft small">TOE at ${f((foe.rows.find((r) => r.k === x.k) || { rate: 0 }).rate)}</span><button class="link danger" data-act="f-foe-del" data-id="${i}" aria-label="Remove line ${i + 1}">Remove</button></div>`).join("")}
-      <div class="row"><button data-act="f-foe" data-k="ffoe">Add a type</button>${num("extra", "Other Raw points", 'min="0"')}<span class="soft small">Total ${f(foe.raw)} Raw</span></div>
+      <div class="row"><button data-act="f-foe" data-k="ffoe">Add a type</button>${num("extra", "Other Raw points", 'min="0"')}${shelled() ? (s.hitOn === "ship" ? num("full", "Emplaced guns and San Giorgio", 'min="0"') : game().side === "ax" ? num("guns", "Gun Ratings of ships", 'min="0" step="0.5"') : "") : ""}<span class="soft small">Total ${f(foe.raw + ships)} Raw${ships ? ", each Gun Point counted as 10" : ""}${shelled() && s.hitOn === "ship" ? ", halved against ships, plus the emplaced guns in full" : ""}</span></div>${shelled() && s.hitOn !== "ship" && game().side === "ax" ? `<p class="soft small">Halve the rating of a battleship or heavy cruiser that fires from the next hex.${cite("30.22")}</p>` : ""}
       ${s.kind === "assault" ? `<div class="row" style="margin-top:.5rem">${sel("foeSize", "Largest unit", SIZES)}${num("foeMorale", "Basic Morale", 'min="-3" max="3"')}${num("foeCoh", "Cohesion", 'min="-30" max="10"')}</div>
         <div class="chips">${us ? `${tick("noDef", "Nobody there can defend")}${tick("pinnedAll", "All defenders pinned")}${tick("noFuel", "Defending tanks have no fuel")}${tick("dry", "Defenders have no water")}` : ""}${game().side === "cw" ? tick("foeRommel", "Rommel is with them") : ""}</div>
         ${us ? `<div class="row">${num("foePinned", "Raw points pinned", 'min="0"')}${num("foeRest", "Raw points held back", 'min="0"')}<span class="soft small">These count only for losses.${cite("15.83")}</span></div>` : ""}` : ""}`;
   }
   /** What the Construction record says about our own hexes in this fight. */
   function standing() {
-    const g = game(), hexes = Object.keys(s.hexes).filter((x) => s.hexes[x]), def = s.kind === "assault" ? s.role === "def" : s.dir === "in"; if (!hexes.length) return null;
+    const g = game(), hexes = shelled() ? [s.at].filter(E.validHex) : Object.keys(s.hexes).filter((x) => s.hexes[x]), def = s.kind === "assault" ? s.role === "def" : s.dir === "in"; if (!hexes.length) return null;
     const f0 = def && hexes.length === 1 ? E.fortAt(g, hexes[0]).level : null, mines = s.kind !== "barrage" && hexes.some((x) => E.worksAt(g, x).mine === (def ? "real" : "enemy"));
     return (f0 != null && f0 !== +s.fort) || (mines && !s.mines) ? { fort: f0, mines, text: `${hexes.join(", ")}: ${[f0 != null ? `Fortification Level ${f0}` : "", mines ? `${def ? "our own" : "an enemy"} minefield` : ""].filter(Boolean).join(", ")}` } : null;
   }
@@ -85,7 +97,16 @@ window.CNAFightUI = function (h) {
 
   const big = (cells) => `<div class="big">${cells.map(([t, v]) => `<div>${t}<span class="num">${v}</span></div>`).join("")}</div>`;
   const more = (n, what) => (n > 0 ? `<p class="small">${f(n)} more Raw points reach the next ${what}.</p>` : "");
-  function barrageResult({ r, cost }) {
+  /** What each result does, and its chance. */
+  function shellResult({ r, cost }) {
+    const p = r.part, aim = shelled() ? s.hitOn : r.aim, A = E.AIMS[aim], share = shelled() && r.share && r.share.want ? r.share : null;
+    return `<h2>Fire at ${esc(A.name.toLowerCase())}${cite(aim === "ship" ? "30.35" : "12.5")}</h2>${p ? big([[p.act ? "Actual points" : "Bomb Points", f(p.points)], ["Column", p.col < 0 ? "none" : p.label], ...(cost == null ? [] : [["CP", f(cost)]])]) : ""}
+      ${!p || p.col < 0 ? `<p>${p && p.points ? "Too weak to have any effect." : "Enter what fires."}</p>` : `<table><tr><th>Result</th><th class="n">Chance</th></tr>${p.odds.map(([v, k]) => `<tr><td>${esc(E.hitWords(A.what, v, null, "", aim))}</td><td class="n">${pct(k)}</td></tr>`).join("")}</table>`}
+      ${p && p.shift ? `<p class="small">Shifted ${-p.shift} left for cover.${cite("12.33")}</p>` : ""}${p && p.next && s.dir === "out" ? `<p class="small">${f(p.next)} more ${p.act || aim !== "ship" ? "Raw points reach" : "Bomb Points reach"} the next column.</p>` : ""}
+      <h3>Roll</h3><div class="row">${dice("roll", "Two dice")}</div>${share ? `<h3>Lost: ${f(share.want)} ${share.want === 1 ? r.word.replace(/s$/, "") : r.word}</h3><p class="soft small">Spread as evenly as possible. Type other numbers to change it.</p><div class="scroll"><table>${share.parts.map((x) => `<tr><td>${esc(x.name)}</td><td class="n">of ${f(x.size)}</td><td class="n"><input type="number" min="0" max="${x.size}" style="width:4rem" ${at(`lose.${x.id}`)} aria-label="${esc(x.name)}: lost" placeholder="${f(x.auto)}" value="${esc(s.lose[x.id] == null ? "" : s.lose[x.id])}"></td></tr>`).join("")}</table></div>` : ""}`;
+  }
+  function barrageResult(a) {
+    if (shelled() || a.r.aim) return shellResult(a); const { r, cost } = a;
     const o = r.odds, t = r.trucks;
     return `<h2>Barrage</h2>${big([["Raw", f(r.raw)], ["Points", f(r.points)], ["Column", E.barrageLabel(r.col)], ["CP", f(cost)]])}
       ${r.col < 0 ? `<p>${r.raw ? "Too weak to have any effect." : "Enter the guns that fire."}</p>` : `<table><tr><th>Against ${{ infantry: "infantry", armor: "armor", gun: "guns" }[r.cls]}</th><th class="n">Chance</th></tr><tr><td>No effect</td><td class="n">${pct(o.none / 36)}</td></tr>${r.cls === "gun" ? "" : `<tr><td>Pinned, with or without loss</td><td class="n">${pct(o.pin / 36)}</td></tr>`}${[1, 2].map((n) => (o.toe[n] ? `<tr><td>${n} TOE lost</td><td class="n">${pct(o.toe[n] / 36)}</td></tr>` : "")).join("")}<tr><td>Average loss</td><td class="n">${f(o.expected)}</td></tr><tr><td>Trucks with the target: average loss</td><td class="n">${f(t.odds.expected)}</td></tr></table>`}
@@ -119,6 +140,8 @@ window.CNAFightUI = function (h) {
       ${r.final == null ? `<p class="soft small">${r.myOdds[0][0] === "s" && r.myOdds.length === 1 ? "Our side surrenders." : r.foeOdds[0][0] === "s" && r.foeOdds.length === 1 ? "The enemy surrenders." : "Enter both morale rolls to settle the column."}</p>` : r.A || r.D ? `<table><tr><th></th><th class="n">Loss</th><th class="n">Raw points</th><th></th></tr>${side("Attacker", r.A, true)}${side("Defender", r.D)}</table>${(r.A && r.A.captured) || (r.D && r.D.captured) ? `<div class="row">${sel("capDie", "Captured: one die", D6)}</div>` : ""}${r.D && r.D.retreat ? `<div class="row" style="margin-top:.3rem">${num("stay", "Hexes not retreated", `min="0" max="${r.D.retreat}"`)}<span class="soft small">Each adds 10% to the defender's loss.</span></div>` : ""}${r.overrun ? `<p class="small">An Overrun: everything in the hex counts for losses.${cite("15.77")}</p>` : ""}` : ""}`;
   }
 
+  /** Losses typed for one shelling do not fit the next result. */
+  const fresh = () => { if (shelled()) s.lose = {}; };
   const roll = () => 10 * (1 + Math.floor(Math.random() * 6)) + 1 + Math.floor(Math.random() * 6);
   const used = () => { s.lose = {}; for (const k of ["roll", "truckRoll", "rollA", "rollD", "myMoraleRoll", "foeMoraleRoll", "capDie"]) s[k] = ""; s.elsewhere = ""; s.stay = 0; s.won = false; s.after = ""; };
   return {
@@ -126,20 +149,21 @@ window.CNAFightUI = function (h) {
     show(kind) { sync(game()); if (s.kind !== kind) { s.kind = kind; used(); s.use = {}; } },
     act: {
       "f-kind": (k) => { s.kind = k; used(); s.use = {}; h.render(); }, "f-clear": () => { s = E.newFight(); h.render(); },
-      "f-roll": (k) => { s[k] = roll(); h.render(); },
-      "f-ground": () => { const k = standing(); if (k) { if (k.fort != null) { s.fort = k.fort; if (E.placeAt(game(), Object.keys(s.hexes).find((x) => s.hexes[x])).kind === "city") s.terrain = "major_city"; } if (k.mines) s.mines = true; } h.render(); },
-      "f-foe": () => { s.foe.push({ k: E.foeList(game().side === "cw" ? "ax" : "cw").find((x) => x.group === "Infantry").k, toe: 1 }); h.render(); }, "f-foe-del": (i) => { s.foe.splice(+i, 1); h.render(); },
+      "f-roll": (k) => { s[k] = roll(); fresh(); h.render(); },
+      "f-ground": () => { const k = standing(); if (k) { fresh(); if (k.fort != null) { s.fort = k.fort; if (E.placeAt(game(), shelled() ? s.at : Object.keys(s.hexes).find((x) => s.hexes[x])).kind === "city") s.terrain = "major_city"; } if (k.mines) s.mines = true; } h.render(); },
+      "f-foe": () => { s.foe.push({ k: E.foeList(game().side === "cw" ? "ax" : "cw").find((x) => x.group === "Infantry").k, toe: 1 }); fresh(); h.render(); }, "f-foe-del": (i) => { s.foe.splice(+i, 1); fresh(); h.render(); },
       "f-all": () => { for (const x of E.ours(game(), s)) if (x.rate && !x.idle && !x.pin) s.use[x.id] = x.g.toe; h.render(); }, "f-none": () => { s.use = {}; h.render(); },
       "f-segment": () => { if (!Object.values(game().units).some((u) => u.stage.seg || u.stage.pin || u.stage.segBy)) return toast("Nothing has fought in this Combat Segment yet."); edit("New Combat Segment", (n) => E.newSegment(n), ["Pins end. Fighting costs CP again."]); used(); s.use = {}; },
-      "f-do": () => { try { const a = E.recordFight(game(), s), bad = broken(a); if (bad && bad !== seen) { h.render(); return toast(a.issues.find((i) => i.level === "illegal").text); } const next = E.enact(game(), a); used(); setGame(next); toast("Recorded. Undo takes it back."); } catch (e) { toast(e.message); } },
+      "f-do": () => { try { const a = job(game()), bad = broken(a); if (bad && bad !== seen) { h.render(); return toast(a.issues.find((i) => i.level === "illegal").text); } const next = E.enact(game(), a); used(); s.ships = {}; setGame(next); toast("Recorded. Undo takes it back."); } catch (e) { toast(e.message); } },
     },
     change(el) {
       const d = el.dataset;
       if (d.fside) { s.sides = el.checked ? [...s.sides, d.fside] : s.sides.filter((x) => x !== d.fside); later(); return true; }
       if (!d.ff) return false;
       const dot = d.ff.indexOf("."), box = dot < 0 ? s : s[d.ff.slice(0, dot)], rest = d.ff.slice(dot + 1), limit = (n) => Math.max(el.min === "" ? -Infinity : +el.min, Math.min(el.max === "" ? Infinity : +el.max, Math.round(n) || 0));
-      const v = el.type === "checkbox" ? el.checked : el.type === "number" ? (el.value === "" ? "" : limit(+el.value)) : ["fort", "foeSize"].includes(d.ff) ? +el.value : el.value;
-      if (d.ff.startsWith("foe.")) { const [i, k] = rest.split("."); s.foe[+i][k] = v; } else box[dot < 0 ? d.ff : rest] = v;
+      const v = el.type === "checkbox" ? el.checked : el.type === "number" ? (el.value === "" ? "" : d.ff === "guns" ? Math.max(0, Math.round(2 * +el.value) / 2) : limit(+el.value)) : ["fort", "foeSize"].includes(d.ff) ? +el.value : el.value;
+      if (d.ff.startsWith("foe.")) { const [i, k] = rest.split("."); s.foe[+i][k] = v; fresh(); } else box[dot < 0 ? d.ff : rest] = v;
+      if (d.ff === "at") s.at = E.normHex(v); if (["dir", "target", "hitOn"].includes(d.ff)) used(); if (d.ff === "dir") s.at = ""; if (["dir", "hitOn", "at"].includes(d.ff)) s.boat = false; if (shelled() && ["at", "boat", "roll", "terrain", "fort", "extra", "guns", "full"].includes(d.ff)) s.lose = {};
       if (d.ff === "terrain") { if (v === "major_city" && s.fort < 2) s.fort = 2; }
       if (d.ff === "role") { s.probe = false; used(); s.use = {}; }
       later(); return true;

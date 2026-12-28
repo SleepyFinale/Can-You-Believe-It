@@ -13,7 +13,7 @@
   const PATHS = [["none", "Off road"], ["road", "Road"], ["track", "Track"], ["rail", "Railroad"]];
   const SIDE = { cw: "Commonwealth", ax: "Axis" };
   const WEATHER = [["normal", "Normal"], ["hot", "Hot"], ["sandstorm", "Sandstorm"], ["rainstorm", "Rainstorm"]];
-  const TABS = [["turn", "This turn"], ["plan", "Plan a move"], ["forces", "Forces"], ["fight", "Fight"], ["supply", "Supplies"], ["repair", "Repair"], ["replace", "Replacements"], ["sea", "Ports"], ["works", "Construction"], ["patrol", "Patrols"], ["air", "Air"], ["campaign", "Campaign"], ["log", "Log"], ["rules", "House rules"]];
+  const TABS = [["setup", "Set-up"], ["turn", "This turn"], ["plan", "Plan a move"], ["forces", "Forces"], ["fight", "Fight"], ["supply", "Supplies"], ["repair", "Repair"], ["replace", "Replacements"], ["sea", "Ports"], ["works", "Construction"], ["patrol", "Patrols"], ["air", "Air"], ["campaign", "Campaign"], ["log", "Log"], ["rules", "House rules"]];
 
   let games = [], game = null, tab = "plan", plan = E.newPlan([]), rolls = {}, optionA = null, picked = null, saveError = false, conflict = false, table = false, lastRoute = null, lastStart = "", logq = "";
   const openUnit = (id) => { picked = id; tab = "forces"; table = false; render(); };
@@ -48,7 +48,7 @@
   async function reload() { try { games = await CNAStore.list(); note(); } catch { /* keep the list in memory */ } }
   function setGame(g) { g.rev = (game.rev || 0) + 1; game = g; rolls = {}; for (const p of [plan, optionA && optionA.plan]) if (p) p.ids = p.ids.filter((id) => g.units[id]); save(); later(); }
   const edit = (title, change, lines = []) => setGame(E.commit(game, title, lines, change));
-  function openGame(g) { g.rulings = { ...E.defaultRulings(), ...g.rulings }; E.airUpgrade(g); game = g; conflict = false; plan = E.newPlan([]); rolls = {}; optionA = null; lastRoute = null; logq = ""; picked = null; tab = Object.keys(g.units).length ? "turn" : "forces"; render(); }
+  function openGame(g) { g.rulings = { ...E.defaultRulings(), ...g.rulings }; E.airUpgrade(g); game = g; conflict = false; plan = E.newPlan([]); rolls = {}; optionA = null; lastRoute = null; logq = ""; picked = null; tab = setupUI.open(g) ? "setup" : Object.keys(g.units).length ? "turn" : "forces"; render(); }
   const roll2 = () => 10 * (1 + Math.floor(Math.random() * 6)) + 1 + Math.floor(Math.random() * 6);
 
   /* ---------- rendering, keeping the cursor where it was ---------- */
@@ -87,14 +87,14 @@
   }
 
   function shell() {
-    const w = game.weather;
+    const w = game.weather, setting = E.settingUp(game); if (tab === "setup" && !setting) tab = "turn";
     return `<header class="top"><div><h1>${esc(game.name)}</h1><span class="soft small">${SIDE[game.side]}</span></div>
       <div class="date"><b>${esc(E.dateOf(game.gt))}</b><br><span class="soft small">Game-Turn ${esc(game.gt)}, Operations Stage ${esc(game.ops)}</span></div>
       <button data-act="weather" data-k="weather">Weather: ${esc(WEATHER.find((x) => x[0] === w.kind)[1])}${w.maps.length ? ` on ${w.maps.join(", ")}` : ""}${w.set ? "" : " (not rolled)"}</button>
       <div class="grow"></div>
       <div class="row"><button data-act="undo" ${game.log.length && game.log[game.log.length - 1].undo ? `title="${esc(game.log[game.log.length - 1].title)}"` : "disabled"}>Undo</button><button data-act="end">End Operations Stage</button><button data-act="home">All games</button></div></header>
-      <nav>${TABS.map(([k, t]) => `<button data-act="tab" data-id="${k}"${tab === k ? ' aria-current="page"' : ""}>${t}${k === "supply" && E.dueNow(game).length ? ` (${E.dueNow(game).length} due)` : ""}</button>`).join("")}</nav>
-      <main>${{ turn: turnUI.tab, fight: fightUI.tab, plan: planTab, forces: forcesTab, supply: supplyTab, repair: repairUI.tab, replace: replaceUI.tab, sea: portUI.tab, works: buildUI.tab, patrol: patrolUI.tab, air: airUI.tab, campaign: campaignUI.tab, log: logTab, rules: rulesTab }[tab]()}</main>`;
+      <nav>${TABS.filter(([k]) => k !== "setup" || setting).map(([k, t]) => `<button data-act="tab" data-id="${k}"${tab === k ? ' aria-current="page"' : ""}>${t}${k === "supply" && E.dueNow(game).length ? ` (${E.dueNow(game).length} due)` : ""}</button>`).join("")}</nav>
+      <main>${{ setup: setupUI.tab, turn: turnUI.tab, fight: fightUI.tab, plan: planTab, forces: forcesTab, supply: supplyTab, repair: repairUI.tab, replace: replaceUI.tab, sea: portUI.tab, works: buildUI.tab, patrol: patrolUI.tab, air: airUI.tab, campaign: campaignUI.tab, log: logTab, rules: rulesTab }[tab]()}</main>`;
   }
 
   /* ---------- unit lists ---------- */
@@ -289,10 +289,10 @@
   /* Keep something that is not part of the log, such as a tick on the turn list. */
   const quiet = (g) => { g.rev = (game.rev || 0) + 1; game = g; save(); later(); };
   const shared = { esc, opts, cite, check, place, toast, edit, setGame, quiet, later: () => later(), render: () => render(), game: () => game, isOpen: (k) => (openSet.has(k) ? " open" : ""), openUnit };
-  const fightUI = CNAFightUI(shared), turnUI = CNATurnUI(shared), repairUI = CNARepairUI(shared), replaceUI = CNAReplaceUI(shared), portUI = CNAPortUI(shared), buildUI = CNABuildUI(shared), patrolUI = CNAPatrolUI(shared), airUI = CNAAirUI(shared), campaignUI = CNACampaignUI({ ...shared, addUnits: (keys) => addDialog(keys) }), armyUI = CNAArmyUI({ ...shared, showArmy: () => { tab = "forces"; table = true; } });
+  const fightUI = CNAFightUI(shared), turnUI = CNATurnUI(shared), repairUI = CNARepairUI(shared), replaceUI = CNAReplaceUI(shared), portUI = CNAPortUI(shared), buildUI = CNABuildUI(shared), setupUI = CNASetupUI(shared), patrolUI = CNAPatrolUI(shared), airUI = CNAAirUI(shared), campaignUI = CNACampaignUI({ ...shared, addUnits: (keys) => addDialog(keys) }), armyUI = CNAArmyUI({ ...shared, showArmy: () => { tab = "forces"; table = true; } });
   const go = (to) => {
     if (to === "arrivals" || to === "reserve") { const box = $(`#${to}`); if (to === "reserve") { openSet.add("hold"); render(); } return ($(`#${to}`) || box).scrollIntoView(); }
-    if (to === "repair" || to === "replace" || to === "works" || to === "patrol" || to === "campaign") { tab = to; return render(); }
+    if (to === "repair" || to === "replace" || to === "works" || to === "patrol" || to === "campaign" || to === "setup") { tab = to; return render(); }
     if (/^air/.test(to)) { if (to !== "air") airUI.show(to.slice(4)); tab = "air"; return render(); }
     if (/^sea/.test(to)) { if (to !== "sea") portUI.show(to.slice(4)); tab = "sea"; return render(); }
     if (["barrage", "armor", "assault"].includes(to)) { fightUI.show(to); tab = "fight"; return render(); }
@@ -304,7 +304,7 @@
   }
   const rulesTab = () => `<section class="panel"><h2>House rules</h2><p>The rulebook is silent or contradicts itself on these points. Each starts at a suggested default. A change applies from now on.</p>
     ${E.RULINGS.map((r) => `<h3>${esc(r.title)}${cite(r.cases)}</h3><p class="soft small">${esc(r.why)}</p><div class="chips">${r.options.map(([k, t], i) => `<label class="c"><input type="radio" name="${r.key}" data-rule="${r.key}" data-k="q${r.key}${k}" value="${k}"${game.rulings[r.key] === k ? " checked" : ""}> ${esc(t)}${i ? "" : " (default)"}</label>`).join("")}</div>`).join("")}
-    <h2 style="margin-top:1.6rem">What this version does not work out</h2><p>The coast: check that a ship stands in a sea or coastal hex, that a sea hexside lies between the San Giorgio and her target, and that a railroad you record is the one printed on the map. Raiders carried by warships are left to you, and so is the terrain of an airdrop. Planes that join a raid on Malta from outside the game fly from Italy and Sicily in the same proportion as the planes there. Commonwealth planes the enemy captures are left to you. Which guns are Forward or Back in a fight is left to you, and so are captured guns, trucks and tanks: add them to a unit by hand. Hexes where two maps overlap are treated as two hexes, so use one number for each. The app does not know when an enemy captures broken-down vehicles, or that a tank squadron can hold 3 tank points at no Stacking Points. It does not yet set up a scenario from its printed deployment, or check that an attachment fits the formation charts.</p></section>`;
+    <h2 style="margin-top:1.6rem">What this version does not work out</h2><p>The coast: check that a ship stands in a sea or coastal hex, that a sea hexside lies between the San Giorgio and her target, and that a railroad you record is the one printed on the map. Raiders carried by warships are left to you, and so is the terrain of an airdrop. Planes that join a raid on Malta from outside the game fly from Italy and Sicily in the same proportion as the planes there. Commonwealth planes the enemy captures are left to you. Which guns are Forward or Back in a fight is left to you, and so are captured guns, trucks and tanks: add them to a unit by hand. Hexes where two maps overlap are treated as two hexes, so use one number for each. The app does not know when an enemy captures broken-down vehicles, or that a tank squadron can hold 3 tank points at no Stacking Points. At set-up, limits given in words, such as "in Egypt" or "not east of", are shown but not checked, and so is stacking. It does not check that an attachment fits the formation charts.</p></section>`;
 
   /* ---------- dialogs ---------- */
   function dialog(html) { const d = $("#dialog"); d.innerHTML = html; if (!d.open) d.showModal(); }
@@ -318,7 +318,7 @@
     const sc = REF.scenarios;
     dialog(`<h2>New game</h2><div class="row"><label class="f grow">Name<input id="gname" value="Our campaign" autofocus></label><label class="f">You keep the books for<select id="gside">${opts([["cw", "Commonwealth"], ["ax", "Axis"]], "cw")}</select></label></div>
       <div class="row" style="margin-top:.6rem"><label class="f grow">Scenario<select id="gsc">${opts([...sc.map((s) => [s.id, `${s.name} (GT ${s.gt})`]), ["", "Another date"]], "race-for-tobruk")}</select></label><label class="f">Game-Turn<input id="ggt" type="number" min="1" max="111"></label><label class="f">Stage<input id="gops" type="number" min="1" max="3"></label></div>
-      <p class="soft small">This sets the date. You place units and supplies yourself from the scenario pages. Keep one game per side, so neither player sees the other's figures.</p><div class="row end"><button data-close>Cancel</button><button class="main" id="gok">Create</button></div>`);
+      <p class="soft small">A scenario opens on its Set-up page, which places the printed units, trucks and supplies. With another date you place them yourself. Keep one game per side, so neither player sees the other's figures.</p><div class="row end"><button data-close>Cancel</button><button class="main" id="gok">Create</button></div>`);
     const set = () => { const s = sc.find((x) => x.id === $("#gsc").value); if (s) { $("#ggt").value = s.gt; $("#gops").value = s.ops; } }; set(); $("#gsc").onchange = set;
     $("#ggt").oninput = $("#gops").oninput = () => { $("#gsc").value = ""; };
     $("#gok").onclick = () => {
@@ -376,7 +376,7 @@
       need([u.max, u.morale, u.cpaSet].every((x) => x == null || num(x)));
       nums(u.trucks, E.TRUCKS); nums(u.cargo, E.SUPPLIES); nums(u.stage, ["own", "enemy", "bp", "bpLight"]); need(obj(u.stage.cols) && obj(u.flags) && [undefined, "lift", "drop"].includes(u.stage.flown) && [u.dropped, u.short, u.dry, u.stage.lag, u.stage.cargoCap, u.stage.moveCp, u.stage.wateredTrucks, u.stage.waterPaid, u.stage.assaults, u.stage.probes, u.stage.towN].every((x) => x == null || num(x)) && [undefined, "I", "II"].includes(u.stage.reserve) && [undefined, "ship", "land"].includes(u.stage.aim) && [undefined, true, false, "next"].includes(u.stage.freed) && ["none", "I", "II", undefined].includes(u.flags.release) && (u.stage.legs == null || (Array.isArray(u.stage.legs) && u.stage.legs.every((g) => obj(g) && num(g.n) && num(g.cp)))) && (u.stage.seg == null || num(u.stage.seg)) && (u.stage.shot == null || (obj(u.stage.shot) && Object.values(u.stage.shot).every(num))));
     };
-    const marks = (list) => { need(Array.isArray(list)); list.forEach((m) => { nums(m, ["id", "n", "gt", "ops"]); need(int(m.id) && str(m.what) && str(m.from) && str(m.hex) && SIDE[m.side] && (m.w == null || REF.weapons[m.w]) && (m.truck == null || E.TRUCKS.includes(m.truck)) && (m.code == null || REF.codes[m.code]) && ["", "cw", "de", "it", undefined].includes(m.nat) && [m.towed, m.tried, m.towBy].every((x) => x == null || str(x)) && (m.towCp == null || num(m.towCp))); need(!m.cargo || (obj(m.cargo) && Object.values(m.cargo).every(num))); }); };
+    const marks = (list) => { need(Array.isArray(list)); list.forEach((m) => { nums(m, ["id", "n", "gt", "ops"]); need(int(m.id) && str(m.what) && str(m.from) && str(m.hex) && SIDE[m.side] && (m.w == null || REF.weapons[m.w]) && (m.truck == null || E.TRUCKS.includes(m.truck)) && (m.code == null || REF.codes[m.code]) && ["", "cw", "de", "it", undefined].includes(m.nat) && [m.towed, m.tried, m.towBy].every((x) => x == null || str(x)) && (m.wait == null || (Array.isArray(m.wait) && m.wait.length === 2 && m.wait.every(int))) && (m.towCp == null || num(m.towCp))); need(!m.cargo || (obj(m.cargo) && Object.values(m.cargo).every(num))); }); };
     const texts = (o, keys) => keys.forEach((k) => need(o[k] == null || str(o[k]))), maybe = (o, keys) => keys.forEach((k) => need(o[k] == null || num(o[k])));
     const extra = (x) => {
       if (x.places != null) { need(obj(x.places)); Object.entries(x.places).forEach(([h, p]) => { need(E.validHex(h) && obj(p) && ["", "village", "bir", "oasis", undefined].includes(p.kind) && ["real", "none", "dummy", undefined].includes(p.dump) && ["ok", "depleted", "poisoned", undefined].includes(p.well) && ["", "pipe", "rail", undefined].includes(p.pipe) && ["", "none", "temp", "major", undefined].includes(p.repair) && (!p.feed || (str(p.feed) && E.validHex(p.feed)))); maybe(p, ["guards", "prisoners", "drawn"]); texts(p, ["tried", "blown", "walked"]); }); }
@@ -437,15 +437,19 @@
       rail: (v) => { const hexes = (l) => Array.isArray(l) && l.every((h) => str(h) && E.validHex(h)); return obj(v) && Array.isArray(v.line) && v.line.every(hexes) && hexes(v.foe); },
       gone: (v) => {
         const strs = (l) => Array.isArray(l) && l.every(str); need(obj(v) && obj(v.picks) && Object.values(v.picks).every(strs) && strs(v.skip) && strs(v.trucks) && Array.isArray(v.list) && Array.isArray(v.vol));
-        v.list.forEach((x) => { need(obj(x) && [x.n, x.gt, x.ops].every(int) && (x.key == null || str(x.key)) && [x.lost, x.vol].every((y) => y == null || y === true) && obj(x.units)); Object.entries(x.units).forEach(([k, u]) => unit(k, u)); kin(x.units); });
+        v.list.forEach((x) => { need(obj(x) && [x.n, x.gt, x.ops].every(int) && (x.key == null || str(x.key)) && (x.due == null || str(x.due)) && [x.lost, x.vol].every((y) => y == null || y === true) && obj(x.units)); Object.entries(x.units).forEach(([k, u]) => unit(k, u)); kin(x.units); });
         return v.vol.every((x) => obj(x) && /^u\d+$/.test(x.id) && str(x.name) && int(x.gt) && (x.back == null || int(x.back)));
       },
       score: (v) => obj(v) && obj(v.hold) && Object.entries(v.hold).every(([k, w]) => REF.campaign.hold.some((p) => p.name === k) && ["", "cw", "ax"].includes(w)) && obj(v.rp) && Object.entries(v.rp).every(([k, n]) => ["cw", "ax"].includes(k) && (n == null || num(n))) && (v.vol == null || num(v.vol)),
       rommel: (v) => obj(v) && str(v.hex) && E.validHex(v.hex) && str(v.at) && num(v.cp), scenario: (v) => REF.scenarios.some((x) => x.id === v),
+      setup: (v) => {
+        const strs = (l) => Array.isArray(l) && l.every(str), n0 = (o, keys) => keys.every((k) => int(o[k]) && o[k] >= 0); need(obj(v) && strs(v.land) && strs(v.did) && obj(v.trucks) && obj(v.dumps));
+        return Object.values(v.trucks).every((l) => Array.isArray(l) && l.every((x) => obj(x) && str(x.at) && obj(x.n) && n0(x.n, E.TRUCKS))) && Object.values(v.dumps).every((l) => Array.isArray(l) && l.every((x) => obj(x) && str(x.hex) && E.validHex(x.hex) && n0(x, E.SUPPLIES) && [undefined, true].includes(x.dummy) && [undefined, true].includes(x.have)));
+      },
       mend: (v) => obj(v) && str(v.at) && Array.isArray(v.keys) && v.keys.every(str),
     };
     if (g && g.guide != null) need(obj(g.guide) && (g.guide.done == null || (Array.isArray(g.guide.done) && g.guide.done.every(str))) && (g.guide.dice == null || (obj(g.guide.dice) && Object.values(g.guide.dice).every((d) => d === "" || (int(d) && d >= 1 && d <= 6)))));
-    const OPTIONAL = ["note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air", "fleet", "rail", "gone", "score", "rommel", "scenario"];
+    const OPTIONAL = ["note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air", "fleet", "rail", "gone", "score", "rommel", "scenario", "setup"];
     need(obj(g) && g.format === 1 && obj(g.units) && Array.isArray(g.log));
     for (const k of Object.keys(TEST)) need(g[k] == null ? OPTIONAL.includes(k) : TEST[k](g[k]));
     Object.entries(g.units).forEach(([k, u]) => unit(k, u)); kin(g.units); stocks(g.stocks);
@@ -473,7 +477,7 @@
   function charge(n, id, cp) { const u = n.units[id], m = E.inPlace(n, id).find((x) => x.u.id === id), dp = E.dpFor(E.workCpa(n, id), u.stage.own + u.stage.enemy, cp); u.stage.own += cp; u.coh -= dp; if (E.rides(m)) u.stage.rode = (u.stage.rode || 0) + cp; }
 
   const ACT = {
-    ...supplyUI.act, ...fightUI.act, ...turnUI.act, ...repairUI.act, ...replaceUI.act, ...portUI.act, ...buildUI.act, ...patrolUI.act, ...airUI.act, ...campaignUI.act, ...armyUI.act, go, "army-table": (x) => { table = x === "1"; render(); },
+    ...supplyUI.act, ...fightUI.act, ...turnUI.act, ...repairUI.act, ...replaceUI.act, ...portUI.act, ...buildUI.act, ...setupUI.act, ...patrolUI.act, ...airUI.act, ...campaignUI.act, ...armyUI.act, go, "army-table": (x) => { table = x === "1"; render(); },
     new: newDialog, import: importFile, add: (id) => addDialog(id ? E.arriving(game, id) : null), weather: weatherDialog,
     open: async (id) => { const mine = games.find((g) => g.id === id); if (!saveError) await reload(); openGame(games.find((g) => g.id === id) || mine); },
     export: async (id) => { const mine = games.find((g) => g.id === id); if (!saveError) await reload(); download(games.find((g) => g.id === id) || mine); },
@@ -544,7 +548,7 @@
     else if (readPlan(el)) later();                            // after focus has moved on
     else if (d.logq != null) { logq = el.value; later(); }
     else if (d.rule) edit(`House rule: ${E.RULINGS.find((r) => r.key === d.rule).title}`, (n) => { n.rulings[d.rule] = el.value; });
-    else if (supplyUI.change(el) || fightUI.change(el) || turnUI.change(el) || repairUI.change(el) || replaceUI.change(el) || portUI.change(el) || buildUI.change(el) || patrolUI.change(el) || airUI.change(el) || campaignUI.change(el) || armyUI.change(el)) { /* done */ }
+    else if (supplyUI.change(el) || fightUI.change(el) || turnUI.change(el) || repairUI.change(el) || replaceUI.change(el) || portUI.change(el) || buildUI.change(el) || setupUI.change(el) || patrolUI.change(el) || airUI.change(el) || campaignUI.change(el) || armyUI.change(el)) { /* done */ }
     else if (d.stock) { const v = numeric(el); edit(`${cap(d.s)} at ${d.stock}: ${f((game.stocks[d.stock] || {})[d.s] || 0)} to ${f(v)}`, (n) => { n.stocks[d.stock] = n.stocks[d.stock] || { ammo: 0, fuel: 0, stores: 0, water: 0 }; n.stocks[d.stock][d.s] = v; }); }
     else if (d.u) editUnit(el);
   });

@@ -91,7 +91,8 @@
   /** Percent of `size` points, rounded up. A single point ignores 10% where the chart says so (22.25). */
   const share = (size, pct, lone) => (!pct || !size || (size === 1 && lone) ? 0 : pct === 33 ? Math.ceil(size / 3) : Math.ceil(size * pct / 100 - 1e-9));
   const rowFor = (die) => R.broken.find((r) => die >= r.min && die <= r.max);
-  const fresh = (game, m, where) => m.tried !== stageKey(game) && (m.towed !== stageKey(game) || (where === "field" && !!m.grabbed));
+  const waits = (game, m) => !!m.wait && 3 * game.gt + game.ops < 3 * m.wait[0] + m.wait[1];
+  const fresh = (game, m, where) => !waits(game, m) && m.tried !== stageKey(game) && (m.towed !== stageKey(game) || (where === "field" && !!m.grabbed));
   const deadColumn = (game, g, where) => (where === "field" ? "field" : game.side === "cw" ? "cw" : { de: "de", it: "it", cw: "axcw" }[g.nat]);
 
   /** `o`: hex, key (group), where (field, temp, major), n, die, dice (list, for destroyed tanks), pick (truck size first), zoc, bombed (0 to 2), alone (leave the squadron out). */

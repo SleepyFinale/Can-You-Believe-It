@@ -83,7 +83,7 @@
   const at = (r) => r.gt * 10 + (r.ops || 1);
   function upcoming(game, turns = 4) {
     const from = game.gt * 10 + game.ops, to = (game.gt + turns) * 10 + 3, have = new Set(Object.values(game.units).map((u) => u.ref)), groups = new Map(), slot = (gt, ops) => { const k = `${gt}/${ops}`; if (!groups.has(k)) groups.set(k, { gt, ops, units: [], printed: [], events: [] }); return groups.get(k); };
-    for (const [k, u] of Object.entries(REF.units)) if (u.side === game.side && Array.isArray(u.arr) && !have.has(k)) { const [gt, ops] = u.arr, n = gt * 10 + (ops || 1); if (n >= from && n <= to) slot(gt, ops || 1).units.push(k); }
+    for (const [k, u] of Object.entries(REF.units)) if (u.side === game.side && !have.has(k) && Array.isArray(E.arrivalOf(game, k))) { const [gt, ops] = E.arrivalOf(game, k), n = gt * 10 + (ops || 1); if (n >= from && n <= to) slot(gt, ops || 1).units.push(k); }
     for (const s of REF.schedule) if (s.side === game.side && at(s) >= from && at(s) <= to) slot(s.gt, s.ops).printed.push(s);
     for (const e of REF.events) if ((e.side === game.side || e.side === "both") && (e.ops ? at(e) >= from : e.gt >= game.gt) && e.gt <= game.gt + turns) slot(e.gt, e.gt === game.gt ? Math.max(e.ops || 1, game.ops) : e.ops || 1).events.push(e.text);
     return [...groups.values()].sort((a, b) => at(a) - at(b));
@@ -100,6 +100,7 @@
     for (const k of E.dueNow(game)) add("cost", k === "stores" ? "Weekly stores and evaporation are not recorded for this Game-Turn." : "Water, or stores for prisoners, is not issued for this stage.", k === "stores" ? "51.1" : "52.4", { view: k });
     const now = upcoming(game, 0).filter((g) => g.gt === game.gt && g.ops === game.ops); const due = sum(now, (g) => g.units.length);
     if (due) add("note", `${due} unit${due > 1 ? "s" : ""} arrive${due > 1 ? "" : "s"} this stage.`, null, { act: "add", id: `${game.gt}/${game.ops}` });
+    for (const [level, text, cite, go] of E.setupDue(game)) add(level, text, cite, { view: go });
     for (const [level, text, cite, go] of E.campaignDue(game)) add(level, text, cite, { view: go });
     for (const [level, text, cite, go] of E.captiveDue(game)) add(level, text, cite, { view: go });
     group(units.filter((u) => u.coh <= -26), "illegal", "Cohesion \u221226 or worse. Surrenders if an enemy combat unit moves adjacent, and may not spend CP by choice.", "6.26");

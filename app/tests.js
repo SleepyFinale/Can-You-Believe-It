@@ -1718,6 +1718,99 @@
     });
   }
 
+  // Scenario set-up (59 to 63).
+  {
+    const start = (grp, side) => { const s = E.REF.scenarios.find((x) => x.group === grp), g = E.newGame({ id: "t", name: "T", side, gt: s.gt, ops: s.ops }); g.scenario = s.id; return g; }, go = (g, a) => { if (a.blocked) throw new Error(a.issues.map((i) => i.text).join(" | ")); return E.enact(g, a); };
+    const named = (g, x) => Object.values(g.units).find((u) => u.name === x), stop = (a, text) => { if (!a.issues.some((i) => i.text.includes(text))) throw new Error(`no issue containing "${text}". Got: ${a.issues.map((i) => i.text).join(" | ") || "none"}`); };
+    for (const grp of ["60", "61", "62", "63"]) for (const side of ["cw", "ax"]) test(`${grp}: the fixed part of the ${side} set-up goes in at once, and undoes`, () => {
+      const g = start(grp, side), n = go(g, E.setAll(g)), left = E.setupLeft(n), row = (u) => E.REF.setup[grp].land.find((r) => r.units.some((x) => x[0] === u.ref));
+      is(left.others.map((o) => o.id), []); is(left.land.filter(E.fixedRow).length, 0); is(left.supply.filter((x) => E.fixedDumps(n, x).length).length, 0); stop(E.setAll(n), "already in place");
+      for (const u of Object.values(n.units)) { if (u.parent && !n.units[u.parent]) throw new Error(`${u.name} has no headquarters`); if (!u.parent && !u.camp && !E.validHex(u.hex)) throw new Error(`${u.name} is nowhere`); if (u.fuel !== E.tankCapacity(u, n.rulings)) throw new Error(`${u.name} is not full`); if (u.ref && row(u).side !== side) throw new Error(`${u.name} is on the wrong side`); }
+      for (const r of E.REF.setup[grp].land.filter((x) => x.side === side && x.trucks && E.fixedRow(x))) for (const t of E.TRUCKS) is(E.sum(Object.values(n.units).filter((u) => u.ref && row(u) === r), (u) => u.trucks[t]), r.trucks[t], `${r.id} ${t}`);
+      const back = E.undo(n); is([Object.keys(back.units).length, Object.keys(back.stocks).length, back.setup == null], [0, 0, true]);
+    });
+    test("59.2: a formation can be split over the hexes of its entry", () => {
+      let g = start("62", "ax"); const r = E.REF.setup["62"].land.find((x) => x.id === "62-41"), top = r.units[0][0], split = [top], parts = E.setupParts(r, split); if (parts.length < 4) throw new Error("not split");
+      const at = Object.fromEntries(parts.map((p, i) => [p.key, r.hexes[i % 3]])); g = go(g, E.placeRow(g, r.id, { at, split })); is(new Set(Object.values(g.units).filter((u) => !u.parent).map((u) => u.hex)).size, 3); is(E.sum(Object.values(g.units), (u) => u.trucks.medium), r.trucks.medium);
+      stop(E.placeRow(start("62", "ax"), r.id, { at: Object.fromEntries(parts.map((p) => [p.key, "C1010"])), split }), "starts in");
+    });
+    test("60.41: the 6th Australian Division starts in training, the 4th Indian does not", () => {
+      let g = start("60", "cw"); g = go(g, E.setAll(g)); g = go(g, E.placeRow(g, "60-39", { at: Object.fromEntries(E.setupParts(E.REF.setup["60"].land.find((x) => x.id === "60-39")).map((p) => [p.key, "E1829"])) }));
+      is([E.needsTraining(named(g, "2/1 Aus Infantry Bn")), E.needsTraining(named(g, "3/1 Punjab Regt"))], [true, false]);
+    });
+    test("61.38: the tanks of the 7th Armored Division start broken down", () => {
+      let g = start("61", "cw"); const r = E.REF.setup["61"].land.find((x) => x.id === "61-7"); g = go(g, E.placeRow(g, r.id, { at: Object.fromEntries(E.setupParts(r).map((p) => [p.key, "E3613"])) }));
+      const u = named(g, "8th Hussars"); is(E.toeOf(u), 0); is(g.markers.filter((m) => m.from === u.name && m.hex === "E3613").length > 0, true);
+    });
+    test("59.44, 62.34: truck pools run down and keep to their limits", () => {
+      let g = start("62", "cw"); g = go(g, E.setAll(g)); const x = E.REF.setup["62"].trucks[0]; stop(E.handOut(g, { id: x.id, to: "C4807", trucks: { light: 11 } }), "Tobruk"); stop(E.handOut(g, { id: x.id, to: "B4432", trucks: { light: 1 } }), "map C"); stop(E.handOut(g, { id: x.id, to: "C4807", trucks: { light: 999 } }), "Only 150");
+      g = go(g, E.handOut(g, { id: x.id, to: "C4807", trucks: { light: 10, medium: 20 } })); is(E.poolRest(g, x), { light: 140, medium: 380, heavy: 150 });
+      const c = named(g, "Convoy 1"); g = go(g, E.loadTrucks(g, [c.id], { light: "ammo", medium: "fuel" })); is(g.units[c.id].cargo, { ammo: 20, fuel: 2400, stores: 0, water: 0 }); stop(E.loadTrucks(g, [c.id], { light: "ammo" }), "Already loaded");
+    });
+    test("61.36: dumps keep to the pool, the largest share, the smallest amount and the count", () => {
+      const g = start("61", "cw"), x = E.REF.setup["61"].supply.find((y) => y.id === "61-s2"), put = (l) => E.placeDumps(g, x.id, l), d = (hex, o) => ({ hex, ammo: 100, fuel: 100, stores: 100, ...o });
+      stop(put([d("B4004", { ammo: 426 })]), "at most 425 ammunition"); stop(put([d("B4004", { ammo: 49 })]), "at least 50"); stop(put([d("C1010")]), "twelve hexes"); stop(put([d("B4004"), { hex: "B4004", dummy: true }]), "already has a real dump"); stop(put([d("B4004", { ammo: 1701 })]), "gives 1700");
+      const n = go(g, put([d("B4004"), { hex: "B5407", dummy: true }])); is([E.isDump(n, "B4004"), n.places.B5407.dump, n.stocks.B4004.fuel], [true, "dummy", 100]); is(E.supplyRest(n, x).ammo, 1600);
+    });
+    const RO = (g, id, o = {}) => { const r = E.REF.setup[E.setupOf(g).id].land.find((x) => x.id === id); return go(g, E.placeRow(g, id, { at: Object.fromEntries(E.setupParts(r).map((p) => [p.key, r.hexes[0] || o.hex])), ...o })); }, line = (g, id) => E.setupLeft(g).supply.some((x) => x.id === id);
+    test("61.38, 61.32: every tank of the 7th Armored is broken down, at full strength, and 4 RTR is in the 4th Brigade", () => {
+      const g = RO(start("61", "cw"), "61-7"), lost = (n) => E.sum(g.markers.filter((m) => m.from === n), (m) => m.n); is(["1st Royal Tank Regt", "8th Hussars", "7th Queens Own Hussars", "4th Royal Tank Regt", "7th Armored Div HQ", "7th Armored Bde HQ"].map(lost), [10, 10, 10, 10, 1, 1]); is(g.units[named(g, "4th Royal Tank Regt").parent].name, "4th Armored Bde HQ");
+    });
+    test("61.41: the Blackshirt units stand with their divisions, and three Oasis companies are placed", () => {
+      let g = RO(start("61", "ax"), "61-12", { hex: "A2505" }); is(["9th CCNN Legion HQ", "32nd CCNN Bn", "33rd CCNN Bn", "7th CCNN Legion HQ"].map((x) => g.units[named(g, x).parent].name), ["17th Pavia Div HQ", "25th Bologna Div HQ", "27 Brescia Div HQ", "55th Savona Div HQ"]); is(g.units[named(g, "60th CCNN Bn").parent].name, "9th CCNN Legion HQ");
+      const [a, b, c] = E.REF.setup["61"].land.find((x) => x.id === "61-15").pick.from; for (const [id, k] of [["61-15", c], ["61-16", a], ["61-17", b]]) g = go(g, E.placeRow(g, id, { pick: [k] })); is([a, b, c].map((k) => Object.values(g.units).find((u) => u.ref === k).hex), ["A0817", "A1816", "A1318"]);
+    });
+    test("62.41, 63.31: the 155th Artillery has its second battalion, and the combined armored cars may reach 8", () => {
+      const g = go(start("62", "ax"), E.setAll(start("62", "ax"))), u = named(g, "I/75 Artillery Bn"); is([g.units[u.parent].name, u.hex], ["155th Artillery Regt HQ", "C4216"]);
+      const c = go(start("63", "cw"), E.setAll(start("63", "cw"))), v = named(c, "4th SA Armored Car Regt"); is([v.max, E.toeOf(v)], [8, 7]);
+    });
+    test("63.31: 1 point of 6-pounders on foot, 2 when motorized, none for machine-gun or anti-tank units", () => {
+      let g = start("63", "cw"); g = go(g, E.setAll(g)); for (const r of E.setupLeft(g).land.filter((x) => x.units.length)) g = RO(g, r.id); const six = (x) => E.sum(named(g, x).groups.filter((y) => y.w === "cw|6-pounder"), (y) => y.toe), was = JSON.stringify(named(g, "73rd Anti-tank Regt").groups), mg = JSON.stringify(named(g, "1st RNF MG Bn").groups), b4 = [six("2nd Rifle Brigade"), six("5th Black Watch")];
+      g = go(g, E.upgradeGuns(g)); is([six("2nd Rifle Brigade") - b4[0], six("5th Black Watch") - b4[1]], [2, 1]); is(JSON.stringify(named(g, "73rd Anti-tank Regt").groups), was); is(JSON.stringify(named(g, "1st RNF MG Bn").groups), mg);
+    });
+    test("59.53: dummies stay open after the supplies run out, and never replace a real dump", () => {
+      let g = start("60", "ax"); is(line(g, "60-s8"), true); g = go(g, E.placeDumps(g, "60-s6", [{ hex: "C4010", ammo: 1000, fuel: 1500, stores: 1500, water: 200 }])); is(line(g, "60-s6"), false); stop(E.placeDumps(g, "60-s8", [{ hex: "C4010", dummy: true }]), "already has a real dump");
+      g = go(g, E.placeDumps(g, "60-s8", [{ hex: "C4011", dummy: true }])); is(line(g, "60-s8"), true); stop(E.placeDumps(g, "60-s7", [{ hex: "C4011", ammo: 1 }]), "already has a dummy"); g = go(g, E.placeDumps(g, "60-s8", [{ hex: "C4012", dummy: true }])); is(line(g, "60-s8"), false);
+      g = start("61", "cw"); const x = E.REF.setup["61"].supply.find((y) => y.id === "61-s2"), n = (k, i) => Math.floor(x.n[k] / 9) + (i < x.n[k] % 9 ? 1 : 0); g = go(g, E.placeDumps(g, x.id, x.hexes.slice(0, 9).map((hex, i) => ({ hex, ammo: n("ammo", i), fuel: n("fuel", i), stores: n("stores", i) })))); is([E.stockText(E.supplyRest(g, x)), line(g, x.id), E.dummiesLeft(g, x)], ["nothing", true, 3]);
+    });
+    test("63.45: facilities the player sites stay open work, and each gets its supplies", () => {
+      let g = start("63", "ax"); g = go(g, E.setAll(g)); is(E.setupLeft(g).sites.map((x) => [x.type, x.left]), [["airfield", 9], ["strip", 0], ["basin", 1], ["alighting area", 1]]); is(line(g, "63-s14"), true); if (!E.setupDue(g).some((x) => x[1].includes("air facilities you site"))) throw new Error("not mentioned");
+      g = go(g, E.placeSite(g, { type: "airfield", hex: "C4507" })); stop(E.placeSite(g, { type: "airfield", hex: "C4507" }), "already has one"); is(E.setupLeft(g).sites[0].left, 8); const x = E.REF.setup["63"].supply.find((y) => y.id === "63-s14"); g = go(g, E.placeDumps(g, x.id, E.fixedDumps(g, x))); is(g.stocks.C4507, { ammo: 150, fuel: 350, stores: 25, water: 50 }); is(E.fixedDumps(g, x), []); is(line(g, x.id), true);
+    });
+    test("Supplies and units entered by hand are neither doubled nor left open", () => {
+      let g = start("60", "ax"); g.stocks.C4807 = { ammo: 200, fuel: 2000, stores: 500, water: 0 }; const a = E.setAll(g); stop(a, "already at C4807"); g = go(g, a); is([g.stocks.C4807.fuel, line(g, "60-s0"), g.stocks.C4321.fuel], [2000, true, 1000]); const x = E.REF.setup["60"].supply[0]; stop(E.placeDumps(g, x.id, E.fixedDumps(g, x)), "adds to it"); g = go(g, E.placeDumps(g, x.id, E.fixedDumps(g, x), { have: true })); is([g.stocks.C4807.fuel, line(g, "60-s0")], [2000, false]);
+      let c = start("60", "cw"); const r = E.REF.setup["60"].land.find((y) => y.id === "60-31"); r.units.forEach(([k, up], i) => { c.units[`u${i + 1}`] = Object.assign(E.makeUnit(k, `u${i + 1}`), { hex: "C3520" }); }); c.seq = r.units.length; const k = Object.keys(c.units).length; c = go(c, E.placeRow(c, r.id)); is([Object.keys(c.units).length, E.setupBook(c).land, E.sum(Object.values(c.units), (u) => u.trucks.medium)], [k, [r.id], r.trucks.medium]);
+    });
+    const hand = (g, id, hex, keep = () => true) => { const r = E.REF.setup[E.setupOf(g).id].land.find((y) => y.id === id); r.units.filter(keep).forEach(([k]) => { const u = E.makeUnit(k, `u${++g.seq}`); u.hex = hex; g.units[u.id] = u; }); return r; };
+    test("An entry partly on the books: the rest joins its headquarters, and trucks are not given twice", () => {
+      for (const rich of [true, false]) {
+        const g = start("60", "cw"), all = E.REF.setup["60"].land.find((y) => y.id === "60-36"), last = all.units.at(-1)[0], hex = all.hexes[0] || "C3520", r = hand(g, "60-36", hex, ([k]) => k !== last); if (rich) Object.values(g.units)[0].trucks = { light: 5, medium: 20, heavy: 2 };
+        const a = E.setAll(g), n = go(g, a), u = Object.values(n.units).find((x) => x.ref === last), mine = Object.values(n.units).filter((x) => r.units.some(([k]) => k === x.ref)); is(n.units[u.parent].ref, r.units.at(-1)[1]); is(E.sum(mine, (x) => x.trucks.medium), rich ? 20 : r.trucks.medium); if (rich) stop(a, "listed ones are not added");
+      }
+    });
+    test("Two supply lines in one hex: settling one by hand still protects the other", () => {
+      let g = start("62", "cw"); g.stocks.C4807 = { ammo: 950, fuel: 1850, stores: 575, water: 50 }; const x = E.REF.setup["62"].supply.find((y) => y.id === "62-s0"); g = go(g, E.placeDumps(g, x.id, E.fixedDumps(g, x), { have: true })); const a = E.setAll(g); stop(a, "already at C4807"); is(go(g, a).stocks.C4807.fuel, 1850);
+    });
+    test("The Oasis entries close when the companies were entered by hand", () => {
+      let g = start("61", "ax"); hand(g, "61-15", "A0817", () => false); for (const k of E.REF.setup["61"].land.find((x) => x.id === "61-15").pick.from) { const u = E.makeUnit(k, `u${++g.seq}`); u.hex = "A0817"; g.units[u.id] = u; } const n = Object.keys(g.units).length;
+      for (const id of ["61-15", "61-16", "61-17"]) g = go(g, E.placeRow(g, id)); is([Object.keys(g.units).length, E.setupLeft(g).land.some((r) => r.pick)], [n, false]);
+    });
+    test("61.36: Benghazi holds 10 Prisoner Points under one guard", () => { const g = start("61", "cw"), n = go(g, E.setAll(g)); is([n.places.A4827.prisoners, n.places.A4827.guards], [10, 1]); });
+    test("62.32: the tanks in Alexandria wait until GT 58 before repair", () => { const g = start("62", "cw"), n = go(g, E.setAll(g)); is(E.repairable(n), 0); n.gt = 58; n.ops = 1; is(E.repairable(n), 51); });
+    test("61.31, 4.43: units that left before the scenario come back on their date, with their trucks and strength", () => {
+      let g = start("61", "cw"); g = go(g, E.setAll(g)); is(E.withdrawals(g, 20).some((x) => /Aus Div \[Less: 16th|17 Aus/.test(x.s.text)), false); is(E.withdrawals(g, 111).some((x) => x.s.gt === 36 && x.s.ops === 3), true);
+      const key = E.returns(g, 111).map(E.rowKey).find((k) => k.includes("6th NZ")), ids = E.absent(g).filter((x) => x.from.due === key).map((x) => x.u.id); is(ids.length, 4); g.gt = 31; g.ops = 1; const a = E.bringBack(g, { ids, hex: "E3613", full: true, key }); is(a.issues.filter((i) => i.level !== "note").length, 0); g = go(g, a);
+      const at = (k) => Object.values(g.units).find((u) => u.ref === `2nd-new-zealand-division/${k}`), hq = at("6 NZ"), b = at("24 NZ"); is([E.toeOf(b), g.units[b.parent].hq, E.sum(Object.values(g.units).filter((u) => ids.includes(u.id)), (u) => u.trucks.medium)], [2, true, 6]); is(E.returns(g, 1).some((s) => E.rowKey(s) === key), false); if (!hq) throw new Error("no headquarters");
+      const c = go(start("62", "cw"), E.setAll(start("62", "cw"))); is(E.absent(c).filter((x) => x.from.due.startsWith("58/3")).length, 4);
+    });
+    test("Every return the schedule lists after a set-up names units that are away or still in play", () => { for (const id of ["61", "62"]) for (const e of E.REF.setup[id].away) { if (!E.REF.schedule.some((s) => E.rowKey(s) === e.due)) throw new Error(e.due); is(e.units.length > 0, true); } });
+    test("61.38: the 18th Australian Brigade arrives in GT 27; the 22nd Armored in GT 51", () => {
+      let g = start("61", "cw"); g = go(g, E.setAll(g)); const key = "18th-australian-brigade/18 Aus"; is([E.arrivalOf(g, key), E.arrivalOf(start("60", "cw"), key)], [[27, 1], [14, 3]]); g.gt = 27; g.ops = 1; is(JSON.stringify(E.upcoming(g)).includes(key), true); g.ops = 2; is(E.missed(g).filter((k) => k.startsWith("18th-aus")).length, 8);
+      is(Object.entries(E.REF.units).filter(([k, u]) => k.startsWith("22nd-armored-brigade/") && String(u.arr) === "51,2").length, 4);
+    });
+    test("A game not at the start of a scenario has nothing to set up", () => { const g = start("60", "cw"); g.ops = 2; is([E.settingUp(g), E.setupDue(g).length], [false, 0]); is(E.setupOf(game()), null); });
+  }
+
   const bad = results.filter((r) => !r[0]);
   document.getElementById("sum").textContent = `${results.length - bad.length} of ${results.length} tests passed`;
   document.title = bad.length ? "FAILED" : "PASSED";

@@ -50,7 +50,7 @@
    "scenario_group": 61,
    "case": "61.38",
    "side": "Commonwealth",
-   "rule": "18th Australian Brigade appears in Alexandria and may move in later April OpStages, in addition to the release limit.",
+   "rule": "18th Australian Brigade appears in Alexandria in GT 27 OpStage 1 and may move in later April OpStages, in addition to the release limit.",
    "at": {
     "gt": 27,
     "ops": 1

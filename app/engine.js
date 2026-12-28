@@ -882,7 +882,7 @@
 
   /* ---------- committing: every change is one undoable log entry ---------- */
   const clone = (x) => JSON.parse(JSON.stringify(x));
-  const FIELDS = ["gt", "ops", "weather", "rulings", "routes", "markers", "seq", "name", "side", "note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air", "fleet", "rail", "gone", "score", "rommel", "scenario"];
+  const FIELDS = ["gt", "ops", "weather", "rulings", "routes", "markers", "seq", "name", "side", "note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air", "fleet", "rail", "gone", "score", "rommel", "scenario", "setup"];
   function commit(game, title, lines, change) {
     const next = clone({ ...game, log: [] });
     change(next);

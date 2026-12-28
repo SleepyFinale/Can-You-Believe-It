@@ -624,7 +624,8 @@
          "toe_override": {
           "total": 7
          },
-         "note": "4th and 6th combined; use either counter. Max TOE is now 8."
+         "note": "4th and 6th combined; use either counter. Max TOE is now 8.",
+         "max_toe": 8
         },
         {
          "name": "146th Field Arty",

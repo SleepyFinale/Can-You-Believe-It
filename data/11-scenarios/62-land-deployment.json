@@ -1163,7 +1163,15 @@
       {
        "name": "155th Arty Regt",
        "ref": "Non-Divisional Artillery Units (German)|155th Artillery Regt HQ",
-       "scope": "formation"
+       "scope": "formation",
+       "assigned": [
+        {
+         "name": "I/75 Artillery Bn",
+         "ref": "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|I/75 Artillery Bn",
+         "scope": "unit",
+         "note": "It becomes the II/155 Artillery Bn now that the 155th Artillery Regiment is with the division. Use that counter."
+        }
+       ]
       },
       {
        "name": "200th Pioneer Bn",

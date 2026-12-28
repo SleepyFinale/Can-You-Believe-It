@@ -288,7 +288,8 @@
       {
        "name": "4 RTR",
        "ref": "unassigned-armor-class-units/4 RTR",
-       "scope": "unit"
+       "scope": "unit",
+       "under": "7th-armored-division/4"
       }
      ],
      "note": "Listed contents: 4th Armored Bde (6 RTR out, 4 RTR in), 7th Armored Bde, 7th Support Group. 4 RTR is a correction; the 1979 text reads ARTR. All tanks broken down; release limits in 61.38. 11 Hus is on the OA sheet but not in the contents list."
@@ -506,22 +507,55 @@
     {
      "name": "Pavia Div",
      "ref": "17th \"Pavia\" Division (Semi-motorized)|17th Pavia Div HQ",
-     "scope": "formation"
+     "scope": "formation",
+     "attached": [
+      {
+       "name": "9th CCNN Legion HQ",
+       "ref": "Unassigned Blackshirt Units|9th CCNN Legion HQ",
+       "scope": "formation"
+      }
+     ]
     },
     {
      "name": "Bologna Div",
      "ref": "25th \"Bologna\" Division (Semi-motorized)|25th Bologna Div HQ",
-     "scope": "formation"
+     "scope": "formation",
+     "attached": [
+      {
+       "name": "32nd CCNN Bn",
+       "ref": "Unassigned Blackshirt Units|32nd CCNN Bn",
+       "scope": "unit"
+      }
+     ]
     },
     {
      "name": "Brescia Div",
      "ref": "27th \"Brescia\" Division (Semi-motorized)|27 Brescia Div HQ",
-     "scope": "formation"
+     "scope": "formation",
+     "attached": [
+      {
+       "name": "33rd CCNN Bn",
+       "ref": "Unassigned Blackshirt Units|33rd CCNN Bn",
+       "scope": "unit"
+      },
+      {
+       "name": "56th CCNN Bn",
+       "ref": "Unassigned Blackshirt Units|56th CCNN Bn",
+       "scope": "unit"
+      }
+     ]
     },
     {
      "name": "Savona Div",
      "ref": "55th \"Savona\" Division (Semi-motorized)|55th Savona Div HQ",
-     "scope": "formation"
+     "scope": "formation",
+     "attached": [
+      {
+       "name": "7th CCNN Legion HQ",
+       "ref": "Unassigned Blackshirt Units|7th CCNN Legion HQ",
+       "scope": "formation"
+      }
+     ]
     }
    ],
    "first_line_trucks": null,

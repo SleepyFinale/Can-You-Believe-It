@@ -59,17 +59,17 @@
   }
   /** Units that may come back. */
   const absent = (game) => gone(game).list.filter((x) => !x.lost).flatMap((x) => Object.values(x.units).map((u) => ({ u, from: x })));
-  const returns = (game, ahead = 4) => (game.side === "cw" ? REF.schedule.filter((s) => s.side === "cw" && s.what === "return" && !gone(game).trucks.includes(rowKey(s)) && ord(s.gt, s.ops) - ord(game.gt, game.ops) <= 3 * ahead && ord(s.gt, s.ops) >= ord(game.gt, game.ops) - 9) : []);
+  const returns = (game, ahead = 4) => (game.side === "cw" ? REF.schedule.filter((s) => s.side === "cw" && s.what === "return" && !gone(game).trucks.includes(rowKey(s)) && ord(s.gt, s.ops) - ord(game.gt, game.ops) <= 3 * ahead && ord(s.gt, s.ops) >= Math.max(began(game), ord(game.gt, game.ops) - 9)) : []);
   function bringBack(game, { ids, hex, full, key }) {
     const [issues, add] = E.issueList(), all = absent(game), pick = all.filter((x) => ids.includes(x.u.id)), h = normHex(hex), row = key && REF.schedule.find((s) => rowKey(s) === key), vol = pick.filter((x) => x.from.vol);
     if (!pick.length) add("stop", "Choose who returns."); if (!validHex(h)) add("stop", "Enter the hex where they arrive."); else if (!REAR.includes(h)) add("illegal", "Units return at Cairo or Alexandria.", "20.14");
     if (row && ord(row.gt, row.ops) > ord(game.gt, game.ops)) add("illegal", `They are due in Game-Turn ${row.gt}, stage ${row.ops}.`, "4.43"); if (vol.length) add("cost", `Returning ${some(vol.length, "unit")} withdrawn by choice costs 2 Victory Points each.`, "20.9, 64.75");
-    if (row && /only|each with|training|Scorpion/i.test(row.text)) add("note", `The schedule gives them special strengths: ${row.text}. Set those after they arrive.`, "4.43");
+    const kept = pick.length > 0 && pick.every((x) => x.from.due); if (row && /only|each with|training|Scorpion/i.test(row.text) && !(kept && !/training/i.test(row.text))) add("note", `The schedule gives them special strengths: ${row.text}. Set those after they arrive.`, "4.43");
     return E.action(game, `Returned: ${pick.slice(0, 4).map((x) => x.u.name).join(", ")}${pick.length > 4 ? ` and ${pick.length - 4} more` : ""} at ${h}`, issues, (n, lines) => {
       let lost = false; const g = goneRef(n), by = [], new_ = row ? trucksIn(row.trucks) : {}, swap = sum(Object.values(new_)) > 0;
-      for (const { u } of pick) {
+      for (const { u, from } of pick) {
         const x = E.clone(u); Object.assign(x, { hex: h, coh: 0, stage: E.emptyStage(), flags: E.emptyFlags(), short: 0, dry: 0 }); if (x.parent && !pick.some((y) => y.u.id === x.parent)) x.parent = null;
-        if (full && x.max > E.toeOf(x)) { if (x.groups.length === 1) x.groups[0].toe = x.max; else by.push(x.name); } if (swap) { x.trucks = { light: 0, medium: 0, heavy: 0 }; if (Object.values(x.cargo).some((c) => c > 0)) lost = true; x.cargo = E.noStock(); } x.fuel = E.tankCapacity(x, rulesOf(n)); n.units[x.id] = x;
+        if (full && !from.due && x.max > E.toeOf(x)) { if (x.groups.length === 1) x.groups[0].toe = x.max; else by.push(x.name); } if (swap) { x.trucks = { light: 0, medium: 0, heavy: 0 }; if (Object.values(x.cargo).some((c) => c > 0)) lost = true; x.cargo = E.noStock(); } x.fuel = E.tankCapacity(x, rulesOf(n)); n.units[x.id] = x;
       }
       if (swap) { const x = n.units[(pick.find((y) => y.u.hq && !n.units[y.u.id].parent) || pick[0]).u.id]; x.trucks = new_; x.fuel = E.tankCapacity(x, rulesOf(n)); lines.push(`${x.name} has the trucks the schedule lists: ${row.trucks}`); if (lost) lines.push("What their old trucks carried is gone with those trucks"); }
       for (const e of g.list) for (const x of pick) delete e.units[x.u.id]; for (const e of g.list) for (const u of Object.values(e.units)) if (u.parent && !e.units[u.parent]) u.parent = null; g.list = g.list.filter((e) => e.lost || e.key || Object.keys(e.units).length); if (key) g.trucks.push(key);
@@ -94,7 +94,7 @@
   /** Units whose stage passed since the game began and that are neither here, withdrawn, nor set aside. */
   function missed(game) {
     const g = gone(game), have = new Set([...Object.values(game.units), ...g.list.flatMap((x) => Object.values(x.units))].map((u) => u.ref)), now = ord(game.gt, game.ops), from = Math.max(began(game), now - 9);
-    return Object.entries(REF.units).filter(([k, u]) => u.side === game.side && Array.isArray(u.arr) && !have.has(k) && !g.skip.includes(k) && ord(u.arr[0], u.arr[1]) < now && ord(u.arr[0], u.arr[1]) >= from).map(([k]) => k);
+    return Object.entries(REF.units).map(([k, u]) => [k, u, E.arrivalOf(game, k)]).filter(([k, u, a]) => u.side === game.side && Array.isArray(a) && !have.has(k) && !g.skip.includes(k) && ord(a[0], a[1]) < now && ord(a[0], a[1]) >= from).map(([k]) => k);
   }
   const setAside = (game, keys) => { const [issues, add] = E.issueList(); if (!keys.length) add("stop", "Nothing is late."); return E.action(game, `${some(keys.length, "schedule entry").replace("entrys", "entries")} set aside`, issues, (n) => { const g = goneRef(n); g.skip = [...new Set([...g.skip, ...keys])]; }); };
   /** Units removed by hand are not arrivals that were missed. */

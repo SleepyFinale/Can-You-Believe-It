@@ -128,9 +128,9 @@
     const a = K.airRef(n), lots = new Map(); a.shot = [...(a.shot || [])];
     for (const p of dead) { const l = a.sq[p.sq].lots[p.i]; if (!lots.has(l)) lots.set(l, []); lots.get(l).push(p); }
     for (const [l, list] of lots) {
-      const p0 = list[0], q = a.sq[p0.sq], fl = a.out.find((x) => x.id === p0.flight), by = a.sq[l.by] || q; if (l.used === stageKey(n)) by.gone = { at: stageKey(n), n: ((by.gone || {}).at === stageKey(n) ? by.gone.n : 0) + list.length, from: l.home || l.at };
-      if (E.planeOf(l.t).pilot) for (const p of list) { const man = p.who && a.pilots.find((x) => x.id === p.who.id); if (man) a.pilots = a.pilots.filter((x) => x !== man); a.shot.push({ id: ++n.seq, t: l.t, row: l.row || 0, ...(l.as ? { as: l.as } : {}), sq: q.id, at: l.at, kind: fl ? fl.kind : "t", o: E.ordOf(n), ...(man ? { man: { ...man, out: null, back: undefined } } : {}) }); }
-      lines.push(`${q.name}: ${fmt(list.length)} ${E.planeOf(l.t).name} ${why}${list.some((p) => p.who) ? `, with ${list.filter((p) => p.who).map((p) => E.pilotName(p.who)).join(" and ")}` : ""}`); l.n -= list.length;
+      const p0 = list[0], q = a.sq[p0.sq], fl = a.out.find((x) => x.id === p0.flight), raid = E.isMaltaRaid(n, fl), by = a.sq[l.by] || q; if (l.used === stageKey(n)) by.gone = { at: stageKey(n), n: ((by.gone || {}).at === stageKey(n) ? by.gone.n : 0) + list.length, from: l.home || l.at };
+      if (!raid && E.planeOf(l.t).pilot) for (const p of list) { const man = p.who && a.pilots.find((x) => x.id === p.who.id); if (man) a.pilots = a.pilots.filter((x) => x !== man); a.shot.push({ id: ++n.seq, t: l.t, row: l.row || 0, ...(l.as ? { as: l.as } : {}), sq: q.id, at: l.at, kind: fl ? fl.kind : "t", o: E.ordOf(n), ...(man ? { man: { ...man, out: null, back: undefined } } : {}) }); }
+      lines.push(`${q.name}: ${fmt(list.length)} ${E.planeOf(l.t).name} ${why}${list.some((p) => p.who) ? `, with ${list.filter((p) => p.who).map((p) => E.pilotName(p.who)).join(" and ")}` : ""}`); if (raid) E.raidLoss(n, q, l, list.length, list.map((p) => p.who && a.pilots.find((x) => x.id === p.who.id))); else l.n -= list.length;
     }
   }
   const settle = (n, ids) => { const a = K.airRef(n); for (const id of new Set(ids)) if (a.sq[id]) { K.tidy(a.sq[id]); K.drop(a, a.sq[id]); } };
@@ -168,7 +168,7 @@
 
   /* ---------- flak (46) ---------- */
   /** Which section a plane is fired at in: "e" strafing and dive bombing, "c" CAP, "o" other missions, null when flak may not fire (46.24, 46.26). */
-  const sectOf = (what, t, load) => (SAFE.has(what) ? null : CAP.has(what) || /^cap/.test(what) ? "c" : /^s[A-Z]/.test(what) || what === "strafe" || ((load || what === "bomb") && DIVE.has(t)) ? "e" : "o");
+  const sectOf = (what, t, load) => (SAFE.has(what) ? null : CAP.has(what) || /^cap/.test(what) ? "c" : /^s[A-Z]/.test(what) || what === "strafe" || what === "mGuns" || ((load || what === "bomb") && DIVE.has(t)) ? "e" : "o");
   /** Column for so many points: base column, one right for each full 12 bombers and transports after the first 12, one left at night (41.48, note to 46.3). -1 is no effect. */
   function flakColumn(points, section, bombers, night) {
     const base = A.flak[section === "o" ? "down" : "fight"].reduce((b, c, i) => (points >= c[0] ? i : b), -1); if (base < 0) return { base, col: -1, dense: 0 }; const dense = section === "o" ? Math.max(0, Math.floor(bombers / 12) - 1) : 0; return { base, dense, col: Math.min(9, base + dense - (night ? 1 : 0)) };
@@ -202,7 +202,7 @@
   /** Our flak against the enemy planes typed in. o.guns {id: TOE held back}, o.gunsAt {group: false}, o.sup enemy fighters on suppression, o.extra light guns and ships, and o.heavy heavy guns, not on our books. */
   function flakOnThem(game, o) {
     const [issues, add] = E.issueList(), at = placeOf(o.place), guns = ourGuns(game, at).map((x) => ({ ...x, used: Math.max(0, Math.min(x.toe, x.toe - (Math.floor(Number(o.guns[x.id])) || 0))) })), them = roster(game, o).them, sup = Math.floor((o.sup === "" || o.sup == null ? them.filter((p) => p.job === "flak" && p.guns).length : Math.max(0, +o.sup || 0)) / 3);
-    const more = (k) => Math.max(0, Math.floor(+o[k] || 0)), lightPts = sum(guns.filter((x) => x.light), (x) => x.used * x.aa) + more("extra"), cut = Math.min(sup, lightPts), full = sum(guns.filter((x) => !x.only), (x) => x.used * x.aa) - cut + more("extra") + more("heavy"), bases = [false, true].filter((b) => { const f = isPlace(at) && at !== "Malta" ? E.airField(game, at, b) : null; return f && f.level > 0; }).length, only = sum(guns.filter((x) => x.only), (x) => x.used * x.aa) + bases;             // 36.18
+    const more = (k) => Math.max(0, Math.floor(+o[k] || 0)), post = isPlace(at) ? E.flakThere(game, at) : 0, soft = /^lane:/.test(at) || rulesOf(game).maltaAa !== "heavy", lightPts = sum(guns.filter((x) => x.light), (x) => x.used * x.aa) + more("extra") + (soft ? post : 0), cut = Math.min(sup, lightPts), full = sum(guns.filter((x) => !x.only), (x) => x.used * x.aa) - cut + more("extra") + more("heavy") + post, bases = [false, true].filter((b) => { const f = isPlace(at) && at !== "Malta" && !/^lane:/.test(at) ? E.airField(game, at, b) : null; return f && f.level > 0; }).length, only = sum(guns.filter((x) => x.only), (x) => x.used * x.aa) + bases;             // 36.18
     const groups = groupsOf(them.map((p) => [p, sectOf(p.job, p.t), `b${p.job}${p.team}`]), (p) => `${FOE_JOBS[p.job]}${them.some((q) => q.job === p.job && q.team !== p.team) ? `, mission ${p.team}` : ""}`).map((x) => ({ ...salvo(x, x.planes, full + (x.sect === "e" ? only : 0), !!o.night, o.ud[x.key], o.ub[x.key]), on: o.gunsAt[x.key] !== false })), at1 = groups.filter((x) => x.on && x.need);
     const heavyToe = sum(guns.filter((x) => !x.only), (x) => x.used), onlyToe = sum(guns.filter((x) => x.only), (x) => x.used), ammo = 2 * sum(at1, (x) => heavyToe + (x.sect === "e" ? onlyToe : 0));
     if (sup > lightPts) add("note", `${fmt(sup)} Flak Points could be suppressed, but only light guns and ships can be.`, "40.74"); if (!isPlace(at)) add("stop", "Enter the hex."); if (!them.length) add("stop", "Enter the enemy planes."); else if (!at1.length) add("stop", !full && !only ? "Nothing of ours there can fire at planes." : "Choose a target group.", "46.2");
@@ -211,7 +211,7 @@
     const off = new Set([...dead, ...back]), gone = them.filter((p) => off.has(p.id)), foe = o.foe.map((f, j) => ({ ...f, n: Math.max(0, (Math.floor(+f.n) || 0) - gone.filter((p) => p.j === j).length), crew: crewLeft(f, them.filter((p) => p.j === j), gone) }));
     return E.action(game, `Our flak${isPlace(at) ? ` at ${E.airPlace(at)}` : ""}${o.night ? " at night" : ""}`, issues, (n, lines) => {
       if (ammo && validHex(at)) { const short = E.pay(n, at, E.unitsIn(n, at).map((u) => u.id), "ammo", ammo); lines.push(`${fmt(ammo - short)} ammunition used${short ? `, ${fmt(short)} short` : ""}`); } const D = them.filter((p) => dead.includes(p.id)), B = them.filter((p) => back.includes(p.id)); lines.push(`Shot down: ${D.length ? tally(D) : "none"}`); if (B.length) lines.push(`Turned back: ${tally(B)}`);
-    }, { groups, guns, full, only, cut, ammo, foe, bases });
+    }, { groups, guns, full, only, cut, ammo, foe, bases, post });
   }
 
   /* ---------- planes and pilots shot down (45.6) ---------- */

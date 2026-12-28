@@ -618,6 +618,15 @@ air["heads"] = {k: [r[f"{k}_min"] for r in rows(f"{AIR}/41.5-column-headings.jso
 air["mining"] = [[r["average_bombload_min"], r["mined_max"]] for r in rows(f"{AIR}/41.39-mining-harbor.json")]
 air["scout"] = [[r["modified_die_min"], None if r["revealed"] == "all" else r["revealed"]] for r in rows(f"{AIR}/42.27-air-reconnaissance-land.json")]
 air["find"] = [[r["planes_min"], r["respond_max"]] for r in rows(f"{AIR}/42.53-air-reconnaissance-convoys.json")]
+SCN = {"Campaign Game (either)": "64", "Graziani's Offensive": "60", "Race for Tobruk": "61", "Crusader": "62", "Last Chance": "63", "Long Retreat": "63r"}
+LEVELS = ("I", "II", "III", "IV")
+air["malta"] = {
+    "uses": [{"id": SCN[r["scenario"]], "name": r["scenario"], **{k: "any" if r[k] == "unlimited" else r[k] or 0 for k in LEVELS}} for r in rows(f"{AIR}/44.41-malta-commitment.json")],
+    "raid": {r["dice"]: {k: r[k] and [r[k]["in_play_percent"], r[k]["strategic_percent"]] for k in LEVELS} for r in rows(f"{AIR}/44.42-malta-availability.json")},
+    "build": {r["die"]: r["levels"] for r in rows(f"{AIR}/44.5-malta-construction.json")},
+    "start": [{"group": str(r["scenario_group"]), "levels": r["capacity"], "aa": r["aa_points"], "from": (r["construction_from"] or {}).get("gt")} for r in rows("11-scenarios/malta.json")]}
+if sorted(air["malta"]["raid"]) != list(range(2, 13)) or sorted(air["malta"]["build"]) != list(range(1, 7)) or len(air["malta"]["uses"]) != 6:
+    problems.append("air: a Malta table is missing a roll")
 for k, cols in [("strafing", [c[1] for c in air["strafe"]]), *air["bomb"].items()]:
     if len(cols) != (10 if k == "strafing" else 11) or any(sum(1 for a in range(1, 7) for b in range(1, 7) for x in c if x[0] <= 10 * a + b <= x[1]) != 36 for c in cols):
         problems.append(f"air: the attack table {k} does not cover every roll once")

@@ -99,6 +99,8 @@
   const sgsuFree = (g, nat) => A.sgsu.filter((x) => x.nat === nat && !(x.from > g.gt) && !squads(g).some((s) => s.name === x.id && s.sgsu));
   /** Planes may be kept there without an SGSU (43.21, 44.14, house rule for the other fields off the map). */
   const bareOk = (g, key) => { const o = A.off[key]; return !!o && (o.kind === "malta" || o.kind === "sea" || rulesOf(g).airOff === "none"); };
+  /** Do the crews of a field off the map serve any plane there, whichever squadron it belongs to (8.87)? */
+  const fieldCrew = (g, key) => ["box", "off"].includes((A.off[key] || {}).kind) && A.off[key].side === g.side && bareOk(g, key);
   /** Problems with a squadron, or planes, being at a base. */
   function checkBase(g, key, boat, add) {
     const f = fieldAt(g, key, boat); if (!f) { add("stop", `${key ? placeName(key) : "That place"} has no ${boat ? "flying boat basin or alighting area" : "airfield or landing strip"} of ours. Record it on the Bases page.`, boat ? "34.4" : "36.0"); return null; }
@@ -260,12 +262,13 @@
   const refitShare = (die, mod) => A.refit[Math.min(9, die + mod)] / 100;
   /** o: sq (whose planes), by (the SGSU at work, itself if left out), jobs { lot: {row, fuel: n, fit: n, load: kind, loads: n} }, gun, die, one, good (planes refitted, when rolled plane by plane). */
   function readyPlanes(game, o) {
-    const [issues, add] = E.issueList(), a = air(game), rules = rulesOf(game), s = a.sq[o.sq], by = a.sq[o.by || o.sq], r = { cost: { fuel: 0, ammo: 0, stores: 0 }, fit: 0, fuel: 0, load: 0, armed: 0 }; if (!s || !by) { add("stop", "Choose the squadron."); return E.action(game, "Ready planes", issues, () => {}, { r }); }
-    const at = by.base, k = phaseOf(game, s), key = phaseKey(game, k), f = fieldAt(game, at, isBoat(s)), sv = servedBy(game, by, k), z = sizeOf(game, by), what = f && f.kind === "sea" ? "group" : "SGSU", jobs = [];
+    const [issues, add] = E.issueList(), a = air(game), rules = rulesOf(game), s = a.sq[o.sq], crew = /^@/.test(o.by || "") ? o.by.slice(1) : "", by = crew ? s : a.sq[o.by || o.sq], r = { cost: { fuel: 0, ammo: 0, stores: 0 }, fit: 0, fuel: 0, load: 0, armed: 0 }; if (!s || !by) { add("stop", "Choose the squadron."); return E.action(game, "Ready planes", issues, () => {}, { r }); }
+    if (crew && !fieldCrew(game, crew)) add("stop", `${placeName(crew)} has no crews of its own.`, "8.87");
+    const at = crew || by.base, k = phaseOf(game, s), key = phaseKey(game, k), f = fieldAt(game, at, isBoat(s)), sv = crew ? servedBy(game, {}, k) : servedBy(game, by, k), z = crew ? null : sizeOf(game, by), what = f && f.kind === "sea" ? "group" : "SGSU", jobs = [];
     s.lots.forEach((l, i) => {
       const j = (o.jobs || {})[i] || {}, x = { i, l, row: j.row == null || j.row === "" ? l.row || 0 : Number(j.row), fuel: Math.min(l.n, Math.max(0, Math.floor(Number(j.fuel) || 0))), fit: Math.min(l.n, Math.max(0, Math.floor(Number(j.fit) || 0))), kind: j.load == null ? "bomb" : j.load, load: Math.min(l.n, Math.max(0, Math.floor(Number(j.loads) || 0))) };
       if (!x.fuel && !x.fit && !x.load) { if (o.gun && usable(game, l) && !l.gun && l.at === at) x.gun = l.n; else return; } if (o.gun && !l.gun) x.gun = l.n;
-      const p = planeOf(l.t), row = p.rows[x.row] || {}; if (l.at !== at) add("stop", `${lotName(l)} at ${placeName(l.at)} cannot be served by ${by.name} at ${placeName(at)}.`, "38.24"); if (!usable(game, l)) add("stop", l.out ? "Those planes are out on a mission." : l.hurt ? `${lotName(l)}: repair it first, on the Combat page.` : `${lotName(l)} may be readied from ${ordText(l.wait)} on.`, "45.6");
+      const p = planeOf(l.t), row = p.rows[x.row] || {}; if (l.at !== at) add("stop", `${lotName(l)} at ${placeName(l.at)} cannot be served by ${crew ? "the crews" : by.name} at ${placeName(at)}.`, "38.24"); if (!usable(game, l)) add("stop", l.out ? "Those planes are out on a mission." : l.hurt ? `${lotName(l)}: repair it first, on the Combat page.` : `${lotName(l)} may be readied from ${ordText(l.wait)} on.`, "45.6");
       if (x.fuel) x.each = fuelNeed(l, x.row); if (x.fuel && l.fuel && !x.each && x.row === (l.row || 0)) { x.fuel = 0; } if (x.fuel && l.load && !(l.load === "torp" ? row.torp : row.bomb)) add("stop", `${p.name} cannot keep its load with that range.`, "34.12");
       if (x.fit && l.fit) x.fit = 0; if (x.fit && l.tried === key) add("illegal", `${lotName(l)} at ${placeName(l.at)}: a refit was already tried in this phase.`, "38.34");
       if (x.load) { const q = p.rows[x.fuel ? x.row : l.row || 0] || {}; if (l.load === x.kind) x.load = 0; else if (l.load) add("illegal", "A plane may not carry two kinds of load.", "34.6"); else if (x.kind === "torp" ? !q.torp : !q.bomb) add("stop", `${p.name} cannot carry ${{ bomb: "bombs", torp: "torpedoes", mine: "mines" }[x.kind]}${p.rows.some((y) => y.bomb || y.torp) ? " with the range it is fueled for" : ""}.`, "34.12"); if (x.load && x.fuel && x.fuel < x.load && x.row !== (l.row || 0)) add("stop", `Load no more ${lotName(l)} than you fuel for that range.`, "34.12"); }
@@ -277,13 +280,14 @@
     else {
       const busy = squads(game).filter((x) => x.base === at && x.id !== by.id && isBoat(x) === isBoat(s) && ["t", "s"].some((q) => (x.served || {})[q] && x.served[q].at === phaseKey(game, q) && q === k)); if (f.kind !== "malta" && busy.length >= f.level) add("illegal", f.level ? `${f.name} is at capacity ${fmt(f.level)}, and ${some(busy.length, "squadron")} ${busy.length === 1 ? "has" : "have"} worked there this phase.` : `${f.name} is out of use.`, "36.14, 37.24");
       if (f.kind === "malta" && !f.level) add("illegal", `${f.name} is out of use.`, "36.14");
-      if (!by.sgsu && !bareOk(game, at)) add("illegal", `${by.name} has no SGSU, so it cannot ready planes.`, "35.17"); else if (by.dead) add("illegal", `${by.name} has lost its SGSU.`, "35.17");
+      if (crew) { /* the crews there need no SGSU and no supplies */ } else if (!by.sgsu && !bareOk(game, at)) add("illegal", `${by.name} has no SGSU, so it cannot ready planes.`, "35.17"); else if (by.dead) add("illegal", `${by.name} has lost its SGSU.`, "35.17");
       if (z) for (const [n, was, text] of [[r.fuel, sv.fuel, "fuel"], [r.fit, sv.fit, "refit"], [r.load, sv.load, "load"], [r.armed, sv.armed || 0, "arm"]]) if (n && n + was > z.all) add("illegal", `One ${what} can ${text} ${fmt(z.all)} planes in a phase${was ? `, and has done ${fmt(was)}` : ""}.`, "38.23, 38.33, 38.42");
-      if (!paidUp(game, by) && (r.fit || rules.airUpkeep === "all") && did) add("illegal", `${by.name} has not had its own supplies this stage.`, "35.14");
+      if (!crew && !paidUp(game, by) && (r.fit || rules.airUpkeep === "all") && did) add("illegal", `${by.name} has not had its own supplies this stage.`, "35.14");
       if (!f.free) for (const [x, name] of [["fuel", "fuel"], ["ammo", "ammunition"], ["stores", "stores"]]) if (r.cost[x] > have(game, at, x)) add("illegal", `This takes ${fmt(r.cost[x])} ${name}. ${f.name} has ${fmt(have(game, at, x))}.`, "38.24"); r.free = f.free;
     }
     if (k === "s" && game.ops !== 3) add("note", "Planes on strategic missions are readied at the end of the Game-Turn.", "38.32");
-    if (r.fit && !o.one && (sv.rolled || []).includes(s.id)) add("illegal", `${by.name} has already rolled for the planes of ${s.name} in this phase. One roll covers them all.`, "38.34");
+    const local = crew && s.crewed && s.crewed.at === key && s.crewed.places.includes(crew);
+    if (r.fit && !o.one && local) add("illegal", `The crews at ${placeName(crew)} have already rolled for the planes of ${s.name} in this phase. One roll covers them all.`, "38.34"); else if (r.fit && !o.one && (sv.rolled || []).includes(s.id)) add("illegal", `${by.name} has already rolled for the planes of ${s.name} in this phase. One roll covers them all.`, "38.34");
     /* refit, rolled once for the squadron, or plane by plane */
     if (r.fit) {
       const list = jobs.filter((x) => x.fit), nats = [...new Set(list.map((x) => planeOf(x.l.t).nat))]; r.odds = 0;
@@ -291,11 +295,11 @@
       if (o.one) { const n = o.good === "" || o.good == null ? NaN : Number(o.good); if (!(Number.isInteger(n) && n >= 0 && n <= r.fit)) add("stop", "Enter how many planes were refitted.", "38.39"); else { let got = n; r.got = n; for (const x of list) { x.done = Math.min(x.fit, got); got -= x.done; } } } else if (!isD6(o.die)) add("stop", "Roll for the refit.", "38.34");
     }
     return E.action(game, `${s.name}: planes readied at ${placeName(at)}`, issues, (n, lines) => {
-      const b = airRef(n), q = b.sq[s.id], w = b.sq[by.id], v = E.clone(servedBy(n, w, k)); v.fuel += r.fuel; v.fit += r.fit; v.load += r.load; v.armed = (v.armed || 0) + r.armed; if (r.armed && !v.guns.includes(s.id)) v.guns.push(s.id); if (r.fit && !o.one) v.rolled = [...new Set([...(v.rolled || []), s.id])]; w.served = { ...w.served, [k]: v };
+      const b = airRef(n), q = b.sq[s.id], w = b.sq[by.id], v = E.clone(servedBy(n, w, k)); v.fuel += r.fuel; v.fit += r.fit; v.load += r.load; v.armed = (v.armed || 0) + r.armed; if (r.armed && !v.guns.includes(s.id)) v.guns.push(s.id); if (r.fit && !o.one) v.rolled = [...new Set([...(v.rolled || []), s.id])]; if (!crew) w.served = { ...w.served, [k]: v }; else if (r.fit && !o.one) q.crewed = { at: key, places: [...new Set([...(q.crewed && q.crewed.at === key ? q.crewed.places : []), crew])] };
       const add2 = []; for (const x of jobs) add2.push(...applyJob(q.lots[x.i], x, key)); q.lots = [...q.lots.filter((l) => l.n > 0), ...add2]; tidy(q);
       if (f && !f.free) for (const [c, x] of Object.entries(r.cost)) if (x) E.takeStock(n, at, c, Math.min(x, have(n, at, c)));
       const did2 = [r.fuel ? `${fmt(r.fuel)} fueled` : "", r.load ? `${fmt(r.load)} loaded` : "", r.armed ? `${fmt(r.armed)} armed` : ""].filter(Boolean); if (did2.length) lines.push(did2.join(", ")); if (r.fit) lines.push(o.one ? `Refit rolled plane by plane: ${fmt(r.got)} of ${fmt(r.fit)}` : `Refit: rolled ${o.die}${r.mod ? ` + ${r.mod}` : ""}: ${fmt(r.got)} of ${fmt(r.fit)}`);
-      if (by.id !== s.id) lines.push(`Work done by ${by.name}`); const c = Object.entries(r.cost).filter(([, x]) => x).map(([y, x]) => `${fmt(x)} ${y === "ammo" ? "ammunition" : y}`).join(", "); if (c) lines.push(f && f.free ? "No supplies are counted there" : `Used: ${c}`);
+      if (crew) lines.push("Work done by the crews there"); else if (by.id !== s.id) lines.push(`Work done by ${by.name}`); const c = Object.entries(r.cost).filter(([, x]) => x).map(([y, x]) => `${fmt(x)} ${y === "ammo" ? "ammunition" : y}`).join(", "); if (c) lines.push(f && f.free ? "No supplies are counted there" : `Used: ${c}`);
     }, { r });
   }
   /** Change part of a lot. The planes fueled, refitted, loaded and armed overlap as far as they can, so the most planes end up ready. */
@@ -411,7 +415,7 @@
       if (moving && ["Italy", "Sicily", "Crete"].includes(to) && from.some((x) => ["Italy", "Sicily", "Crete"].includes(x))) add("note", "Moving between Italy, Sicily and Crete takes the whole stage.", "43.14");
     }
     if (join) { if (join.base !== to) add("illegal", `${join.name} is at ${placeName(join.base)}, not ${placeName(to)}.`, "35.22"); let extra = 0; for (const x of take) if (x.s !== join) { checkJoin(game, join, x.l.t, x.n, add, extra); mayLeave(game, x.s, join, extra + x.n, add); extra += x.n; } }
-    else if (moving && good && take.some((x) => x.s.base !== to && !x.s.dead)) add("note", "They stay with their squadron, whose SGSU is elsewhere. Another SGSU may ready them, with 1 added to the refit die.", "35.17");
+    else if (moving && good && take.some((x) => x.s.base !== to && !x.s.dead)) add("note", fieldCrew(game, to) ? "They stay with their squadron, which is based elsewhere. The crews there can ready them." : "They stay with their squadron, whose SGSU is elsewhere. Another SGSU may ready them, with 1 added to the refit die.", fieldCrew(game, to) ? "8.87" : "35.17");
     /* pilots */
     const crew = (o.crew || []).map((id) => a.pilots.find((p) => p.id === +id)).filter(Boolean); r.crew = crew;
     for (const p of crew) { const mine = take.filter((x) => x.s.id === p.sq && x.p.pilot), name = pilotName(p); if (!mine.length) add("illegal", `${name} belongs to another squadron.`, "40.12"); else if (p.t && !mine.some((x) => x.l.t === p.t)) add("illegal", `${name} is trained on the ${planeOf(p.t).name}.`, "40.14"); if (p.ready > ord(game)) add("illegal", `${name} may fly from ${ordText(p.ready)} on.`, "40.13, 40.14"); if (p.out || p.used === key) add("illegal", `${name} has already flown this stage.`, "40.1"); }
@@ -436,6 +440,8 @@
   const manOf = (t, row, night) => (night ? row.manNight || row.man : row.man - (NIGHT4.has(t) ? 4 : 0));
   /** A plane is down: what only mattered in the air is forgotten. */
   const landed = (l) => { for (const k of ["out", "with", "armed", "met", "back", "jet", "short"]) delete l[k]; };
+  /** Planes of these missions have fired: their guns need ammunition again (38.43, 50.15). crew: from crewsOf, before anything was split. */
+  function spendGuns(n, crew) { if (rulesOf(n).airArm === "fight") for (const y of crew) { const l = n.air.sq[y.s.id].lots[y.i]; if (l.armed) l.gun = false; } }
   const crewsOf = (g, id) => everyone(g).flatMap((s) => s.lots.map((l, i) => ({ s, l, i, key: lotKey(s, l) })).filter((x) => x.l.out === id));
   /** Planes return (37.23). o: id, lost {"squad.lot": n}, dead [pilot ids], to {"squad.lot": base}. */
   /** Missions saved in the air before the app kept each plane's load and guns with it. They lack `far`. */
@@ -564,5 +570,5 @@
     const over = all.filter((s) => { const z = sizeOf(g, s); return z && countOf(s.lots) > z.all; }); if (over.length) out.push(["illegal", `Over capacity: ${over.map((s) => s.name).join(", ")}.`, "35.23", "air-sq"]); return out;
   }
 
-  Object.assign(E, { airKit: { split, tidy, drop, airRef, lotKey }, AIR_NAT: NAT, AIR_ROLES: ROLES, MISSIONS, missionsFor, air, squads, everyone, planeOf, skyDist, airDist, airField: fieldAt, airBases: bases, airPlace: placeName, squadSize: sizeOf, planeFits: fits, sgsuLimit, sgsuFree, bareOk, raiseSquad, addPlanes, fixLot, assignPlanes, moveSquad, loseSquad, setDuty, dutyOf, giveSgsu, aims, airUpkeep: upkeep, paidUp, readyPlanes, fuelNeed, servedBy, phaseOf, needAll, dusty, sandstorm, airReach: reach, flyMission, flownNow, crewsOf, comeHome, airUpgrade, escape, pilotName, pilotsDue, pilotRoll, addPilots, postPilots, marseille, arrivals, toLeave, withdraw, openFields, setFields, setOff, openForce, airCrew, airCrews, airEnd, airDue, seaBombers, maneuverOf: manOf, ordOf: ord, ordText, planesAt, squadBoat: isBoat, LEAVE_WORDS: QUAL });
+  Object.assign(E, { airKit: { spendGuns, split, tidy, drop, airRef, lotKey }, AIR_NAT: NAT, AIR_ROLES: ROLES, MISSIONS, missionsFor, air, squads, everyone, planeOf, skyDist, airDist, airField: fieldAt, airBases: bases, airPlace: placeName, squadSize: sizeOf, planeFits: fits, sgsuLimit, sgsuFree, bareOk, fieldCrew, raiseSquad, addPlanes, fixLot, assignPlanes, moveSquad, loseSquad, setDuty, dutyOf, giveSgsu, aims, airUpkeep: upkeep, paidUp, readyPlanes, fuelNeed, servedBy, phaseOf, needAll, dusty, sandstorm, airReach: reach, flyMission, flownNow, crewsOf, comeHome, airUpgrade, escape, pilotName, pilotsDue, pilotRoll, addPilots, postPilots, marseille, arrivals, toLeave, withdraw, openFields, setFields, setOff, openForce, airCrew, airCrews, airEnd, airDue, seaBombers, maneuverOf: manOf, ordOf: ord, ordText, planesAt, squadBoat: isBoat, LEAVE_WORDS: QUAL });
 })(typeof window !== "undefined" ? window : globalThis);

@@ -40,7 +40,7 @@ window.CNAFightUI = function (h) {
         ${ourTable(list, fires)}`}
         ${s.kind === "barrage" && s.dir === "in" && !shelled() && list.length ? targetPick(g) : ""}${s.kind === "barrage" && s.dir === "out" ? shipPick(g) : ""}
         <h2 style="margin-top:1.2rem">The enemy</h2>${foePanel(us, fires)}
-        <h2 style="margin-top:1.2rem">Ground${s.kind === "assault" ? " being attacked" : " of the target"}</h2>${ground()}</section>
+        <h2 style="margin-top:1.2rem">Ground${s.kind === "assault" ? " being attacked" : s.kind === "armor" ? " of the defender" : " of the target"}</h2>${ground()}</section>
       <section class="panel stick" id="result">${{ barrage: barrageResult, armor: armorResult, assault: assaultResult }[s.kind](a)}
         <h3>Record it</h3>${s.kind === "assault" ? `<div class="row">${us ? tick("won", "The defender left the hex completely") : ""}${sel("after", "Afterwards our units are", [["", "Leave as they are"], ["none", "Not in contact"], ["contact", "In contact"], ["engaged", "Engaged"]])}</div>` : ""}
         ${a.issues.length ? `<ul class="issues">${a.issues.map((i) => `<li class="${i.level === "stop" ? "unknown" : i.level}"><b>${LEVEL[i.level]}</b>${esc(i.text)}${cite(i.cite)}</li>`).join("")}</ul>` : ""}
@@ -83,7 +83,7 @@ window.CNAFightUI = function (h) {
   }
   /** What the Construction record says about our own hexes in this fight. */
   function standing() {
-    const g = game(), hexes = shelled() ? [s.at].filter(E.validHex) : Object.keys(s.hexes).filter((x) => s.hexes[x]), def = s.kind === "assault" ? s.role === "def" : s.dir === "in"; if (!hexes.length) return null;
+    const g = game(), hexes = shelled() ? [s.at].filter(E.validHex) : Object.keys(s.hexes).filter((x) => s.hexes[x]), def = s.kind === "barrage" ? s.dir === "in" : s.role === "def"; if (!hexes.length) return null;
     const f0 = def && hexes.length === 1 ? E.fortAt(g, hexes[0]).level : null, mines = s.kind !== "barrage" && hexes.some((x) => E.worksAt(g, x).mine === (def ? "real" : "enemy"));
     return (f0 != null && f0 !== +s.fort) || (mines && !s.mines) ? { fort: f0, mines, text: `${hexes.join(", ")}: ${[f0 != null ? `Fortification Level ${f0}` : "", mines ? `${def ? "our own" : "an enemy"} minefield` : ""].filter(Boolean).join(", ")}` } : null;
   }

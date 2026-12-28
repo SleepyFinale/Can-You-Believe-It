@@ -60,13 +60,14 @@
     return r ? r.pct : 0;
   }
   const lossAt = (level, pct) => Math.floor(level * pct / 100 + 1e-9);
-  function evaporate(n, pct, tanks, lines) {
+  function evaporate(n, pct, tanks, lines, hot = false) {
+    const box = E.sea(n).box, spare = hot || { ...E.defaultRulings(), ...n.rulings }.evapBox !== "yes";                     // hot weather never reaches the boxes (29.1)
     const total = { fuel: 0, water: 0 }, dumps = [];
     const cut = (o) => { const out = {}; for (const s of ["fuel", "water"]) { const x = lossAt(Number(o[s]) || 0, pct); if (x) { o[s] -= x; total[s] += x; out[s] = x; } } return out; };
     for (const [hex, st] of Object.entries(n.stocks)) { if (E.endless(n, hex)) continue; const x = cut(st); if (x.fuel || x.water) dumps.push(`${hex}: ${amount(x)}`); }
-    for (const u of Object.values(n.units)) { cut(u.cargo); if (tanks) { const x = lossAt(u.fuel || 0, pct); u.fuel -= x; total.fuel += x; } }
+    for (const u of Object.values(n.units)) { if (spare && box[E.campOf(n, u)]) continue; cut(u.cargo); if (tanks) { const x = lossAt(u.fuel || 0, pct); u.fuel -= x; total.fuel += x; } }
     for (const m of n.markers) if (m.cargo) cut(m.cargo);
-    if (n.rulings.evapBox === "yes" && n.sea) for (const [box, st] of Object.entries(n.sea.box)) { const x = cut(st); if (x.fuel || x.water) dumps.push(`${box}: ${amount(x)}`); }
+    if (!spare) for (const [name, st] of Object.entries(box)) { const x = cut(st); if (x.fuel || x.water) dumps.push(`${name}: ${amount(x)}`); }
     lines.push(total.fuel || total.water ? `Evaporation ${pct}%: ${amount(total)} lost in all${dumps.length ? `. Dumps: ${dumps.join("; ")}` : ""}` : `Evaporation ${pct}%: nothing lost`);
     return total;
   }
@@ -248,7 +249,7 @@
     const key = stageKey(game), again = weather.kind === "hot" && (game.supply || {}).hot === key;
     const body = (n, lines) => {
       n.weather = { ...weather, set: true };
-      if (weather.kind === "hot" && !again) { evaporate(n, rateFor(n, "hot_weather"), false, lines); supplyOf(n).hot = key; }
+      if (weather.kind === "hot" && !again) { evaporate(n, rateFor(n, "hot_weather"), false, lines, true); supplyOf(n).hot = key; }
       if (weather.kind === "rainstorm") for (const [hex, p] of Object.entries(n.places || {})) if (p.well === "depleted" && weather.maps.includes(hex[0])) { p.well = "ok"; lines.push(`The well at ${hex} fills again (52.15)`); }
     };
     return action(game, `Weather: ${weather.kind}${weather.maps.length ? ` on ${weather.maps.join(", ")}` : ""}`, [], body);
@@ -613,7 +614,7 @@
   /** What the app should remind the player to do now. */
   function dueNow(game) {
     const out = [], sup = game.supply || {};
-    const any = Object.values(game.units).some((u) => !isConvoy(u) && validHex(hexOf(game, u))) || Object.values(game.places || {}).some((p) => p.guards) || Object.values(game.stocks).some((x) => x.fuel || x.water);
+    const any = Object.values(game.units).some((u) => !isConvoy(u) && validHex(hexOf(game, u))) || Object.values(game.places || {}).some((p) => p.guards) || Object.values(game.stocks).some((x) => x.fuel || x.water) || ({ ...E.defaultRulings(), ...game.rulings }.evapBox === "yes" && Object.values((game.sea || {}).box || {}).some((x) => x.fuel || x.water));
     if (any && sup.week !== game.gt && game.ops === 1) out.push("stores");
     if (sup.water !== stageKey(game)) { const w = waterStage(game); if (w.hexes.length || w.feed.length) out.push("water"); }
     return out;

@@ -151,7 +151,8 @@
   function armor(game, f) {
     const rulings = { ...E.defaultRulings(), ...game.rulings }, raw = f.dir === "out" ? strength(ours(game, f)) : theirs(game, f).raw, phasing = (f.role === "att") === (f.dir === "out");
     const sides = f.sides.map((s) => C.shifts[s]), hex = phasing || rulings.outFire === "both" ? Math.min(0, C.shifts[f.terrain].at || 0, f.fort ? C.shifts[`fortification_${f.fort}`].at : 0) : 0;
-    const side = phasing || rulings.outFire === "both" ? Math.min(0, ...sides.map((s) => s.at || 0)) : 0, mine = f.mines && (phasing || rulings.outFire === "both") ? -1 : 0, shift = hex + side + mine;
+    const side = phasing || rulings.outFire === "both" ? Math.min(0, ...sides.filter((s, i) => phasing || f.sides[i] !== "down_escarpment").map((s) => s.at || 0)) : 0, mine = f.mines && phasing ? -1 : 0,       // 14.6, 26.26: these two hinder only the attacker
+      shift = hex + side + mine;
     const points = actual(raw), col = raw <= 0 ? -1 : raw < 5 || points + shift < 1 ? 0 : Math.min(16, points) + shift;
     const damage = (roll) => (col < 0 ? 0 : C.antiArmor[Math.max(0, R36.indexOf(roll) / 2 - (R36.indexOf(roll) % 2) / 2 - (phasing ? 1 : 0))][col]);
     const all = R36.map(damage), barred = f.sides.filter((s) => C.shifts[s].never || (["ridge", "down_slope", "down_escarpment"].includes(s) && !f.road));

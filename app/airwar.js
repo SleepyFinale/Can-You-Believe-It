@@ -65,7 +65,7 @@
       }
     }
     const bombs = (m) => sum(o.foe.filter((f) => f.t && f.job === "bomb" && teamOf(f) === m && inForm(f.t)), (f) => Math.max(0, Math.floor(+f.n || 0))), lane = /^lane:/.test(placeOf(o.place));
-    o.foe.forEach((f, j) => { const p = E.planeOf(f.t), r = p.rows[+f.row || 0]; if (!f.t || !r || (lane && f.job === "recon")) return; const form = formOf(bombs(teamOf(f)), night), crew = String(f.crew || "").split(/[^0-9]+/).filter(Boolean).map(Number).filter((x) => x <= 6); for (let k = 0; k < Math.min(200, Math.floor(+f.n || 0)); k++) them.push({ id: `${j}.${k}`, side: "them", t: f.t, name: p.name, unit: "Enemy", j, job: f.job, team: teamOf(f), cap: /^cap/.test(f.job) && !!r.init, must: f.job === "capO", fighter: !!p.pilot, soft: !p.pilot || !r.init || (f.job === "bomb" && !!r.bomb), tac: r.tac, man: E.maneuverOf(f.t, r, night), pilot: p.pilot ? crew[k] || 0 : 0, guns: !f.dry, form: f.job === "bomb" && inForm(f.t) ? form : 0 }); });
+    o.foe.forEach((f, j) => { const p = E.planeOf(f.t), r = p.rows[+f.row || 0]; if (!f.t || !r || (lane && f.job === "recon")) return; const form = formOf(bombs(teamOf(f)), night), crew = String(f.crew || "").split(/[^0-9]+/).filter(Boolean).map(Number).filter((x) => x <= (rulesOf(g).aces === "yes" ? 40 : 6)); for (let k = 0; k < Math.min(200, Math.floor(+f.n || 0)); k++) them.push({ id: `${j}.${k}`, side: "them", t: f.t, name: p.name, unit: "Enemy", j, job: f.job, team: teamOf(f), cap: /^cap/.test(f.job) && !!r.init, must: f.job === "capO", fighter: !!p.pilot, soft: !p.pilot || !r.init || (f.job === "bomb" && !!r.bomb), tac: r.tac, man: E.maneuverOf(f.t, r, night), pilot: p.pilot ? crew[k] || 0 : 0, guns: !f.dry, form: f.job === "bomb" && inForm(f.t) ? form : 0 }); });
     return { us, them, flights };
   }
 
@@ -136,6 +136,15 @@
   }
   const settle = (n, ids) => { const a = K.airRef(n); for (const id of new Set(ids)) if (a.sq[id]) { K.tidy(a.sq[id]); K.drop(a, a.sq[id]); } };
   const tally = (list) => { const m = new Map(); for (const p of list) m.set(p.name, (m.get(p.name) || 0) + 1); return [...m].map(([k, n]) => `${fmt(n)} ${k}`).join(", "); };
+  /** Your own aces (40.18): one rating for each five planes shot down. A pilot goes on the books with his first. Returns the lost planes, with those who flew them. */
+  function creditKills(n, r, lines) {
+    if (rulesOf(n).aces !== "yes") return r.lost.us; const a = K.airRef(n), men = {};
+    for (const x of r.steps.filter((y) => y.hit && y.a.side === "us" && y.a.fighter)) {
+      const p = x.a, l = a.sq[p.sq].lots[p.i]; let man = men[p.id] || (p.who && a.pilots.find((y) => y.id === p.who.id)); if (!man) { man = { id: ++n.seq, r: 0, nat: E.planeOf(p.t).nat, sq: a.sq[l.by] ? l.by : p.sq, ready: 0, t: p.t, out: p.flight, ...(l.used ? { used: l.used } : {}), kills: 0 }; a.pilots.push(man); }
+      men[p.id] = man; man.kills = (man.kills || 0) + 1; if (man.kills % 5 === 0) { man.r++; lines.push(`${E.pilotName(man)} gains a rating`); }
+    }
+    return r.lost.us.map((p) => (men[p.id] ? { ...p, who: men[p.id] } : p));
+  }
   /** Record both waves. The returned action carries `foe`, the enemy rows with their losses taken off. */
   function fightAir(game, o) {
     const r = dogfight(game, o), [issues, add] = E.issueList(); issues.push(...r.issues); if (r.open) add("stop", `${some(r.open, "shot")} still to roll.`, "45.5");
@@ -143,7 +152,7 @@
     return E.action(game, `Air combat${isPlace(r.at) ? ` over ${E.airPlace(r.at)}` : ""}${o.night ? " at night" : ""}`, issues, (n, lines) => {
       const a = K.airRef(n), fired = new Set(r.steps.filter((x) => x.roll && x.a.side === "us").map((x) => x.a.lot)), sqs = r.us.map((p) => p.sq); lines.push(`We lost ${r.lost.us.length ? tally(r.lost.us) : "nothing"}. The enemy lost ${r.lost.them.length ? tally(r.lost.them) : "nothing"}`);
       if (rulesOf(n).airArm === "fight") for (const p of r.us) if (fired.has(p.lot)) a.sq[p.sq].lots[p.i].gun = false;                                       // before losses are taken: they may be given back (44.28)
-      shootDown(n, r.lost.us, lines, "shot down"); for (const x of r.flights.filter((y) => y.on)) { const f = a.out.find((y) => y.id === x.f.id); f.fought = [...(f.fought || []), r.at]; }
+      shootDown(n, creditKills(n, r, lines), lines, "shot down"); for (const x of r.flights.filter((y) => y.on)) { const f = a.out.find((y) => y.id === x.f.id); f.fought = [...(f.fought || []), r.at]; }
       const seen = new Set(); for (const p of r.us) { if (seen.has(p.lot)) continue; seen.add(p.lot); const l = a.sq[p.sq].lots[p.i]; const left = r.us.filter((x) => x.lot === p.lot && x.drop && !r.lost.us.includes(x)).length; if (left) dropLoad(K.split(a.sq[p.sq], p.i, left)); } settle(n, sqs);
     }, { r, foe });
   }

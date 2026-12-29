@@ -20,7 +20,7 @@
   /** Prisoners walk with their guards, or leave the game at the departure point (28.13 to 28.17). */
   function march(game, { from, to, n: count, guards, cp, free }) {
     const [issues, add] = E.issueList(), a = normHex(from), gone = game.side === "ax" ? /^sirte$/i.test(String(to || "").trim()) : DEPART.cw.includes(normHex(to)), b = gone && game.side === "ax" ? "Sirte" : normHex(to), p = at(game, a), g = Number(guards) || 0, walk = Number(cp) || 0, need = guardsFor(count || 0, true), left = (p.prisoners || 0) - (count || 0), stay = (p.guards || 0) - g;
-    if (!validHex(a)) add("stop", "Enter the hex they leave."); if (!gone && !validHex(b)) add("stop", game.side === "ax" ? "Enter the hex they reach, or Sirte for the departure box." : "Enter the hex they reach."); if (a === b) add("stop", "Enter two different hexes."); if (!whole(count)) add("stop", "Enter how many Prisoner Points go."); else if (count > (p.prisoners || 0)) add("stop", `${a} holds ${some(p.prisoners || 0, "Prisoner Point")}.`); if (!Number.isInteger(g) || g < 0 || g > (p.guards || 0)) add("stop", `${a} has ${some(p.guards || 0, "Guard Point")}.`);
+    if (!validHex(a)) add("stop", "Enter the hex they leave."); if (!gone && !validHex(b)) add("stop", game.side === "ax" ? "Enter the hex they reach, or Sirte for the departure box. The road there leaves the map at A2802." : "Enter the hex they reach."); if (a === b) add("stop", "Enter two different hexes."); if (!whole(count)) add("stop", "Enter how many Prisoner Points go."); else if (count > (p.prisoners || 0)) add("stop", `${a} holds ${some(p.prisoners || 0, "Prisoner Point")}.`); if (!Number.isInteger(g) || g < 0 || g > (p.guards || 0)) add("stop", `${a} has ${some(p.guards || 0, "Guard Point")}.`);
     if (free) { const far = validHex(a) && validHex(b) ? E.hexDist(a, b) : null; if (far > 3) add("illegal", "New prisoners may be moved up to three hexes.", "28.12"); }
     else { if (walk > CPA) add("illegal", `Prisoners have ${CPA} CP and may never spend more.`, "28.13"); if (!walk) add("note", "Enter the CP of the route, so their limit of 8 can be checked.", "28.13"); if (g < need) add("illegal", `${some(count || 0, "point")} on the march need ${some(need, "Guard Point")}. The rest would escape.`, "28.17, 28.23"); if (p.walked === stageKey(game)) add("note", "Prisoners already arrived here this stage. Those may not go on.", "28.13"); }
     if (left > 0 && stay < 1 && !free) add("illegal", `${some(left, "point")} would stay at ${a} without a guard and escape.`, "28.17, 28.23"); if (!gone && validHex(b) && (at(game, b).prisoners || 0) + (count || 0) > MOST) add("illegal", `A hex holds at most ${MOST} Prisoner Points. ${b} would have ${fmt((at(game, b).prisoners || 0) + (count || 0))}.`, "28.14");
@@ -40,6 +40,14 @@
     const [issues, add] = E.issueList(), h = normHex(hex); if (!whole(count)) add("stop", "Enter how many infantry points were captured."); E.checkHold(game, h, [].concat(from || []).map(normHex).filter(validHex), add, reach);
     if (whole(count) && (at(game, h).prisoners || 0) < MOST && (at(game, h).prisoners || 0) + count > MOST) add("illegal", `${h} would hold ${fmt((at(game, h).prisoners || 0) + count)} Prisoner Points, and ${MOST} is the most.`, "28.14"); if (validHex(h) && !at(game, h).guards) add("note", "They need a Guard Point there, or they escape.", "28.17");
     return E.action(game, `${some(count || 0, "Prisoner Point")} taken`, issues, (n, lines) => E.holdPrisoners(n, h, count, lines));
+  }
+
+  /** Guns, vehicles and trucks taken whole become our Replacement Points at once, without repair or training (28.3, 15.86, 17.51). */
+  function takeGear(game, { hex, type, n: count }) {
+    const [issues, add] = E.issueList(), h = normHex(hex), truck = /^truck:/.test(type || "") ? type.slice(6) : "", w = !truck && REF.weapons[type] ? type : null, nat = w ? w.split("|")[0] : game.side === "ax" ? "cw" : "";
+    if (!validHex(h)) add("stop", "Enter the hex where they were taken."); if (!truck && !w) add("stop", "Choose what was taken."); if (!whole(count)) add("stop", "Enter how many points."); if (w && (nat === "cw") === (game.side === "cw")) add("stop", "Choose a type of the enemy's.");
+    add("note", "Broken-down vehicles and destroyed tanks must be repaired first. Enter those on the Repair page.", "14.5, 21.5"); const what = truck ? `${truck} Truck Point${count === 1 ? "" : "s"}` : w ? REF.weapons[w].name : "";
+    return E.action(game, `Captured: ${fmt(count || 0)} ${what || "?"}`, issues, (n, lines) => lines.push(`Now with ${E.putBack(n, { hex: h, n: count, side: n.side, nat, ...(truck ? { truck, what: `${truck} trucks` } : { w, what: REF.weapons[w].name }) }, lines, "Captured")}`));
   }
 
   /** What one of our units hands over: prisoners, vehicles and guns by type, trucks. */
@@ -65,5 +73,5 @@
     const out = [], p = Object.entries(game.places || {}), names = (l) => l.map(([h]) => h).join(", "); const alone = p.filter(([, x]) => x.prisoners > 0 && !x.guards), full = p.filter(([, x]) => x.prisoners > MOST);
     if (alone.length) out.push(["cost", `Prisoners without a guard at ${names(alone)}. They escape unless you post one.`, "28.17, 28.23", "captives"]); if (full.length) out.push(["illegal", `More than ${MOST} Prisoner Points at ${names(full)}.`, "28.14", "captives"]); return out;
   }
-  Object.assign(E, { guardsFor, formGuards, marchPrisoners: march, escapePrisoners: escape, takePrisoners: take, surrender, captiveDue, DEPARTURE: DEPART });
+  Object.assign(E, { guardsFor, formGuards, marchPrisoners: march, escapePrisoners: escape, takePrisoners: take, takeGear, surrender, captiveDue, DEPARTURE: DEPART });
 })(typeof window !== "undefined" ? window : globalThis);

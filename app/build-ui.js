@@ -70,9 +70,9 @@ window.CNABuildUI = function (h) {
   /* ---------- the start of a scenario ---------- */
   const groupNow = () => { if (s.start) return s.start; const l = REF.sea.setups.filter((x) => x.gt <= game().gt); return (l.length ? l[l.length - 1] : REF.sea.setups[0]).id; };
   function opening(g) {
-    const id = groupNow(), { list, sites } = E.openingWorks(g, id), WHAT = { minefield: "Minefields", fortification: "Fortifications", railroad: "Railroad", pipeline: "Pipeline", road: "Roads", repair_facility: "Repair facility" };
+    const id = groupNow(), { list, sites, more } = E.openingWorks(g, id), WHAT = { minefield: "Minefields", fortification: "Fortifications", railroad: "Railroad", pipeline: "Pipeline", road: "Roads", repair_facility: "Repair facility" };
     return `<section class="panel"><details data-keep="bopen"${h.isOpen("bopen")}><summary>Works at the start of a scenario</summary><div class="row" style="margin-top:.5rem"><label class="f">Scenario<select ${at("start")}>${opts(REF.sea.setups.map((x) => [x.id, x.name]), id)}</select></label></div>
-      <ul class="small">${list.map((x) => `<li><b>${WHAT[x.kind]}:</b> ${esc(x.what)}, ${esc(x.where)}${x.note ? `. ${esc(x.note)}` : ""}${cite(x.case)}</li>`).join("")}</ul>${sites.length ? doing("open", "Record these repair facilities") : `<p class="soft small">The repair facilities with a named hex are recorded.</p>`}<p class="soft small">Enter the rest under Correct a hex. The map shows which hexes they are.</p></details></section>`;
+      <ul class="small">${list.map((x) => `<li><b>${WHAT[x.kind]}:</b> ${esc(x.what)}, ${esc(x.where)}${x.note ? `. ${esc(x.note)}` : ""}${cite(x.case)}</li>`).join("")}</ul>${sites.length || more ? doing("open", "Record these works") : `<p class="soft small">All works with fixed hexes are recorded.</p>`}<p class="soft small">Fortifications and minefields that you may place where you like are left: enter them under Correct a hex.</p></details></section>`;
   }
   function tab() { const g = game(); sync(g); return `<div class="cols two"><div class="stackcol">${under(g)}${startPanel(g)}</div><div class="stackcol">${record(g)}${opening(g)}</div></div>`; }
 
@@ -91,7 +91,7 @@ window.CNABuildUI = function (h) {
         const hex = E.normHex(s.fix), w = E.worksAt(g, hex), k = d.bset.replace("Level", ""), v = d.bset === "fort" ? +el.value : d.bset === "air" || d.bset === "boat" ? (el.value ? { type: el.value, level: E.AIR_SIZE[el.value] } : null) : /Level$/.test(d.bset) ? { ...w[k], level: +el.value } : el.value;
         safe(() => run(E.setWork(g, hex, k, v)))(); return true;
       }
-      if (!d.bf) return false; if (/^back\./.test(d.bf)) { s.back[d.bf.slice(5)] = el.checked; h.later(); return true; } s[d.bf] = el.type === "checkbox" ? el.checked : el.value; if (d.bf === "kind" || d.bf === "hex") s.crew = {}; h.later(); return true;
+      if (!d.bf) return false; if (/^back\./.test(d.bf)) { s.back[d.bf.slice(5)] = el.checked; h.later(); return true; } s[d.bf] = el.type === "checkbox" ? el.checked : el.value; if (d.bf === "kind" || d.bf === "hex") s.crew = {}; if (d.bf === "hex") { const x = E.normHex(s.hex); if (E.validHex(x) && E.map.land(x)) { s.terrain = E.map.groundAt(x); s.coast = E.map.coastal(x); } } h.later(); return true;
     },
   };
 };

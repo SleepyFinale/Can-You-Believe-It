@@ -1,9 +1,9 @@
 <!doctype html><meta charset="utf-8"><title>Playthrough</title><pre id="out">Running</pre>
 <script src="/app/reference.js"></script><script src="/app/engine.js"></script><script src="/app/supply.js"></script><script src="/app/repair.js"></script><script src="/app/replace.js"></script><script src="/app/port.js"></script>
 <script src="/app/build.js"></script><script src="/app/rail.js"></script><script src="/app/patrol.js"></script><script src="/app/air.js"></script>
-<script src="/app/combat.js"></script><script src="/app/campaign.js"></script><script src="/app/captives.js"></script><script src="/app/army.js"></script><script src="/app/turn.js"></script>
-<script src="/app/airwar.js"></script><script src="/app/airhit.js"></script><script src="/app/malta.js"></script><script src="/app/fleet.js"></script><script src="/app/setup.js"></script>
-<script>window.addEventListener("error", (e) => fetch("/log", { method: "POST", body: "SCRIPT " + e.message + " " + e.filename + ":" + e.lineno }));</script><script src="core.js"></script><script src="land.js"></script><script src="base.js"></script><script src="staff.js"></script><script src="sea.js"></script><script src="air.js"></script>
+<script src="/app/combat.js"></script><script src="/app/campaign.js"></script><script src="/app/captives.js"></script><script src="/app/army.js"></script><script src="/app/organize.js"></script><script src="/app/turn.js"></script>
+<script src="/app/airwar.js"></script><script src="/app/airhit.js"></script><script src="/app/malta.js"></script><script src="/app/fleet.js"></script><script src="/app/setup.js"></script><script src="/app/mapdata.js"></script><script src="/app/map.js"></script><script src="/app/raid.js"></script>
+<script>window.addEventListener("error", (e) => fetch("/log", { method: "POST", body: "SCRIPT " + e.message + " " + e.filename + ":" + e.lineno }));</script><script src="core.js"></script><script src="land.js"></script><script src="base.js"></script><script src="staff.js"></script><script src="sea.js"></script><script src="air.js"></script><script src="raid.js"></script>
 <script>
 const Q = new URLSearchParams(location.search), post = async (to, body) => { for (let i = 0; ; i++) try { return await fetch(to, { method: "POST", body }); } catch (e) { if (i > 5) throw e; await new Promise((ok) => setTimeout(ok, 500)); } };          // a lost connection must not end a long game
 (async () => {

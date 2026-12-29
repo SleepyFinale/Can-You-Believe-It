@@ -25,6 +25,7 @@
   const worksAt = (g, hex) => works(g).hexes[hex] || {};
   function hexRef(n, hex) { const w = worksRef(n); return (w.hexes[hex] = w.hexes[hex] || {}); }
   function tidy(n) { const h = worksRef(n).hexes; for (const [k, w] of Object.entries(h)) { for (const x of Object.keys(w)) if (w[x] == null || w[x] === "") delete w[x]; if (!Object.keys(w).length) delete h[k]; } }
+  E.workRef = hexRef;
   /** Fortification Level now and at its best (25.12, 25.13, 24.45). */
   function fortAt(g, hex) {
     const w = worksAt(g, hex), city = placeAt(g, hex).kind === "city", base = city ? (TOP3.has(hex) ? 3 : 2) : 0, level = w.fort == null ? base : w.fort;
@@ -39,6 +40,7 @@
   /* ---------- the map: do two hexes touch? ---------- */
   /** Odd rows sit half a hex to the left. Hexes on different maps cannot be compared: null. */
   function touching(a, b) {
+    if (E.map && validHex(a) && validHex(b)) return E.map.touch(a, b);
     if (a[0] !== b[0]) return null;
     const p = [a, b].map((h) => { const r = +h.slice(1, 3); return [r, +h.slice(3) - (r % 2 ? 0.5 : 0)]; }), dr = Math.abs(p[0][0] - p[1][0]), dx = Math.abs(p[0][1] - p[1][1]);
     return dr === 0 ? dx === 1 : dr === 1 && dx === 0.5;
@@ -126,6 +128,7 @@
     if (!K) add("stop", "Choose what to do."); if (!ok) add("stop", "Enter the hex.");
     if (!row) return E.action(game, "Construction", issues, () => {}, { row: null });
     const p = placeAt(game, hex), w = worksAt(game, hex), f = fortAt(game, hex), ground = p.kind === "city" ? "major_city" : o.terrain || "clear", others = jobsAt(game, hex), hexes = K.many ? [...new Set([...(o.own === false ? [] : [hex]), ...(o.more || []).map(normHex).filter(Boolean)])] : [hex];
+    if (!REF.terrain[ground]) { add("stop", `${hex} is a sea hex.`, "24.1"); return E.action(game, "Construction", issues, () => {}, { row: null }); }
     const fit = crew.length ? match(game, row, crew, o.kind) : null;
     if (!crew.length) add("stop", `Choose who works: ${whoText(row)}.`);
     else {
@@ -150,7 +153,7 @@
       for (const h of hexes) {
         const at = worksAt(game, h); if (!validHex(h)) { add("stop", `"${h}" is not a hex number.`); continue; }
         if (h !== hex) { const t = touching(hex, h); if (t === false) add("illegal", `${h} is not next to ${hex}.`, o.kind === "road" ? "24.53" : "24.63"); else if (t === null) add("note", `${h} is on another map. Check that it touches ${hex}.`, "24.53, 24.63"); }
-        if (o.kind === "road" && at.road === "built") add("illegal", `The road at ${h} is already built.`, "24.51"); if (o.kind === "railfix" && at.rail !== "cut") add("note", `${h} is not recorded as destroyed. Only destroyed track can be repaired.`, "24.61");
+        if (o.kind === "road" && E.map && at.road !== "cut" && at.road !== "built" && E.map.land(h) && !E.map.unfinished(h)) add("illegal", `${h} has no unfinished road.`, "24.51"); if (o.kind === "road" && at.road === "built") add("illegal", `The road at ${h} is already built.`, "24.51"); if (o.kind === "railfix" && at.rail !== "cut") add("note", `${h} is not recorded as destroyed. Only destroyed track can be repaired.`, "24.61");
       }
       if (fit && hexes.length > fit.hexes) add("illegal", `This crew works on ${fit.hexes === 1 ? "one hex" : `${fit.hexes} hexes`} a stage.`, o.kind === "road" ? "24.53" : "24.63"); else if (hexes.length > 3 || hexes.filter((h) => h !== hex).length > 2) add("illegal", "At most the crew's own hex and two next to it.", o.kind === "road" ? "24.53" : "24.63");
       if (o.kind === "road") add("note", "Only hexes printed as unfinished road, or roads that were destroyed.", "24.51"); else add("note", "The Benghazi to Barce line may never be used.", "24.6");
@@ -161,7 +164,7 @@
     }
     if (o.kind === "cutrail" && w.rail === "cut") add("illegal", `The track at ${hex} is already destroyed.`, "24.66");
     if (o.kind === "pipe") {
-      if (p.kind === "city" || p.pipe === "pipe" || E.piped(game, hex)) add("illegal", `${hex} already has water from ${p.kind === "city" ? "the city" : p.pipe === "rail" ? "the railroad" : "a pipeline"}.`, "52.21");
+      if (!w.leak && (p.kind === "city" || p.pipe === "pipe" || E.piped(game, hex))) add("illegal", `${hex} already has water from ${p.kind === "city" ? "the city" : p.pipe === "rail" ? "the railroad" : "a pipeline"}.`, "52.21");
       if (works(game).jobs.some((j) => j.kind === "pipe" && active(game, j)) || works(game).piped === stageKey(game)) add("illegal", "Only one hex of pipeline may be built in a stage.", "52.24");
       const from = Object.entries(game.places || {}).some(([h, x]) => x.pipe && E.piped(game, h) && touching(hex, h)) || (E.railRecorded(game) && E.railWater(game) && [...E.railNet(game).wet].some((h) => touching(hex, h))) || REF.places.some((x) => x.city && x.hexes.some((h) => touching(hex, h)));
       if (!from) add("note", `It must join a Major City${E.railWater(game) ? ", a working railroad" : ""} or the end of a pipeline. None is recorded next to ${hex}.`, "52.21, 52.22");
@@ -249,8 +252,8 @@
     else if (j.kind === "road") { for (const h of j.hexes) hexRef(n, h).road = "built"; say(`road at ${j.hexes.join(", ")}`); }
     else if (j.kind === "rail" || j.kind === "railfix") { j.hexes.forEach(rail); say(`railroad at ${j.hexes.join(", ")}`); }
     else if (j.kind === "cutrail") { setRail(n, j.hex, "cut"); say(`the railroad at ${j.hex} is destroyed`); }
-    else if (j.kind === "pipe") { const p = E.placeOf(n, j.hex); if (p.pipe === "rail" && !w.rail) w.rail = "built"; p.pipe = "pipe"; say(`water pipeline at ${j.hex}`); }
-    else if (j.kind === "cutpipe") { const p = E.placeOf(n, j.hex); if (p.pipe === "pipe") p.pipe = w.rail === "built" ? "rail" : ""; say(`the pipeline at ${j.hex} is destroyed. Hexes beyond it are cut off: clear their water line on the Supplies page`); }
+    else if (j.kind === "pipe") { const p = E.placeOf(n, j.hex); if (p.pipe === "rail" && !w.rail) w.rail = "built"; if (w.leak) { delete w.leak; say(`the water line at ${j.hex} runs again`); } else { p.pipe = "pipe"; say(`water pipeline at ${j.hex}`); }; }
+    else if (j.kind === "cutpipe") { const p = E.placeOf(n, j.hex); if (p.pipe === "pipe") p.pipe = w.rail === "built" ? "rail" : ""; say(`the pipeline at ${j.hex} is destroyed. Hexes beyond it give no water until it is rebuilt`); }
     else if (j.kind === "shop") { E.placeOf(n, j.hex).repair = "temp"; delete w.hit; say(`temporary repair facility at ${j.hex}`); }
     else if (j.kind === "shopfix") { delete w.hit; say(`the repair facility at ${j.hex} works again`); }
     else if (j.kind === "strip" && E.facilityRaw(n, j.hex) !== "temp") lines.push(`There is no temporary repair facility left at ${j.hex} to dismantle`);
@@ -316,10 +319,26 @@
   function clearWorks(game, hex) { const [issues, add] = E.issueList(); if (!works(game).hexes[hex]) add("stop", "Nothing is recorded there."); return E.action(game, `${hex}: works removed from the record`, issues, (n) => { setRail(n, hex, ""); delete worksRef(n).hexes[hex]; }); }
 
   /** The works the scenario lists for our side, and the facilities whose hexes it names. */
-  function openingWorks(game, group) { const list = (B.start[group] || []).filter((x) => !x.side || x.side === game.side); return { list, sites: list.filter((x) => x.kind === "repair_facility" && x.hexes).map((x) => ({ hex: x.hexes[0], what: x.what === "major" ? "major" : "temp", where: x.where })).filter((x) => E.facilityRaw(game, x.hex) !== x.what) }; }
+  function openingWorks(game, group) { const list = (B.start[group] || []).filter((x) => !x.side || x.side === game.side); return { list, sites: list.filter((x) => x.kind === "repair_facility" && x.hexes).map((x) => ({ hex: x.hexes[0], what: x.what === "major" ? "major" : "temp", where: x.where })).filter((x) => E.facilityRaw(game, x.hex) !== x.what), more: opened(game, group) }; }
+  /** Hexes the scenario prints for minefields (63.76, 63.77). Which of our own are dummies is the owner's choice, so ours are only listed. */
+  const minesOf = (game, group) => { const m = (((REF.setup || {})[group] || {}).mines) || {}, foe = game.side === "cw" ? "ax" : "cw"; return { own: m[game.side] || null, foe: (m[foe] || {}).hexes || [] }; };
+  /** Roads, forts, pipeline and railroad that the map gives in hexes and that are not recorded yet. */
+  function opened(game, group) {
+    if (!E.map) return null; const x = E.map.startFacts(group, game.side), rail = E.railRecorded(game), left = { road: x.road.filter((h) => !worksAt(game, h).road), fort: x.fort.filter(([h]) => !fortAt(game, h).level && !worksAt(game, h).top), pipe: x.pipe.filter((h) => E.placeAt(game, h).pipe !== "pipe"), line: rail ? [] : x.line, cut: rail ? [] : x.cut, foeMines: minesOf(game, group).foe.filter((h) => !worksAt(game, h).mine), foe: rail ? [] : x.foe };
+    return left.road.length || left.fort.length || left.pipe.length || left.line.length || left.foeMines.length ? left : null;
+  }
   function setOpening(game, group) {
-    const [issues, add] = E.issueList(), { sites } = openingWorks(game, group); if (!sites.length) add("stop", "These repair facilities are already recorded.");
-    return E.action(game, "Repair facilities at the start", issues, (n, lines) => { for (const x of sites) { E.placeOf(n, x.hex).repair = x.what; lines.push(`${x.where} (${x.hex}): ${x.what === "major" ? "major" : "temporary"}`); } });
+    const [issues, add] = E.issueList(), { sites, more } = openingWorks(game, group); if (!sites.length && !more) add("stop", "These works are already recorded.");
+    return E.action(game, "Works at the start", issues, (n, lines) => {
+      for (const x of sites) { E.placeOf(n, x.hex).repair = x.what; lines.push(`${x.where} (${x.hex}): ${x.what === "major" ? "major" : "temporary"} repair facility`); } if (!more) return;
+      for (const h of more.road) hexRef(n, h).road = "built"; if (more.road.length) lines.push(`Unfinished roads that are built: ${more.road.length} hexes`);
+      for (const [h, v] of more.fort) { const w = hexRef(n, h); w.fort = v; w.top = v; } for (const v of [1, 2]) { const l = more.fort.filter((x) => x[1] === v).map((x) => x[0]); if (l.length) lines.push(`Fortification Level ${v} at ${l.join(", ")}`); }
+      for (const h of more.pipe) E.placeOf(n, h).pipe = "pipe"; if (more.pipe.length) lines.push(`Pipeline at ${more.pipe.join(", ")}`);
+      for (const h of more.foeMines) hexRef(n, h).mine = "enemy"; if (more.foeMines.length) lines.push(`Enemy minefields, some of them dummies: ${more.foeMines.join(", ")}`);
+      const own = minesOf(game, group).own; if (own) lines.push(`Our minefields: ${own.text} at ${own.hexes.join(", ")}${own.more ? `, and ${own.more} more of your choice on map ${own.map}` : ""}. Enter which are real in the works by hex`);
+      if (more.line.length) { n.rail = { line: more.line, foe: more.foe }; for (const h of more.cut) setRail(n, h, "cut"); lines.push(`Railroad: ${more.line.map((l) => `${l[0]} to ${l[l.length - 1]}`).join(", ")}${more.cut.length ? `, destroyed at ${more.cut.join(", ")}` : ""}`); }
+      tidy(n);
+    });
   }
 
   /** What the turn page should point out. */

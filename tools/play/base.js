@@ -2,15 +2,13 @@
 (function (P) {
   "use strict";
   const E = window.CNA, { REF, TRUCKS, SUPPLIES, sum, normHex, validHex } = E, act = P.act, M = { name: "base" }, G = (s) => P[s], hexOf = (g, u) => P.hexOf(g, u), spent = (u) => u.stage.own + u.stage.enemy;
-  /* Villages with wells along the coast road; the player marks these from his own map. */
-  const VILLAGES = ["A2703", "A2010", "A1816", "A2021", "A2629", "A2928", "A4130", "A4829", "B5504", "B5925", "B4921", "C4021", "C3922", "C3926", "C4131", "C3618", "C3019", "C3419", "D3714", "D3705", "D3622", "D3630", "E3605"], BIRS = ["A2109", "A3527", "B5513", "B5228", "C4801", "C4312", "D3710", "D3618", "D3626", "E3601"];
-  const RAIL = P.road.slice(P.at("D3714"), P.at("E3613") + 1), HOME = { cw: "E3613", ax: "A4827" };
-  P.RAIL = RAIL; P.HOME = HOME;
+  const RAIL = P.RAIL, HOME = { cw: "E3613", ax: "A4827" };
+  P.HOME = HOME;
   const byHand = (s, title, change) => P.safe(title, () => { P[s] = E.commit(P[s], title, ["Entered by hand"], change); P.count("entered by hand"); }, s); P.byHand = byHand;
 
   /* ---------- set-up ---------- */
   M.setup = (s) => {
-    const cw = s === "cw"; act(s, "set-up", (g) => E.setAll(g)); if (E.blankUnits(G(s)).length) act(s, "strength borrowed from the Sabratha Division", (g) => E.standIn(g));
+    const cw = s === "cw"; act(s, "set-up", (g) => E.setAll(g)); if (E.blankUnits(G(s)).length) act(s, "missing ratings", (g) => E.standIn(g));
     const spot = (r) => (r.hexes.length ? (r.hexes.includes("E1829") ? "E1829" : r.hexes[0]) : r.maps === "AB" ? "A4827" : r.maps === "ABC" ? "C4807" : "E3613");
     for (const r of E.setupLeft(G(s)).land) if (r.units.length || r.pick) act(s, "set-up units", (g) => { const row = E.setupRows(g, REF.setup["60"].land).find((x) => x.id === r.id); return E.placeRow(g, r.id, { at: Object.fromEntries(E.setupParts(row).map((p) => [p.key, spot(r)])), pick: r.pick ? r.pick.from.slice(0, r.pick.n) : [] }); });
     const fields = E.fieldList(G(s)), hand = (id, to, trucks) => act(s, "set-up trucks", (g) => E.handOut(g, { id, to, trucks }));
@@ -25,7 +23,6 @@
       conv.forEach((u, i) => act(s, "set-up loads", (x) => E.loadTrucks(x, [u.id], i % 3 === 2 ? { light: "fuel", medium: "water", heavy: "ammo" } : { light: "fuel", medium: i % 3 ? "stores" : "water", heavy: i % 3 ? "water" : "stores" }))); for (const u of rest) { const lone = E.membersOf(G(s), E.topOf(G(s), u).id).length < 4, odd = rest.indexOf(u) % 2, a = E.loadTrucks(G(s), [u.id], lone ? { light: u.trucks.medium ? "stores" : "water", medium: "water", heavy: "ammo" } : { light: odd ? "water" : "stores", medium: odd ? "ammo" : "water", heavy: "stores" }); if (!a.issues.some((i) => i.level === "cost")) act(s, "set-up loads", () => a); }
       for (const t of Object.values(G(s).units).filter((u) => !u.parent && u.cls !== "convoy")) { const list = E.membersOf(G(s), t.id), has = (k) => sum(list, (u) => u.cargo[k]); if (has("water") >= 60) continue;      // riders: one truck size carries water, even if some men must walk
         const empty = list.filter((u) => E.truckTotal(u) > 0 && SUPPLIES.every((k) => !u.cargo[k])).sort((a, b) => E.truckTotal(b) - E.truckTotal(a)); for (const u of empty.slice(0, 2)) act(s, "set-up loads", (x) => E.loadTrucks(x, [u.id], u.trucks.light && u.trucks.medium ? { light: "water", medium: has("stores") >= 20 ? "" : "stores" } : { light: "water", medium: "water", heavy: "water" })); } }
-    byHand(s, "Villages and wells from the map", (n) => { for (const h of VILLAGES) { const p = (n.places[h] = n.places[h] || {}); p.kind = p.kind || "village"; } for (const h of BIRS) { const p = (n.places[h] = n.places[h] || {}); p.kind = p.kind || "bir"; } });
     act(s, "record the railroad", (g) => E.setLine(g, { at: 0, text: RAIL.join(" ") })); if (!cw) act(s, "who holds the railroad", (g) => E.setHolder(g, { all: true, foe: true }));
     P[s] = E.setGuide(P[s], { air: true, sea: true });
     if (E.setupLeft(G(s)).land.length) P.note("due", "set-up", `Not placed: ${E.setupLeft(G(s)).land.map((r) => r.id).join(", ")}`);

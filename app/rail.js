@@ -19,11 +19,12 @@
     const parts = (open) => { const seen = new Set(), out = []; for (const h of near.keys()) if (open(h) && !seen.has(h)) { const part = [h]; seen.add(h); for (const x of part) for (const k of near.get(x)) if (open(k) && !seen.has(k)) { seen.add(k); part.push(k); } out.push(part); } return out; };
     const working = parts((h) => !cut.has(h) && !held.has(h));
     const city = (h) => E.placeAt(game, h).kind === "city" && !foe.includes(h), source = (h) => city(h) || E.REF.places.some((p) => p.city && p.hexes.some((c) => city(c) && E.touching(h, c)));
-    const wet = new Set(working.filter((p) => p.some(source)).flat());
+    const leak = (h) => !!E.worksAt(game, h).leak;                                             // a raider cut the water line, not the track (27.52)
+    const wet = new Set(parts((h) => !cut.has(h) && !held.has(h) && !leak(h)).filter((p) => p.some(source)).flat());
     return { near, cut, foe: held, working, wet, run: Math.max(0, ...parts((h) => !held.has(h)).map((p) => p.length)), partOf: (h) => working.find((p) => p.includes(h)) || null };
   }
   /** Does this railroad hex give water? Only while it still joins a Major City we hold (52.21 to 52.25). */
-  const railWet = (game, hex) => (recorded(game) ? railNet(game).wet.has(hex) : ((game.places || {})[hex] || {}).pipe === "rail");
+  const railWet = (game, hex) => (recorded(game) ? railNet(game).wet.has(hex) : ((game.places || {})[hex] || {}).pipe === "rail" && !E.worksAt(game, hex).leak);
 
   /** "D3714-D3710 D3609" to a list of hexes. A dash runs along one row. */
   function readLine(text) {
@@ -46,7 +47,8 @@
     if (gap > 0) add("stop", `${list[gap - 1]} and ${list[gap]} do not touch. Enter every hex in order along the track.`);
     if (!list.length && !old[at] && !issues.length) add("stop", "Enter the hexes of the line, in order.");
     if (list.length === 1) add("stop", "A line has at least two hexes.");
-    const maps = list.filter((h, i) => i && h[0] !== list[i - 1][0]); if (maps.length) add("note", `The line changes map at ${maps.join(", ")}. The app cannot check that those hexes touch.`, "4.1");
+    const off = E.map ? list.filter((h, i) => i && !E.map.crossing(E.map.onSheet(list[i - 1]), E.map.onSheet(h)).rail && E.worksAt(game, h).rail !== "built") : []; if (off.length && gap < 0) add("note", `The map prints no finished track into ${off.slice(0, 5).join(", ")}${off.length > 5 ? ` and ${off.length - 5} more` : ""}. That is right only where it was built.`, "24.6");
+    const maps = E.map ? [] : list.filter((h, i) => i && h[0] !== list[i - 1][0]); if (maps.length) add("note", `The line changes map at ${maps.join(", ")}. The app cannot check that those hexes touch.`, "4.1");
     return E.action(game, list.length ? `Railroad line ${at + 1}: ${list[0]} to ${list[list.length - 1]}, ${list.length} hexes` : `Railroad line ${at + 1} removed`, issues, (n) => {
       const r = (n.rail = n.rail || { line: [], foe: [] }); if (list.length) r.line[at] = list; else r.line.splice(at, 1);
       const have = new Set(railNet(n).near.keys()); r.foe = r.foe.filter((h) => have.has(h) || E.placeAt(n, h).kind === "city" || E.worksAt(n, h).rail);

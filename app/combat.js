@@ -32,6 +32,12 @@
   /** Ammunition per TOE point used (50.2). */
   function ammoRate(kind, key, name) { return kind === "barrage" ? 4 : kind === "armor" ? 3 : catOf(key) !== "infantry" && catOf(key) !== "engineer" && catOf(key) !== "hq" ? 2 : HEAVY.test(name) ? 2 : 1; }
 
+  /** Ammunition a combat unit needs to fire once with everything, at the dearest use it has (50.17, 50.2). */
+  function oneFire(u) {
+    if (!E.isCombat(u)) return 0;
+    return sum(u.groups, (g) => { const key = g.w || u.code; if (!(g.toe > 0) || !key) return 0; const r = (key.includes("|") ? REF.weapons[key] : REF.codes[key] || {}).r || {}; return g.toe * (r.bar ? 4 : r.at ? 3 : ammoRate("assault", key, `${u.name} ${g.w ? REF.weapons[g.w].name : ""}`)); });
+  }
+
   /* ---------- our side ---------- */
   /** CP and pins count only in the Combat Segment they came from; the other player's half is another segment (11.2). */
   const stale = (u, f) => !!u.stage.segBy && u.stage.segBy !== f.role;
@@ -90,7 +96,7 @@
   /* ---------- size, morale ---------- */
   /** The most battalions a brigade or regiment may be assigned (charts 19.3). */
   function mostUnder(h, gt) {
-    if (h.side === "cw") return /support/i.test(h.name) ? (gt < 19 ? 5 : gt < 71 ? 3 : 4) : /^7th motor/i.test(h.name) ? (gt > 70 && gt < 92 ? 4 : 3) : /^18th aus|^1st free french|^polish/i.test(h.name) ? 8 : /^2nd free french|greek/i.test(h.name) ? 5 : /armou?red bde/i.test(h.name) ? (gt < 19 ? 3 : gt > 70 && gt < 92 ? 5 : 4) : 3;
+    if (h.side === "cw") return /support/i.test(h.name) ? (gt < 19 ? 5 : gt < 71 || gt > 91 ? 3 : 4) : /^7th motor/i.test(h.name) ? (gt > 70 && gt < 92 ? 4 : 3) : /^18th aus|^1st free french|^polish/i.test(h.name) ? 5 : /^2nd free french|greek/i.test(h.name) ? 4 : /armou?red bde/i.test(h.name) ? (gt < 19 ? 3 : gt > 70 && gt < 92 ? 5 : 4) : 3;
     return /panzer reg|361st/i.test(h.name) ? 2 : /aresca|trivioli|ramcke/i.test(h.name) ? 5 : 3;
   }
   /** Is this unit a shell (9.26, 9.27)? Then its Stacking Points and why, else null. */
@@ -291,7 +297,7 @@
   }
   const cargoAt = (units, s) => sum(units, (u) => Number(u.cargo[s]) || 0);
   const dryTanks = (game, x) => !(x.u.fuel > 0) && !have(game, x.hex, "fuel") && !cargoAt([x.u], "fuel");
-  const needs = (list, f) => { const m = new Map(); for (const x of list) if (x.used > 0) m.set(x.hex, (m.get(x.hex) || 0) + x.used * ammoRate(f.kind, x.key || "cw:h", `${x.u.name} ${x.name}`)); return m; };
+  const needs = (list, f) => { const m = new Map(); for (const x of list) if (x.used > 0 && !x.u.landed) m.set(x.hex, (m.get(x.hex) || 0) + x.used * ammoRate(f.kind, x.key || "cw:h", `${x.u.name} ${x.name}`)); return m; };
 
   function recordFight(game, f) {
     const [issues, add] = E.issueList(), rulings = { ...E.defaultRulings(), ...game.rulings }, att = f.role === "att", list = ours(game, f), used = list.filter((x) => x.used > 0), fire = fires(f), guns = f.kind === "barrage" && f.dir === "out";
@@ -315,6 +321,7 @@
       if (att && u.stage.flown === "lift") once("illegal", `${u.name} was flown in this stage and may not attack.`, "42.34");
       if (x.pin && f.kind !== "barrage") once("illegal", `${u.name} is pinned and may not fight in this Combat Segment.`, "12.44");
       if (f.kind === "assault" && att) {
+        const thirst = u.flags.noWater || E.walks(u) ? 0 : Math.max(0, sum(E.waterFor(u, game.weather.kind === "hot", rulings).filter((y) => y.label !== "Infantry unit"), (y) => y.n) - (u.stage.waterPaid || 0)); if (thirst && !u.stage.watered && have(game, x.hex, "water") + cargoAt(unitsIn(game, x.hex), "water") < thirst) once("illegal", `${u.name} needs ${fmt(thirst)} water for its vehicles and ${x.hex} has too little. Without it they may not attack.`, "52.51");
         if (u.flags.noWater) once("illegal", `${u.name} has no water and may not attack.`, "52.51, 52.52");
         if (["salt_marsh"].includes(f.terrain) && u.mob !== "camel" && !(u.mob === "foot" && !x.rides)) once("illegal", `${u.name}: vehicles may not assault into a Salt Marsh.`, "15.34");
         if (f.sides.includes("up_escarpment") && !(u.mob === "foot" && !x.rides) && u.mob !== "camel") once("illegal", `${u.name}: motorized units may not assault up an escarpment.`, "15.34");
@@ -326,8 +333,8 @@
     if (aimed.length) add("illegal", `${[...new Set(aimed.map((x) => x.u.name))].join(", ")} already fired at ships this stage. Guns that fire at ships may not fire at land units in the same stage.`, "30.35");
     if (f.kind === "barrage" && f.dir === "out" && new Set([...used.map((x) => x.hex), ...(wreck ? [wreck.at] : [])]).size > 1 && (wreck || used.some((x) => x.u.nat === "Italian"))) add("illegal", "Italian guns may combine a barrage only with units in the same hex. Record one barrage for each hex.", "12.14");
     if (f.kind !== "barrage") for (const x of used) { const shot = stale(x.u, f) ? 0 : (x.u.stage.shot || {})[x.i] || 0; if (shot && shot + x.used > x.g.toe) once("cost", `${x.u.name} already used ${fmt(shot)} of these TOE points in this Combat Segment. A point fires anti-armor or assaults, not both, unless the target hex had no armor (up to half).`, "14.26, 14.23"); }
-    if (!att && (f.kind === "assault" || (f.kind === "armor" && f.dir === "in"))) for (const h of hexes) if (unitsIn(game, h).some((u) => E.toeOf(u) > 0) && !have(game, h, "ammo") && !cargoAt(unitsIn(game, h), "ammo")) add("cost", `${h} has no ammunition. Units without ammunition surrender when they are assaulted or fired on by anti-armor.`, "15.15, 50.12");
-    if (r.left) add("cost", "No defender is committed: every unit here retreats three hexes and takes 3 Disorganization, plus any from the move. Do not roll. Record the retreat under Plan a move.", "15.29");
+    if (!att && (f.kind === "assault" || (f.kind === "armor" && f.dir === "in"))) for (const h of hexes) if (unitsIn(game, h).some((u) => E.toeOf(u) > 0) && !have(game, h, "ammo") && !cargoAt(unitsIn(game, h), "ammo")) add("cost", `${h} has no ammunition. Units without ammunition surrender when they are assaulted or fired on by anti-armor. A combat unit may carry enough to fire once without trucks: load it on the Supplies page.`, "15.15, 50.12, 50.17");
+    if (r.left) add("cost", "No defender is committed: every unit here retreats three hexes and takes 3 Disorganization, plus any from the move. Do not roll. Record the retreat under Plan a move. For each hex they do not retreat they lose 10% of their Raw points; units in a Major City may stay.", "15.29, 15.82");
     for (const [hex, n] of needs(list, f)) { const got = have(game, hex, "ammo") + cargoAt(unitsIn(game, hex), "ammo"); if (got < n) add("illegal", `${hex} needs ${fmt(n)} ammunition and has ${fmt(got)}.`, "50.1"); }
     if (f.kind === "armor") for (const s of r.barred) add("illegal", `No anti-armor fire across this hexside: ${REF.terrain[s].name}${C.shifts[s].never ? "" : ", unless a road or track crosses it"}.`, "14.34");
     if (att && f.kind === "assault" && r.short && used.length && !f.probe) add("cost", `Only ${fmt(r.used)} of ${fmt(r.available)} TOE points take part in assaults this segment, so this counts as a Probe.`, "15.25");
@@ -346,7 +353,7 @@
     if (heavy) add("cost", "Losses of 30% or more: 3 Disorganization for our units involved and their headquarters.", "15.87");
     if (res && res.lost > gone.raw + 1e-9) add("note", `Remove TOE points worth at least ${fmt(res.lost)}. Entered so far: ${fmt(gone.raw)}.`, "15.83");
     if (res && gone.hasGuns && res.guns > gone.guns) add("note", `Guns in the fight lose at least ${fmt(res.guns)} Vulnerability points as well. Entered so far: ${fmt(gone.guns)}.`, "15.84");
-    if (f.kind === "armor" && f.dir === "in" && r.result > gone.armor && gone.hasArmor) add("note", `Remove armor with a total Protection of at least ${fmt(r.result)}, as far as there is any. Entered so far: ${fmt(gone.armor)}.${gone.halftracks ? " Halftracks alone count double, and at most 2 are lost in a segment (14.48)." : ""}`, "14.4");
+    if (f.kind === "armor" && f.dir === "in" && r.result > gone.armor && gone.hasArmor) add("note", `Remove armor with a total Protection of at least ${fmt(r.result)}, as far as there is any. Entered so far: ${fmt(gone.armor)}.${gone.halftracks ? " Halftracks alone count double. At most 2 are lost in a segment, each with a Truck Point that carried it (14.48)." : ""}`, "14.4");
     if (f.kind === "barrage" && f.dir === "in" && r.result && r.result.toe > gone.toe) add("note", `Remove ${fmt(r.result.toe)} TOE from the target. Entered so far: ${fmt(gone.toe)}. Motorized infantry also loses a Truck Point for each.`, "12.46");
     const from = [...hexes, ...fleet.map((x) => x.name)].join(", "), title = f.kind === "assault" ? `${att ? "We attack" : "We defend"}${probe ? " (Probe)" : ""} from ${hexes.join(", ")}` : `${f.kind === "barrage" ? "Barrage" : "Anti-armor fire"} ${f.dir === "out" ? "from" : "on"} ${from}${r.aim ? ` at ${E.AIMS[r.aim].name.toLowerCase()}${salvo.at ? `, ${E.airPlace(salvo.at)}` : ""}` : ""}`;
     const foe = f.kind === "assault" ? (att ? r.D : r.A) : null, men = foe && foe.captured && Number(f.gotMen) > 0 ? E.takePrisoners(game, { n: Math.round(Number(f.gotMen)), hex: f.gotHex, from: hexes, reach: 4 }) : null; if (men) for (const i of men.issues) add(i.level, i.text, i.cite);
@@ -402,12 +409,12 @@
     if (!ship) for (const x of used) { const most = ((REF.units[x.u.ref] || {}).land || {})[x.g.w]; if (most && x.used > most) add("illegal", `${x.u.name}: only ${fmt(most)} of its emplaced ${x.name} can fire at land targets.`, "4.45"); }
     for (const x of fleet) {
       if (x.fired) add("illegal", `${x.name} already bombarded this stage.`, "30.24"); if (at && x.reach === 0) add("illegal", `${x.name} at ${E.shipPlace(x.at)} cannot reach ${at}. ${x.name === "San Giorgio" ? (ship ? "She fires at ships in her own hex or the next one." : "She fires at land targets only in the next hex.") : x.s.far ? "It fires at its own hex or the next one." : "Only battleships and heavy cruisers fire into the next hex."}`, "30.21"); else if (x.blind) add("unknown", `${at} and ${E.shipPlace(x.at)} are on different maps. Check that they are adjacent.`, "30.21");
-      if (ship && game.side === "cw") add("illegal", "Ships do not fight ships.", "30.0"); if (x.name === "San Giorgio" && ship && at !== x.at) add("note", "The San Giorgio fires at ships in the next hex only through a sea hexside.", "30.17");
+      if (ship && game.side === "cw") add("illegal", "Ships do not fight ships.", "30.0"); if (x.name === "San Giorgio" && ship && at !== x.at && !(E.map && (E.map.groundAt(at) === "sea" || E.map.crossing(x.at, at).water))) add(E.map ? "illegal" : "note", "The San Giorgio fires at ships in the next hex only through a sea hexside.", "30.17");
     }
     if (fleet.some((x) => x.name === "San Giorgio")) add("note", "The San Giorgio fires like an artillery unit: once in each Barrage Step.", "30.17");
   }
   /** A new Combat Segment: pins end and the CP of the fighting start again (11.25, 12.44). */
   function newSegment(n) { for (const u of Object.values(n.units)) { delete u.stage.seg; delete u.stage.pin; delete u.stage.segBy; delete u.stage.shot; } }
 
-  Object.assign(E, { newFight, ratingsOf, ours, theirs, beyond, foeList, classOf, barrage, barrageLabel, armor, assault, reach, removed, recordFight, newSegment, columnOdds, moraleOdds, sizeOf, shellOf, rommelIn, assaultColumns: C.assault, unitsIn });
+  Object.assign(E, { oneFire, newFight, ratingsOf, ours, theirs, beyond, foeList, classOf, barrage, barrageLabel, armor, assault, reach, removed, recordFight, newSegment, columnOdds, moraleOdds, sizeOf, shellOf, rommelIn, assaultColumns: C.assault, unitsIn });
 })(typeof window !== "undefined" ? window : globalThis);

@@ -13,7 +13,7 @@
    "cpa": 50,
    "raid_cp": 5,
    "formation": "1 TOE point from a Recce or Armored Car unit at its maximum morale through training; Organization Phase; 0 CP",
-   "replacement": "Four Game-Turns after elimination, same Operations Stage, formed again as above",
+   "replacement": "Thirteen Operations Stages after elimination (GT 55 stage 2 returns GT 59 stage 3), formed again as above",
    "supply": "Each Game-Turn: 1 Ammo and 2 Fuel from a friendly dump, and water from an oasis or bir",
    "case": "27.1, 27.3",
    "close_assault": null

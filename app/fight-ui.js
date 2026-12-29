@@ -87,10 +87,18 @@ window.CNAFightUI = function (h) {
     const f0 = def && hexes.length === 1 ? E.fortAt(g, hexes[0]).level : null, mines = s.kind !== "barrage" && hexes.some((x) => E.worksAt(g, x).mine === (def ? "real" : "enemy"));
     return (f0 != null && f0 !== +s.fort) || (mines && !s.mines) ? { fort: f0, mines, text: `${hexes.join(", ")}: ${[f0 != null ? `Fortification Level ${f0}` : "", mines ? `${def ? "our own" : "an enemy"} minefield` : ""].filter(Boolean).join(", ")}` } : null;
   }
+  /** The ground of the fight as the map shows it, once both hexes are known. The attacker's side of every hexside in use counts (15.33). */
+  function fromMap() {
+    const m = E.map, ours = Object.keys(s.hexes).filter((x) => s.hexes[x]).map(m.onSheet), foe = m.onSheet(s.foeHex || ""), bar = s.kind === "barrage", def = bar ? s.dir === "in" : s.role === "def";
+    const to = shelled() || (bar && !def) ? m.onSheet(s.at || "") : def ? (ours.length === 1 ? ours[0] : "") : foe, from = bar ? [] : def ? [foe] : ours; if (!E.validHex(to) || !m.land(to)) return;
+    s.terrain = m.groundAt(to); const f0 = E.fortAt(game(), to), key = `${to}|${def}|${shelled()}`; if (def || shelled() || s.terrain === "major_city" || key !== s.fortFor) s.fort = s.terrain === "major_city" && !f0.city ? 2 : f0.level || 0; s.fortFor = key;
+    const pairs = from.filter((x) => E.validHex(x) && m.touch(x, to)).map((x) => m.crossing(x, to)); if (pairs.length) { s.sides = [...new Set(pairs.flatMap((x) => x.sides))]; s.road = pairs.some((x) => x.road || x.track); }
+  }
+  function apartNow() { const m = E.map, foe = m.onSheet(s.foeHex || ""), far = E.validHex(foe) ? Object.keys(s.hexes).filter((x) => s.hexes[x] && !m.touch(m.onSheet(x), foe)) : []; return !s.foeHex ? "" : !E.validHex(foe) || !m.land(foe) ? `${foe} is not a land hex on the map.` : far.length ? `${far.join(", ")} ${far.length > 1 ? "are" : "is"} not next to ${foe}.` : ""; }
   const known = () => { const k = standing(); return k ? `<p class="small">On record at ${esc(k.text)}. <button data-act="f-ground" data-k="fground">Use it</button></p>` : ""; };
   function ground() {
     const bar = s.kind === "barrage";
-    return `<div class="row">${sel("terrain", "Hex", HEXES)}${sel("fort", "Fortification", [[0, "None"], [1, "Level 1"], [2, "Level 2"], [3, "Level 3"]])}${s.terrain === "major_city" ? `<span class="soft small">Major Cities are Level 2; Alexandria and Cairo are Level 3.</span>` : ""}</div>${known()}
+    return `${bar ? "" : `<div class="row" style="margin-bottom:.4rem"><label class="f">${s.role === "att" ? "Hex they hold" : "Hex they come from"}<input class="hex" maxlength="6" ${at("foeHex")} value="${esc(s.foeHex || "")}" placeholder="C4808"></label><span class="soft small">Fills in the ground from the map.</span></div>${apartNow() ? `<ul class="issues"><li class="cost">${esc(apartNow())}</li></ul>` : ""}`}<div class="row">${sel("terrain", "Hex", HEXES)}${sel("fort", "Fortification", [[0, "None"], [1, "Level 1"], [2, "Level 2"], [3, "Level 3"]])}${s.terrain === "major_city" ? `<span class="soft small">Major Cities are Level 2; Alexandria and Cairo are Level 3.</span>` : ""}</div>${known()}
       ${bar ? `<p class="soft small">Hexsides never matter for barrage.</p>` : `<div class="chips">${SIDES.map(([k, t]) => check(`data-fside="${k}" data-k="fs${k}"`, s.sides.includes(k), esc(t))).join("")}</div>
       <div class="chips">${tick("mines", "Minefield")}${s.kind === "armor" ? tick("road", "A road or track crosses the hexside") : tick("eng", "Engineers with the attacker, not pinned")}</div>`}`;
   }
@@ -166,6 +174,7 @@ window.CNAFightUI = function (h) {
       const v = el.type === "checkbox" ? el.checked : el.type === "number" ? (el.value === "" ? "" : d.ff === "guns" ? Math.max(0, Math.round(2 * +el.value) / 2) : limit(+el.value)) : ["fort", "foeSize"].includes(d.ff) ? +el.value : el.value;
       if (d.ff.startsWith("foe.")) { const [i, k] = rest.split("."); s.foe[+i][k] = v; fresh(); } else box[dot < 0 ? d.ff : rest] = v;
       if (d.ff === "at") s.at = E.normHex(v); if (["dir", "target", "hitOn"].includes(d.ff)) used(); if (d.ff === "dir") s.at = ""; if (["dir", "hitOn", "at"].includes(d.ff)) s.boat = false; if (shelled() && ["at", "boat", "roll", "terrain", "fort", "extra", "guns", "full"].includes(d.ff)) s.lose = {};
+      if (d.ff === "foeHex") s.foeHex = E.normHex(v); if (["foeHex", "at", "role", "dir"].includes(d.ff) || d.ff.startsWith("hexes.")) fromMap();
       if (d.ff === "terrain") { if (v === "major_city" && s.fort < 2) s.fort = 2; }
       if (d.ff === "role") { s.probe = false; used(); s.use = {}; }
       later(); return true;

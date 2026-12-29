@@ -40,7 +40,10 @@
       options: [["hex", "The hex together, spread over its units"], ["unit", "Unit by unit"]] },
     { key: "evapTanks", title: "Weekly evaporation from vehicle fuel tanks", cases: "49.3, 29.34",
       why: "Fuel evaporates \"regardless of where it is kept\", but the hot-weather rule leaves out fuel in tanks.",
-      options: [["no", "Fuel in tanks is exempt"], ["yes", "It evaporates too, except from hot weather"]] },
+      options: [["yes", "It evaporates too, except from hot weather"], ["no", "Fuel in tanks is exempt"]] },
+    { key: "wellDraw", title: "How often a well gives water", cases: "52.13",
+      why: "Each draw costs 1 CP and one die. The rule does not say whether several units may draw from the same well in one stage.",
+      options: [["once", "Once in each Operations Stage"], ["any", "Once for each unit that pays the CP"]] },
     { key: "shells", title: "Weak formations in stacking", cases: "9.26 to 9.28",
       why: "A battalion below half its TOE (artillery below a quarter), a brigade with too few battalions and a division with too few brigades are shells and count as the next smaller size. The limits come from how many units may be assigned, which the app takes from chart 19.3.",
       options: [["yes", "Shells count less"], ["no", "Every unit counts its printed Stacking Points"]] },
@@ -164,6 +167,9 @@
     { key: "airArm", title: "How long ammunition for TacAir lasts", cases: "38.43, 40.75, 50.15",
       why: "Each squadron needs 1 Ammunition Point to use its TacAir Ratings. Ammunition is spent when it is used, and only bombs are said to be lost unused.",
       options: [["fight", "Until the planes fight, strafe or suppress flak"], ["mission", "One mission. A transfer uses none"]] },
+    { key: "aces", title: "Create your own aces", cases: "40.18",
+      why: "An optional rule for the full campaign. Every pilot starts at 0 and gains one rating for each five planes he shoots down. No pilots arrive.",
+      options: [["no", "No. Rated pilots arrive as printed"], ["yes", "Yes, use the optional rule"]] },
     { key: "bf110", title: "Bombing by the Bf 110", cases: "4.44, 34.18",
       why: "The chart gives its bomber version 5 Bomb Points but only the capability for reconnaissance.",
       options: [["bomb", "It may bomb by day"], ["no", "Reconnaissance only"]] },
@@ -171,8 +177,8 @@
       why: "Only light guns and ships can be suppressed. Malta's AA Points are not split into light and heavy.",
       options: [["light", "All of them can be suppressed"], ["heavy", "None of them can"]] },
     { key: "capAfrica", title: "Commonwealth fighters from Africa over the convoy lanes", cases: "40.24, 41.63",
-      why: "One rule forbids planes based in Africa to fly CAP against convoys. The convoy rule allows Commonwealth fighters over any lane in range.",
-      options: [["any", "Allowed, within range"], ["none", "Only from Malta"]] },
+      why: "One rule forbids planes based in Africa to fly CAP \"for or against\" convoys. The convoy rule allows Commonwealth fighters over any lane in range.",
+      options: [["none", "Only to suppress flak. CAP only from Malta"], ["any", "CAP too, within range"]] },
     { key: "airLeave", title: "Where a withdrawn Commonwealth squadron may stand", cases: "34.85",
       why: "The rulebook says Malta or map E. The scanned chart allows any base.",
       options: [["book", "Malta, map E, or the fields beyond it"], ["any", "Any base"]] },
@@ -205,6 +211,13 @@
     const r = Math.round(n * 100) / 100;
     return String(Object.is(r, -0) ? 0 : r).replace("-", "\u2212");
   };
+  /** Where each default comes from: other players' published rulings, the wording of the rules, or the more sensible reading. */
+  const BASIS = {
+    players: "cpCap fuelRound formation track hqStores shells fort2 moraleGap pak38 squadRest prodDate rpTeacher trainBreak tobruk portSpan portMix convoyLevel shipLoad patrolBar patrolPow airUpkeep refitNat capAfrica airLeave strafeOpen bombFort wellDraw",
+    text: "fuelUnrated mine storm evapTanks combArms outFire squadTow trainReady portPoints evapBox patrolLimit patrolTruck fortRun wreckStorm hotWork sarc hqWater aces airOff airArm bf110 maltaAa jan41 airLimp attrition axisRail crtGap fleetRange",
+    sense: "recceProbe reserveHex overPort cutConvoy patrolOne stormStart airNew shellShift",
+  };
+  const basisOf = (key) => Object.keys(BASIS).find((k) => BASIS[k].split(" ").includes(key)) || "sense";
   const emptyStage = () => ({ own: 0, enemy: 0, bp: 0, bpLight: 0, cols: {}, watered: false, wateredTrucks: 0, rode: 0, rodeEnemy: 0, moved: false, contact: "none" });
   const emptyFlags = () => ({ release: "none", halfRations: false, noWater: false, noPasta: false, pinned: false, working: false, rail: false });
   const truckTotal = (u) => sum(TRUCKS, (t) => u.trucks[t] || 0);
@@ -245,16 +258,22 @@
   const CITIES = new Set(REF.places.filter((p) => p.city).flatMap((p) => p.hexes));
   /** What is known about a hex. kind: city, village, bir, oasis or "". dump: real, dummy or none. */
   function placeAt(game, hex) {
-    const p = (game.places || {})[hex] || {}, kind = CITIES.has(hex) ? "city" : p.kind || "";
+    const p = (game.places || {})[hex] || {}, kind = CITIES.has(hex) ? "city" : p.kind || (root.CNA.map ? root.CNA.map.kindOn(hex) : "");
     return { ...p, kind, dump: kind === "city" || endless(game, hex) ? "real" : p.dump || (game.stocks[hex] ? "real" : "none"), well: p.well || "ok" };
   }
   const endless = (game, hex) => game.side === "cw" && REF.supply.unlimited.includes(hex);      // 57.0
   /** May this player draw water from a working railroad? */
   const railWater = (game) => game.side === "cw" || { ...defaultRulings(), ...game.rulings }.axisRail === "both" || game.gt >= 102;
+  /** A pipeline gives water as far as its hexes still join a Major City or a working railroad (52.25). Without the map every recorded hex counts. */
+  function fed(game, hex) {
+    const near = root.CNA.map ? root.CNA.map.near : null, seen = new Set([hex]), todo = [hex]; if (!near) return true;
+    while (todo.length) { const at = todo.pop(); if (CITIES.has(at) || (railWater(game) && root.CNA.railWet(game, at))) return true; for (const x of near(at)) if (!seen.has(x) && (CITIES.has(x) || ((game.places || {})[x] || {}).pipe)) { seen.add(x); todo.push(x); } }
+    return false;
+  }
   /** A pipeline or working railroad hex gives water without limit (52.22, 52.23). */
   function piped(game, hex) {
     const pipe = placeAt(game, hex).pipe;
-    return pipe === "pipe" || (railWater(game) && root.CNA.railWet(game, hex));
+    return (pipe === "pipe" && fed(game, hex)) || (railWater(game) && root.CNA.railWet(game, hex));
   }
   /** Points of a supply usable in a hex, not counting trucks. */
   function have(game, hex, s) {
@@ -295,11 +314,14 @@
   }
   const INF_PER = Object.fromEntries(TRUCKS.map((t) => [t, REF.trucks[t].inf])), GUN_PER = { light: 0, medium: 1, heavy: 1 };
 
+  /** A combat unit's own men carry ammunition to fire once (50.17), so that much takes no room in its trucks. */
+  const packed = (u, cargo = u.cargo) => { const own = root.CNA.oneFire ? root.CNA.oneFire(u) : 0; return own && cargo.ammo > 0 ? { ...cargo, ammo: Math.max(0, cargo.ammo - own) } : cargo; };
+  const loadOf = (u, cargo = u.cargo, trucks = u.trucks) => truckLoad(packed(u, cargo), trucks);
   function motorizing(u) {
     const zero = sum(u.groups.filter((g) => g.w && REF.weapons[g.w].zeroPlus), (g) => g.toe);
     if (zero) {
       const have = (u.trucks.medium || 0) + (u.trucks.heavy || 0);
-      const full = have >= zero && !carriesBoth(u.trucks, GUN_PER, zero, u.cargo);
+      const full = have >= zero && !carriesBoth(u.trucks, GUN_PER, zero, packed(u));
       return { applies: true, need: zero, have, full, ok: have >= zero && !full, cpa: 15, what: "Medium or Heavy Truck Points" };
     }
     if (u.mob !== "foot") return { applies: false, ok: false, need: 0, have: 0 };
@@ -309,7 +331,7 @@
     // With more trucks than needed, drop the slower ones first when the light trucks alone suffice.
     const lightOnly = (u.trucks.light || 0) * REF.trucks.light.inf >= need && need > 0;
     const cpa = lightOnly ? REF.trucks.light.cpaInf : used.length ? Math.min(...used.map((t) => REF.trucks[t].cpaInf)) : null;
-    const full = need > 0 && have >= need && !carriesBoth(u.trucks, INF_PER, need, u.cargo);
+    const full = need > 0 && have >= need && !carriesBoth(u.trucks, INF_PER, need, packed(u));
     return { applies: true, need, have, full, ok: need > 0 && have >= need && !full, cpa, what: "carrying capacity" };
   }
 
@@ -438,6 +460,8 @@
     const cpFor = (col) => {
       const vehicle = col === "mot";
       let hex = T[col], side = 0, extra = 0, note = [];
+      if (hex == null && rail) { hex = REF_ROAD[col]; note.push("swamp by railroad, at the road rate"); }                // no printed cost
+      if (hex == null && road && rain) { hex = REF.terrain.clear[col]; note.push("swamp in rain, as clear ground"); }             // no printed cost
       if (hex == null && !(road && !rain)) { unknown.push("The charts print no cost for swamp here. Use the extra CP field."); hex = 0; }
       for (const s of sides) {
         if (vehicle && s.id === "down_escarpment") { extra += s.mot; note.push("escarpment +8, never halved"); continue; }
@@ -473,7 +497,7 @@
     const sideBp = sum(sides, (s) => (s.id === "down_escarpment" || (s.id === "major_river" && (road || rail)) ? 0 : s.bp || 0));
     if (road && !rain) bp = 0.5;
     else if (road && rain && has("wadi")) bp = 0.5;                       // 8.41 is the specific case
-    else bp = ((T.bp || 0) + sideBp) * (asTrack ? 0.5 : 1);
+    else bp = ((T.bp == null ? (rail ? 0.5 : REF.terrain.clear.bp) : T.bp) + sideBp) * (asTrack ? 0.5 : 1);
     if (has("down_escarpment")) bp += 6;
     if (step.mine === "enemy") bp += 2;
     bpLight = bp + (road ? 0 : 1 + sides.length);
@@ -561,12 +585,12 @@
   }
   /** Fuel the unit's own tanks can hold (49.14). Truck tanks use the printed chart value. */
   function tankCapacity(u, rulings) {
-    const code = codeOf(u);
+    const code = codeOf(u), fives = (cpa) => (rulings.fuelRound === "prorate" ? cpa / 5 : Math.ceil(cpa / 5 - 1e-9));
     let cap = 0;
     for (const g of u.groups) {
       if (root.CNA.inParen(u, g)) continue;
-      if (g.w) cap += g.toe * REF.weapons[g.w].fuel * REF.weapons[g.w].cpa / 5;
-      else if (u.mob === "motorized" && (code || u.rp)) cap += g.toe * (u.cls === "recce" ? 1 : Number(rulings.fuelUnrated)) * (code ? code.cpa : u.cpaSet || u.cpaFor || 0) / 5;
+      if (g.w) cap += g.toe * REF.weapons[g.w].fuel * fives(REF.weapons[g.w].cpa);
+      else if (u.mob === "motorized" && (code || u.rp)) cap += g.toe * (u.cls === "recce" ? 1 : Number(rulings.fuelUnrated)) * fives(code ? code.cpa : u.cpaSet || u.cpaFor || 0);
     }
     for (const t of TRUCKS) cap += (u.trucks[t] || 0) * REF.trucks[t].tank;
     return cap;
@@ -578,7 +602,7 @@
   /** Water one unit still needs this stage if it now uses CP (52.4). */
   function waterFor(u, hot, rulings) {
     const out = [], k = hot ? 2 : 1;
-    if (u.flags.noWater) return out;
+    if (u.flags.noWater || u.landed) return out;                                              // commandos put ashore bring their own (27.74, 27.84)
     if (walks(u) && !u.stage.men) out.push({ label: "Infantry unit", n: k * (u.rp ? Math.ceil(toeOf(u) / 5) : 1) });      // five Replacement Points count as a battalion (20.45)
     if (!u.stage.watered) {
       const vehicles = sum(u.groups.filter((g) => g.w), (g) => g.toe) + (u.cls === "recce" && !walks(u) ? ownToe(u) : 0);
@@ -715,7 +739,7 @@
     const free = new Set(rulings.reserveHex === "free" ? parts.filter((x) => plan.half === "own" && x.form.members.every((m) => m.u.stage.reserve === "I")) : []);
 
     // Route
-    let bp = 0, bpLight = 0, prev = plan.startTerrain, lastHex = start;
+    let bp = 0, bpLight = 0, prev = plan.startTerrain, lastHex = start, known = validHex(start);
     const breakOff = plan.breakOff === "contact" ? 2 : plan.breakOff === "engaged" || plan.breakOff === "engagedFree" ? 4 : 0;
     const steps = [];
     const active = plan.steps.filter((s) => s.n > 0);
@@ -751,6 +775,7 @@
         if (x < 8.5) add("illegal", `Step ${i + 1}: no Commonwealth land unit may go west of Marble Arch (A2109).`, "8.19");
       }
       if (game.works && validHex(hex)) root.CNA.warnStep(game, step, hex, add, i);
+      if (root.CNA.map) { if (known && validHex(hex)) root.CNA.map.checkStep(game, step, root.CNA.map.onSheet(lastHex), root.CNA.map.onSheet(hex), add, i); known = validHex(hex); }
       steps.push(r); prev = step.terrain; if (validHex(hex)) lastHex = hex;
     });
     const extra = Number(plan.extraCp) || 0;
@@ -770,7 +795,7 @@
     const units = form.members.map(({ u, p }) => {
       const x = partOf.get(u.id), before = u.stage.own + u.stage.enemy, dp = cohLoss(u, x.cpa, x.total), after = u.coh - dp;
       if (u.rp && dp) add("cost", `${u.name}: Replacement Points that go over their CPA, for any reason, count as Cohesion \u221226.`, "20.42");
-      const limit = plan.half === "own" ? ceilingFor(u, p, x.cpa, rulings) : (u.coh <= -26 || pastaBroken(u) || p.immobile || (u.flags.noWater && p.vehicles) || u.stage.flown ? ceilingFor(u, p, x.cpa, rulings) : null);
+      const limit = plan.half === "own" ? ceilingFor(u, p, x.cpa, rulings) : (u.coh <= -26 || pastaBroken(u) || p.immobile || (u.flags.noWater && p.vehicles) || u.stage.flown || u.cls === "convoy" ? ceilingFor(u, p, x.cpa, rulings) : null);
       if (limit && x.total > limit.left && !(u.stage.reserve === "I" && limit.total > 0)) add("illegal", `${u.name} may spend ${fmt(limit.left)} more CP; this move needs ${fmt(x.total)}. ${limit.why}`, null);
       return { id: u.id, name: u.name, cpa: p.cpa, why: p.why, before, cpaUsed: x.cpa, rides: rides({ u, p }), after: before + x.total, dp, coh: u.coh, cohAfter: after, limit, crossed: crossed(u, u.coh, after), rests: restsNeeded(after) };
     });
@@ -778,7 +803,7 @@
     const worst = units.filter((x) => leadIds.has(x.id)).reduce((a, b) => (b.dp > a.dp || (b.dp === a.dp && b.after > a.after) ? b : a));
     for (const x of parts) if (x.dp > 0) add("cost", `${parts.length > 1 ? `${x.name}: over its` : "Over the"} CPA of ${fmt(x.cpa)}, ${fmt(x.dp)} Disorganization ${x.dp === 1 ? "Point" : "Points"}.`, "6.21");
     if (plan.half === "own" && plan.breakOff === "none" && active.length && form.members.some((m) => m.u.stage.contact === "contact")) add("note", "The last move ended in an enemy Zone of Control. If the enemy is still there, choose Contact: 2 CP to break off.", "8.24, 8.62");
-    if (plan.half === "enemy" && plan.breakOff === "none" && active.length && form.members.some((m) => m.u.stage.contact === "contact")) add("note", "The last move ended in an enemy Zone of Control. A Retreat Before Assault pays 2 CP to break off; a Reaction does not.", "8.52, 8.64");
+    if (plan.half === "enemy" && plan.breakOff === "none" && active.length && form.members.some((m) => m.u.stage.contact === "contact")) add("note", "The last move ended in an enemy Zone of Control. A unit still in one may not React. It may Retreat Before Assault, and then pays 2 CP to break off.", "8.53c, 8.64");
     if (breakOff && !plan.nearEnemy) add("note", "If the enemy next to the start hex is larger than a battalion, tick the box for it: half of any breakdowns then stay in the start hex.", "21.41");
     const packed = form.members.filter((m) => m.p.motorizing.full && !m.p.motorized);
     if (packed.length) add("note", `The cargo of ${names(packed)} fills trucks needed to carry it, so it walks. Unload some to ride.`, "8.95, 53.11");
@@ -790,7 +815,7 @@
     }
     for (const t of new Map(units.flatMap((x) => x.crossed.map((c) => [c.effect, c]))).values()) add("cost", `Cohesion reaches ${fmt(t.at)}: ${t.effect}`, t.case);
     if (plan.half === "enemy" && form.anyFoot) add("note", "In the enemy's half a move is a Reaction or a Retreat Before Assault. Units on foot may not React.", "8.53a");
-    if (plan.half === "enemy" && breakOff) add("note", "Break Off costs apply to a Retreat Before Assault, not to a Reaction.", "8.64");
+    if (plan.half === "enemy" && breakOff) add("note", "A unit in Contact or Engaged may Retreat Before Assault, but may not React.", "8.53, 8.64");
     const again = plan.half === "own" ? form.members.filter((m) => m.u.cls !== "convoy") : [];
     if (again.length && again.every((m) => m.u.stage.freed)) add("note", "Released from Reserve: it may move in this Movement Segment even if no enemy unit is within 2 hexes.", "18.25");
     else if (again.some((m) => m.u.stage.freed === false)) add("note", "It was released from Reserve earlier this stage. Its free move is for the Movement Segment right after the release only. In a later one it may move only if it stopped within 2 hexes of an enemy unit.", "18.25, 8.23");
@@ -800,9 +825,11 @@
       add("note", "Replacement Points move in the Truck Convoy Phase.", "20.46");
       if (plan.half === "own" && plan.steps.some((s) => s.zoc && !s.friend)) add("illegal", "Replacement Points may enter an enemy Zone of Control only where a friendly unit already stands.", "20.42");
     }
+    const escorted = Object.values(game.units).some((u) => isCombat(u) && ownToe(u) > 0 && normHex(topOf(game, u).hex) === start);
     if (form.members.some((m) => m.u.cls === "squad")) {
       add("note", "Tank squadrons do not move in the Movement Segment, unless attached.", "5.2");
       if (plan.steps.some((s) => s.zoc)) add("illegal", "Tank squadrons may not enter an enemy Zone of Control.", "22.63");
+      if (plan.half === "enemy" && !escorted) add("note", "A tank squadron alone in its hex is eliminated when an enemy combat unit comes next to it. It gets away only together with a combat unit.", "22.63");
     }
     for (const x of parts) {
       const others = x.form.members.filter((m) => m.p.cpa != null && m.p.cpa > x.cpa), slow = x.form.members.filter((m) => m.p.cpa === x.cpa);
@@ -811,7 +838,10 @@
 
     if (form.members.some((m) => m.u.cls === "convoy")) {
       if (form.members.some((m) => m.u.cls !== "convoy")) add("illegal", "Convoy trucks move on their own, in the Truck Convoy Phase. Move the combat units separately.", "8.18, 53.21");
-      if (plan.half === "enemy") add("illegal", "Convoy trucks do not move in the enemy's half.", "53.21");
+      if (plan.half === "enemy") {
+        if (escorted) add("note", "Trucks may React only while stacked with a combat unit, and only if the CPA of the enemy unit is less than 6 above theirs or no assault on them is announced.", "8.53a, 8.53b");
+        else add("illegal", "Convoy trucks may move in the enemy's half only to React, and only when stacked with a combat unit of ours.", "8.53a");
+      }
     }
 
     // Fuel
@@ -884,7 +914,7 @@
 
   /* ---------- committing: every change is one undoable log entry ---------- */
   const clone = (x) => JSON.parse(JSON.stringify(x));
-  const FIELDS = ["gt", "ops", "weather", "rulings", "routes", "markers", "seq", "name", "side", "note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air", "fleet", "rail", "gone", "score", "rommel", "scenario", "setup"];
+  const FIELDS = ["gt", "ops", "weather", "rulings", "routes", "markers", "seq", "name", "side", "note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air", "fleet", "rail", "gone", "score", "rommel", "scenario", "setup", "raids"];
   function commit(game, title, lines, change) {
     const next = clone({ ...game, log: [] });
     change(next);
@@ -957,7 +987,7 @@
           if (lack) s.waterPaid = (s.waterPaid || 0) + (r.water.byUnit[x.id] || 0) - lack;
           else { s.watered = true; if (walks(u)) s.men = true; s.wateredTrucks = truckTotal(u); s.waterPaid = 0; if (u.dry) u.dry = 0; }
         }
-        if (r.endHex) u.hex = r.endHex;
+        if (r.endHex) { if (r.endHex !== u.hex && root.CNA.partSas) root.CNA.partSas(n, u); u.hex = r.endHex; }
         if (r.tops.includes(x.id) && u.parent && r.endHex && r.endHex !== r.start) {
           u.parent = null; lines.push(`${u.name} was still attached, so it is now detached. No CP was charged for that (19.43).`);
         }
@@ -980,10 +1010,10 @@
       }
       // 21.43: cargo the remaining trucks cannot hold stays with the broken-down ones.
       for (const [id, list] of broke) {
-        const u = n.units[id], load = truckLoad(u.cargo, u.trucks);
+        const u = n.units[id], own = u.cargo.ammo - packed(u).ammo, load = truckLoad(packed(u), u.trucks);
         if (load <= 1 + 1e-9) continue;
         const lost = {};
-        for (const s of SUPPLIES) { const keep = Math.floor((u.cargo[s] || 0) / load + 1e-9); if (u.cargo[s] > keep) { lost[s] = u.cargo[s] - keep; u.cargo[s] = keep; } }
+        for (const s of SUPPLIES) { const spare = s === "ammo" ? own || 0 : 0, keep = spare + Math.floor(((u.cargo[s] || 0) - spare) / load + 1e-9); if (u.cargo[s] > keep) { lost[s] = u.cargo[s] - keep; u.cargo[s] = keep; } }
         const weight = (x) => x.m.n * REF.trucks[x.truck].cap.fuel, all = sum(list, weight);
         list.forEach((x, i) => {
           x.m.cargo = {};
@@ -1041,12 +1071,13 @@
           const to = Math.min(0, u.coh + 5);
           lines.push(`${u.name} rested: Cohesion ${fmt(u.coh)} to ${fmt(to)}`); u.coh = to;
         }
-        if (walks(u) && !s.watered && !s.men && u.hex && !u.flags.noWater) dry.push(u.name);
+        if (walks(u) && !s.watered && !s.men && !u.landed && u.hex && !u.flags.noWater) dry.push(u.name);
         if (u.hex && s.own + s.enemy > 0 && !u.flags.noWater && sum(waterFor(u, game.weather.kind === "hot", rulings).filter((x) => x.label !== "Infantry unit"), (x) => x.n) > (s.waterPaid || 0)) parched.push(u.name);
         const keep = { halfRations: u.flags.halfRations && !last, noPasta: u.flags.noPasta && !last };
         if (u.cls === "squad" && s.own + s.enemy > (profile(u).cpa || 25)) keep.tired = true;               // 22.66
-        const contact = s.contact === "engaged" ? "contact" : s.contact; u.stage = { ...emptyStage(), contact }; u.flags = { ...emptyFlags(), ...keep };
+        const contact = s.contact === "engaged" ? "contact" : s.contact; if (u.landed) { u.landed -= 1; if (!u.landed) delete u.landed; } u.stage = { ...emptyStage(), contact }; u.flags = { ...emptyFlags(), ...keep };
       }
+      if (last && root.CNA.raidsEnd) root.CNA.raidsEnd(n, game.gt, lines);
       for (const [hex, p] of Object.entries(n.places || {})) {
         if (!p.drawn) continue;
         const left = Math.min(p.drawn, (n.stocks[hex] || {}).water || 0); delete p.drawn;
@@ -1073,6 +1104,6 @@
     return { format: 1, id: o.id, name: o.name, side: o.side, gt: o.gt, ops: o.ops || 1, weather: { kind: "normal", maps: [], set: false }, rulings: defaultRulings(), units: {}, stocks: {}, markers: [], routes: [], places: {}, supply: {}, fresh: {}, seq: 0, log: [] };
   }
 
-  root.CNA = { samePlace, trimLog, airPinned, cohLoss, segmentBegins, madeOf, names, legsOf, ceilingFor, sum, ownToe, walks, codeOf, draw, placeAt, endless, railWater, piped, have, noStock, takeStock, stageKey, perFive, fuelFor, REF, RULINGS, TRUCKS, SUPPLIES, ROLLS, defaultRulings, makeUnit, profile, formation, inPlace, rides, membersOf, childrenOf, topOf, spOf, isCombat, stepCost, planMove, commitMove, commit, undo, spendCp, endStage, newGame, newStep, newPlan,
-    odds, columnFor, percentFor, lossFor, spreadLoss, breakdownGroups, tankCapacity, fuelRates, waterFor, motorizing, truckLoad, parentRef, workCpa, barOf, ratingName, toeOf, dpFor, restsNeeded, seasonOf, dateOf, weatherAt, truckTotal, normHex, validHex, fmt, clone, emptyStage, emptyFlags };
+  root.CNA = { basisOf, samePlace, trimLog, airPinned, cohLoss, segmentBegins, madeOf, names, legsOf, ceilingFor, sum, ownToe, walks, codeOf, draw, placeAt, endless, railWater, piped, have, noStock, takeStock, stageKey, perFive, fuelFor, REF, RULINGS, TRUCKS, SUPPLIES, ROLLS, defaultRulings, makeUnit, profile, formation, inPlace, rides, membersOf, childrenOf, topOf, spOf, isCombat, stepCost, planMove, commitMove, commit, undo, spendCp, endStage, newGame, newStep, newPlan,
+    odds, columnFor, percentFor, lossFor, spreadLoss, breakdownGroups, tankCapacity, fuelRates, waterFor, motorizing, truckLoad, loadOf, parentRef, workCpa, barOf, ratingName, toeOf, dpFor, restsNeeded, seasonOf, dateOf, weatherAt, truckTotal, normHex, validHex, fmt, clone, emptyStage, emptyFlags };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -70,6 +70,11 @@ window.CNARepairUI = function (h) {
 
   /* ---------- towing ---------- */
   const squads = (g) => Object.values(g.units).filter((u) => u.cls === "squad" && E.normHex(E.topOf(g, u).hex) === s.hex);
+  /** Fill a towing step from the map when its hex is next to the one before. */
+  function fromMap(i) {
+    const M = E.map, x = s.steps[i], from = M.onSheet(i ? E.normHex(s.steps[i - 1].hex) : s.hex || ""), to = M.onSheet((x || {}).hex || ""); if (!E.validHex(from) || !M.land(from)) return; if (!i) s.startTerrain = M.groundAt(from);
+    if (x && +x.n === 1 && E.validHex(to) && M.touch(from, to) && M.land(to)) { const y = M.stepOn(game(), from, to); Object.assign(x, { hex: to, terrain: y.terrain, path: y.path, sides: y.sides, mine: y.mine }); }
+  }
   const towing = () => E.tow(game(), { lots: Object.fromEntries(Object.entries(s.lots).filter(([, n]) => +n > 0).map(([k, n]) => [k, +n])), steps: s.steps.map((x) => ({ ...x, n: +x.n || 0 })), startTerrain: s.startTerrain, how: s.how, squad: s.squad, zoc: s.tzoc });
   function towPanel(g) {
     const sq = squads(g); if (!sq.some((u) => u.id === s.squad)) s.squad = sq.length ? sq[0].id : ""; if (s.how === "squad" && !sq.length) s.how = "phase";
@@ -120,6 +125,7 @@ window.CNARepairUI = function (h) {
       const k = d.rf.split("."), end = k.pop(), o = k.reduce((x, y) => x[y], s);
       o[end] = el.type === "checkbox" ? el.checked : el.type === "number" ? (el.value === "" ? "" : Math.round(Math.max(0, Math.min(el.max === "" ? Infinity : +el.max, +el.value || 0)))) : d.hex != null ? E.normHex(el.value) : el.value;
       if (d.rf === "key") { s.n = ""; rolled(); } if (["where", "n"].includes(d.rf)) rolled(); if (d.rf === "where") s.n = "";
+      if (k[0] === "steps" && end === "hex" || d.rf === "where") fromMap(+k[1] || 0);
       later(); return true;
     },
   };

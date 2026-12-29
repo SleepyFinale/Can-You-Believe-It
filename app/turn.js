@@ -7,7 +7,8 @@
   /** Ticks and choices for the current stage. Ticks of the Game-Turn's own steps last the whole turn. */
   function guideOf(game) {
     const g = game.guide || {}, keep = (g.done || []).filter((k) => k.startsWith(`${game.gt}|`) || k.startsWith(`${key(game)}|`));
-    return { air: false, sea: false, ...g, first: (g.firsts || {})[key(game)] || "", away: g.awayAt === game.gt, dice: g.diceAt === game.gt ? g.dice || {} : {}, done: keep };
+    const raid = E.rommelState ? E.rommelState(game) : {};
+    return { air: false, sea: false, ...g, rommel: !!g.rommel && !raid.gone, hurt: !!raid.hurt, first: (g.firsts || {})[key(game)] || "", away: g.awayAt === game.gt, dice: g.diceAt === game.gt ? g.dice || {} : {}, done: keep };
   }
   /** The steps still to come and those done, in order, for this Operations Stage. */
   function steps(game) {
@@ -72,9 +73,9 @@
   }
 
   /* ---------- initiative (7.14) ---------- */
-  function initiative(gt, { rommel, german, away } = {}) {
+  function initiative(gt, { rommel, german, away, hurt } = {}) {
     const cw = REF.initiative.find((r) => r.side === "cw" && gt >= r.from && gt <= r.to).rating;
-    const ax = rommel && away ? 3 : REF.initiative.find((r) => r.side === "ax" && r.rommel === !!rommel && (r.rommel || r.german === !!german)).rating;
+    const ax = rommel && (away || hurt) ? 3 : REF.initiative.find((r) => r.side === "ax" && r.rommel === !!rommel && (r.rommel || r.german === !!german)).rating;
     let c = 0, a = 0; for (let i = 1; i <= 6; i++) for (let j = 1; j <= 6; j++) { if (cw + i > ax + j) c++; else if (cw + i < ax + j) a++; }
     return { cw, ax, odds: c / (c + a) };
   }
@@ -102,7 +103,13 @@
     if (due) add("note", `${due} unit${due > 1 ? "s" : ""} arrive${due > 1 ? "" : "s"} this stage.`, null, { act: "add", id: `${game.gt}/${game.ops}` });
     for (const [level, text, cite, go] of E.setupDue(game)) add(level, text, cite, { view: go });
     for (const [level, text, cite, go] of E.campaignDue(game)) add(level, text, cite, { view: go });
+    for (const [level, text, cite] of E.raidsDue ? E.raidsDue(game) : []) add(level, text, cite, { view: "patrol" });
     for (const [level, text, cite, go] of E.captiveDue(game)) add(level, text, cite, { view: go });
+    if (E.map) {
+      const stack = new Map(); for (const u of units) if (topOf(game, u).id === u.id && E.validHex(hexOf(u))) stack.set(hexOf(u), (stack.get(hexOf(u)) || 0) + E.spOf(game, u));
+      const over = [...stack].map(([h, n]) => [h, n, (REF.terrain[E.map.groundAt(h)] || {}).stack]).filter(([, n, most]) => most != null && n > most);
+      if (over.length) add("cost", `Too many Stacking Points at ${over.slice(0, 4).map(([h, n, most]) => `${h} (${fmt(n)}, limit ${most})`).join(", ")}${over.length > 4 ? ` and ${over.length - 4} more` : ""}. Only a stack the scenario itself placed there may stay, and it may not grow.`, "9.31, 9.14", { view: "map" });
+    }
     group(units.filter((u) => u.coh <= -26), "illegal", "Cohesion \u221226 or worse. Surrenders if an enemy combat unit moves adjacent, and may not spend CP by choice.", "6.26");
     group(units.filter((u) => u.coh <= -17 && u.coh > -26), "illegal", "Cohesion \u221217 or worse. Surrenders if assaulted.", "15.88");
     group(units.filter((u) => u.coh <= -7 && u.coh > -17 && E.isCombat(u)), "cost", "Cohesion \u22127 or worse. A bad morale roll can make it surrender when it fights.", "17.4");
@@ -110,11 +117,11 @@
     group(units.filter((u) => (u.short || 0) > 0), "cost", "went without stores.", "51.2");
     group(units.filter((u) => u.stage.pin), "note", "pinned for this Combat Segment.", "12.44");
     group(units.filter((u) => u.stage.contact === "engaged"), "note", "Engaged. Leaving costs 4 CP.", "8.66");
-    group(units.filter((u) => SUPPLIES.some((s) => u.cargo[s] > 0) && E.truckLoad(u.cargo, u.trucks) > 1 + 1e-9), "illegal", "carries more than its trucks can hold.", "54.2");
+    group(units.filter((u) => SUPPLIES.some((s) => u.cargo[s] > 0) && E.loadOf(u) > 1 + 1e-9), "illegal", "carries more than its trucks can hold.", "54.2");
     group(units.filter((u) => !u.parent && u.cls !== "convoy" && !hexOf(u) && !u.camp), "note", "not placed in a hex.", null);
     const blank = new Set(E.blankUnits(game).map((u) => u.id)), bare = units.filter((u) => u.gap && !u.groups.length);
     group(bare.filter((u) => !blank.has(u.id)), "note", "no printed strength. Enter it by hand.", null);
-    group(bare.filter((u) => blank.has(u.id)), "note", "no printed strength. Enter it by hand, or let the similar Sabratha Division stand in if your opponent agrees.", null);
+    group(bare.filter((u) => blank.has(u.id)), "note", "without strength in this game. The app knows it now and can fill it in.", null);
     const tanks = units.filter((u) => u.cls !== "convoy" && hexOf(u) && E.tankCapacity(u, rulings) > 0 && !(u.fuel > 0) && !E.have(game, hexOf(u), "fuel") && !(u.cargo.fuel > 0));
     group(tanks, "cost", "no fuel in its tanks or its hex.", "49.4");
     const guns = units.filter((u) => E.isCombat(u) && E.toeOf(u) > 0 && hexOf(u) && !E.have(game, hexOf(u), "ammo") && !Object.values(game.units).some((x) => x.cls !== "convoy" && hexOf(x) === hexOf(u) && x.cargo.ammo > 0));

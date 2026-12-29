@@ -10,7 +10,7 @@
 
   /* ---------- the books ---------- */
   const book = (g) => ({ grp: "", ships: {}, raid: null, ...(g.fleet || {}) });
-  const ref = (n) => (n.fleet = book(n));
+  const ref = (n) => (n.fleet = book(n)); E.shipRef = (n, k) => ref(n).ships[k];
   const blank = (at) => ({ at, hit: 0, sea: 0, owe: 0, alx: 0, fix: 0 });
   /** One name for a place: both hexes of Alexandria are Alexandria. */
   const harbor = (at) => { const t = String(at || "").trim(), h = normHex(t.split(" ")[0]); return /^alexandria$/i.test(t) || ALEX.includes(h) ? "Alexandria" : /^valett?a$/i.test(t) ? "Valetta" : validHex(h) ? h : ""; };
@@ -73,7 +73,7 @@
         if (goal !== "Alexandria" && x.alx > 0) add("illegal", `${x.name} bombarded and must spend ${some(x.alx, "more stage")} in Alexandria.`, "30.25"); else if (hex && port && x.owe > 0) add("illegal", `${x.name} owes ${some(x.owe, "more stage")} in port: two for each at sea.`, "30.16"); else if (goal === "Valetta" && x.owe > 0) add("note", `${x.name} still owes ${some(x.owe, "stage")} in port. The stage on the way does not count towards them.`, "30.16, 30.18");
         if (hex && !port && x.sea >= LIMIT) add("illegal", `${x.name} has been at sea for ${fmt(x.sea)} stages. Three in a row is the most.`, "30.16"); if (x.fix > 0) add("cost", `${x.name} loses ${some(x.fix, "stage")} of repair work.`, "30.37");
       }
-      if (hex) add("note", "Ships may stand in any sea or coastal hex. The app does not know the coast.", "30.14");
+      if (hex && E.map && !E.map.sail(hex)) add("illegal", `${E.airPlace(hex)} is neither a sea hex nor a coastal hex.`, "30.14");
     }
     return E.action(game, `${go.map((x) => x.name).join(", ") || "Ships"} to ${goal ? where(goal) : "?"}`, issues, (n, lines) => {
       const b = ref(n); for (const x of go) { const y = b.ships[x.name], slow = !atSea(x) && !hex; y.at = slow ? `to:${goal}` : goal; y.set = stageKey(n); y.fix = 0; lines.push(slow ? `${x.name} sails and arrives when the stage ends` : `${x.name}: from ${where(x.at)}`); }

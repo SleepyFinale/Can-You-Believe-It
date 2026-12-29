@@ -9,7 +9,7 @@
   function rows(game) {
     const rules = rulesOf(game), cpa = new Map(); for (const t of Object.values(game.units).filter((u) => !u.parent || !game.units[u.parent])) for (const m of E.inPlace(game, t.id)) cpa.set(m.u.id, m.p.cpa);
     return Object.values(game.units).map((u) => {
-      const top = topOf(game, u), hex = hexOf(game, u), cap = E.tankCapacity(u, rules), convoy = u.cls === "convoy", load = E.truckLoad(u.cargo, u.trucks), used = spent(u);
+      const top = topOf(game, u), hex = hexOf(game, u), cap = E.tankCapacity(u, rules), convoy = u.cls === "convoy", load = E.loadOf(u), used = spent(u);
       const state = [u.flags.noWater ? "no water" : "", u.short > 0 ? `${u.short} without stores` : "", u.stage.reserve ? `Reserve ${u.stage.reserve}` : "", { contact: "in contact", engaged: "Engaged" }[u.stage.contact] || "", u.stage.pin ? "pinned" : "", u.stage.train ? "training" : u.flags.working ? "at work" : "", u.flags.rail ? "by rail" : "", u.rp ? "Replacement Points" : "", u.trip ? `travelling, ${u.trip.done} of ${u.trip.need}` : ""].filter(Boolean);
       return { id: u.id, name: u.name, cls: u.cls, hq: u.hq, hex: hex || u.camp || "", on: validHex(hex), top: top.id === u.id ? "" : top.name, toe: E.toeOf(u), max: u.max > 0 ? u.max : null, pct: u.max > 0 ? E.toeOf(u) / u.max : null, cp: used, cpa: cpa.get(u.id) == null ? null : cpa.get(u.id), coh: u.coh, rests: u.coh < 0 ? E.restsNeeded(u.coh) : 0, fuel: u.fuel || 0, cap, trucks: E.truckTotal(u), load: Number.isFinite(load) ? load : 1, cargo: SUPPLIES.filter((s) => u.cargo[s] > 0).map((s) => `${fmt(u.cargo[s])} ${NAMES[s]}`).join(", "), state, convoy };
     });
@@ -98,9 +98,9 @@
     }, { keys });
   }
   /** 1 CP to each when the unit is assigned there, otherwise 2 (19.6). */
-  function attach(game, { id, hq, pay = true }) {
-    const [issues, add] = E.issueList(), u = game.units[id], h = game.units[hq], own = u && u.ref && E.parentRef(u.ref, game.gt, game.ops), cp = h && own && [h.ref, ...(h.asRef || [])].includes(own) ? 1 : 2; if (!u || !h || u === h || !h.hq) add("stop", "Choose a unit and a headquarters.");
-    else { if (!E.samePlace(game, u, h) || !!topOf(game, u).trip !== !!topOf(game, h).trip) add("stop", "They must be in the same hex, or the same place off the map."); if (E.membersOf(game, id).some((x) => x.id === hq)) add("stop", `${h.name} is under ${u.name}.`); if (u.parent) add("stop", `${u.name} is attached already. Detach it first.`);
+  function attach(game, { id, hq, pay = true, force = false }) {
+    const [issues, add] = E.issueList(), u = game.units[id], h = game.units[hq], own = u && (E.parentOf ? E.parentOf(game, u) : u.ref && E.parentRef(u.ref, game.gt, game.ops)), cp = h && own && [h.ref, ...(h.asRef || [])].includes(own) ? 1 : 2; if (!u || !h || u === h || !h.hq) add("stop", "Choose a unit and a headquarters.");
+    else { if (!E.samePlace(game, u, h) || !!topOf(game, u).trip !== !!topOf(game, h).trip) add("stop", "They must be in the same hex, or the same place off the map."); if (E.membersOf(game, id).some((x) => x.id === hq)) add("stop", `${h.name} is under ${u.name}.`); if (u.parent) add("stop", `${u.name} is attached already. Detach it first.`); if (cp === 2) add("note", "A unit not assigned there may join only in the Reorganization Segment.", "19.42"); if (E.fitCheck) for (const [l, t, c] of E.fitCheck(game, id, hq)) add(force && l === "illegal" ? "cost" : l, t, c);
       if (pay) for (const x of [u, h]) { const dp = E.cohLoss(x, E.workCpa(game, x.id), cp); if (dp) add("cost", `${x.name} goes over its CPA: ${fmt(dp)} Disorganization.`, "6.21"); if (x.flags.working) add("cost", `${x.name} is building. Spending CP makes this stage not count for the work.`, "24.12"); } }
     return E.action(game, u && h ? `${u.name} attached to ${h.name}` : "Attach", issues, (n, lines) => { if (pay) { charge(n, hq, cp); charge(n, id, cp); } n.units[id].parent = hq; delete n.units[id].trip; lines.push(pay ? `${fmt(cp)} CP to each` : "No CP charged"); }, { cp });
   }

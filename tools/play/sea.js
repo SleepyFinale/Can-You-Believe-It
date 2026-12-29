@@ -206,7 +206,7 @@
   }
   /** A coastal hex with Axis troops within reach of the fleet: ports and the villages on the shore. */
   const SHORE = ["C4807", "C4321", "C4021", "C4131", "C3926", "D3714", "B5925"], target = () => { const f = P.fighters("ax"), l = SHORE.filter((h) => f.has(h)); return l.length ? l.sort((a, b) => sum(f.get(b), E.toeOf) - sum(f.get(a), E.toeOf))[P.cw.gt % Math.min(2, l.length)] : ""; };
-  const ground = (hex) => ({ terrain: E.placeAt(G("ax"), hex).kind === "city" ? "major_city" : "clear", fort: E.fortAt(G("ax"), hex).level });
+  const ground = (hex) => ({ terrain: E.placeAt(G("ax"), hex).kind === "city" ? "major_city" : E.map.groundAt(hex) === "sea" ? "clear" : E.map.groundAt(hex), fort: E.fortAt(G("ax"), hex).level });
   /** The ships fire at troops, dumps, roads or air facilities, and both books record the same salvo. */
   function bombard() {
     const spots = new Map(); for (const x of E.fleet(G("cw"))) if (!x.sunk && validHex(x.at) && !x.fired && !x.alx) spots.set(x.at, [...(spots.get(x.at) || []), x]);

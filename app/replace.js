@@ -279,7 +279,7 @@
   /** The most anti-tank points an infantry battalion (19.9) or an Axis headquarters (19.8) may add to its own strength, or 0. */
   function gunRoom(u) {
     if (u.side === "cw") return u.cls === "infantry" && /^cw:[klmnprs]$/.test(u.code || "") ? (E.codeOf(u).plus ? 2 : 1) : 0;
-    return u.hq && /Regt|Regiment|\bBde|Brigade|Legion|\bGaf\b|Kampf|Sonderverband/i.test(u.name) && !/Arty|Artillery|Panzer Reg|Corazzata/i.test(u.name) && u.code !== "it:d" ? 6 : 0;
+    if (u.group) return 6; return u.hq && /Regt|Regiment|\bBde|Brigade|Legion|\bGaf\b|Kampf|Sonderverband/i.test(u.name) && !/Arty|Artillery|Panzer Reg|Corazzata/i.test(u.name) && u.code !== "it:d" ? 6 : 0;
   }
   const isAt = (g) => !!g.w && REF.weapons[g.w].cat === "anti_tank";
   const printed = (u, w) => sum((refOf(u).groups || []).filter((g) => g.w === w), (g) => g.toe);
@@ -292,7 +292,7 @@
   /** The printed maximum. A dash on a headquarters means it holds none; a battalion with only US tanks holds fewer. */
   function mostToe(u, adding) {
     const c = E.codeOf(u), US = ["cw|Grant M3", "cw|Sherman", "cw|Stuart M3"], held = [...u.groups.filter((g) => g.toe > 0).map((g) => g.w), adding];
-    if (u.max == null) return u.hq && c ? 0 : null; return c && c.maxUS && held.every((w) => US.includes(w)) ? Math.min(u.max, c.maxUS) : u.max;
+    if (u.max == null) return u.hq && (c || u.group) ? 0 : null; return c && c.maxUS && held.every((w) => US.includes(w)) ? Math.min(u.max, c.maxUS) : u.max;
   }
   /** Can a unit hold points of this kind at all (4.46, 19.64)? */
   function takes(u, cat, w, code) {
@@ -305,8 +305,8 @@
     if (now + toe > most) add("illegal", `${b.name} may hold at most ${fmt(most)} anti-tank point${most > 1 ? "s" : ""}; it would have ${fmt(now + toe)}.`, b.side === "cw" ? "19.94" : "19.81");
     if (b.side === "cw") {
       if (game.gt < 75) add("illegal", "Infantry battalions take anti-tank points from Game-Turn 75.", "19.91");
-      const above = new Set(); for (let r = E.parentRef(b.ref, game.gt, game.ops); r && !above.has(r); r = E.parentRef(r, game.gt, game.ops)) above.add(r);
-      const low = guns.filter((u) => above.has(E.parentRef(u.ref, game.gt, game.ops)) && !full(u, 1)); if (low.length) add("illegal", `${low[0].name} must be at full strength first.`, "19.96");
+      const above = new Set(); for (let r = E.parentOf(game, b); r && !above.has(r);) { above.add(r); const q = Object.values(game.units).find((x) => x.hq && [x.ref, ...(x.asRef || [])].includes(r)); r = q ? E.parentOf(game, q) : E.parentRef(r, game.gt, game.ops); }
+      const low = guns.filter((u) => above.has(E.parentOf(game, u)) && !full(u, 1)); if (low.length) add("illegal", `${low[0].name} must be at full strength first.`, "19.96");
     } else {
       if (w.startsWith("cw|")) add("illegal", "Captured guns cannot be used for this.", "19.86"); if (held.some((g) => g.w !== w)) add("illegal", `${b.name} may hold only one type of anti-tank gun.`, "19.86");
       if (!now && toe < 3) add("illegal", "The first assignment is at least 3 points.", "19.8");

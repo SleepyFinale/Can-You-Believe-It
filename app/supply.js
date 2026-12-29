@@ -74,7 +74,7 @@
 
   /* ---------- weekly stores (51, 52.6) ---------- */
   function storesNeed(u, rulings) {
-    if (isConvoy(u)) return { full: 0, half: 0, what: "" };
+    if (isConvoy(u) || u.landed) return { full: 0, half: 0, what: u.landed ? "landed with its own" : "" };
     if (u.hq) {
       const code = E.codeOf(u), inside = code && code.paren ? code.max || 0 : 0, own = E.ownToe(u);   // points in parentheses are the headquarters itself
       const extra = rulings.hqStores === "one" ? 0 : Math.max(0, E.toeOf(u) - own - Math.max(0, inside - own));
@@ -237,7 +237,7 @@
         for (const r of h.rows) {
           const u = n.units[r.id];
           if (r.part === "vehicles") {
-            if (r.ok) { if (!E.walks(u)) u.flags.noWater = false; u.stage.watered = true; u.stage.wateredTrucks = truckTotal(u); u.stage.waterPaid = !E.walks(u) || u.stage.men ? 0 : r.credit; } else lines.push(`${r.name}: ${fmt(r.need)} short for its vehicles. They may not move until they get it (52.51)`);
+            if (r.ok) { if (!E.walks(u)) u.flags.noWater = false; u.stage.watered = true; u.stage.wateredTrucks = truckTotal(u); u.stage.waterPaid = !E.walks(u) || u.stage.men ? 0 : r.credit; } else { if (!E.walks(u)) u.flags.noWater = true; lines.push(`${r.name}: ${fmt(r.need)} short for its vehicles. They may not move or attack until they get it (52.51)`); }
             continue;
           }
           if (r.ok) { u.stage.waterPaid = Math.max(0, (u.stage.waterPaid || 0) - r.credit); u.stage.men = true; u.dry = 0; u.flags.noWater = false; continue; }
@@ -280,12 +280,12 @@
       if (water) add("note", `Vehicles that use CP need water. Issue ${fmt(water)} to ${u.name} on the Water page, unless it also moves this stage.`, "52.42");
     }
   }
-  function workCp(n, game, id, cp, lines, cpa = E.workCpa(game, id)) {
+  function workCp(n, game, id, cp, lines, cpa = E.workCpa(game, id), half = "own") {
     if (!cp) return;
     const old = game.units[id], u = n.units[id], dp = isConvoy(old) ? 0 : E.cohLoss(old, cpa, cp);
-    u.stage.own += cp; u.coh -= dp;
-    const m = E.inPlace(game, id).find((x) => x.u.id === id);
-    if (m && E.rides(m)) u.stage.rode = (u.stage.rode || 0) + cp;
+    u.stage[half] += cp; u.coh -= dp;
+    const m = E.inPlace(game, id).find((x) => x.u.id === id), rode = half === "own" ? "rode" : "rodeEnemy";
+    if (m && E.rides(m)) u.stage[rode] = (u.stage[rode] || 0) + cp;
     lines.push(`${u.name}: ${fmt(cp)} CP${dp ? `, ${fmt(dp)} Disorganization` : ""}`);
   }
   /** Shared opening checks: the unit exists and stands in the hex. */
@@ -312,6 +312,7 @@
       if (E.jobsAt(game, hex).some((j) => j.kind === "fort" && E.jobActive(game, j))) add("illegal", `A fortification is going up at ${hex}, and nothing else may be built there.`, "24.46");
       if (p.kind === "city") add("illegal", `${hex} is a Major City, which is already a dump.`, "54.11");
       else if (p.dump === "real") add("illegal", `${hex} already has a dump.`, null);
+      if (dummy) { const all = new Set([...Object.keys(game.places || {}), ...Object.keys(game.stocks)]), n = (k) => [...all].filter((h) => { const q = placeAt(game, h); return q.kind !== "city" && q.dump === k; }).length, fake = n("dummy"), real = n("real"); if (2 * (fake + 1) > real) add("illegal", `There may be at most half as many dummy dumps as real ones. You have ${fmt(real)} real and ${fmt(fake)} dummy.`, "24.17"); }
       if (E.toeOf(u) < 1) add("illegal", `${u.name} has no TOE point to do the work.`, "24.9");
       workIssues(game, u, 3, add);
       const here = Object.values(game.units).filter((x) => !isConvoy(x) && hexOf(game, x) === hex), avail = have(game, hex, "stores") + cargoOf(here, "stores");
@@ -324,8 +325,8 @@
   }
   const GUNS = ["artillery", "anti_tank", "anti_air"];
   /** Blow a dump. `extra` is 0, 1 or 2 further thirds of the CPA, announced before rolling (54.14, 54.17). */
-  function blowDump(game, { id, hex, extra = 0, division = false, captured = false, far = false, die }) {
-    const [issues, add] = issueList(), u = presence(game, id, hex, add), p = placeAt(game, hex), st = game.stocks[hex] || E.noStock(), total = sum(SUPPLIES, (s) => (st[s] || 0) + E.landedOf(game, hex, s));
+  function blowDump(game, { id, hex, retreat = false, extra = 0, division = false, captured = false, far = false, die }) {
+    const [issues, add] = issueList(), tried = `${stageKey(game)}${retreat ? "/enemy" : ""}`, u = presence(game, id, hex, add), p = placeAt(game, hex), st = game.stocks[hex] || E.noStock(), total = sum(SUPPLIES, (s) => (st[s] || 0) + E.landedOf(game, hex, s));
     let cost = 0, mod = 0; const mods = [];
     const m = (x, why) => { mod += x; mods.push(`${x > 0 ? "+" : "\u2212"}${Math.abs(x)} ${why}`); };
     if (u) {
@@ -333,7 +334,8 @@
       if (!total) add("stop", `${hex} holds no supplies.`);
       if (E.endless(game, hex)) add("stop", "This is an unlimited source. There is no stock to destroy.");
       if (GUNS.includes(u.cls) || isConvoy(u)) add("illegal", `${u.name} is a gun unit or a convoy and may not blow a dump.`, "54.14");
-      if (p.blown === stageKey(game)) add("illegal", "One attempt was already made on this dump this stage. Only one is allowed in each player's turn.", "54.14");
+      if (p.blown === tried || (!retreat && p.blown === stageKey(game))) add("illegal", "One attempt was already made on this dump in this half of the stage. Only one is allowed in each player's turn.", "54.14");
+      if (retreat) { if (extra) add("illegal", "A unit that retreats before assault may spend only one third of its CPA on this.", "54.14"); add("cost", `${u.name} must leave ${hex}, whatever the result. Plan the retreat next.`, "54.14"); }
       workIssues(game, u, cost, add, "54.14", true);
       const here = E.sum(E.membersOf(game, u.id), (x) => (x.hq ? 0 : x.sp));
       if (extra) m(extra, "extra CP");
@@ -344,10 +346,10 @@
     const pctOf = (d) => S.demolition[Math.max(-2, Math.min(8, d + mod))], results = [1, 2, 3, 4, 5, 6].map(pctOf);
     if (!roll(die)) add("stop", "Roll one die for the demolition.");
     return action(game, `${u ? u.name : "?"} blows the dump at ${hex}`, issues, (n, lines) => {
-      const cpa = E.workCpa(game, id); for (const m of E.membersOf(game, id)) workCp(n, game, m.id, cost, lines, cpa);
+      const cpa = E.workCpa(game, id); for (const m of E.membersOf(game, id)) workCp(n, game, m.id, cost, lines, cpa, retreat ? "enemy" : "own");
       const pct = pctOf(die), s0 = stockOf(n, hex), gone = {};
       for (const s of SUPPLIES) { const x = Math.min(s0[s], Math.ceil(s0[s] * pct / 100 - 1e-9)); if (x) { gone[s] = x; E.takeStock(n, hex, s, x); } }
-      E.loseLanded(n, hex, pct, lines); placeOf(n, hex).blown = stageKey(n);
+      E.loseLanded(n, hex, pct, lines); placeOf(n, hex).blown = tried;
       lines.push(`Roll ${die}, ${mod >= 0 ? "+" : "\u2212"}${Math.abs(mod)}: ${pct}% destroyed${pct ? `, ${amount(gone)}` : ""}`);
     }, { cost, mods, results, average: sum(results) / 6 });
   }
@@ -367,7 +369,8 @@
     const list = SUPPLIES.filter((s) => amounts[s] > 0), taken = [];
     if (!list.length) add("stop", "Enter how much to move.");
     if (u && list.length) {
-      if (!truckTotal(u)) add("stop", `${u.name} has no trucks.`);
+      if (!truckTotal(u) && !(E.oneFire(u) && list.every((s) => s === "ammo"))) add("stop", `${u.name} has no trucks.`);
+      if (!truckTotal(u) && load && E.oneFire(u)) add("note", `Its men can carry ${fmt(E.oneFire(u))} ammunition, enough to fire once.`, "50.17");
       workIssues(game, u, cp, add);
       if (free && spent(u)) add("illegal", "Loading is free only in the Supply Distribution Segment, before the unit spends CP.", "53.24");
       if (load) {
@@ -383,7 +386,7 @@
         const top = topOf(game, u);
         const lost = E.formation(game, [top.id]).members.filter(E.rides).map((m) => m.u.name), still = new Set(E.formation({ ...game, units: { ...game.units, [id]: { ...u, cargo: after } } }, [top.id]).members.filter(E.rides).map((m) => m.u.name)), walk = lost.filter((x) => !still.has(x));
         if (walk.length) add("cost", `This fills trucks that carry men, so ${walk.slice(0, 3).join(", ")}${walk.length > 3 ? ` and ${walk.length - 3} more` : ""} will walk.`, "8.95, 53.11");
-        if (E.truckLoad(after, u.trucks) > 1 + 1e-9) add("illegal", `The trucks of ${u.name} cannot hold all that.`, "54.2");
+        if (E.loadOf(u, after) > 1 + 1e-9) add("illegal", `The trucks of ${u.name} cannot hold all that.`, "54.2");
         for (const { b } of taken) {
           if (b.cap === 0) { add("illegal", "Supplies that came by rail may not move again this stage.", "54.35"); break; }
           if (b.cp + cp > b.cap) { add("illegal", `Some of this was already carried ${fmt(b.cp)} CP this stage and may go no further than ${fmt(b.cap)}.`, "53.25"); break; }
@@ -463,7 +466,7 @@
       if (load.length && !free) add("stop", "Cargo goes along only between convoys. Unload it instead.");
       for (const s of load) if (cargo[s] > (a.cargo[s] || 0)) add("stop", `${a.name} carries ${fmt(a.cargo[s] || 0)} ${NAMES[s]}.`);
       const rest = Object.fromEntries(TRUCKS.map((t) => [t, a.trucks[t] - (trucks[t] || 0)])), kept = Object.fromEntries(SUPPLIES.map((s) => [s, (a.cargo[s] || 0) - (cargo[s] || 0)]));
-      if (E.truckLoad(kept, rest) > 1 + 1e-9) add("illegal", `The trucks left with ${a.name} cannot hold its cargo. ${free ? "Send more of it along, or unload first." : "Unload first."}`, "54.2");
+      if (E.loadOf(a, kept, rest) > 1 + 1e-9) add("illegal", `The trucks left with ${a.name} cannot hold its cargo. ${free ? "Send more of it along, or unload first." : "Unload first."}`, "54.2");
       if (load.length && E.truckLoad(Object.fromEntries(SUPPLIES.map((s) => [s, (b.cargo[s] || 0) + (cargo[s] || 0)])), Object.fromEntries(TRUCKS.map((t) => [t, (b.trucks[t] || 0) + (trucks[t] || 0)]))) > 1 + 1e-9) add("illegal", `The trucks of ${b.name} cannot hold all that.`, "54.2");
     }
     return action(game, a && b ? `Trucks from ${a.name} to ${b.name}` : "Trucks", issues, (n, lines) => {
@@ -507,10 +510,12 @@
     if (what === "draw" && table && table[1] && p.well === "ok" && !roll(second)) add("stop", "This result needs a second die: a 1 empties the well.", "52.13");
     if (u) workIssues(game, u, cp, add, what === "sweeten" ? "52.17" : null);
     if (free && u && spent(u)) add("illegal", "Drawing is free only in the Organization Phase, before the unit spends CP.", "6.3");
+    if (what === "draw" && p.drew === stageKey(game) && { ...E.defaultRulings(), ...game.rulings }.wellDraw === "once") add("illegal", "Water was already drawn from this well this stage.", "52.13");
     if (what === "poison" && p.tried === stageKey(game)) add("illegal", "Poisoning already failed here this stage.", "52.16");
     if (what === "sweeten" && p.well !== "poisoned") add("stop", "This well is not poisoned.");
     return action(game, `${u ? u.name : "?"} ${{ draw: "draws water", poison: "tries to poison the well", sweeten: "tries to sweeten the well" }[what]} at ${hex}`, issues, (n, lines) => {
       workCp(n, game, id, cp, lines); const q = placeOf(n, hex);
+      if (what === "draw") q.drew = stageKey(n);
       if (what === "poison") { if (die === 1) { q.well = "poisoned"; lines.push(`Roll ${die}: poisoned`); } else { q.tried = stageKey(n); lines.push(`Roll ${die}: failed`); } return; }
       if (what === "sweeten") { if (die <= 3) { q.well = "ok"; lines.push(`Roll ${die}: the water is good again`); } else lines.push(`Roll ${die}: failed`); return; }
       if (p.well !== "ok") { lines.push(`The well is ${p.well}. No water`); return; }
@@ -571,7 +576,7 @@
     if (!validHex(hex)) add("stop", "Enter the hex of the dump.");
     if (!SUPPLIES.some((s) => amounts[s] > 0)) add("stop", "Enter what the enemy had there.");
     if (amounts.water > 0) add("note", "The rules give no share for captured water. All of it is kept.", null);
-    const got = { ammo: Math.ceil((amounts.ammo || 0) / 3 - 1e-9), fuel: amounts.fuel || 0, stores: Math.floor((amounts.stores || 0) / 2), water: amounts.water || 0 };
+    const got = { ammo: Math.ceil((amounts.ammo || 0) / 3 - 1e-9), fuel: amounts.fuel || 0, stores: Math.ceil((amounts.stores || 0) / 2 - 1e-9), water: amounts.water || 0 };
     return action(game, `Captured the dump at ${hex}`, issues, (n, lines) => {
       const st = stockOf(n, hex); placeOf(n, hex).dump = "real";
       for (const s of SUPPLIES) st[s] = (Number(st[s]) || 0) + got[s];

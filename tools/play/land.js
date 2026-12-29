@@ -133,7 +133,7 @@
     const back = o === "cw" ? 1 : -1, i = idx(T); let ok = true;
     for (const u of tops(o, T)) {
       let done = false; for (const k of [n, n + 1, n + 2, n + 3]) { const to = P.road[i + back * k]; if (!to) break; const r = P.march(o, "retreat", [u.id], to, { half: "enemy", quiet: true, over: true, shy: true }); if (r) { done = true; break; } }
-      if (!done && G(o).units[u.id]) { const pl = E.planMove(G(o), { ...E.newPlan([u.id]), half: "enemy", steps: P.steps([[P.road[i + back] || T, true]], P.zoc(o)) }); P.count(`cut off: ${((pl && pl.issues.find((x) => x.level === "illegal")) || { text: "no way out" }).text.replace(/\b[A-E]\d{4}\b/g, "HEX").replace(/[\d.,]+/g, "#").slice(0, 60)}`); act(o, "surrender: cut off", (g) => E.surrender(g, { ids: [u.id], forced: true })); }
+      if (!done && G(o).units[u.id]) { const pl = E.planMove(G(o), { ...E.newPlan([u.id]), half: "enemy", steps: P.steps(P.way(T, P.road[i + back] || P.near(T)[0]).slice(0, 1), P.zoc(o)) }); P.count(`cut off: ${((pl && pl.issues.find((x) => x.level === "illegal")) || { text: "no way out" }).text.replace(/\b[A-E]\d{4}\b/g, "HEX").replace(/[\d.,]+/g, "#").slice(0, 60)}`); act(o, "surrender: cut off", (g) => E.surrender(g, { ids: [u.id], forced: true })); }
     }
     if (tops(o, T).length) ok = false; return ok;
   }

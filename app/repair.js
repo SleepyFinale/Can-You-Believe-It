@@ -158,11 +158,11 @@
   }
 
   /** Repaired trucks become a convoy; anything else becomes Replacement Points that need no training (22.5). */
-  function putBack(n, m, lines = []) {
+  function putBack(n, m, lines = [], word = "Repaired") {
     const i = info(m), idle = (u) => !u.train && normHex(u.hex) === m.hex && !u.parent && !spent(u) && !u.stage.moved;
     if (i.truck) {
-      let u = Object.values(n.units).find((x) => E.isConvoy(x) && x.fixed && (x.nat || "") === (i.nat === "de" ? "German" : i.nat === "it" ? "Italian" : "") && idle(x));
-      if (!u) { u = { ...E.makeConvoy(`u${++n.seq}`, E.freeName(n, "Repaired trucks", 1), {}, m.hex, n.side), fixed: true, nat: i.nat === "de" ? "German" : i.nat === "it" ? "Italian" : "" }; n.units[u.id] = u; }
+      let u = Object.values(n.units).find((x) => E.isConvoy(x) && x.fixed && x.name.startsWith(word) && (x.nat || "") === (i.nat === "de" ? "German" : i.nat === "it" ? "Italian" : "") && idle(x));
+      if (!u) { u = { ...E.makeConvoy(`u${++n.seq}`, E.freeName(n, `${word} trucks`, 1), {}, m.hex, n.side), fixed: true, nat: i.nat === "de" ? "German" : i.nat === "it" ? "Italian" : "" }; n.units[u.id] = u; }
       u.trucks[i.truck] += m.n; for (const s of SUPPLIES) u.cargo[s] += (m.cargo || {})[s] || 0;
       // The cargo left with broken-down trucks was rounded, so it can come out a point more than they hold.
       const fits = () => E.truckLoad(u.cargo, u.trucks) <= 1 + 1e-9, cut = [];
@@ -175,9 +175,9 @@
       return u.name;
     }
     const nat = { cw: "British", de: "German", it: "Italian" }[i.nat] || "", code = i.w ? null : m.code || null;
-    let u = Object.values(n.units).find((x) => x.rp && x.cls === i.cat && x.nat === nat && x.code === code && idle(x) && !x.coh && !x.short && !x.dry && !x.flags.noWater && !x.flags.halfRations);
+    let u = Object.values(n.units).find((x) => x.rp && x.name.startsWith(word) && x.cls === i.cat && x.nat === nat && x.code === code && idle(x) && !x.coh && !x.short && !x.dry && !x.flags.noWater && !x.flags.halfRations);
     if (!u) {
-      u = { ...E.makeConvoy(`u${++n.seq}`, E.freeName(n, `Repaired ${i.cat === "tank" ? "tanks" : i.cat === "recce" ? "recce" : "SP guns"}`, 1), {}, m.hex, n.side), nat, cls: i.cat, code, rp: true, morale: -3, sp: 1, mob: code ? REF.codes[code].mob : "motorized" };
+      u = { ...E.makeConvoy(`u${++n.seq}`, E.freeName(n, `${word} ${i.cat === "tank" ? "tanks" : i.cat === "recce" ? "recce" : word === "Repaired" ? "SP guns" : "guns"}`, 1), {}, m.hex, n.side), nat, cls: i.cat, code, rp: true, morale: -3, sp: 1, mob: code ? REF.codes[code].mob : "motorized" };
       n.units[u.id] = u;
     }
     const g = u.groups.find((x) => x.w === i.w); if (g) g.toe += m.n; else u.groups.push({ w: i.w, toe: m.n });
@@ -239,5 +239,5 @@
   /** What could be worked on now, for the turn page. */
   const repairable = (game) => sum(game.markers.filter((m) => fresh(game, m, facilityAt(game, m.hex) ? "facility" : "field")), (m) => m.n);
 
-  Object.assign(E, { markerInfo: info, repairGroups: groupsAt, addMarker, addSquad, squadBar, facilityAt, facilityRaw, repairPlan, recordRepair, tow, repairable, natNames: NAT });
+  Object.assign(E, { putBack, markerInfo: info, repairGroups: groupsAt, addMarker, addSquad, squadBar, facilityAt, facilityRaw, repairPlan, recordRepair, tow, repairable, natNames: NAT });
 })(typeof window !== "undefined" ? window : globalThis);

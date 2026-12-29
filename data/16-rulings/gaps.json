@@ -1,0 +1,503 @@
+{
+ "title": "Values the printed charts leave out or print unreadably, and where each comes from",
+ "divisions": {
+  "source": "SPI's errata sheets (pp. 9-10), as transcribed twice by the CNA Living Rules project (CC0)",
+  "units": {
+   "61 Sirte|61 Sirte Div HQ": {
+    "code": "b",
+    "max": 1,
+    "morale": -1,
+    "weapons": [],
+    "strength": 1
+   },
+   "61 Sirte|69 Infantry Regt HQ": {
+    "code": "h",
+    "max": 1,
+    "morale": -1,
+    "weapons": [
+     [
+      "65/17 Gun",
+      1
+     ]
+    ],
+    "strength": 0
+   },
+   "61 Sirte|I/69 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "61 Sirte|II/69 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "61 Sirte|III/69 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "61 Sirte|70 Infantry Regt HQ": {
+    "code": "h",
+    "max": 1,
+    "morale": -1,
+    "weapons": [
+     [
+      "65/17 Gun",
+      1
+     ]
+    ],
+    "strength": 0
+   },
+   "61 Sirte|I/70 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "61 Sirte|II/70 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "61 Sirte|III/70 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "61 Sirte|61 Machinegun Bn": {
+    "code": "bb",
+    "max": 2,
+    "morale": -1,
+    "weapons": [],
+    "strength": 2
+   },
+   "61 Sirte|61 Anti-tank Coy": {
+    "code": "rr",
+    "max": 2,
+    "morale": -1,
+    "weapons": [
+     [
+      "47/32 Mod. 37",
+      2
+     ]
+    ],
+    "strength": 0
+   },
+   "61 Sirte|43 Artillery Regt": {
+    "code": "kk",
+    "max": 12,
+    "morale": -1,
+    "weapons": [
+     [
+      "75/27 Gun",
+      6
+     ],
+     [
+      "100/17 Howitzer",
+      3
+     ],
+     [
+      "Light AA",
+      6
+     ]
+    ],
+    "strength": 0
+   },
+   "61 Sirte|61 Engineer Bn": {
+    "code": "bbb",
+    "max": 1,
+    "morale": -1,
+    "weapons": [],
+    "strength": 1
+   },
+   "61 Sirte|61 Bersaglieri Coy": {
+    "code": "aaa",
+    "max": 1,
+    "morale": -1,
+    "weapons": [],
+    "strength": 1
+   },
+   "62 Marmarica|62 Marmarica Div HQ": {
+    "code": "b",
+    "max": 1,
+    "morale": -1,
+    "weapons": [],
+    "strength": 1
+   },
+   "62 Marmarica|115 Infantry Regt HQ": {
+    "code": "h",
+    "max": 1,
+    "morale": -1,
+    "weapons": [
+     [
+      "65/17 Gun",
+      1
+     ]
+    ],
+    "strength": 0
+   },
+   "62 Marmarica|I/115 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "62 Marmarica|II/115 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "62 Marmarica|III/115 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "62 Marmarica|116 Infantry Regt HQ": {
+    "code": "h",
+    "max": 1,
+    "morale": -1,
+    "weapons": [
+     [
+      "65/17 Gun",
+      1
+     ]
+    ],
+    "strength": 0
+   },
+   "62 Marmarica|I/116 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "62 Marmarica|II/116 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "62 Marmarica|III/116 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "62 Marmarica|62 Machinegun Bn": {
+    "code": "bb",
+    "max": 2,
+    "morale": -1,
+    "weapons": [],
+    "strength": 2
+   },
+   "62 Marmarica|62 Anti-tank Coy": {
+    "code": "rr",
+    "max": 2,
+    "morale": -1,
+    "weapons": [
+     [
+      "47/32 Mod. 37",
+      2
+     ]
+    ],
+    "strength": 0
+   },
+   "62 Marmarica|44 Artillery Regt": {
+    "code": "kk",
+    "max": 12,
+    "morale": -1,
+    "weapons": [
+     [
+      "75/27 Gun",
+      6
+     ],
+     [
+      "105/28 Gun",
+      3
+     ],
+     [
+      "Light AA",
+      3
+     ]
+    ],
+    "strength": 0
+   },
+   "62 Marmarica|62 Engineer Bn": {
+    "code": "bbb",
+    "max": 1,
+    "morale": -1,
+    "weapons": [],
+    "strength": 1
+   },
+   "63 Cirene|63 Cirene Div HQ": {
+    "code": "b",
+    "max": 1,
+    "morale": -1,
+    "weapons": [],
+    "strength": 1
+   },
+   "63 Cirene|157 Infantry Regt HQ": {
+    "code": "h",
+    "max": 1,
+    "morale": -1,
+    "weapons": [
+     [
+      "65/17 Gun",
+      1
+     ]
+    ],
+    "strength": 0
+   },
+   "63 Cirene|I/157 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "63 Cirene|II/157 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "63 Cirene|III/157 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "63 Cirene|158 Infantry Regt HQ": {
+    "code": "h",
+    "max": 1,
+    "morale": -1,
+    "weapons": [
+     [
+      "65/17 Gun",
+      1
+     ]
+    ],
+    "strength": 0
+   },
+   "63 Cirene|I/158 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "63 Cirene|II/158 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "63 Cirene|III/158 Infantry Bn": {
+    "code": "u",
+    "max": 7,
+    "morale": -1,
+    "weapons": [],
+    "strength": 7
+   },
+   "63 Cirene|63 Machinegun Bn": {
+    "code": "bb",
+    "max": 2,
+    "morale": -1,
+    "weapons": [],
+    "strength": 2
+   },
+   "63 Cirene|63 Anti-tank Coy": {
+    "code": "rr",
+    "max": 2,
+    "morale": -1,
+    "weapons": [
+     [
+      "47/32 Mod. 37",
+      2
+     ]
+    ],
+    "strength": 0
+   },
+   "63 Cirene|45 Artillery Regt": {
+    "code": "kk",
+    "max": 12,
+    "morale": -1,
+    "weapons": [
+     [
+      "75/18 Gun-Howitzer",
+      6
+     ],
+     [
+      "100/17 Howitzer",
+      3
+     ],
+     [
+      "Light AA",
+      3
+     ]
+    ],
+    "strength": 0
+   },
+   "63 Cirene|63 Engineer Bn": {
+    "code": "bbb",
+    "max": 1,
+    "morale": -1,
+    "weapons": [],
+    "strength": 1
+   },
+   "63 Cirene|63 Bersaglieri Coy": {
+    "code": "aaa",
+    "max": 1,
+    "morale": -1,
+    "weapons": [],
+    "strength": 1
+   }
+  }
+ },
+ "codes": {
+  "Unassigned Armored Units (Italian)|I(L) Tank Bn": {
+   "code": "k",
+   "why": "Inferred. The sheet leaves the code blank; every other CV33 battalion has code k."
+  },
+  "Unassigned Armored Units (Italian)|II(L) Tank Bn": {
+   "code": "k",
+   "why": "Inferred. The sheet leaves the code blank; every other CV33 battalion has code k."
+  },
+  "Unassigned Armored Units (Italian)|III(M) Tank Bn": {
+   "code": "l",
+   "why": "Inferred. The sheet leaves the code blank; every other M-type battalion has code l, and this one prints the 7 points that code allows."
+  },
+  "Unassigned Armored Units (Italian)|IV(M) Tank Bn": {
+   "code": "l",
+   "why": "Inferred. The sheet leaves the code blank; every other M-type battalion has code l, and this one prints the 7 points that code allows."
+  },
+  "Unassigned Armored Units (Italian)|V(M) Tank Bn": {
+   "code": "l",
+   "why": "Inferred. The sheet leaves the code blank; every other M-type battalion has code l, and this one prints the 7 points that code allows."
+  },
+  "Unassigned Armored Units (Italian)|XIII(M) Tank Bn": {
+   "code": "l",
+   "why": "Inferred. The sheet leaves the code blank; every other M-type battalion has code l, and this one prints the 7 points that code allows."
+  },
+  "Unassigned Armored Units (Italian)|XXI(M) Tank Bn": {
+   "code": "l",
+   "why": "Inferred. The sheet leaves the code blank; every other M-type battalion has code l, and this one prints the 7 points that code allows."
+  },
+  "Unassigned Armored Units (Italian)|LI(M) Tank Bn": {
+   "code": "l",
+   "why": "Inferred. The sheet leaves the code blank; every other M-type battalion has code l, and this one prints the 7 points that code allows."
+  },
+  "Unassigned Armored Units (Italian)|LII(M) Tank Bn": {
+   "code": "l",
+   "why": "Inferred. The sheet leaves the code blank; every other M-type battalion has code l, and this one prints the 7 points that code allows."
+  }
+ },
+ "weapons": {
+  "Non-Divisional Artillery Units (German)|I/155 Artillery Bn": {
+   "weapons": [
+    [
+     "15cm (K18) Gun",
+     3
+    ]
+   ],
+   "why": "Inferred. The sheet prints 3 points of 15cm \"Med Gun\". It calls the K18 pieces medium guns, and the sister battalion III/155 has the 15cm K18."
+  },
+  "Non-Divisional Artillery Units (German)|II/155 Artillery Bn": {
+   "weapons": [
+    [
+     "10.5cm (K18) Medium Gun",
+     3
+    ]
+   ],
+   "why": "Inferred. The sheet prints no strength, because this battalion takes the place of I/75 Artillery (note e). It gets that battalion's 3 points."
+  }
+ },
+ "arrivals": {
+  "why": "Rules 4.42 and 4.45: the Reinforcement Schedule decides. The unit sheet prints another date.",
+  "units": {
+   "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|5th Panzer Regt HQ": [
+    22,
+    1
+   ],
+   "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|I/5 Panzer Bn": [
+    22,
+    2
+   ],
+   "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|II/5 Panzer Bn": [
+    24,
+    2
+   ],
+   "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|2nd Machinegewehr Bn": [
+    25,
+    3
+   ],
+   "unassigned-anti-tank-regiments/102": [
+    43,
+    1
+   ],
+   "unassigned-artillery-units/78 Fld": [
+    56,
+    2
+   ]
+  }
+ },
+ "schedule": [
+  {
+   "side": "cw",
+   "gt": 28,
+   "ops": 3,
+   "what": "arrive",
+   "text": "146th Fld Arty Regt, 27th LAA Regt",
+   "trucks": "",
+   "why": "The schedule leaves both regiments out; their unit sheets give this date."
+  },
+  {
+   "side": "cw",
+   "gt": 68,
+   "ops": 2,
+   "what": "replace_hq",
+   "text": "Replace the 7th Support Group's HQ with that of the 7th Motor Brigade",
+   "trucks": "",
+   "why": "From note c on the 7th Armored Division's sheet."
+  }
+ ],
+ "planes": [
+  {
+   "month": "1942 Jan",
+   "type": "B.R. 20 Cicogna",
+   "n": 6,
+   "why": "Inferred. The chart prints a letter B for the number. The next two entries for this plane are 6, and nearly every Italian figure from 1941 on is a multiple of 6."
+  }
+ ],
+ "facilities": [
+  {
+   "group": 63,
+   "case": "63.43",
+   "type": "landing_strip",
+   "n": 8,
+   "why": "Inferred. Both editions garble the line (\"nine Airfields, eight one Flying Boat Basin\"). Eight landing strips is the likely meaning."
+  }
+ ]
+}

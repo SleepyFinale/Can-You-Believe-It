@@ -141,7 +141,7 @@
   });
   test("8.19: the Commonwealth stops at Marble Arch", () => {
     has(E.planMove(game(crusaders()), plan(["t"], [{ hex: "A2105" }])), "Marble Arch");
-    is(illegal(E.planMove(game(crusaders()), plan(["t"], [{ hex: "A2109" }]))), []);
+    const g = game(crusaders({ hex: "A2110" })); g.stocks.A2110 = g.stocks.C1010; is(illegal(E.planMove(g, plan(["t"], [{ hex: "A2109" }]))), []);
   });
   test("Fuel: a shortfall is illegal and shows the reach", () => {
     const g = game(crusaders()); g.stocks.C1010.fuel = 65;
@@ -344,9 +344,9 @@
     let g = { ...game(), side: "ax", gt: 50 }; g = E.enact(g, E.setPorts(g, "61")); g.sea.box = { Tripoli: { ammo: 0, fuel: 5000, stores: 0, water: 0 } }; const left = (n) => n.sea.box.Tripoli.fuel; is(left(E.enact(g, E.setWeather(g, { kind: "hot", maps: [] }))), 5000); is(left(E.enact(g, E.storesWeek(g))), 4700); is(E.dueNow({ ...g, ops: 1, supply: {}, stocks: {} }).includes("stores"), true); g.rulings.evapBox = "none"; is(left(E.enact(g, E.storesWeek(g))), 5000); is(E.dueNow({ ...g, ops: 1, supply: {}, stocks: {} }).includes("stores"), false);
     g.rulings.evapBox = "yes"; const t = E.makeConvoy("u9", "T", { medium: 10 }, "", "ax"); t.camp = "Tripoli"; t.cargo.fuel = 1000; g.units.u9 = t; const load = (n) => n.units.u9.cargo.fuel; is(load(E.enact(g, E.setWeather(g, { kind: "hot", maps: [] }))), 1000); is(load(E.enact(g, E.storesWeek(g))), 940); delete g.sea; is(load(E.enact(g, E.setWeather(g, { kind: "hot", maps: [] }))), 1000);
   });
-  test("49.3: trucks lose fuel too, tanks only by house rule", () => {
+  test("49.3: trucks and tanks lose fuel too, tanks unless the house rule spares them", () => {
     const g = stocked({}, foot("i", 6, { trucks: { light: 0, medium: 1, heavy: 0 }, cargo: { ammo: 5, fuel: 100, stores: 24, water: 0 }, fuel: 50 })); const go = () => { const n = E.enact(g, E.storesWeek(g)); return [n.units.i.cargo.fuel, n.units.i.fuel, n.units.i.cargo.ammo, n.units.i.cargo.stores]; };
-    is(go(), [91, 50, 5, 0]); g.rulings.evapTanks = "yes"; is(go(), [91, 46, 5, 0]);
+    is(go(), [91, 46, 5, 0]); g.rulings.evapTanks = "no"; is(go(), [91, 50, 5, 0]);
   });
   test("29.34: hot weather takes 5% once", () => {
     let g = stocked({ fuel: 1000, water: 1000 }); g = E.enact(g, E.setWeather(g, weather("hot"))); is([g.stocks.C1010.fuel, g.stocks.C1010.water], [950, 950]); g = E.enact(g, E.setWeather(g, weather("hot"))); is(g.stocks.C1010.fuel, 950, "again");
@@ -390,8 +390,9 @@
     const was = E.tankCapacity(g.units.a, g.rulings), n = E.enact(g, go(g)); is(n.units.a.fuel, E.tankCapacity(n.units.a, n.rulings) - was);
     const mk = E.giveTrucks(g, { key: E.rowKey(x), id: "new" }), m = E.enact(g, mk), c = Object.values(m.units).find((u) => u.id !== "a"); is([mk.legal, c.camp, c.cls, E.truckTotal(c) > 0, c.fuel === E.tankCapacity(c, m.rulings)], [true, "Tripoli", "convoy", true, true]); g.units.a.hex = "A4827"; delete g.units.a.camp; is(go(g).legal, false);
   });
-  test("The Sabratha figures bring no fuel for trucks that were dry", () => {
-    const k = find((u) => u.side === "ax" && /no printed ratings/.test(u.sheet || "") && u.hq); let g = game(); g.side = "ax"; g.gt = 5; g.units.a = { ...E.makeUnit(k, "a"), hex: "C1010", fuel: 0 }; g.units.a.trucks.medium = 20; const dry = E.tankCapacity(g.units.a, g.rulings); g = E.enact(g, E.standIn(g)); is(g.units.a.fuel, E.tankCapacity(g.units.a, g.rulings) - dry);
+  test("Units saved with blanks get the known values, and no fuel for trucks that were dry", () => {
+    const k = "62 Marmarica|44 Artillery Regt", old = { code: null, morale: null, max: null, groups: [], gap: true, fuel: 0, hex: "C1010" }; let g = game(); g.side = "ax"; g.gt = 5; g.units.a = { ...E.makeUnit(k, "a"), ...old }; g.units.a.trucks.medium = 20; const dry = E.tankCapacity(g.units.a, g.rulings);
+    is(E.blankUnits(g).length, 1); g = E.enact(g, E.standIn(g)); is(g.units.a.fuel, E.tankCapacity(g.units.a, g.rulings) - dry); is([E.toeOf(g.units.a), g.units.a.max, g.units.a.morale, g.units.a.gap, E.blankUnits(g).length, E.standIn(g).blocked], [12, 12, -1, false, 0, true]);
   });
   test("A dump under our own tanks is not lost", () => { let g = stocked({ ammo: 10 }, unit("t", find((u) => u.side === "cw" && (u.groups || []).some((x) => x.w && /Crusader|A9|A10/.test(x.w)) && !u.hq))); if (E.ownToe(g.units.t)) throw new Error("not a tank unit"); is(E.dumpLost(g, { hex: "C1010" }).legal, false); g.units.t.hex = "C1011"; is(E.dumpLost(g, { hex: "C1010" }).legal, true); g.places = { ...g.places, C1010: { ...(g.places || {}).C1010, guards: 3, prisoners: 2 } }; g = E.enact(g, E.dumpLost(g, { hex: "C1010" })); is([g.places.C1010.guards, g.places.C1010.prisoners], [0, 0]); });
   test("8.98, 8.88: a convoy splits in Tripoli, and what loaded there stays", () => {
@@ -461,7 +462,7 @@
     const g = stocked({ ammo: 30, fuel: 20 }); for (const u of Object.values(g.units)) u.hex = "C1011"; const a = E.dumpLost(g, { hex: "C1010" }); is([a.had.ammo, a.had.fuel], [30, 20]); const n = E.enact(g, a); is([E.have(n, "C1010", "ammo"), E.isDump(n, "C1010")], [0, false]); is(E.dumpLost(n, { hex: "C1010" }).blocked, true);
     const f = stocked({ ammo: 5 }); f.units = {}; f.air = { ...E.air(f), land: [{ to: "C1010", s: "fuel", n: 40 }] }; const m = E.enact(f, E.dumpLost(f, { hex: "C1010" })); is([E.landedOf(m, "C1010", "fuel"), E.have(E.endStage(m), "C1010", "fuel")], [0, 0]);
   });
-  test("50.16, 51.16: captured ammunition a third up, stores half, fuel all", () => is(E.capture(stocked({}), { hex: "C1010", amounts: { ammo: 100, stores: 101, fuel: 70 } }).got, { ammo: 34, fuel: 70, stores: 50, water: 0 }));
+  test("50.16, 51.16: captured ammunition a third up, stores half, fuel all", () => is(E.capture(stocked({}), { hex: "C1010", amounts: { ammo: 100, stores: 101, fuel: 70 } }).got, { ammo: 34, fuel: 70, stores: 51, water: 0 }));
   test("Forecast: turns of stores and stages of water left", () => {
     const g = stocked({ stores: 50, water: 7 }, foot("i", 6)); g.gt = 50; const r = E.forecast(g)[0]; is([r.stores.turns, r.water.menStages], [2, 7]);
   });
@@ -872,6 +873,11 @@
     const [g, a] = go(80, 1, "cw:p"); is(a.legal, true); no(go(74, 1, "cw:p")[1], "Game-Turn 75"); no(go(80, 2, "cw:p")[1], "at most 1"); is(go(80, 2, "cw:n")[1].legal, true); no(go(80, 1, "cw:q")[1] || {}, "does not use") ;
     let h = doit(g, a); const own = E.ownStrength(h.units.i); is(own, E.ownStrength(g.units.i)); is(E.profile(h.units.i).cpa, 10); h.units.i.groups[0].toe -= 1; h = put(h, "cw:infantry", 1, "C1010", true); is(E.absorb(h, { from: rps(h).find((u) => u.cls === "infantry").id, to: "i", n: 1 }).legal, true, "back to full");
   });
+  test("19.96: a brigade given to another division answers for that division's anti-tank guns", () => {
+    const U = E.REF.units, ORG = E.REF.org.units, K = Object.keys(U), div = K.find((k) => k.endsWith("44th-infantry-division/44#hq-div")), at2 = K.find((k) => k.endsWith("44th-infantry-division/57")), bn = K.find((k) => { const b = U[k].parent; return ["cw:p", "cw:n"].includes(U[k].code) && U[k].max >= 6 && b && ORG[b].org === "infantry-brigade" && U[b].parent !== div; }), bde = U[bn].parent;
+    const g = put(at(80), "cw:2-pounder", 3, "C1010", true), mk = (id, k, parent) => ({ ...E.makeUnit(k, id), hex: "C1010", parent }); Object.assign(g.units, { d: mk("d", div, null), b: mk("b", bde, "d"), i: mk("i", bn, "b"), a: mk("a", at2, "d") }); g.units.a.groups[0].toe = 1;
+    const hit = (x) => E.absorb(x, { from: rps(x)[0].id, to: "i", n: 1 }).issues.some((y) => y.cite === "19.96"); is(hit(g), false); g.units.b.assigned = div; is(hit(g), true);
+  });
   test("19.8: anti-tank batteries for Axis headquarters", () => {
     const go = (n, more = {}) => { let g = at(80, 1, "ax"); g = put(g, "de:5cm Pak 38", 7, "C1010", true); g.units.h = unit("h", find((u) => u.name === "200th Schutzen Regt HQ"), more); return E.absorb(g, { from: rps(g)[0].id, to: "h", n }); };
     is(go(3).legal, true); no(go(2), "at least 3"); no(go(7), "at most 6"); no(go(3, { groups: [{ w: "de|Marder III (SP)", toe: 3 }] }), "only one type");
@@ -1091,8 +1097,9 @@
       g = doit(g, begin(g, "clear", ["h"])); is(E.worksAt(run(g, 1), "C1010").mine, undefined);
       const d = doit(field([hq()]), begin(field([hq()]), "dummy", ["h"])); is([d.stocks.C1010.ammo, d.stocks.C1010.stores], [500, 997]);
     });
+    const paving = (f) => { const was = E.map.unfinished; E.map.unfinished = () => true; try { f(); } finally { E.map.unfinished = was; } };          // these tests are about crews, not about which hexes the map prints
     test("24.31, 24.61: Axis headquarters lay no mines and mend no track, but build roads and facilities", () => {
-      const g = field([unit("x", ITHQ)]); no(begin(g, "mine", ["x"]), "cannot do this"); no(begin(g, "railfix", ["x"]), "cannot do this"); no(begin(g, "pipe", ["x"]), "cannot do this"); clean(begin(g, "road", ["x"])); clean(begin({ ...g, places: { C1010: { dump: "real", kind: "village" } } }, "shop", ["x"])); clean(begin({ ...g, works: { hexes: { C1010: { mine: "enemy" } }, jobs: [] } }, "clear", ["x"]));
+      const g = field([unit("x", ITHQ)]); no(begin(g, "mine", ["x"]), "cannot do this"); no(begin(g, "railfix", ["x"]), "cannot do this"); no(begin(g, "pipe", ["x"]), "cannot do this"); is(begin(g, "road", ["x"]).issues.filter((i) => i.level === "illegal").map((i) => i.cite), ["24.51"]); clean(begin({ ...g, places: { C1010: { dump: "real", kind: "village" } } }, "shop", ["x"])); clean(begin({ ...g, works: { hexes: { C1010: { mine: "enemy" } }, jobs: [] } }, "clear", ["x"]));
     });
     test("24.42: a fortification needs Engineers and infantry for three full stages", () => {
       let g = field([hq(), inf()]); no(begin(g, "fort", ["h"]), "cannot do this"); no(begin(g, "fort", ["i"]), "cannot do this"); no(begin(field([hq(), inf({ groups: [{ w: null, toe: 2 }] })]), "fort", ["h", "i"]), "cannot do this");
@@ -1131,12 +1138,12 @@
     test("24.13: supplies come from the dump and the trucks there, not from convoys", () => {
       const g = field([hq({ trucks: { light: 0, medium: 5, heavy: 0 }, cargo: { ammo: 10, fuel: 0, stores: 0, water: 0 } })]); g.stocks.C1010 = { ammo: 5, fuel: 0, stores: 15, water: 0 }; const n = doit(g, begin(g, "mine", ["h"])); is([n.stocks.C1010.ammo, n.units.h.cargo.ammo, n.stocks.C1010.stores], [0, 0, 0]); g.stocks.C1010.stores = 14; is(begin(g, "mine", ["h"]).blocked, true);
     });
-    test("24.53: how many road hexes a crew builds", () => {
+    test("24.53: how many road hexes a crew builds", () => paving(() => {
       const road = (units, ids, more, o) => begin(field(units), "road", ids, { more, ...o }); clean(road([hq()], ["h"], [])); no(road([hq()], ["h"], ["C1011"]), "one hex a stage"); no(road([inf()], ["i"], ["C1011"]), "one hex a stage"); const three = road([hq(), inf()], ["h", "i"], ["C1011", "C1009"]); clean(three); is(three.cost.stores, 6);
       clean(road([unit("g", GER)], ["g"], ["C1011", "C0910"])); no(road([unit("g", GCO)], ["g"], ["C1011"]), "one hex a stage"); no(road([unit("g", GER)], ["g"], ["C1012"]), "not next to"); clean(road([unit("s", SA)], ["s"], ["C1011", "C1009"])); const one = field([unit("s", SA)]); one.rulings.sarc = "one"; no(begin(one, "road", ["s"], { more: ["C1011"] }), "one hex a stage"); no(begin(field([unit("s", SA)]), "mine", ["s"]), "cannot do this");
       const g = run(doit(field([hq(), inf()]), begin(field([hq(), inf()]), "road", ["h", "i"], { more: ["C1011", "C1009"] })), 1); is(["C1009", "C1010", "C1011"].map((x) => E.worksAt(g, x).road), ["built", "built", "built"]); no(begin(g, "road", ["h"]), "already built");
-    });
-    test("The map: which hexes touch", () => { is(["C1009", "C1011", "C0910", "C0911", "C1110", "C1111"].map((x) => E.touching("C1010", x)), [true, true, true, true, true, true]); is(["C1012", "C0909", "C1109", "C1210", "C1010"].map((x) => E.touching("C1010", x)), [false, false, false, false, false]); is([E.touching("E3613", "E3714"), E.touching("E1730", "E1829"), E.touching("C1010", "D1010")], [true, true, null]); });
+    }));
+    test("The map: which hexes touch", () => { is(["C1009", "C1011", "C0910", "C0911", "C1110", "C1111"].map((x) => E.touching("C1010", x)), [true, true, true, true, true, true]); is(["C1012", "C0909", "C1109", "C1210", "C1010"].map((x) => E.touching("C1010", x)), [false, false, false, false, false]); is([E.touching("E3613", "E3714"), E.touching("E1730", "E1829"), E.touching("C1010", "D1010"), E.touching("C1033", "D1001")], [true, true, false, true]); });
     test("24.61-24.67: railroads", () => {
       const nz = (o) => unit("n", NZ, o), nz2 = (o) => unit("m", NZ2, o); const a = begin(field([nz()]), "rail", ["n"]); clean(a); is([a.need, a.cost.stores], [2, 1]); is(begin(field([nz(), nz2()]), "rail", ["n", "m"]).need, 1); no(begin(field([hq()]), "rail", ["h"]), "cannot do this"); no(begin(field([nz()]), "road", ["n"]), "cannot do this");
       let g = run(doit(field([nz(), nz2()]), begin(field([nz(), nz2()]), "rail", ["n", "m"])), 1); is([E.worksAt(g, "C1010").rail, E.have(g, "C1010", "water")], ["built", Infinity]); g = run(doit(g, begin(g, "cutrail", ["n"])), 1); is([E.worksAt(g, "C1010").rail, E.have(g, "C1010", "water")], ["cut", 500]);
@@ -1182,15 +1189,15 @@
       let s = field([hq()], { places: { C1010: { dump: "real", kind: "village", repair: "temp" } } }); s = doit(s, begin(s, "strip", ["h"])); s.places.C1010.repair = "none"; is(run(s, 1).stocks.C1010.stores, 1000);
     });
     test("24.23: a pin spoils the stage even after its Combat Segment", () => { const g = half(); g.units.i.stage.pin = g.units.i.stage.wasPinned = true; const n = E.commit(g, "x", [], (x) => E.newSegment(x)); is([n.units.i.stage.pin, run(n, 1).works.jobs[0].done], [undefined, 1]); });
-    test("24.46: nothing beside a fortification, in any of the hexes, nor a dump", () => {
+    test("24.46: nothing beside a fortification, in any of the hexes, nor a dump", () => paving(() => {
       let g = field([hq(), inf(), unit("k", HQE, { hex: "C1011" }), unit("d", INF10)]); g.stocks.C1011 = { ammo: 0, fuel: 0, stores: 50, water: 0 }; g.places.C1010.dump = "none"; const road = (x) => E.startWork(x, { kind: "road", hex: "C1011", ids: ["k"], own: false, more: ["C1010"] }); clean(road(g)); const f0 = doit(g, begin(g, "fort", ["h", "i"])); no(road(f0), "nothing may be built beside"); no(E.buildDump(f0, { id: "d", hex: "C1010" }), "nothing else may be built");
       g = stop(doit(g, road(g))); const a = begin(g, "fort", ["h", "i"]); clean(a); has(a, "Halted work"); no(E.resumeWork(doit(g, a), g.works.jobs[0].n, ["k"]), "beside a fortification"); no(E.resumeWork(g, g.works.jobs[0].n, ["k"], true), "enemy-controlled");
-    });
+    }));
     test("26.13, 24.66: storms and pins leave demolition alone, unless the house rule says otherwise", () => { const g = sky(field([hq()], { works: { hexes: { C1010: { mine: "enemy" } }, jobs: [] } }), "sandstorm", ["C"]); clean(begin(g, "clear", ["h"])); is(E.worksAt(run(doit(g, begin(g, "clear", ["h"])), 1), "C1010").mine, undefined); g.rulings.wreckStorm = "stop"; no(begin(g, "clear", ["h"]), "may not start"); });
     test("52.22: the water line follows the track, there and back", () => {
       const water = (g) => E.piped(g, "C1010"), set = (g, v) => doit(g, E.setWork(g, "C1010", "rail", v)); let g = set(field([hq()]), "built"); is(water(g), true); is(water(set(g, "")), false); is(water(set(set(g, "cut"), "")), false); is(water(set(set(g, "cut"), "built")), true); is(water(doit(g, E.clearWorks(g, "C1010"))), false);
       g = field([hq()]); g.places.C1010.pipe = "rail"; g = set(g, "cut"); is(water(g), false); is(water(set(g, "")), true); is(water(set(set(g, "built"), "")), true); is(water(doit(g, E.clearWorks(g, "C1010"))), true);
-      const a = field([unit("g", GER)], {}, 90); is(E.piped({ ...a, places: { C1010: { pipe: "rail" } } }, "C1010"), true); a.rulings.axisRail = "cw"; a.places.C1010.pipe = "rail"; const p = begin(a, "pipe", ["g"]); clean(p); is([water(a), water(run(doit(a, p), 1)), E.worksAt(run(doit(a, p), 1), "C1010").rail], [false, true, "built"]);
+      const a = field([unit("g", GER)], {}, 90); is(E.piped({ ...a, places: { C1010: { pipe: "rail" } } }, "C1010"), true); a.rulings.axisRail = "cw"; a.places.C1010.pipe = "rail"; const p = begin(a, "pipe", ["g"]); clean(p); is([water(a), run(doit(a, p), 1).places.C1010.pipe, E.worksAt(run(doit(a, p), 1), "C1010").rail], [false, "pipe", "built"]);
     });
     test("Forced or outdated work never writes an impossible value", () => {
       let g = field([unit("g", GER)], { works: { hexes: { C1010: { air: { type: "airfield", level: 3 } } }, jobs: [] } }); g = doit(g, begin(g, "airfix", ["g"])); g = run(doit(g, E.setWork(g, "C1010", "air", { type: "strip", level: 1 })), 1); is(E.worksAt(g, "C1010").air, { type: "strip", level: 1 });
@@ -1214,7 +1221,7 @@
       const ids = (g) => E.scouts(g).map((x) => x.id); is(ids(field([rec(), foot(), crusaders()])), ["r.0"]); is(ids(field([unit("t", TANKS, { groups: [{ w: "cw|Crusader Mk.I", toe: 3 }, { w: "cw|Stuart M3", toe: 2 }] })])), ["t.1"]);
       is(ids(field([foot({ trucks: { light: 0, medium: 20, heavy: 0 } })])), ["i.0"]); is(ids(field([rec({ rp: true })])), []);
     });
-    test("16.22: distance on the hex grid", () => { is([E.hexDist("C1010", "C1013"), E.hexDist("C1010", "C1110"), E.hexDist("C1010", "C1111"), E.hexDist("C1010", "C1109"), E.hexDist("C1010", "C1410"), E.hexDist("C1010", "C1412"), E.hexDist("C1010", "D1010")], [3, 1, 1, 2, 4, 4, null]); });
+    test("16.22: distance on the hex grid", () => { is([E.hexDist("C1010", "C1013"), E.hexDist("C1010", "C1110"), E.hexDist("C1010", "C1111"), E.hexDist("C1010", "C1109"), E.hexDist("C1010", "C1410"), E.hexDist("C1010", "C1412"), E.hexDist("C1010", "D1010")], [3, 1, 1, 2, 4, 4, 33]); });
     test("16.6, 16.7: chances agree with the derived table", () => {
       const R = E.defaultRulings(), o = E.patrolOdds(3, false, false, R); near(o.lost, 4 / 6, "lost"); near(o.units[1], 32 / 36, "one"); near(o.units[2], 20 / 36, "two"); near(o.all, 3 / 36, "all"); const a = E.patrolOdds(1, true, false, R); near(a.lost, 2 / 6, "recce"); near(a.units[1], 16 / 36, "recce one"); near(E.patrolOdds(2, null, true, R).units[1], 30 / 36, "bare"); near(E.patrolOdds(1, false, false, R).dead, 0.5, "dead");
     });
@@ -1364,6 +1371,10 @@
       const g = sky([sq("a", [lot(HUR, 5)]), sq("b", [lot(HUR, 12, { at: "D3015" })], { base: "D3015" })]), key = E.escape(g, { from: B, to: "D3015" }).list[0].key; no(E.escape(g, { from: B, to: "D3015", saved: { [key]: 5 } }), "even in an emergency");
       const n = doit(g, E.flyMission(g, { what: "capD", to: "D3012", take: { "a.0": 5 } })), id = E.air(n).out[0].id, k = E.crewsOf(n, id)[0].key; n.works.hexes[B].air.level = 0; no(E.comeHome(n, { id }), "can no longer take"); no(E.comeHome(n, { id, to: { [k]: "D3015" } }), "even in an emergency");
     });
+    test("27.85, 36.0: the SAS may raid a flying boat basin", () => {
+      const S = "cw|Sunderland", g = sky([sq("w", [lot(S, 8, { at: "D3015", ...raw })], { base: "D3015", role: "bomber", boat: true })], { fields: { D3015: { boat: { type: "basin", level: 3 } } } }), best = Object.entries(E.REF.patrol.sas).sort((a, b) => b[1] - a[1])[0][0], a = E.raidedBy(g, { what: "sas", hex: "D3015", die: +best }); is(a.issues.some((i) => /air facility/.test(i.text)), false); is(a.share.parts.length > 0 && E.sum(a.share.parts, (x) => x.lost) > 0, true);
+      is(E.raidedBy(g, { what: "field", hex: "D3015", die: 6 }).issues.some((i) => /air facility/.test(i.text)), true);
+    });
     test("36.2, 24.79: a basin and a strip in one hex are separate", () => { const S = "cw|Sunderland", at = { at: "D3015", ...raw }, g = sky([sq("a", [lot(HUR, 3, at)], { base: "D3015" }), sq("w", [lot(S, 3, at)], { base: "D3015", role: "bomber", boat: true })], { fields: { D3015: { air: { type: "strip", level: 1 }, boat: { type: "basin", level: 3 } } } }); g.stocks.D3015 = { ammo: 9, fuel: 90, stores: 9, water: 9 }; const n = doit(g, E.readyPlanes(g, { sq: "w", jobs: { 0: { fuel: 3 } } })); clean2(by1(n, { jobs: { 0: { fuel: 3 } } })); });
     test("34.81, 34.82: arrivals at reduced fields, in the boxes, and out of season", () => {
       const g = sky([sq("a", [], { base: "Kabrit" })], { gt: 39 }), put = (x) => E.addPlanes(x, { sq: "a", t: HUR, n: 1, mode: "come" }); g.air.off = { Kabrit: 0 }; no(put(g), "present capacity"); const e = sky([sq("a", [], { base: "E1830" })], { gt: 5 }); no(put(e), "is due this month"); is(sum2(lots(doit(e, put(e)))), 1);
@@ -1430,6 +1441,11 @@
     test("46.27, 50.2: our flak pays ammunition for each target group", () => {
       const key = find((u) => u.side === "cw" && (u.groups || []).some((x) => x.w === "cw|Heavy AA (3.7\")")), g = sky([]); g.units.h = unit("h", key, { hex: "D3012", groups: [{ w: "cw|Heavy AA (3.7\")", toe: 4 }, { w: "cw|Light AA (Bofors 40mm)", toe: 3 }] }); g.stocks.D3012 = { ammo: 30, fuel: 0, stores: 0, water: 0 };
       const o = war(foes(["de|He. 111", 12, "bomb"], [F109, 6, "capD"], [F109, 6, "flak"])), a = E.flakOnThem(g, o); is([a.full, a.cut, a.ammo, a.groups.length], [17, 2, 28, 2]); const w2 = { ...o, ud: { bbomb1: 11, c: 32 }, ub: { bbomb1: 11 }, uhit: { c: ["1.0"] } }, b = E.flakOnThem(g, w2); clean2(b); is(b.foe.map((x) => x.n), [12, 5, 6]); is(doit(g, b).stocks.D3012.ammo, 2); no(E.flakOnThem({ ...g, stocks: { ...g.stocks, D3012: { ammo: 3, fuel: 0, stores: 0, water: 0 } } }, w2), "ammunition");
+    });
+    test("40.18: your own aces gain a rating for each five planes", () => {
+      const g = aloft([up([lot(HUR, 6)], "capO")]); g.rulings = { ...g.rulings, aces: "yes" }; is(E.pilotsDue({ ...g, gt: 11 }), []); has(E.addPilots(g, { n: 1, r: 2, nat: "cw" }), "no rated pilots");
+      const shoot = (x) => rollAll(x, war(foes([F109, 1, "capD"]), { init: "us" }), (y) => (y.a.side === "us" ? 11 : 66)), a = doit(g, E.fightAir(g, shoot(g))), men = E.air(a).pilots; is(men.map((p) => [p.r, p.kills, p.nat]), [[0, 1, "cw"]]);
+      const b = E.clone(g); b.air.pilots = [{ ...men[0], kills: 4, back: undefined }]; is(E.air(doit(b, E.fightAir(b, shoot(b)))).pilots.map((p) => [p.r, p.kills]), [[1, 5]]);
     });
     test("45.7: without its tanks a fighter fights better and reaches less far", () => { const T = "cw|P-40 Tomahawk", g = aloft([up([lot(T, 3)], "capO")]), k = E.crewsOf(g, 9001)[0].key, m = (o) => E.airRoster(g, war([], o)).us[0].man; is([m({}), m({ jet: { [k]: true } })], [27, 32]); const o = war(foes([F109, 3, "capD"]), { jet: { [k]: true }, init: "us" }), n = doit(g, E.fightAir(g, rollAll(g, o, 66))); is(E.crewsOf(n, 9001)[0].l.short, true); });
     test("37.23: fighters entered as lost may still be looked for", () => { const g = aloft([up([lot(HUR, 6)], "capD")]), key = E.crewsOf(g, 9001)[0].key, n = doit(g, E.comeHome(g, { id: 9001, lost: { [key]: 2 }, search: true })); is([E.air(n).shot.length, sum2(lots(n)), Object.keys(E.air(n).sq.a.lots[0]).includes("armed")], [2, 4, false]); is((E.air(doit(g, E.comeHome(g, { id: 9001, lost: { [key]: 2 } }))).shot || []).length, 0); });
@@ -1700,7 +1716,7 @@
       const T2 = "The Tobruk Garrison|2nd Tobruk CD Arty Group", u = E.makeUnit(T2, "c"); u.hex = "C1010"; g.units = { c: u }; is(E.emplaced(u), true); const e = { ...f, use: { "c.0": 6 } }; clean(E.recordFight(g, e)); is(E.barrage(g, e).raw, 6 * E.REF.weapons["it|100/17 Howitzer"].r.bar); bars(E.recordFight(g, { ...e, target: "infantry", at: "C1011" }), "only 4 of its emplaced");
     });
     test("30.17: the San Giorgio", () => { const g = ax(); is(E.giorgio(g).left, 2); is(E.barrage(g, shot({ target: "ship", at: "C4808", ships: { "San Giorgio": true } })).raw, 2); is(E.barrage(g, shot({ at: "C4808", ships: { "San Giorgio": true } })).points, 2); is(E.shipGuns(g, "C4807").map((x) => x.aaNow), [6]); const c = E.clone(g); c.sea.ports.Tobruk.ship = 0; is(E.giorgio(c), null); is(E.giorgio({ ...g, side: "cw" }), null); });
-    test("30.21: ships far away on another map do not reach the target", () => { const g = fleetOf({ Valiant: A }), l = (hex) => E.shipFire(g, shot({ at: hex })).list[0]; is(l("C4807").reach, 0); is(l("E3613").reach, 1); is(l("E3612").reach, 0.5); is([E.beside("C4833", "D4801"), E.beside("C4830", "D4801"), E.beside("C1010", "C1012")], [null, false, false]); });
+    test("30.21: ships far away on another map do not reach the target", () => { const g = fleetOf({ Valiant: A }), l = (hex) => E.shipFire(g, shot({ at: hex })).list[0]; is(l("C4807").reach, 0); is(l("E3613").reach, 1); is(l("E3612").reach, 0.5); is([E.beside("C4833", "D4801"), E.beside("C4830", "D4801"), E.beside("C1010", "C1012")], [false, false, false]); });
     test("30.38: ships fire at planes without ammunition", () => { const g = at(fleetOf({ Valiant: A, Marne: A }), { Valiant: { hit: 3 } }), w = { ...E.newWar(), place: "E3613", foe: [{ ...E.newFoe(), t: "de|Ju. 88D", n: 6, job: "bomb" }] }, r = E.flakOnThem(g, w); is([r.full - r.bases * 0, r.ammo, r.ships.length], [9, 0, 2]); is(E.flakOnThem(g, { ...w, sup: 12 }).full, 5); });
     test("41.34: bombs on ships take Gun Points", () => {
       const g = at(fleetOf({ Valiant: A, Marne: A }), { Valiant: { at: "C4807" }, Marne: { at: "C4807" } }), o = { ...E.newRaid(), what: "bShips", place: "C4807", bomb: 150 }, roll = E.ROLLS.find((r) => E.hitUs(g, { ...o, roll: r }).r.part.result === 2); if (!roll) throw new Error("no roll gives 2"); const n = enact(g, E.hitUs(g, { ...o, roll, lose: { Valiant: 1, Marne: 1 } })); is([E.shipNow(n, "Valiant").left, E.shipNow(n, "Marne").sunk], [5, true]); bars(E.hitUs(g, { ...o, place: "C4900", roll }), "No ship of ours"); bars(E.hitUs(g, { ...o, night: true, roll }), "at night"); const v = at(g, { Valiant: { at: "Valetta" } }); clean(E.hitUs(v, { ...o, place: "Valetta", roll }));
@@ -1835,6 +1851,13 @@
       for (const r of E.REF.setup[grp].land.filter((x) => x.side === side && x.trucks && E.fixedRow(x))) for (const t of E.TRUCKS) is(E.sum(Object.values(n.units).filter((u) => u.ref && row(u) === r), (u) => u.trucks[t]), r.trucks[t], `${r.id} ${t}`);
       const back = E.undo(n); is([Object.keys(back.units).length, Object.keys(back.stocks).length, back.setup == null], [0, 0, true]);
     });
+    test("59.2: scenarios assign units as they print them; attached units keep their own headquarters", () => {
+      const all = (grp, side) => { let g = start(grp, side); g = go(g, E.setAll(g)); for (const r of E.REF.setup[grp].land.filter((x) => x.side === side && !E.setupBook(g).land.includes(x.id) && x.units.length && !x.pick && !E.needsHost(x))) { const a = E.placeRow(g, r.id, { at: Object.fromEntries(E.setupParts(r).map((p) => [p.key, r.hexes[0] || "C4807"])) }); if (!a.blocked) g = E.enact(g, a); } return g; };
+      const up = (g, end) => { const u = Object.values(g.units).find((x) => x.ref && x.ref.endsWith(end)); if (!u) throw new Error(`${end} is not there`); return E.parentOf(g, u); }, c = all("62", "cw"), a = all("63", "cw");
+      is([up(c, "22nd-armored-brigade/22"), up(c, "7th-armored-division/4"), up(c, "/2/13 Aus"), up(c, "/1 RNF")], ["7th-armored-division/7#hq-div", null, up(start("62", "cw") && { ...c, units: { q: E.makeUnit(Object.keys(E.REF.units).find((k) => k.endsWith("/2/13 Aus")), "q") } }, "/2/13 Aus"), "70th-infantry-division/70"]);
+      is([up(a, "22nd-armored-brigade/22"), up(a, "8th-armored-division/24"), up(a, "/1 Greek#hq-bde"), up(a, "unassigned-armor-class-units/3 Hus")], ["7th-armored-division/7#hq-div", "10th-armored-division/10", "50th-infantry-division/50#hq-div", null]);
+      for (const [grp, side] of [["60", "cw"], ["60", "ax"], ["61", "cw"], ["61", "ax"], ["62", "ax"], ["63", "ax"]]) for (const g of [all(grp, side)]) for (const u of Object.values(g.units)) if (u.parent) E.fitCheck(g, u.id, u.parent);
+    });
     test("59.2: a formation can be split over the hexes of its entry", () => {
       let g = start("62", "ax"); const r = E.REF.setup["62"].land.find((x) => x.id === "62-41"), top = r.units[0][0], split = [top], parts = E.setupParts(r, split); if (parts.length < 4) throw new Error("not split");
       const at = Object.fromEntries(parts.map((p, i) => [p.key, r.hexes[i % 3]])); g = go(g, E.placeRow(g, r.id, { at, split })); is(new Set(Object.values(g.units).filter((u) => !u.parent).map((u) => u.hex)).size, 3); is(E.sum(Object.values(g.units), (u) => u.trucks.medium), r.trucks.medium);
@@ -1869,10 +1892,9 @@ const key = Object.keys(E.REF.units).find((k) => { const u = E.REF.units[k]; ret
       const x = E.REF.setup["60"].trucks.find((y) => y.id === "60-t5"); g = go(g, E.handOut(g, { id: x.id, to: "D3714", trucks: { light: 5, medium: 10, heavy: 5 } }));
       const c = Object.values(g.units).filter((u) => u.cls === "convoy").pop(); g = go(g, E.loadTrucks(g, [c.id], { light: "ammo", medium: "stores", heavy: "water" })); is(E.truckLoad(g.units[c.id].cargo, g.units[c.id].trucks) <= 1 + 1e-9, true);
     });
-    test("Divisions the rules give no strength for can borrow the Sabratha Division's, only when asked", () => {
-      let g = start("60", "ax"); g = go(g, E.setAll(g)); const n = E.blankUnits(g).length; is(n, 27); is(named(g, "63 Machinegun Bn (63 Cirene)").groups, []);
-      g = go(g, E.standIn(g)); is(E.blankUnits(g).length, 0); const u = named(g, "I/157 Infantry Bn (63 Cirene)"); is([E.toeOf(u), u.max, u.morale, u.gap], [7, 7, -1, false]); is(E.toeOf(named(g, "45 Artillery Regt (63 Cirene)")), 12); stop(E.standIn(g), "No unit");
-      is(E.attention(g).some((x) => /no printed strength/.test(x.text)), false);
+    test("No unit in the lists is without a strength, a code or a maximum, and inferred values say so", () => {
+      const U = Object.entries(E.REF.units); is(U.filter(([, u]) => u.gap || (u.side === "ax" && (!u.code || u.morale == null))).map(([k]) => k), []); is(U.filter(([, u]) => u.filled).length, 58); is(U.filter(([, u]) => /^Inferred/.test(u.filled || "")).length, 11);
+      let g = start("60", "ax"); g = go(g, E.setAll(g)); const u = named(g, "I/157 Infantry Bn (63 Cirene)"); is([E.toeOf(u), u.max, u.morale], [7, 7, -1]); is(E.REF.units["unassigned-artillery-units/78 Fld"].arr, [56, 2]);
     });
     test("61.36: dumps keep to the pool, the largest share, the smallest amount and the count", () => {
       const g = start("61", "cw"), x = E.REF.setup["61"].supply.find((y) => y.id === "61-s2"), put = (l) => E.placeDumps(g, x.id, l), d = (hex, o) => ({ hex, ammo: 100, fuel: 100, stores: 100, ...o });
@@ -1901,7 +1923,7 @@ const key = Object.keys(E.REF.units).find((k) => { const u = E.REF.units[k]; ret
       g = start("61", "cw"); const x = E.REF.setup["61"].supply.find((y) => y.id === "61-s2"), n = (k, i) => Math.floor(x.n[k] / 9) + (i < x.n[k] % 9 ? 1 : 0); g = go(g, E.placeDumps(g, x.id, x.hexes.slice(0, 9).map((hex, i) => ({ hex, ammo: n("ammo", i), fuel: n("fuel", i), stores: n("stores", i) })))); is([E.stockText(E.supplyRest(g, x)), line(g, x.id), E.dummiesLeft(g, x)], ["nothing", true, 3]);
     });
     test("63.45: facilities the player sites stay open work, and each gets its supplies", () => {
-      let g = start("63", "ax"); g = go(g, E.setAll(g)); is(E.setupLeft(g).sites.map((x) => [x.type, x.left]), [["airfield", 9], ["strip", 0], ["basin", 1], ["alighting area", 1]]); is(line(g, "63-s14"), true); if (!E.setupDue(g).some((x) => x[1].includes("air facilities you site"))) throw new Error("not mentioned");
+      let g = start("63", "ax"); g = go(g, E.setAll(g)); is(E.setupLeft(g).sites.map((x) => [x.type, x.left]), [["airfield", 9], ["strip", 8], ["basin", 1], ["alighting area", 1]]); is(line(g, "63-s14"), true); if (!E.setupDue(g).some((x) => x[1].includes("air facilities you site"))) throw new Error("not mentioned");
       g = go(g, E.placeSite(g, { type: "airfield", hex: "C4507" })); stop(E.placeSite(g, { type: "airfield", hex: "C4507" }), "already has one"); is(E.setupLeft(g).sites[0].left, 8); const x = E.REF.setup["63"].supply.find((y) => y.id === "63-s14"); g = go(g, E.placeDumps(g, x.id, E.fixedDumps(g, x))); is(g.stocks.C4507, { ammo: 150, fuel: 350, stores: 25, water: 50 }); is(E.fixedDumps(g, x), []); is(line(g, x.id), true);
     });
     test("Supplies and units entered by hand are neither doubled nor left open", () => {
@@ -1938,6 +1960,168 @@ const key = Object.keys(E.REF.units).find((k) => { const u = E.REF.units[k]; ret
     test("A game not at the start of a scenario has nothing to set up", () => { const g = start("60", "cw"); g.ops = 2; is([E.settingUp(g), E.setupDue(g).length], [false, 0]); is(E.setupOf(game()), null); });
   }
 
+  /* ---------- rulings and corrections taken from other players' work ---------- */
+  test("The first answer of every house rule is the default, and each says what it rests on", () => { const g = game(); is(E.RULINGS.filter((r) => g.rulings[r.key] !== r.options[0][0]).map((r) => r.key), []); is(E.RULINGS.filter((r) => !["players", "text", "sense"].includes(E.basisOf(r.key))).length, 0); is([g.rulings.evapTanks, g.rulings.capAfrica, g.rulings.wellDraw], ["yes", "none", "once"]); });
+  test("52.51: a tank unit left without water may neither move nor attack", () => {
+    let g = game(crusaders()); g.stocks.C1010.water = 0; const at = (n) => E.recordFight(n, { ...E.newFight("assault", "att"), hexes: { C1010: true }, use: { "t.0": 10 } }); has(at(g), "Without it they may not attack");
+    g = E.enact(g, E.waterStage(g, { vehicles: true })); is(g.units.t.flags.noWater, true); has(at(g), "has no water and may not attack"); has(E.planMove(g, plan(["t"], [{ n: 1 }])), "Vehicles without water may not move");
+  });
+  test("8.53: convoy trucks may React only beside a combat unit", () => {
+    const g = game(unit("c", INF10, {})), k = Object.assign(E.makeConvoy("k", "Convoy", { medium: 5 }, "C1010", "cw")); g.units.k = k;
+    is(illegal(E.planMove(g, plan(["k"], [{ n: 1 }], { half: "enemy" }))), []); delete g.units.c; has(E.planMove(g, plan(["k"], [{ n: 1 }], { half: "enemy" })), "only when stacked with a combat unit");
+  });
+  test("49.14: a tank with CPA 24 holds fuel for its whole CPA", () => { const u = unit("p", TANKS, { groups: [{ w: "de|PzI", toe: 1 }] }), w = E.REF.weapons["de|PzI"] ? "de|PzI" : Object.keys(E.REF.weapons).find((k) => E.REF.weapons[k].cpa === 24); u.groups[0].w = w; const x = E.REF.weapons[w]; is(E.tankCapacity(u, game().rulings), Math.ceil(x.cpa / 5) * x.fuel); });
+  test("52.13: a well gives water once a stage", () => { let g = stocked({}, foot("i", 6)); g.places.C1010 = { kind: "village" }; g = E.enact(g, E.wellAction(g, { id: "i", hex: "C1010", what: "draw", die: 2, second: 4 })); has(E.wellAction(g, { id: "i", hex: "C1010", what: "draw", die: 2, second: 4 }), "already drawn"); g = E.endStage(g); is(E.wellAction(g, { id: "i", hex: "C1010", what: "draw", die: 2, second: 4 }).issues.some((i) => /already drawn/.test(i.text)), false); });
+  test("54.14: a unit that retreats may blow the dump at one third of its CPA, in the enemy's half", () => {
+    let g = stocked({ fuel: 600 }, foot("i", 6)); has(E.blowDump(g, { id: "i", hex: "C1010", retreat: true, extra: 1, die: 3 }), "only one third"); g = E.enact(g, E.blowDump(g, { id: "i", hex: "C1010", die: 1 })); const own = g.units.i.stage.own; const a = E.blowDump(g, { id: "i", hex: "C1010", retreat: true, die: 1 }); is(illegal(a).some((t) => /already made/.test(t)), false); g = E.enact(g, a); is([g.units.i.stage.own, g.units.i.stage.enemy > 0], [own, true]); has(E.blowDump(g, { id: "i", hex: "C1010", retreat: true, die: 1 }), "already made");
+  });
+  test("24.17: at most half as many dummy dumps as real ones", () => { const g = stocked({}, foot("i", 6)), at = () => E.buildDump(g, { id: "i", hex: "C1010", dummy: true }); g.places.C1010 = { dump: "none" }; has(at(), "at most half as many"); g.places.C1020 = { dump: "real" }; g.places.C1021 = { dump: "real" }; is(illegal(at()).some((t) => /at most half/.test(t)), false); });
+  test("37.4: a printed air distance stands, though a way by other places would be shorter", () => { is(E.airDist("Tripoli", "B4827") === null, false); const b = E.REF.places.find((p) => p.name === "Benghazi").hexes[0]; is(E.airDist("Tripoli", b).n, E.REF.air.chart.Tripoli.Benghazi); });
+
+  /* ---------- the printed map ---------- */
+  {
+    const m = E.map, chart = [["A2703","A1816",18],["A2703","A4827",35],["A1816","A4827",30],["A2703","A2629",27],["A1816","A2629",17],["A4827","A2629",22],["A2703","A4130",34],["A1816","A4130",25],["A4827","A4130",7],["A2629","A4130",15],["A2703","B5504",48],["A1816","B5504",39],["A4827","B5504",13],["A2629","B5504",29],["A4130","B5504",14],["A2703","B3715",50],["A1816","B3715",41],["A4827","B3715",26],["A2629","B3715",24],["A4130","B3715",20],["B5504","B3715",20],["A2703","B4921",62],["A1816","B4921",53],["A4827","B4921",27],["A2629","B4921",36],["A4130","B4921",28],["B5504","B4921",20],["B3715","B4921",12],["A2703","B5925",71],["A1816","B5925",61],["A4827","B5925",36],["A2629","B5925",45],["A4130","B5925",37],["B5504","B5925",23],["B3715","B5925",22],["B4921","B5925",10],["A2703","C2803",67],["A1816","C2803",57],["A4827","C2803",52],["A2629","C2803",41],["A4130","C2803",46],["B5504","C2803",46],["B3715","C2803",26],["B4921","C2803",26],["B5925","C2803",31],["A2703","C4807",81],["A1816","C4807",71],["A4827","C4807",46],["A2629","C4807",55],["A4130","C4807",47],["B5504","C4807",40],["B3715","C4807",31],["B4921","C4807",20],["B5925","C4807",21],["C2803","C4807",20],["A2703","C1014",86],["A1816","C1014",68],["A4827","C1014",72],["A2629","C1014",59],["A4130","C1014",66],["B5504","C1014",66],["B3715","C1014",46],["B4921","C1014",46],["B5925","C1014",49],["C2803","C1014",20],["C4807","C1014",38],["A2703","C3019",84],["A1816","C3019",75],["A4827","C3019",67],["A2629","C3019",58],["A4130","C3019",61],["B5504","C3019",61],["B3715","C3019",41],["B4921","C3019",41],["B5925","C3019",42],["C2803","C3019",17],["C4807","C3019",21],["C1014","C3019",20],["A2703","C4321",92],["A1816","C4321",83],["A4827","C4321",62],["A2629","C4321",67],["A4130","C4321",59],["B5504","C4321",56],["B3715","C4321",42],["B4921","C4321",36],["B5925","C4321",37],["C2803","C4321",25],["C4807","C4321",16],["C1014","C4321",33],["C3019","C4321",13],["A2703","D2903",100],["A1816","D2903",91],["A4827","D2903",84],["A2629","D2903",74],["A4130","D2903",77],["B5504","D2903",80],["B3715","D2903",58],["B4921","D2903",58],["B5925","D2903",59],["C2803","D2903",33],["C4807","D2903",38],["C1014","D2903",31],["C3019","D2903",17],["C4321","D2903",22],["A2703","D3714",115],["A1816","D3714",106],["A4827","D3714",91],["A2629","D3714",89],["A4130","D3714",85],["B5504","D3714",85],["B3715","D3714",65],["B4921","D3714",65],["B5925","D3714",66],["C2803","D3714",48],["C4807","D3714",45],["C1014","D3714",46],["C3019","D3714",31],["C4321","D3714",29],["D2903","D3714",15],["A2703","D3516",116],["A1816","D3516",107],["A4827","D3516",94],["A2629","D3516",90],["A4130","D3516",88],["B5504","D3516",88],["B3715","D3516",68],["B4921","D3516",68],["B5925","D3516",69],["C2803","D3516",49],["C4807","D3516",48],["C1014","D3516",47],["C3019","D3516",32],["C4321","D3516",32],["D2903","D3516",16],["D3714","D3516",3],["A2703","E3613",147],["A1816","E3613",138],["A4827","E3613",124],["A2629","E3613",121],["A4130","E3613",118],["B5504","E3613",118],["B3715","E3613",98],["B4921","E3613",98],["B5925","E3613",99],["C2803","E3613",79],["C4807","E3613",78],["C1014","E3613",78],["C3019","E3613",63],["C4321","E3613",62],["D2903","E3613",47],["D3714","E3613",33],["D3516","E3613",31],["A2703","E2418",149],["A1816","E2418",137],["A4827","E2418",135],["A2629","E2418",122],["A4130","E2418",130],["B5504","E2418",129],["B3715","E2418",109],["B4921","E2418",109],["B5925","E2418",110],["C2803","E2418",83],["C4807","E2418",89],["C1014","E2418",76],["C3019","E2418",68],["C4321","E2418",73],["D2903","E2418",51],["D3714","E2418",44],["D3516","E2418",41],["E3613","E2418",12],["A2703","E1829",163],["A1816","E1829",145],["A4827","E1829",149],["A2629","E1829",136],["A4130","E1829",143],["B5504","E1829",143],["B3715","E1829",123],["B4921","E1829",123],["B5925","E1829",124],["C2803","E1829",98],["C4807","E1829",103],["C1014","E1829",85],["C3019","E1829",82],["C4321","E1829",87],["D2903","E1829",65],["D3714","E1829",58],["D3516","E1829",55],["E3613","E1829",25],["E2418","E1829",14]], tank = (hex, over) => { const g = game(crusaders({ hex, ...over })); return g; };
+    test("37.42: the Land Distance Chart agrees with the map (11 of its 190 figures are one or two off)", () => { const off = chart.filter(([a, b, n]) => m.apart(a, b) !== n); is([chart.length, off.length, Math.max(...off.map(([a, b, n]) => Math.abs(n - m.apart(a, b))))], [190, 11, 2]); });
+    test("The map: terrain, sea, coast and settlements", () => { is(["C4807", "A4928", "B5514", "E3512", "C5133", "F1010", "E4501"].map(m.groundAt), ["major_city", "sea", "mountain", "clear", "sea", null, null]); is([m.coastal("B5925"), m.coastal("C1010"), m.kindOn("C0127"), m.kindOn("C4108"), m.kindOn("C1010"), m.country("C4020"), m.country("C4021")], [true, false, "oasis", "bir", "", "Libya", "Egypt"]); });
+    test("The map: every hexside joins two neighbours on land", () => { const wrong = Object.entries(m.M.sides).flatMap(([k, l]) => l.filter((x) => !m.touch(x.slice(0, 5), x.slice(5)) || !m.land(x.slice(0, 5)) || !m.land(x.slice(5))).map((x) => k + x)); is(wrong, []); });
+    test("The map: up one way is down the other", () => { const [a, b] = [m.M.sides.escarpment[0].slice(0, 5), m.M.sides.escarpment[0].slice(5)]; is([m.crossing(a, b).sides, m.crossing(b, a).sides], [["down_escarpment"], ["up_escarpment"]]); });
+    test("The map: column 34 of a map is column 1 of the next", () => is([m.onSheet("A4834"), m.onSheet("c1010"), m.onSheet("E1734")], ["B4801", "C1010", "E1734"]));
+    test("The map: the coast road runs from El Agheila to Sollum", () => {
+      const g = tank("A1816"), r = m.route(g, { ids: ["t"], stops: ["Benghazi", "Derna", "Tobruk", "Sollum"] }); is([r.ok, r.to, r.steps.filter((s) => s.path !== "road").length], [true, "C4021", 0]);
+      const n = game(crusaders({ hex: "C4021" })), w = m.route(n, { ids: ["t"], stops: ["Bardia"] }), p = E.planMove(n, { ...E.newPlan(["t"]), startTerrain: m.groundAt(w.from), steps: w.steps, water: false }); is(p.total, w.cp); is(p.bp, w.bp); is(p.issues.filter((i) => /map shows|hexes from/.test(i.text)), []);
+    });
+    test("The map: a route never climbs an escarpment or enters the sea, whatever it is asked to save", () => { for (const want of ["cp", "bp", "hexes"]) { const g = tank("C3930"), r = m.route(g, { ids: ["t"], stops: ["C4414"], want }); is(r.ok, true); is(r.steps.some((s) => s.sides.includes("up_escarpment")), false); is(r.hexes.every((h) => m.land(h)), true); } });
+    test("The map: places by name, and what is not one", () => { is([m.findPlace("tobruk"), m.findPlace("Mechili"), m.findPlace("c1010"), m.findPlace("nowhere")], ["C4807", "B4921", "C1010", ""]); has(m.route(tank("C1010"), { ids: ["t"], stops: ["C5133"] }), "is sea"); });
+    test("8.1: a move that jumps, or goes into the sea, is not allowed", () => { has(E.planMove(tank("C1010"), plan(["t"], [{ hex: "C1012" }])), "is 2 hexes from"); has(E.planMove(tank("C4807"), plan(["t"], [{ hex: "C4908" }])), "sea hex"); });
+    test("8.37: a step that differs from the map is pointed out", () => { const a = m.M.sides.ridge[0].slice(0, 5), b = m.M.sides.ridge[0].slice(5), r = E.planMove(tank(a), plan(["t"], [{ hex: b, terrain: "swamp" }])); has(r, "the map shows for " + b); });
+    test("The map: villages, birs and oases are known without marking them", () => { const g = game(); is([E.placeAt(g, "C4108").kind, E.placeAt(g, "C0127").kind, E.placeAt(g, "C1010").kind], ["bir", "oasis", ""]); g.places.C4108 = { kind: "village" }; is(E.placeAt(g, "C4108").kind, "village"); });
+    test("8.71: the printed railroad from Alexandria to Mersa Matruh is one unbroken line", () => { const l = m.printedLine(); is([l[0], l[l.length - 1], l.every((h, i) => !i || m.touch(l[i - 1], h))], ["E3613", "D3714", true]); });
+  }
+
+  {
+    const m = E.map, fresh = (side) => ({ ...game(), side, rail: undefined });
+    test("60.7 to 63.7: works at the start of each scenario group, in hexes", () => {
+      const n = E.enact(fresh("cw"), E.setOpening(fresh("cw"), "62")); is([E.fortAt(n, "C4707").level, E.fortAt(n, "C4320").level, E.placeAt(n, "C3130").pipe, E.worksAt(n, "D3612").road], [2, 1, "pipe", "built"]); is(E.setOpening(n, "62").blocked, true); is([E.railNet(n).wet.has("C3430"), E.railNet(n).foe.size], [true, 0]);
+      const x = E.enact(fresh("ax"), E.setOpening(fresh("ax"), "63")), net = E.railNet(x); is(m.startFacts("63", "ax").cut.length, 3); is([net.foe.has("E3613"), net.foe.has("C4707"), net.wet.has("C4807") || net.wet.has(m.near("C4807").find((h) => net.near.has(h)))], [true, false, true]);
+      const siwa = m.startFacts("62", "cw").road; is([siwa.includes("D2001"), siwa.includes("C0127")], [true, false]);
+    });
+  }
+
+  {
+    const G = (sc, side = "cw", hold = {}) => ({ ...game(), side, scenario: sc, score: { hold, rp: {}, vol: null } }), all = (who, ...l) => Object.fromEntries(l.map((k) => [k, who]));
+    test("60.81, 61.8: scenarios won by holding places", () => {
+      is([E.shortScore(G("graziani")).text, E.shortScore(G("graziani", "ax", all("ax", "Cairo"))).text, E.shortScore(G("graziani", "ax", all("cw", "Sollum", "Halfaya Pass", "Siwa"))).text], ["No victory yet", "Axis Strategic Victory", "Commonwealth Tactical Victory"]);
+      is([E.shortScore(G("race-for-tobruk")).text, E.shortScore(G("race-for-tobruk", "ax", all("ax", "Tobruk"))).text, E.shortScore(G("race-for-tobruk", "ax", all("ax", "Tobruk", "Bardia"))).level, E.shortScore(G("race-for-tobruk", "ax", all("ax", "Tobruk", "Bardia", "Benghazi", "A place in Egypt", "A second place in Egypt"))).level, E.shortScore(G("race-for-tobruk", "cw", all("cw", "Tobruk", "Bardia", "Benghazi"))).level], ["Commonwealth Victory", "Axis Victory", "Decisive", "Strategic", "Smashing"]);
+    });
+    test("60.82, 62.8, 63.92: scenarios won on points", () => {
+      is([E.shortScore(G("crusader", "cw", { Tobruk: "ax", Bardia: "cw" })).text, E.shortScore(G("crusader", "cw", all("cw", "Tobruk", "Bardia", "Sollum"))).level, E.shortScore(G("crusader")).text], ["Axis Tactical Victory", "Decisive", "Draw"]); is([E.shortScore(G("italian-campaign", "cw", { "Mersa Matruh": "ax", Tobruk: "cw" })).ax, E.shortScore(G("italian-campaign", "cw", { "Mersa Matruh": "cw" })).text], [100, "Draw"]);
+      is([E.shortScore(G("long-retreat")).text, E.shortScore(G("long-retreat", "ax", all("ax", "Tobruk", "Bardia"))).text, E.shortScore(G("long-retreat", "ax", all("ax", "Tobruk", "Bardia", "Derna"))).level], ["Commonwealth Victory", "Axis Substantive Victory", "Strategic"]); is([E.shortScore(G("campaign")), E.shortScore(G("desert-fox-campaign"))], [null, null]);
+    });
+    test("63.91: Last Chance counts TOE points on the far maps", () => { const g = G("last-chance", "ax"); g.units.i = { ...unit("i", INF10), hex: "E2505" }; const a = E.shortScore(g); is([a.toe.ax, a.text], [E.ownToe(g.units.i), "Enter the enemy's total"]); const n = E.enact(g, E.setScore(g, { toe: { cw: 1 } })); is(E.shortScore(n).text, "Axis Tactical Victory"); });
+    test("31.0: units Rommel leaves lose the 5 CPA, and pay for CP beyond their own", () => { const g = { ...game(crusaders({ hex: "C1010" })), side: "ax", gt: 40, rommel: { hex: "C1010", at: "", cp: 0 } }, own = E.workCpa(g, "t"); Object.assign(g.units.t.stage, { rommel: true, own: own + 4 }); const n = E.enact(g, E.moveRommel(g, { hex: "C1012", cp: 4 })); is([n.units.t.coh, n.units.t.stage.rommel], [-4, undefined]); });
+    test("28.3: captured guns and trucks become our Replacement Points at once", () => {
+      const g = game(), type = Object.keys(E.REF.weapons).find((k) => k.startsWith("it|") && E.REF.weapons[k].cat === "anti_tank"), one = E.enact(g, E.takeGear(g, { hex: "C4021", type, n: 3 })), v = Object.values(one.units).find((x) => /^Captured/.test(x.name)), two = E.enact(g, E.takeGear(g, { hex: "C4021", type: "truck:medium", n: 2 }));
+      is([v.rp, v.groups, v.hex, !!v.train, Object.values(two.units).some((x) => x.trucks.medium === 2)], [true, [{ w: type, toe: 3 }], "C4021", false, true]); is(E.takeGear(g, { hex: "C4021", type: "cw|Matilda Mk.II", n: 1 }).blocked, true);
+    });
+    test("52.25: a pipeline gives water only while it joins a city or railroad", () => {
+      const g = game(), city = (h) => E.REF.places.some((p) => p.city && p.hexes.includes(h)), a = E.map.near("C4807").find((h) => E.map.land(h) && !city(h)), b = E.map.near(a).find((h) => E.map.land(h) && !city(h) && !E.map.near(h).some(city)); g.places = { [a]: { pipe: "pipe" }, [b]: { pipe: "pipe" } };
+      is([E.piped(g, a), E.piped(g, b)], [true, true]); delete g.places[a].pipe; is([E.piped(g, a), E.piped(g, b)], [false, false]);
+    });
+    test("50.17: a combat unit's men carry ammunition to fire once", () => { const g = game({ ...unit("i", INF10), hex: "C4021", trucks: { light: 0, medium: 0, heavy: 0 } }), u = g.units.i; u.cargo = { ...u.cargo, ammo: E.oneFire(u) }; is([E.oneFire(u) > 0, E.loadOf(u)], [true, 0]); u.cargo.ammo += 1; is(E.loadOf(u) > 1, true); });
+    test("61.38: the 18th Australian Brigade's trucks come with it in Race for Tobruk", () => { const g = E.newGame({ id: "r", name: "r", side: "cw", gt: 27, ops: 1 }); g.scenario = "race-for-tobruk"; is(E.truckRows(g).some((s) => /18 Aus/.test(s.text) && /12 light, 30 medium, 10 heavy/.test(s.trucks)), true); });
+  }
+
+  {
+    const REC = find((u) => u.side === "cw" && u.code && (E.REF.codes[u.code] || {}).armored && u.cls === "recce" && !u.hq && u.groups.length && u.moraleUntrained == null) || find((u) => u.side === "cw" && (E.REF.codes[u.code] || {}).armored && E.REF.codes[u.code].cls === "recce" && u.groups.length && u.moraleUntrained == null), OUT = "C1014", start = () => { const g = game({ ...unit("r", REC), hex: OUT }); return E.enact(g, E.formTeam(g, { name: "LRDG 1", id: "r" })); };
+    const no = (a, t) => is(a.issues.some((i) => ["illegal", "stop"].includes(i.level) && i.text.includes(t)), true), one = (g) => E.raidTeams(g).find((r) => r.name === "LRDG 1");
+    test("27.1: an LRDG takes one TOE point, needs supplies weekly and may not pass 50 CP", () => {
+      let g = start(); is([one(g).hex, E.toeOf(g.units.r)], [OUT, E.toeOf(unit("r", REC)) - 1]); no(E.formTeam(g, { name: "LRDG 1", id: "r" }), "already in play");
+      no(E.moveTeam(g, { name: "LRDG 1", hex: "C1020", cp: 51 }), "50 CP"); const m = E.enact(g, E.moveTeam(g, { name: "LRDG 1", hex: "C1020", cp: 20 })); is([one(m).hex, one(m).spent], ["C1020", 20]); is(E.moveTeam(g, { name: "LRDG 1", hex: "C1016", cp: "" }).cost > 0, true);
+      g.stocks[OUT] = { ammo: 3, fuel: 5, stores: 0, water: 5 }; const f = E.enact(g, E.feedTeam(g, { name: "LRDG 1" })); is([f.stocks[OUT].ammo, f.stocks[OUT].fuel, one(f).fed, one(f).water], [2, 3, g.gt, g.gt]); no(E.moveTeam({ ...f, gt: f.gt + 2 }, { name: "LRDG 1", hex: "C1016", cp: 5 }), "no fuel last");
+    });
+    test("27.35: a raider without water by the end of the Game-Turn is lost", () => { const g = { ...start(), ops: 3 }; is(one(E.endStage(g)).hex, ""); g.stocks[OUT] = { ammo: 3, fuel: 5, stores: 0, water: 5 }; is(one(E.endStage(E.enact(g, E.feedTeam(g, { name: "LRDG 1" })))).hex, OUT); is(one(E.endStage({ ...start(), ops: 2 })).hex, OUT); });
+    test("27.4: a 6 spots the raider, and it returns after thirteen stages", () => { const g = start(), n = E.enact(g, E.moveTeam(g, { name: "LRDG 1", hex: "C1016", cp: 5, zoc: true, die: 6 })); is([one(n).hex, one(n).back], ["", E.ordOf(g) + 13]); no(E.formTeam(n, { name: "LRDG 1", id: "r" }), "may be formed again"); is(one(E.enact(g, E.moveTeam(g, { name: "LRDG 1", hex: "C1016", cp: 5, zoc: true, die: 5 }))).hex, "C1016"); });
+    test("27.5: what a raid does, and its chances", () => {
+      is([E.raidResult("pipe", 4).hit, E.raidResult("pipe", 5).hit, E.raidResult("planes", 6).dead, E.raidResult("dump", 6).dead, E.raidResult("dump", 6, { guarded: true }).dead, E.raidResult("convoy", 2, { rp: "some" }), E.raidResult("convoy", 5, { rp: "some" }).dead, E.raidResult("convoy", 1, { rp: "all" })], [true, false, true, false, true, { hit: false, dead: false }, true, { hit: false, dead: true }]);
+      near(E.raidChance("dump", { guarded: true, guards: 6 }).hit, 21 / 36 / 3); is(E.raidChance("dump", { guarded: true, guards: 12 }).dead, 1); const g = start(), a = E.raidOn(g, { name: "LRDG 1", what: "dump", hex: "C1016", cp: 6, die: 1 }), n = E.enact(g, a); is([one(n).spent, one(n).hex], [11, "C1016"]); no(E.raidOn(n, { name: "LRDG 1", what: "dump", hex: "C1016", cp: 0, die: 1 }), "only once a stage"); no(E.raidOn(g, { name: "LRDG 1", what: "dump", hex: "C4807", cp: 6, die: 1 }), "Major City");
+    });
+    test("27.5: enemy raids take from our books", () => {
+      const g = game(); g.stocks.C1010 = { ammo: 11, fuel: 100, stores: 0, water: 0 }; const n = E.enact(g, E.raidedBy(g, { what: "dump", hex: "C1010", die: 2 })); is([n.stocks.C1010.ammo, n.stocks.C1010.fuel], [9, 90]); is(E.enact(g, E.raidedBy(g, { what: "dump", hex: "C1010", die: 3 })).stocks.C1010.fuel, 100);
+      const t = game(E.makeConvoy("c", "Convoy", { light: 0, medium: 2, heavy: 0 }, "C1010", "cw")); t.units.c.cargo = { ...E.noStock(), fuel: 200 }; const c = E.enact(t, E.raidedBy(t, { what: "convoy", hex: "C1010", die: 1, truck: "medium", cargo: "fuel" })); is([c.units.c.trucks.medium, c.units.c.cargo.fuel], [1, 200 - Math.min(200, E.REF.trucks.medium.cap.fuel)]);
+      const w = game(unit("i", INF10)); w.stocks.C1010 = { ammo: 10, fuel: 10, stores: 0, water: 0 }; no(E.raidedBy(w, { what: "dump", hex: "C1010", die: 1 }), "Your guards have"); is(E.enact(w, E.raidedBy(w, { what: "dump", hex: "C1010", dice: 2, die: 1 })).stocks.C1010.fuel, 10);
+    });
+    test("27.52: a raid on a railroad cuts the water, not the track", () => { const g = game(); g.rail = { line: [E.map.printedLine()], foe: [] }; const h = g.rail.line[0][8]; is(E.piped(g, h), true); const n = E.enact(g, E.raidedBy(g, { what: "pipe", hex: h, die: 1 })); is([E.piped(n, h), E.piped(n, g.rail.line[0][3]), E.piped(n, g.rail.line[0][12]), E.railNet(n).cut.size], [false, true, false, 0]); });
+    test("24.1: no work in a sea hex", () => { const g = game({ ...unit("i", INF10), hex: "D3622" }); no(E.startWork(g, { kind: "fort", hex: "D3622", ids: ["i"], terrain: E.map.groundAt("D3622"), coast: true }), "sea hex"); });
+    test("27.53 to 27.59: one raid on an airfield a Game-Turn, no escorted convoys, and a halted convoy pays CP", () => {
+      let g = { ...start(), ops: 1 }; g = E.enact(g, E.setTeam(g, { name: "LRDG 2", hex: OUT })); const n = E.enact(g, E.raidOn(g, { name: "LRDG 1", what: "field", hex: "C1016", cp: 6, die: 3 })); no(E.raidOn(n, { name: "LRDG 2", what: "field", hex: "C1016", cp: 6, die: 3 }), "already raided this Game-Turn");
+      no(E.raidOn(g, { name: "LRDG 1", what: "convoy", hex: "C1016", cp: 6, die: 3, troops: true }), "without an escort"); is(E.raidOn(g, { name: "LRDG 1", what: "dump", hex: "C1016", cp: 30, die: 3, halt: true }).go, 30);
+      const c = game(E.makeConvoy("c", "Convoy", { light: 0, medium: 2, heavy: 0 }, "C1010", "cw")), x = E.enact(c, E.raidedBy(c, { what: "convoy", hex: "C1010", die: 6, halt: true })); is(x.units.c.stage.own, 5); const w = game(E.makeConvoy("c", "Convoy", { light: 0, medium: 2, heavy: 0 }, "C1010", "cw"), unit("i", INF10)); no(E.raidedBy(w, { what: "convoy", hex: "C1010", die: 1 }), "not allowed");
+    });
+    test("27.83, 27.88: the SAS sails from any coastal hex, and an escort that raids elsewhere leaves it behind", () => {
+      const S = Object.keys(E.REF.units).find((k) => k.endsWith("/SAS")), g = { ...game({ ...unit("s", S), hex: "B5925" }), gt: 50 }, a = E.landParty(g, { id: "s", hex: "C4807" }); is([a.legal, a.hexes > 0], [true, true], JSON.stringify(a.issues));
+      let r = start(); r.units.s = { ...unit("s", S), hex: OUT }; r = E.enact(r, E.escortSas(r, { id: "s", name: "LRDG 1" })); is(r.units.s.cpaSet, 30); r = E.enact(r, E.raidOn(r, { name: "LRDG 1", what: "dump", hex: "C1016", cp: 6, die: 1 })); is([one(r).with, r.units.s.cpaSet, r.units.s.hex], [undefined, null, OUT]);
+    });
+    test("27.88: the SAS leaving by itself ends its escort", () => {
+      const S = Object.keys(E.REF.units).find((k) => k.endsWith("/SAS")); let g = { ...start(), gt: 50 }; g = E.enact(g, E.setTeam(g, { name: "LRDG 1", hex: "B5925" })); g.units.s = { ...unit("s", S), hex: "B5925" }; g = E.enact(g, E.escortSas(g, { id: "s", name: "LRDG 1" })); g = E.enact(g, E.landParty(g, { id: "s", hex: "C4807" })); is([one(g).with, g.units.s.cpaSet], [undefined, null]);
+      let h = { ...g, units: { s: { ...g.units.s, hex: "C4807", cpaSet: 30 } } }; h.raids = E.clone(g.raids); h.raids.list.find((x) => x.name === "LRDG 1").with = "s"; h.ops = 3; h = E.enact(h, E.moveTeam(h, { name: "LRDG 1", hex: "B5924", cp: 5 })); is([h.units.s.hex, h.units.s.cpaSet, one(h).with], ["C4807", null, undefined]);
+    });
+    test("42.44: the recorded railroad is a landmark for airdrops and a way for trains", () => {
+      let g = E.newGame({ id: "r", name: "r", side: "cw", gt: 57, ops: 3 }); g = E.enact(g, E.setOpening(g, "62")); const near = E.railNet(g).near, [a, b] = [...near].flatMap(([h, s]) => [...s].map((k) => [h, k])).find(([h, k]) => h[0] === "D" && !E.map.pathsOf(game(), h, k).includes("rail")) || []; if (!a) throw new Error("no extension"); is(E.map.pathsOf(g, a, b).includes("rail"), true);
+    });
+    test("The map: column 34 is the next sheet, and a finished road joins the printed one", () => {
+      is([E.map.groundAt("A4834"), E.map.touch("A4833", "A4834"), E.map.groundAt("C6001")], [E.map.groundAt("B4801"), true, null]); const g = game(); g.works = { hexes: { C4029: { road: "built" } }, jobs: [] }; is([E.map.pathsOf(g, "C4029", "C4130")[0], E.map.pathsOf(game(), "C4029", "C4130")[0]], ["road", "track"]);
+    });
+    test("27.6: the raid on Rommel", () => { const g = { ...game(), side: "ax", gt: 40, scenario: "campaign", rommel: { hex: "C1010", at: "", cp: 0 } }, a = E.enact(g, E.raidRommel(g, { dice: 2 })), b = E.enact(g, E.raidRommel(g, { dice: 12 })); is([E.rommelState(a).hurt, E.rommelState({ ...a, gt: 41 }).hurt, E.rommelState({ ...a, gt: 43 }).hurt, b.rommel, E.rommelState(b).gone], [false, true, false, undefined, true]); no(E.moveRommel(b, { hex: "C1010", cp: 0 }), "out of the game"); });
+    test("27.7, 27.8: commandos land with their own supplies; the SAS raids once in six stages", () => {
+      const L = Object.keys(E.REF.units).find((k) => k.endsWith('/"A"')), S = Object.keys(E.REF.units).find((k) => k.endsWith("/SAS")), g = { ...game({ ...unit("l", L), hex: "E3613" }, { ...unit("s", S), hex: "E3613" }), gt: 50 }, a = E.landParty(g, { id: "l", hex: "B5925" }), n = E.enact(g, a); is([a.hexes > 50, n.units.l.hex, n.units.l.landed, n.units.l.stage.own >= 10], [true, "B5925", 3, true]); is(E.waterFor(n.units.l, false, n.rulings).length, 0); no(E.landParty(g, { id: "l", hex: "C1010" }), "coastal hex");
+      const r = { ...g, units: { ...g.units, s: { ...g.units.s, hex: "C1010" } } }, x = E.enact(r, E.sasRaid(r, { id: "s", die: 6 })); is(x.units.s.stage.own, 3); no(E.sasRaid({ ...x, gt: 52 }, { id: "s", die: 6 }), "six stages");
+    });
+  }
+
+  {
+    const K = (end) => Object.keys(E.REF.units).find((k) => k.endsWith(end)), put = (id, ref, parent = null) => ({ ...E.makeUnit(ref, id), hex: "C1010", parent }), KEYS = Object.keys(E.REF.units), ORG = E.REF.org.units;
+    const loose = (side, slot, no = "") => KEYS.filter((k) => E.REF.units[k].side === side && ORG[k].fills.includes(slot) && !E.REF.units[k].parent && !E.REF.units[k].hq && !(no && k.includes(no))), fit = (g, id, hq) => E.fitCheck(g, id, hq).map(([l, , c]) => `${l} ${c}`);
+    test("19.3: assigned units always fit, and every unit has its slots", () => { is(KEYS.filter((k) => !ORG[k]), []); const bn = KEYS.find((k) => E.REF.units[k].parent && !E.REF.units[k].hq), g = game(put("a", bn), put("h", E.REF.units[bn].parent)); is(fit(g, "a", "h"), []); });
+    const tankish = (k) => !E.REF.units[k].hq && (E.REF.codes[E.REF.units[k].code] || {}).cls === "tank";
+    test("19.2: reassigning frees the old place, and dead units give theirs up", () => {
+      const bde = KEYS.filter((k) => ORG[k].org === "armoured-brigade" && E.REF.units[k].side === "cw").find((k) => KEYS.filter((x) => E.REF.units[x].parent === k && tankish(x)).length >= 3), kids = KEYS.filter((x) => E.REF.units[x].parent === bde && tankish(x)), other = KEYS.find((k) => E.REF.units[k].side === "cw" && tankish(k) && E.REF.units[k].parent !== bde && !E.REF.units[k].hq && ORG[k].fills.some((f) => ORG[kids[0]].fills.includes(f)));
+      const g = { ...game(put("h", bde), ...kids.map((k, i) => ({ ...put(`k${i}`, k), groups: [{ w: "cw|Crusader Mk.I", toe: 3 }] })), { ...put("o", other), groups: [{ w: "cw|Crusader Mk.I", toe: 3 }] }), gt: 62 }; is(fit(g, "o", "h"), ["illegal 19.5"]); is(E.attach(g, { id: "o", hq: "h", pay: false, force: true }).legal, true);
+      const d = E.clone(g); d.units.k0.groups[0].toe = 0; is(fit(d, "o", "h"), ["note 19.45"]); d.units.o.parent = "h"; const n = E.enact(d, E.assignUnit(d, { id: "o" })); is([n.units.o.assigned, fit(n, "o", "h")], [bde, []]);
+    });
+    const men = (id, ref, parent, toe = 5) => ({ ...put(id, ref, parent), groups: [{ w: null, toe }] });
+    test("19.45: a headquarters stands in only if its units fit the missing one's places", () => {
+      const div = KEYS.find((k) => ORG[k].org === "infantry-division" && E.REF.units[k].side === "cw"), gds = K("/22 Gds"), inf = loose("cw", "infantry-battalion"), g = (n) => ({ ...game(put("d", div), put("g", gds), ...inf.slice(0, n).map((k, i) => men(`i${i}`, k, "g"))), gt: 60 });
+      is([fit(g(3), "g", "d")[0], fit(g(6), "g", "d").includes("note 19.45")], ["note 19.45", false]);
+    });
+    test("19.23, 19.21, 19.24: dead extras, free places and historical shifts", () => {
+      const bde = KEYS.find((k) => ORG[k].org === "infantry-brigade" && E.REF.units[k].side === "cw" && KEYS.filter((x) => E.REF.units[x].parent === k).length >= 3), kids = KEYS.filter((x) => E.REF.units[x].parent === bde).slice(0, 3), inf = loose("cw", "infantry-battalion"), g = { ...game(put("h", bde), ...kids.map((k, i) => men(`k${i}`, k, "h")), men("x", inf[0], "h"), men("y", inf[1])), gt: 30 };
+      is(fit(g, "y", "h"), ["illegal 19.5"]); g.units.x.groups[0].toe = 0; is(fit(g, "y", "h"), ["note 19.5"]);
+      const f = E.clone(g); delete f.units.k2; f.units.x.groups[0].toe = 5; f.units.y.parent = "h"; is([E.assignUnit(f, { id: "x" }).legal, E.assignUnit(f, { id: "y" }).legal], [true, true]);
+      const r = KEYS.find((k) => /\|115th Schutzen Regt HQ/.test(k)), b = KEYS.find((k) => /\|15th Schutzen Bde HQ/.test(k)), p = KEYS.find((k) => /\|21st Panzer Div HQ/.test(k)), a = { ...game(put("b", b), put("p", p), put("r", r, "p")), side: "ax", gt: 60 };
+      is([E.assignUnit(a, { id: "r" }).legal, E.assignUnit(a, { id: "r", force: true }).legal], [false, true]); is(E.enact(a, E.assignUnit(a, { id: "r", force: true })).units.r.assigned, p);
+    });
+    test("19.46, 19.72: battalions under a regiment count for the battle group", () => {
+      const R = KEYS.find((k) => /\|5th Panzer Regt HQ/.test(k)), T = KEYS.filter((k) => E.REF.units[k].parent === R && tankish(k)), g = game(put("r", R), ...T.slice(0, 2).map((k, i) => put(`t${i}`, k))); g.side = "ax"; g.gt = 40; const n = E.enact(g, E.formGroup(g, { id: "r", nat: "de", name: E.groupNames(g, "de")[0] })), k = Object.values(n.units).find((u) => u.group).id;
+      n.units.r.parent = k; n.units.t0.parent = "r"; is(fit(n, "t1", "r"), ["illegal 19.46"]);
+    });
+    test("19.45, 19.5: a stand-in fills a free slot, the next one counts as extra", () => {
+      const bde = KEYS.find((k) => ORG[k].org === "infantry-brigade" && E.REF.units[k].side === "cw"), inf = loose("cw", "infantry-battalion"), g = { ...game(put("h", bde), put("a", inf[0], "h"), put("b", inf[1], "h"), put("c", inf[2]), put("d", inf[3]), put("e", inf[4])), gt: 30 };
+      is(fit(g, "c", "h"), ["note 19.45"]); g.units.c.parent = "h"; is(fit(g, "d", "h"), ["note 19.5"]); g.units.d.parent = "h"; is(fit(g, "e", "h"), ["illegal 19.5"]);
+    });
+    test("19.5: no tanks as extras in an infantry division, two companies free", () => {
+      const div = KEYS.find((k) => ORG[k].org === "infantry-division"), tk = KEYS.find((k) => ORG[k].fills.includes("tank-battalion") && E.REF.units[k].side === "cw" && E.REF.units[k].groups.length), g = { ...game(put("h", div), put("t", tk)), gt: 30 }; is(fit(g, "t", "h"), ["illegal 19.5"]);
+      const it = KEYS.find((k) => ORG[k].org === "infantry-regiment" && E.REF.units[k].side === "ax" && E.REF.units[k].nat !== "German"), co = KEYS.filter((k) => ORG[k].fills.includes("anti-tank-company")).slice(0, 5), x = { ...game(put("h", it), ...co.map((k, n) => put(`c${n}`, k, n < 4 ? "h" : null))), gt: 30, side: "ax" }; is(fit(x, "c4", "h"), ["note 19.5"]);
+    });
+    test("19.7: battle groups form with their own limits", () => {
+      const de = (slot) => KEYS.filter((k) => E.REF.units[k].nat === "German" && !E.REF.units[k].hq && ORG[k].fills.includes(slot)), tk = de("tank-battalion"), inf = de("infantry-battalion").filter((k) => !/machine|heavy|schwinf/i.test(k)); let g = { ...game(put("a", tk[0]), put("b", tk[1]), put("i", inf[0]), put("j", inf[1]), put("k", inf[2])), side: "ax", gt: 40 };
+      g = E.enact(g, E.formGroup(g, { id: "a", nat: "de", name: "Marcks" })); const h = Object.values(g.units).find((u) => u.group).id; is([g.units[h].name, g.units[h].hex, E.groupNames(g, "de").includes("Marcks")], ["Kampfgruppe Marcks", "C1010", false]); for (const x of ["a", "i", "j"]) g = E.enact(g, E.attach(g, { id: x, hq: h })); is([g.units.a.parent, g.units[h].stage.own], [h, 6]); is([fit(g, "b", h), fit(g, "k", h)], [["illegal 19.72"], ["illegal 19.72"]]);
+      for (const name of ["Piana", "Moech"]) g = E.enact(g, E.formGroup(g, { id: "k", nat: "it", name })); is(E.formGroup(g, { id: "k", nat: "it", name: "Fabrizi" }).issues.some((x) => x.level === "illegal"), true); is(E.formation(g, [h]).cpa > 0, true);
+    });
+    test("19.46: a unit taken on by a brigade counts for its division as well", () => {
+      const div = KEYS.find((k) => ORG[k].org === "infantry-division" && KEYS.some((b) => E.REF.units[b].parent === k && ORG[b].org === "infantry-brigade")), bs = KEYS.filter((b) => E.REF.units[b].parent === div && ORG[b].org === "infantry-brigade").slice(0, 2), inf = loose("cw", "infantry-battalion");
+      const own = bs.map((b) => KEYS.filter((k) => E.REF.units[k].parent === b)), g = { ...game(put("d", div), ...bs.map((b, n) => put(`b${n}`, b, "d")), ...own.flatMap((l, n) => l.map((k, m) => put(`o${n}${m}`, k, `b${n}`))), put("x", inf[0]), put("y", inf[1])), gt: 90 }; g.units.x.parent = "b0"; is(fit(g, "y", "b1").includes("illegal 19.46"), true);
+    });
+  }
   const bad = results.filter((r) => !r[0]);
   document.getElementById("sum").textContent = `${results.length - bad.length} of ${results.length} tests passed`;
   document.title = bad.length ? "FAILED" : "PASSED";

@@ -12,6 +12,7 @@
 
   /** Hexes between two places, or null when they are on different maps. Odd rows sit half a hex to the left. */
   function hexDist(a, b) {
+    if (E.map && validHex(a) && validHex(b)) return E.map.apart(E.map.onSheet(a), E.map.onSheet(b));
     if (a[0] !== b[0]) return null;
     const p = [a, b].map((h) => { const r = +h.slice(1, 3); return [r, +h.slice(3) - (r % 2 ? 0.5 : 0)]; }), dr = Math.abs(p[0][0] - p[1][0]);
     return dr + Math.max(0, Math.abs(p[0][1] - p[1][1]) - dr / 2);

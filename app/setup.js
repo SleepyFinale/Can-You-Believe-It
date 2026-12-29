@@ -29,6 +29,7 @@
   /** Whether a hex is one the scenario allows, or why not. Only what a hex number can tell is checked. */
   function allowed(row, hex) {
     if (row.hexes && row.hexes.length) return row.hexes.some((h) => (h === hex) || (row.near && E.skyDist(h, hex) <= row.near)) ? "" : `${row.near ? `within ${row.near === 1 ? "one hex" : `${row.near} hexes`} of ` : "in "}${row.hexes.join(" or ")}`;
+    const m = E.map; if (m && !m.land(hex)) return "on land"; if (m && row.area === "Anywhere in Libya" && m.country(hex) !== "Libya") return "in Libya";
     return row.maps && !row.maps.includes(hex[0]) ? `on map ${row.maps.split("").join(", ")}` : "";
   }
   /** Headquarters a tank battalion may be attached to, when the scenario says "any Italian infantry division". */
@@ -65,6 +66,7 @@
         if (groups) { u.groups = groups.map(([w, toe]) => ({ w, toe })); if (u.max != null) u.max = Math.max(u.max, sum(groups, (g) => g[1])); } if (row.max && row.max[k]) u.max = row.max[k];
         if (green) E.untrain(u); else if (U[k].trainedCode) E.graduate(u, []);
         if (host(p)) { u.hex = host(p).hex; u.parent = p.keys.includes(up) ? ids[up] : host(p).id; } else { u.hex = row.box ? "" : at(p); if (row.box) u.camp = row.box; const boss = up && !p.keys.includes(up) && !(o.split || []).includes(up) ? old.find((x) => x.ref === up) : null; if (up && p.keys.includes(up)) u.parent = ids[up]; else if (boss && (row.box ? E.topOf(game, boss).camp === row.box : normHex(E.topOf(game, boss).hex) === u.hex)) u.parent = boss.id; }
+        if (row.assg && k in row.assg) u.assigned = row.assg[k];                          // assigned otherwise than on its sheet, or independent (59.2)
         for (const e of (n.gone && n.gone.list) || []) if (e.due) for (const y of Object.values(e.units)) if (y.ref === k) { delete e.units[y.id]; for (const z of Object.values(e.units)) if (z.parent === y.id) z.parent = null; }
         n.units[u.id] = u; if (k === p.keys[0] && (!u.parent || host(p))) tops.push(u);
         if ((row.broken || []).includes(k)) for (const g of u.groups.filter((x) => x.w && x.toe && REF.weapons[x.w].cat === "tank")) { n.markers.push({ id: ++n.seq, hex: u.hex, what: "broken", n: g.toe, from: u.name, side: u.side, gt: n.gt, ops: n.ops, ...E.madeOf(u, null, u.groups.indexOf(g)) }); broke += g.toe; g.toe = 0; }
@@ -192,7 +194,7 @@
   /** The other parts of a set-up that the app fills in without a choice. */
   function others(game) {
     const id = setupOf(game).id, f = E.openFields(game, id), out = [];
-    out.push({ id: "ports", name: "Ports", done: Object.keys(REF.sea.ports).every((k) => game.sea && game.sea.ports[k] && game.sea.ports[k].held), run: (g) => E.setPorts(g, id), go: "sea" }, { id: "fields", name: "Air facilities", done: !f.sites.length && !f.low.length, run: (g) => E.setFields(g, id), go: "air-ready" }, { id: "repair", name: "Repair facilities", done: !E.openingWorks(game, id).sites.length, run: (g) => E.setOpening(g, id), go: "works" });
+    out.push({ id: "ports", name: "Ports", done: Object.keys(REF.sea.ports).every((k) => game.sea && game.sea.ports[k] && game.sea.ports[k].held), run: (g) => E.setPorts(g, id), go: "sea" }, { id: "fields", name: "Air facilities", done: !f.sites.length && !f.low.length, run: (g) => E.setFields(g, id), go: "air-ready" }, { id: "repair", name: "Repair facilities, roads and railroad", done: ((w) => !w.sites.length && !w.more)(E.openingWorks(game, id)), run: (g) => E.setOpening(g, id), go: "works" });
     if (game.side === "cw") out.push({ id: "fleet", name: "The fleet", done: E.fleet(game).length > 0, run: (g) => E.setFleet(g, id, E.openFleet(g, id)), go: "sea-fleet" });
     if (game.side === "cw" && setupOf(game).away) out.push({ id: "away", name: "Units that return later", done: book(game).did.includes("away"), run: (g) => placeAway(g), go: "campaign" });
     if (mine(game, setupOf(game).hurt).length) out.push({ id: "hurt", name: "Broken-down tanks", done: book(game).did.includes("hurt"), run: (g) => placeHurt(g), go: "repair" });
@@ -210,19 +212,14 @@
     if (g === game) add("stop", "Everything without a choice is already in place.");
     const made = g; return E.action(game, `Set up what the scenario fixes: ${some(count.units, "unit")}, ${some(count.dumps, "dump")}`, issues, (n, lines) => { for (const [k, v] of Object.entries(E.clone({ ...made, log: [] }))) if (!["log", "rev"].includes(k)) n[k] = v; if (told.length) lines.push(`Also: ${told.join(", ")}`); lines.push(...notes); }, { count });
   }
-  /* ---------- divisions without printed strength ---------- */
-  /** The rules name three Italian divisions but give no strength for them. The Sabratha Division has the same units, so it can stand in. */
-  const blankUnits = (game) => Object.values(game.units).filter((u) => u.gap && !u.groups.length && /no printed ratings/.test((U[u.ref] || {}).sheet || ""));
-  function likeUnit(ref) {
-    const role = (r) => (r.hq ? `hq${r.sp}` : /Infantry Bn/.test(r.name) ? "infantry" : (/Machinegun|Anti-tank|Artillery|Engineer|Bersaglieri/.exec(r.name) || [""])[0]), want = role(U[ref]);
-    return Object.keys(U).find((k) => /Sabratha/.test(U[k].sheet) && role(U[k]) === want);
-  }
+  /* ---------- units entered before their gaps were filled ---------- */
+  /** Units saved while the charts still left them blank, for which a value is known now (data/16-rulings/gaps.json). */
+  const blankUnits = (game) => Object.values(game.units).filter((u) => u.gap && U[u.ref] && !U[u.ref].gap);
   function standIn(game) {
-    const [issues, add] = E.issueList(), list = blankUnits(game).filter((u) => likeUnit(u.ref)); if (!list.length) add("stop", "No unit here is missing its printed strength.");
-    else add("note", "The rules give no strength for these divisions. This is a choice for both players to agree on, not a printed figure.");
-    return E.action(game, `Sabratha figures for ${some(list.length, "unit")} without printed strength`, issues, (n, lines) => {
-      const open = settingUp(game); for (const { id } of list) { const u = n.units[id], was = E.tankCapacity(u, n.rulings), x = E.makeUnit(likeUnit(u.ref), id); for (const k of ["code", "cls", "eng", "morale", "max", "mob", "groups"]) u[k] = x[k]; u.gap = false; u.fuel = open ? E.tankCapacity(u, n.rulings) : (u.fuel || 0) + Math.max(0, E.tankCapacity(u, n.rulings) - was); }
-      lines.push(`Filled: ${[...new Set(list.map((u) => U[u.ref].sheet.replace(/ \(.*/, "")))].join(", ")}`);
+    const [issues, add] = E.issueList(), list = blankUnits(game); if (!list.length) add("stop", "No unit here is missing its printed strength.");
+    return E.action(game, `Missing ratings filled in for ${some(list.length, "unit")}`, issues, (n, lines) => {
+      const open = settingUp(game); for (const { id } of list) { const u = n.units[id], was = E.tankCapacity(u, n.rulings), x = E.makeUnit(u.ref, id); for (const k of ["code", "cls", "eng", "morale", "max", "mob"]) u[k] = x[k]; if (!u.groups.length) u.groups = x.groups; u.gap = false; u.fuel = open ? E.tankCapacity(u, n.rulings) : (u.fuel || 0) + Math.max(0, E.tankCapacity(u, n.rulings) - was); }
+      lines.push(`Filled: ${[...new Set(list.map((u) => U[u.ref].sheet))].join(", ")}`);
     });
   }
   /** What is still open. */

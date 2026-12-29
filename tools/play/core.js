@@ -67,28 +67,34 @@
     for (const [k, f] of Object.entries({ attention: E.attention, steps: E.steps, forecast: E.forecast, upcoming: E.upcoming, score: E.score, outlook: E.outlook, armyRows: E.armyRows })) P.safe(`page list ${k}`, () => f(g));
   }, side);
 
-  /* ---------- the map: the app has none, so the coast is taken as one road over clear ground ---------- */
-  const grid = (h) => { const r = +h.slice(1, 3); return [r, +h.slice(3) + 33 * "ABCDE".indexOf(h[0]) - (r % 2 ? 0.5 : 0)]; };
-  const cell = (r, x) => { const c = x + (r % 2 ? 0.5 : 0), m = Math.floor((c - 1) / 33); return m < 0 || m > 4 || r < 0 || r > 99 ? null : `ABCDE`[m] + String(r).padStart(2, "0") + String(c - 33 * m).padStart(2, "0"); };
-  P.near = (h) => { const [r, x] = grid(h); return [[r, x - 1], [r, x + 1], [r - 1, x - 0.5], [r - 1, x + 0.5], [r + 1, x - 0.5], [r + 1, x + 0.5]].map(([a, b]) => cell(a, b)).filter(Boolean); };
+  /* ---------- the map: the coast road, the terrain and the railroad as the app has them ---------- */
+  const MAP = E.map;
+  P.near = (h) => MAP.near(h).filter((x) => MAP.land(x) && !MAP.crossing(h, x).water);
   P.dist = (a, b) => E.skyDist(a, b);
-  /** Hexes from a to b, b included, a left out. */
-  P.line = (a, b) => { const out = []; let h = a; while (h !== b && out.length < 400) { h = P.near(h).sort((x, y) => P.dist(x, b) - P.dist(y, b) || x.localeCompare(y))[0]; out.push(h); } return out; };
-  const WAY = ["A2802", "A2703", "A2109", "A2010", "A1816", "A2021", "A2629", "A2928", "A4130", "A4827", "B5504", "B5925", "C4807", "C4321", "C4021", "C3922", "C3926", "C4131", "D3714", "E3613", "E1730"];
+  /** The easiest way over land between two hexes for a motorized unit, as a list of hexes without the first. */
+  const ways = new Map(), rough = { rough: 4, gravel: 2.5, mountain: 9, delta: 4, salt_marsh: 6, major_city: 1 };
+  P.line = (a, b) => {
+    const k = `${a}${b}`; if (ways.has(k)) return ways.get(k); if (a === b || !MAP.land(a) || !MAP.land(b)) return [];
+    const best = new Map([[a, 0]]), from = new Map(), done = new Set(), heap = [[MAP.apart(a, b) / 2, a]];
+    const push = (x) => { let i = heap.push(x) - 1; while (i) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
+    const pop = () => { const t = heap[0], l = heap.pop(); if (heap.length) { heap[0] = l; for (let i = 0; ;) { let c = 2 * i + 1; if (c >= heap.length) break; if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++; if (heap[i][0] <= heap[c][0]) break; [heap[i], heap[c]] = [heap[c], heap[i]]; i = c; } } return t; };
+    while (heap.length) { const [, h] = pop(); if (h === b) break; if (done.has(h)) continue; done.add(h); for (const x of P.near(h)) { const c = MAP.crossing(h, x), v = best.get(h) + (c.road ? 0.5 : c.track ? 1 : (rough[MAP.groundAt(x)] || 2) + (c.sides.some((y) => /escarpment|major_river/.test(y)) ? 40 : c.sides.length)); if (v < (best.has(x) ? best.get(x) : 1e9)) { best.set(x, v); from.set(x, h); push([v + MAP.apart(x, b) / 2, x]); } } }
+    const out = []; if (from.has(b)) for (let h = b; h !== a; h = from.get(h)) out.unshift(h); ways.set(k, out); return out;
+  };
+  const WAY = ["A2802", "A2010", "A1816", "A2021", "A2629", "A4827", "B5504", "B5925", "C4807", "C4321", "C4021", "D3714", "E3613", "E1730"];
   P.road = [WAY[0]]; for (let i = 1; i < WAY.length; i++) for (const h of P.line(WAY[i - 1], WAY[i])) if (!P.road.includes(h)) P.road.push(h);
   P.at = (h) => P.road.indexOf(h);
-  /** Way between two hexes: over open ground to the road, along it, and off again. Each part: [hex, on the road]. */
-  P.way = (a, b) => {
-    if (a === b) return []; const ia = P.at(a), ib = P.at(b), near = (h) => P.road.map((x, i) => [P.dist(h, x), i]).sort((x, y) => x[0] - y[0])[0], [da, na] = ia >= 0 ? [0, ia] : near(a), [db, nb] = ib >= 0 ? [0, ib] : near(b);
-    if (P.dist(a, b) <= da + db + Math.abs(na - nb) / 2) return P.line(a, b).map((h) => [h, false]);
-    const out = da ? P.line(a, P.road[na]).map((h) => [h, false]) : []; for (let i = na; i !== nb;) { i += Math.sign(nb - na); out.push([P.road[i], true]); } if (db) out.push(...P.line(P.road[nb], b).map((h) => [h, false])); return out;
-  };
+  /** The railroad from Tobruk, where it is only planned, to Alexandria. */
+  P.RAIL = [...MAP.printedLine()].reverse()[0] === "D3714" ? [...MAP.printedLine()].reverse() : MAP.printedLine();
+  P.PLAN = MAP.along(["railPlan"], "D3615", "C4807").slice(1);
+  /** Way between two hexes. Each part: [hex, on the road, the hex before]. */
+  P.way = (a, b) => { let was = a; return P.line(a, b).map((h) => { const r = [h, MAP.crossing(was, h).road, was]; was = h; return r; }); };
   const top = (g, u) => normHex(E.topOf(g, u).hex); P.hexOf = top;
   P.fighters = (side) => { const g = P[side], m = new Map(); for (const u of Object.values(g.units)) if (E.isCombat(u) && !u.rp && E.toeOf(u) > 0) { const h = top(g, u); if (validHex(h)) m.set(h, [...(m.get(h) || []), u]); } return m; };
   /** Hexes the enemy controls: next to his combat units. */
-  P.zoc = (side) => { const out = new Set(), foe = P.fighters(other(side)); for (const h of foe.keys()) for (const x of P.near(h)) out.add(x); return { hold: new Set(foe.keys()), zoc: out }; };
+  P.zoc = (side) => { const out = new Set(), foe = P.fighters(other(side)); for (const h of foe.keys()) for (const x of P.near(h)) out.add(x); return { hold: new Set(foe.keys()), zoc: out, game: P[side] }; };
   const city = (h) => E.placeAt(P.cw, h).kind === "city";
-  const steps = (list, z) => { const out = []; for (const [hex, road] of list) { const zoc = z ? z.zoc.has(hex) : false, last = out[out.length - 1], path = road ? "road" : "none"; if (last && last.path === path && !zoc && !last.zoc && last.terrain === "clear" && !city(hex)) { last.n++; last.hex = hex; } else out.push({ ...E.newStep(), hex, path, terrain: city(hex) ? "major_city" : "clear", zoc }); } return out; };
+  const steps = (list, z) => MAP.joined(list.map(([hex, , was]) => ({ ...MAP.stepOn((z && z.game) || P.cw, was, hex), zoc: z ? z.zoc.has(hex) : false })));
   P.steps = steps;
   /** The farthest legal move of a stack along a way, stopping where the enemy controls. Returns the plan's result or null. */
   P.march = (side, what, ids, to, o = {}) => {

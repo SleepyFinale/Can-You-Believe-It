@@ -144,6 +144,9 @@ def hq_sp(name):
     return 2
 
 
+# Values the print leaves out, each with its source or reasoning (data/16-rulings/gaps.json).
+gaps = json.loads((ROOT / "data" / "16-rulings" / "gaps.json").read_text(encoding="utf-8"))
+
 sheets = {s["sheet_id"]: s for s in rows(f"{CW}/4.45-oa-sheets.json")}
 for r in rows(f"{CW}/4.45-oa-units.json"):
     s = sheets[r["sheet_id"]]
@@ -182,7 +185,7 @@ for nat, label, f in (("de", "German", "german"), ("it", "Italian", "italian")):
             toe = u["toe"] or {}
             wp = [(w["type"], w["count"]) for w in toe.get("weapons") or []]
             if any(t is None for t, _ in wp):
-                notes.append(f"{key}: weapon not readable, left for the player")
+                pass  # gaps.json settles it
             armed = [(t, n) for t, n in wp if t]
             up = u["parent"]
             while up in headings:
@@ -213,7 +216,7 @@ for r in rows(f"{AX}/4.45-missing-italian-divisions.json"):
     symbol = r["unit_type_from_symbol"] or ""
     units[key] = {
         "name": f"{r['name']}" if "Div" in r["name"] else f"{r['name']} ({r['division']})", "side": "ax",
-        "nat": "Italian", "sheet": f"{r['division']} (no printed ratings)",
+        "nat": "Italian", "sheet": r["division"],
         "parent": (f"{r['division']}|{bn[1]} Infantry Regt HQ" if (bn := re.fullmatch(r"[IVX]+/(\d+) Infantry Bn", r["name"])) else f"{r['division']}|{r['division']} Div HQ") if r["counter_parent"] else None, "code": None,
         "hq": "HQ" in symbol, "eng": "engineer" in symbol.lower(), "morale": None, "max": None,
         "sp": r["stacking_points"], "spDerived": False,
@@ -226,6 +229,25 @@ for r in rows(f"{AX}/4.45-missing-italian-divisions.json"):
             units[key]["cls"], units[key]["mob"] = SYMBOLS[symbol]
     else:
         units[key]["mob"] = "motorized"
+def fill(k, why, **values):
+    if k not in units:
+        problems.append(f"gaps.json names an unknown unit {k}")
+        return
+    units[k].update(values, filled=why)
+
+
+for k, x in gaps["divisions"]["units"].items():
+    code = f"it:{x['code']}"
+    if units[k]["groups"] or not units[k]["gap"] or codes[code]["cls"] not in (units[k].get("cls"), None) and not units[k]["hq"]:
+        problems.append(f"{k}: the filled-in code {x['code']} does not fit")
+    fill(k, f"Not in the rulebook. From {gaps['divisions']['source']}.", code=code, max=x["max"], morale=x["morale"], groups=groups_for("it", code, x["strength"], x["weapons"]), gap=False)
+for k, x in gaps["codes"].items():
+    fill(k, x["why"], code=f"it:{x['code']}", max=codes[f"it:{x['code']}"]["max"], gap=False)
+for k, x in gaps["weapons"].items():
+    fill(k, x["why"], groups=groups_for("de", units[k]["code"], None, x["weapons"]), gap=False)
+for k, a in gaps["arrivals"]["units"].items():
+    old = units[k]["arr"]
+    fill(k, f"{gaps['arrivals']['why']} It says GT {old[0]}/{old[1]}.", arr=a)
 for k, u in units.items():
     if u.get("parentEarly") and u["parentEarly"] not in units:
         problems.append(f"{k}: early parent {u['parentEarly']} not found")
@@ -367,6 +389,8 @@ for r in rows(f"{AX}/4.43b-axis-reinforcement-schedule.json"):
         names.append(n)
     schedule.append({"side": "ax", "gt": r["gt"], "ops": r["ops"], "what": "arrive", "trucks": truck_text(r["trucks"]),
                      "text": "; ".join(names) or f"Trucks for {r['trucks_alone_for'] or 'any unit'}"})
+schedule += gaps["schedule"]
+schedule.sort(key=lambda r: (r["side"] != "cw", r["gt"], r["ops"]))
 PLAIN = {"squadron_withdrawal": "Withdraw the air squadrons listed on chart 34.84", "fleet_reinforcement": "Ships arrive (30.0)"}
 events = []
 for r in rows("14-record-sheets/turn-track-events.json"):
@@ -519,6 +543,7 @@ PAT = "04-patrols-morale-organization"
 patrol = {"survival": {r["modified_die"]: [r["killed"], r["captured"]] for r in rows(f"{PAT}/16.6-patrol-survival.json")},
           "recon": {r["die"]: [r[f"net_points_{n}"] for n in (1, 2, 3)] for r in rows(f"{PAT}/16.7-patrol-reconnaissance.json")},
           "objective": {d: [r["killed"], r["captured"]] for r in rows(f"{PAT}/16.8-objective-loss.json") for d in range(r["die_min"], r["die_max"] + 1)}}
+patrol["sas"] = {r["die"]: r["percent_planes_destroyed"] for r in rows("06-engineers-construction-misc/27.93-sas-raid.json")}
 if [len(patrol[k]) for k in ("survival", "recon", "objective")] != [7, 6, 6]:
     problems.append("16.6 to 16.8: a die roll is missing")
 # ---------------------------------------------------------------- the air game (33 to 46)
@@ -579,6 +604,12 @@ for r in rows(f"{CW}/34.84-airplane-reinforcement-withdrawal.json"):
                   **({"leave": [{"n": w["squadrons"], "role": w["role"], **({"q": {"*": "beau", "**": "nine"}.get(w["qualifier"], "one")} if w["qualifier"] else {})} for w in r["squadron_withdrawals"]]} if r["squadron_withdrawals"] else {})})
 for r in rows(f"{AIR}/34.87-axis-airplane-reinforcement.json"):
     comes.append({"side": "ax", "month": r["month"], "gt": [r["gt_from"], r["gt_to"]], "planes": [lot(p["type"], p["number"], "ax", **({"torp": p["operated_as_torpedo_bombers"]} if p["operated_as_torpedo_bombers"] else {})) for p in r["german"] + r["italian"]]})
+for x in gaps["planes"]:
+    hit = [p for m in comes if m["side"] == "ax" and m["month"] == x["month"] for p in m["planes"] if p["n"] is None and p["t"].endswith(x["type"])]
+    if len(hit) != 1:
+        problems.append(f"gaps.json: no blank number for {x['type']} in {x['month']}")
+    for p in hit:
+        p.update(n=x["n"], filled=x["why"])
 based = {}
 for r in rows("11-scenarios/air-strengths.json"):
     side = "cw" if r["side"] == "Commonwealth" else "ax"
@@ -591,6 +622,11 @@ fields = {}
 for r in rows("11-scenarios/air-facilities.json"):
     fields.setdefault(str(r["scenario_group"]), []).append({"side": {"Axis": "ax", "Commonwealth": "cw"}.get(r["side"], ""), "box": FIELD[r["type"]][0], "type": FIELD[r["type"]][1], "name": r["name"], "hexes": r["hexes"], "off": r["off_map"],
                                                             **({"choice": r["choice"]} if r["choice"] else {}), **({"note": r["note"]} if r["note"] else {})})
+for x in gaps["facilities"]:
+    for f in fields[str(x["group"])]:
+        if f["side"] == "ax" and [f["box"], f["type"]] == FIELD[x["type"]] and f.get("choice", {}).get("count", 0) is None:
+            f["choice"] = {**f["choice"], "count": x["n"]}
+            f["note"] = x["why"]
 off = {r["facility"]: {"side": "cw", "kind": "off", "type": "basin" if "basin" in r["type"] else "airfield", "entry": r["entry_hex"], "far": r["distance"], "max": r["max_squadrons"], **({"from": 35} if r["facility"] == "Ethiopia" else {})} for r in rows(f"{AIR}/36.53-allied-off-map-facilities.json")}
 for r in rows(f"{AIR}/44-malta-facilities.json"):
     off[r["facility"]] = {"side": "cw", "kind": "malta", "type": {"airfield": "airfield", "flying boat basin": "basin"}.get(r["type"], "alighting area"), "at": "Malta", "max": r["printed_level"]}
@@ -667,6 +703,11 @@ campaign = {"storm": {r["die"]: r["map_sections"] for r in rows(f"{ENG}/29.7-fou
                        for r in rows(f"{MOVE}/8.89-off-map-land-movement.json")],
             "hold": [{"name": r["place"], "hex": r["hexes"][0], "ax": r["axis_points"], "cw": r["commonwealth_points"]} for r in rows(f"{SCN}/victory-points.json") if r["scenario"] == "campaign"],
             "levels": [{"level": r["level"], "max": r["test"]["max"]} for r in rows(f"{SCN}/victory-levels.json") if r["scenario"] == "campaign" and r["test"]]}
+short = {}
+for r in rows(f"{SCN}/victory-points.json"):
+    if r["scenario"] != "campaign":
+        short.setdefault(r["scenario"], []).append({"name": r["place"], "hexes": r["hexes"], "ax": r["axis_points"] or 0, "cw": r["commonwealth_points"] or 0})
+campaign["short"] = short
 if sorted(campaign["storm"]) != list(range(1, 7)) or len(campaign["offMap"]) != 10 or len(campaign["hold"]) != 10 or [x["level"] for x in campaign["levels"]] != ["Draw", "Marginal", "Decisive", "Smashing"]:
     problems.append("campaign: a storm roll, off-map distance or victory row is missing")
 # ---------------------------------------------------------------- the printed set-ups (59 to 64)
@@ -683,7 +724,7 @@ OASIS = [k for k in units if k.startswith("300th Oasis Battalion|")]
 def unit_ref(ref):
     if ref and ref.startswith("4.45-missing-italian-divisions|"):
         name = ref.split("|")[1]
-        ref = next((k for k in units if k.endswith("|" + name) and "no printed ratings" in units[k]["sheet"]), ref)
+        ref = next((k for k in units if k.endswith("|" + name) and k in gaps["divisions"]["units"]), ref)
     if ref and ref not in units:
         problems.append(f"set-up: no unit {ref}")
     return ref
@@ -714,9 +755,28 @@ def by_weapon(k, box):
     return [{"w": None if w == "recce" else weapon_key(nat, ALIAS.get(w, w)), "toe": n} for w, n in box.items()]
 
 
+belongs = {}
+
+
 def expand(x, now, over, up=None):
     """One printed entry as {unit: headquarters it stands with, or None}."""
     out, key = {}, unit_ref(x.get("ref"))
+    # Who is assigned where, if not as on the sheet (59.2). Attached units keep the headquarters of their sheet (19.13).
+    if key:
+        for y in x.get("less") or []:
+            belongs.setdefault(unit_ref(y["ref"]), "")
+        if x.get("consists_of"):
+            for k in units:
+                if up_of(k, now) == key:
+                    belongs.setdefault(k, "")
+        for y in (x.get("consists_of") or []) + (x.get("assigned") or []):
+            if unit_ref(y.get("ref")):
+                belongs[unit_ref(y["ref"])] = y.get("under") or key
+        said = x.get("note") or ""
+        if said.startswith("Now an independent brigade"):
+            belongs[key] = ""
+        if m := re.match(r"Now assigned to (7th Armored|21st Panzer)", said):
+            belongs[key] = next(k for k, u in units.items() if u["hq"] and u["name"].startswith(m[1] + " Div"))
     if key:
         out[key] = up
         kids = {}
@@ -794,6 +854,7 @@ def maps_in(text):
 
 setup, done63, sheets_ax = {}, set(), sorted({u["sheet"] for u in units.values() if u["side"] == "ax"})
 for grp, now in STARTS.items():
+    belongs.clear()
     over, out, placed, land = {}, [], {}, rows(f"{SCN}/{grp}-land-deployment.json")
     side_of = lambda r: "cw" if r["side"] == "Commonwealth" else "ax"
     # Units named by a row stay with that row, whatever a formation elsewhere would bring.
@@ -913,6 +974,8 @@ for grp, now in STARTS.items():
             if g != own_groups(k):
                 over[k] = g
     for row in out:
+        if differs := {k: belongs[k] for k, _ in row["units"] if k in belongs and belongs[k] != (up_of(k, now) or "")}:
+            row["assg"] = differs
         row["units"] = [[k, p, *([[[g["w"], g["toe"]] for g in over[k]]] if k in over and over[k] != own_groups(k) else [])] for k, p in row["units"]]
         if row.get("maybe") in over:
             row["maybeGroups"] = [[g["w"], g["toe"]] for g in over[row["maybe"]]]
@@ -964,6 +1027,7 @@ for grp, back in RETURNS.items():
         away.append({"due": f"{gt}/{ops}: {s[0]['text']}", "units": [[k, up_of(k, now) if up_of(k, now) in list_ else None, *([2] if weak and units[k]["code"] and codes[units[k]["code"]]["cls"] == "infantry" else [])] for k in list_]})
     setup[str(grp)]["away"] = away
 # 61.31: the 6th Australian Division is not in this set-up, so its withdrawals fall away.
+setup["61"]["lorries"] = [{"side": "cw", "gt": 27, "ops": 1, "what": "arrive", "text": "18 Aus Bde", "trucks": truck_text(next(r["trucks"] for r in rows(f"{CW}/4.43a-reinforcement-withdrawal-schedule.json") if r["units"].startswith("18 Aus Bde") and [r["gt"], r["ops"]] == [14, 3]))}]
 setup["61"]["skip"] = [f"{s['gt']}/{s['ops']}: {s['text']}" for s in schedule if s["side"] == "cw" and s["what"] == "withdraw" and [s["gt"], s["ops"]] in ([27, 2], [28, 2])]
 setup["61"]["arrive"] = {"at": [27, 1], "units": [k for k in units if units[k]["sheet"] == "18th Australian Brigade"]}          # 61.38
 setup["61"]["rules"].append({"side": "cw", "case": "61.31", "text": "Several units then in Egypt are left out, since they saw no action and went to Crete or Syria: 7 RTR, 1st Hampshires, 1st Welch, 1st Durham and the 16th Brigade of the 70th Division. So the withdrawal of GT 36/3 takes only the 70th Division headquarters, and that of GT 38/2 only the 1st Essex."})
@@ -972,14 +1036,19 @@ for x in setup["62"]["hurt"]:                                                   
     x["wait"] = [58, 1]
 setup["62"]["rules"].append({"side": "cw", "case": "62.32", "text": "Repair of the broken-down tanks in Alexandria may not start before GT 58 OpStage 1."})
 next(r for r in setup["61"]["land"] if r["id"] == "61-7")["note"].append("4 RTR is due in GT 29/2 on the schedule, but the scenario has it here already. Only the Tank Delivery Squadrons arrive then.")
-for g, i in (("62", "62-29"), ("63", "63-42")):
-    next(r for r in setup[g]["land"] if r["id"] == i).setdefault("note", []).append("I/155 Artillery Bn: its sheet prints 3 points of 15cm medium guns without a clear type. Enter them by hand.")
 setup["63"]["upgrades"] = [{"side": "cw" if r["side"] == "Commonwealth" else "ax", "case": r["case"], "text": f"{r['units']}: {r['change']}."} for r in rows(f"{SCN}/63-equipment-upgrades.json") if r["optional"]]
+mines63 = [r for r in rows(f"{SCN}/construction.json") if r["scenario_group"] == 63 and r["kind"] == "minefield" and r.get("hexes")]
+setup["63"]["mines"] = {"cw" if r["side"] == "Commonwealth" else "ax": {"hexes": r["hexes"], "text": r["what"], "more": r["free_choice"], "map": "E"} for r in mines63}
 if len(done63) != 9:
     problems.append(f"63.48: changed guns found for {sorted(done63)} only")
 for r in rows(f"{SCN}/scenarios.json"):
     next(s for s in scenarios if s["id"] == r["id"])["group"] = str(r["setup_group"])
-ref = {"version": 1, "setup": setup, "campaign": campaign, "fleet": fleet, "air": air, "patrol": patrol, "building": building, "sea": sea, "combat": combat, "production": production, "repair": repair, "sequence": sequence, "initiative": initiative, "schedule": schedule, "events": events, "supply": supply, "scenarios": scenarios, "units": units, "codes": codes, "weapons": weapons, "terrain": terrain, "trucks": trucks,
+orgs = json.loads((ROOT / "data" / "04-patrols-morale-organization" / "19.3-slots-by-unit.json").read_text(encoding="utf-8"))
+if set(orgs["units"]) != set(units):
+    problems.append(f"19.3: slots and units differ: {sorted(set(orgs['units']) ^ set(units))[:5]}")
+org = {k: orgs[k] for k in ("parts", "rows", "caps", "units")}
+org["groups"] = {n: [r["name"] for r in rows("13-unit-data-axis/19.7-battle-groups.json") if r["nationality"] == full] for n, full in (("de", "German"), ("it", "Italian"))}
+ref = {"version": 1, "org": org, "setup": setup, "campaign": campaign, "fleet": fleet, "air": air, "patrol": patrol, "building": building, "sea": sea, "combat": combat, "production": production, "repair": repair, "sequence": sequence, "initiative": initiative, "schedule": schedule, "events": events, "supply": supply, "scenarios": scenarios, "units": units, "codes": codes, "weapons": weapons, "terrain": terrain, "trucks": trucks,
        "breakdown": breakdown, "seasons": seasons, "places": places, "cohesion": cohesion, "turns": turns}
 
 print(f"{len(units)} units, {len(weapons)} weapons, {len(codes)} unit codes, {len(turns)} game-turns")

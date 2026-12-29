@@ -1,0 +1,7612 @@
+{
+ "title": "Formation slots by unit",
+ "case": "19.3, 19.5",
+ "source": "CNA Living Rules (github.com/memoriesadrift/cna), data files, CC0; fills, part and limits of 19.5. The rows come from our charts 19.31 to 19.33, checked against the scan where the two differ.",
+ "notes": [
+  "fills = slots a unit fills alone; part = slots it fills together with others of its kind; parts = how many a slot then holds.",
+  "Two units had no exact match and take the entry of a sister battalion: I/125 PnzrGrndr Bn and V(M) Tank Bn."
+ ],
+ "parts": {
+  "artillery-group": 3,
+  "artillery-regiment": 3,
+  "anti-tank-battalion": 3
+ },
+ "rows": [
+  {
+   "nation": "cw",
+   "parent": "armoured-division",
+   "from": 1,
+   "to": 18,
+   "slots": [
+    {
+     "n": 2,
+     "any": [
+      "armoured-brigade"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "support-group"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "cw",
+   "parent": "armoured-division",
+   "from": 19,
+   "to": 70,
+   "slots": [
+    {
+     "n": 2,
+     "any": [
+      "armoured-brigade"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "support-group"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "armoured-car-unit",
+      "armoured-recce-unit"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "cw",
+   "parent": "armoured-division",
+   "from": 71,
+   "to": 91,
+   "slots": [
+    {
+     "n": 1,
+     "any": [
+      "armoured-brigade"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "support-group"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "armoured-car-unit"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "cw",
+   "parent": "armoured-division",
+   "from": 92,
+   "to": null,
+   "slots": [
+    {
+     "n": 1,
+     "any": [
+      "armoured-brigade"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "infantry-brigade"
+     ]
+    },
+    {
+     "n": 3,
+     "any": [
+      "artillery-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "anti-tank-regiment"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "light-aa-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "machinegun-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "engineer-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "armoured-car-unit",
+      "armoured-recce-unit"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "cw",
+   "parent": "infantry-division",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 3,
+     "any": [
+      "infantry-brigade"
+     ]
+    },
+    {
+     "n": 3,
+     "any": [
+      "artillery-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "anti-tank-regiment"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "light-aa-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "machinegun-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "engineer-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "armoured-car-unit",
+      "armoured-recce-unit"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "cw",
+   "parent": "armoured-brigade",
+   "from": 1,
+   "to": 18,
+   "slots": [
+    {
+     "n": 3,
+     "any": [
+      "tank-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "cw",
+   "parent": "armoured-brigade",
+   "from": 19,
+   "to": 70,
+   "slots": [
+    {
+     "n": 3,
+     "any": [
+      "tank-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "infantry-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "cw",
+   "parent": "armoured-brigade",
+   "from": 92,
+   "to": null,
+   "slots": [
+    {
+     "n": 3,
+     "any": [
+      "tank-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "infantry-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "cw",
+   "parent": "armoured-brigade",
+   "from": 71,
+   "to": 91,
+   "slots": [
+    {
+     "n": 3,
+     "any": [
+      "tank-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "infantry-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "artillery-unit"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "cw",
+   "parent": "support-group",
+   "from": 1,
+   "to": 18,
+   "slots": [
+    {
+     "n": 2,
+     "any": [
+      "infantry-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "artillery-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "anti-tank-regiment"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "armoured-car-unit",
+      "armoured-recce-unit"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "cw",
+   "parent": "support-group",
+   "from": 19,
+   "to": 70,
+   "slots": [
+    {
+     "n": 1,
+     "any": [
+      "infantry-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "artillery-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "anti-tank-regiment"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "cw",
+   "parent": "support-group",
+   "from": 71,
+   "to": 91,
+   "slots": [
+    {
+     "n": 3,
+     "any": [
+      "infantry-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "artillery-unit"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "cw",
+   "parent": "infantry-brigade-3sp",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 3,
+     "any": [
+      "infantry-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "artillery-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "anti-tank-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "light-aa-unit",
+      "machinegun-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "armoured-car-unit",
+      "armoured-recce-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "unit"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "cw",
+   "parent": "infantry-brigade",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 3,
+     "any": [
+      "infantry-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "cw",
+   "parent": "allied-infantry-brigade",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 3,
+     "any": [
+      "infantry-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "artillery-unit",
+      "anti-tank-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "unit"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "it",
+   "parent": "armoured-division",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 1,
+     "any": [
+      "tank-regiment"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "infantry-regiment"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "armoured-car-battalion",
+      "armoured-car-regiment"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "anti-tank-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "artillery-regiment"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "it",
+   "parent": "tank-group",
+   "from": 1,
+   "to": 26,
+   "slots": [
+    {
+     "n": 2,
+     "any": [
+      "tank-regiment-3sp"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "it",
+   "parent": "motorised-infantry-division",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 2,
+     "any": [
+      "infantry-regiment"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "bersaglieri-regiment"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "anti-tank-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "artillery-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "anti-aircraft-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "machinegun-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "engineer-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "it",
+   "parent": "semi-motorised-infantry-division",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 2,
+     "any": [
+      "infantry-regiment"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "anti-tank-battalion",
+      "anti-tank-company"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "artillery-regiment"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "machinegun-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "engineer-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "bersaglieri-battalion",
+      "bersaglieri-motorcycle-recce-company"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "it",
+   "parent": "libyan-or-parachute-infantry-division",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 2,
+     "any": [
+      "infantry-regiment"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "anti-tank-company"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "artillery-regiment"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "it",
+   "parent": "tank-regiment-3sp",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 5,
+     "any": [
+      "tank-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "it",
+   "parent": "tank-regiment",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 3,
+     "any": [
+      "tank-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "it",
+   "parent": "bersaglieri-regiment",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 2,
+     "any": [
+      "bersaglieri-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "bersaglieri-motorcycle-battalion",
+      "bersaglieri-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "it",
+   "parent": "infantry-regiment",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 3,
+     "any": [
+      "infantry-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "it",
+   "parent": "cavalry-regiment",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 3,
+     "any": [
+      "cavalry-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "it",
+   "parent": "sahara-detachment",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 2,
+     "any": [
+      "infantry-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "infantry-battalion",
+      "cavalry-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "machinegun-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "motorised-machinegun-company"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "artillery-regiment"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "it",
+   "parent": "recam",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 1,
+     "any": [
+      "armoured-car-battalion",
+      "armoured-car-regiment"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "motorised-machinegun-company"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "artillery-regiment"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "engineer-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "de",
+   "parent": "5-leichte-panzer-division",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 1,
+     "any": [
+      "armoured-regiment"
+     ]
+    },
+    {
+     "n": 2,
+     "any": [
+      "infantry-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "tank-destroyer-battalion",
+      "anti-tank-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "anti-tank-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "artillery-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "heavy-aa-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "light-aa-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "armoured-recce-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "engineer-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "de",
+   "parent": "21-panzer-division",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 1,
+     "any": [
+      "armoured-regiment"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "infantry-regiment"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "tank-destroyer-battalion",
+      "anti-tank-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "anti-tank-battalion"
+     ]
+    },
+    {
+     "n": 2,
+     "any": [
+      "artillery-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "heavy-aa-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "light-aa-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "armoured-recce-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "engineer-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "de",
+   "parent": "15-panzer-division",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 1,
+     "any": [
+      "armoured-regiment"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "15-infantry-brigade"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "tank-destroyer-battalion",
+      "anti-tank-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "artillery-group"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "armoured-recce-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "engineer-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "de",
+   "parent": "90-leichte-afrika-division",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 2,
+     "any": [
+      "infantry-regiment"
+     ]
+    },
+    {
+     "n": 2,
+     "any": [
+      "infantry-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "anti-tank-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "artillery-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "armoured-recce-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "engineer-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "de",
+   "parent": "164-leichte-afrika-division",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 3,
+     "any": [
+      "infantry-regiment"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "anti-tank-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "artillery-group"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "light-aa-unit"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "armoured-recce-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "engineer-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "de",
+   "parent": "armoured-regiment",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 2,
+     "any": [
+      "tank-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "de",
+   "parent": "15-infantry-brigade",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 3,
+     "any": [
+      "infantry-regiment"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "de",
+   "parent": "ramcke-brigade",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 5,
+     "any": [
+      "heavy-weapons-parachute-battalion",
+      "infantry-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "de",
+   "parent": "infantry-regiment",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 3,
+     "any": [
+      "infantry-battalion"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "de",
+   "parent": "288-sonderverband",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 3,
+     "any": [
+      "infantry-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "anti-tank-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "engineer-company"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "de",
+   "parent": "361-afrika-regiment",
+   "from": 1,
+   "to": null,
+   "slots": [
+    {
+     "n": 2,
+     "any": [
+      "infantry-battalion"
+     ]
+    },
+    {
+     "n": 1,
+     "any": [
+      "artillery-unit"
+     ]
+    }
+   ]
+  },
+  {
+   "nation": "cw",
+   "parent": "support-group",
+   "from": 92,
+   "to": null,
+   "slots": [
+    {
+     "n": 3,
+     "any": [
+      "infantry-battalion"
+     ]
+    }
+   ],
+   "ruling": "The chart prints no Support Group after GT 91; the infantry brigade row is used."
+  }
+ ],
+ "caps": [
+  {
+   "nation": "cw",
+   "parent": "armour-division",
+   "from": 1,
+   "to": 67,
+   "max": 2,
+   "limits": {
+    "infantry": 1,
+    "tank": 0
+   },
+   "together": false,
+   "kind": null
+  },
+  {
+   "nation": "cw",
+   "parent": "armour-division-late",
+   "from": 68,
+   "to": null,
+   "max": 3,
+   "limits": {
+    "infantry": 1,
+    "tank": 1
+   },
+   "together": false,
+   "kind": null
+  },
+  {
+   "nation": "cw",
+   "parent": "infantry-division",
+   "from": null,
+   "to": null,
+   "max": 2,
+   "limits": {
+    "infantry": 1,
+    "tank": 0
+   },
+   "together": false,
+   "kind": null
+  },
+  {
+   "nation": "cw",
+   "parent": "tank-brigade",
+   "from": 1,
+   "to": 67,
+   "max": 2,
+   "limits": {
+    "infantry": 1,
+    "tank": 0
+   },
+   "together": false,
+   "kind": null
+  },
+  {
+   "nation": "cw",
+   "parent": "tank-brigade-late",
+   "from": 68,
+   "to": null,
+   "max": 1,
+   "limits": {
+    "tank": 0
+   },
+   "together": false,
+   "kind": null
+  },
+  {
+   "nation": "cw",
+   "parent": "other-brigade",
+   "from": null,
+   "to": null,
+   "max": 1,
+   "limits": {},
+   "together": false,
+   "kind": null
+  },
+  {
+   "nation": "cw",
+   "parent": "battalion",
+   "from": null,
+   "to": null,
+   "max": 1,
+   "limits": {},
+   "together": false,
+   "kind": "company"
+  },
+  {
+   "nation": "cw",
+   "parent": "matruh-garrison",
+   "from": 1,
+   "to": 12,
+   "max": 6,
+   "limits": {
+    "tank": 0,
+    "gun": 1
+   },
+   "together": false,
+   "kind": null
+  },
+  {
+   "nation": "cw",
+   "parent": "selby-force",
+   "from": 13,
+   "to": null,
+   "max": 5,
+   "limits": {
+    "tank": 0,
+    "recce": 0,
+    "infantry": 3
+   },
+   "together": false,
+   "kind": null
+  },
+  {
+   "nation": "de",
+   "parent": "armour-division",
+   "from": null,
+   "to": null,
+   "max": 4,
+   "limits": {
+    "tank": 0
+   },
+   "together": false,
+   "kind": null,
+   "brigade": 1
+  },
+  {
+   "nation": "de",
+   "parent": "infantry-division",
+   "from": null,
+   "to": null,
+   "max": 3,
+   "limits": {
+    "tank": 0
+   },
+   "together": false,
+   "kind": null,
+   "brigade": 0
+  },
+  {
+   "nation": "de",
+   "parent": "infantry-or-armour-regiment",
+   "from": null,
+   "to": null,
+   "max": 1,
+   "limits": {},
+   "together": false,
+   "kind": null
+  },
+  {
+   "nation": "de",
+   "parent": "battle-group",
+   "from": null,
+   "to": null,
+   "max": 4,
+   "limits": {},
+   "together": false,
+   "kind": null
+  },
+  {
+   "nation": "de",
+   "parent": "artillery-brigade-hq",
+   "from": null,
+   "to": null,
+   "max": 1,
+   "limits": {},
+   "together": false,
+   "kind": "artillery"
+  },
+  {
+   "nation": "de",
+   "parent": "battalion",
+   "from": null,
+   "to": null,
+   "max": 1,
+   "limits": {},
+   "together": false,
+   "kind": "company"
+  },
+  {
+   "nation": "it",
+   "parent": "armour-division-or-tank-group",
+   "from": null,
+   "to": null,
+   "max": 2,
+   "limits": {},
+   "together": false,
+   "kind": null
+  },
+  {
+   "nation": "it",
+   "parent": "infantry-division",
+   "from": null,
+   "to": null,
+   "max": 2,
+   "limits": {
+    "infantry": 1,
+    "tank": 1
+   },
+   "together": true,
+   "kind": null
+  },
+  {
+   "nation": "it",
+   "parent": "brigade-or-regiment",
+   "from": null,
+   "to": null,
+   "max": 1,
+   "limits": {},
+   "together": false,
+   "kind": null
+  },
+  {
+   "nation": "it",
+   "parent": "battle-group",
+   "from": null,
+   "to": null,
+   "max": 3,
+   "limits": {},
+   "together": false,
+   "kind": null
+  },
+  {
+   "nation": "it",
+   "parent": "battalion",
+   "from": null,
+   "to": null,
+   "max": 0,
+   "limits": {},
+   "together": false,
+   "kind": null
+  }
+ ],
+ "units": {
+  "1st-armored-division/1": {
+   "org": "armoured-division",
+   "cap": [
+    "armour-division",
+    "armour-division-late"
+   ],
+   "fills": [
+    "armoured-division"
+   ]
+  },
+  "1st-armored-division/2": {
+   "org": "armoured-brigade",
+   "cap": [
+    "tank-brigade",
+    "tank-brigade-late"
+   ],
+   "fills": [
+    "armoured-brigade"
+   ]
+  },
+  "1st-armored-division/2 Bays": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "1st-armored-division/10 Hus": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "1st-armored-division/9 Lancr": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "1st-armored-division/1 RflBde": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-armored-division/1Spt": {
+   "org": "support-group",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "support-group",
+    "infantry-brigade"
+   ]
+  },
+  "1st-armored-division/2 KRRC": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-armored-division/76": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "1st-armored-division/11 RHA": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "1st-armored-division/61 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "1st-armored-division/12 Lancr": {
+   "fills": [
+    "armoured-car-unit",
+    "unit"
+   ]
+  },
+  "2nd-armored-division/2": {
+   "org": "armoured-division",
+   "cap": [
+    "armour-division",
+    "armour-division-late"
+   ],
+   "fills": [
+    "armoured-division"
+   ]
+  },
+  "2nd-armored-division/1": {
+   "org": "armoured-brigade",
+   "cap": [
+    "tank-brigade",
+    "tank-brigade-late"
+   ],
+   "fills": [
+    "armoured-brigade"
+   ]
+  },
+  "2nd-armored-division/4 Hus": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "2nd-armored-division/3 RTR": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "2nd-armored-division/3": {
+   "org": "armoured-brigade",
+   "cap": [
+    "tank-brigade",
+    "tank-brigade-late"
+   ],
+   "fills": [
+    "armoured-brigade"
+   ]
+  },
+  "2nd-armored-division/32 Army": {
+   "org": "armoured-brigade",
+   "cap": [
+    "tank-brigade",
+    "tank-brigade-late"
+   ],
+   "fills": [
+    "armoured-brigade"
+   ]
+  },
+  "2nd-armored-division/5 RTR": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "2nd-armored-division/2 Spt": {
+   "org": "support-group",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "support-group",
+    "infantry-brigade"
+   ]
+  },
+  "2nd-armored-division/1 THRf": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-armored-division/1 Ranger": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-armored-division/2 RHA": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "2nd-armored-division/102(NH)": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "2nd-armored-division/KDGd": {
+   "fills": [
+    "armoured-car-unit",
+    "unit"
+   ]
+  },
+  "7th-armored-division/7#hq-div": {
+   "org": "armoured-division",
+   "cap": [
+    "armour-division",
+    "armour-division-late"
+   ],
+   "fills": [
+    "armoured-division"
+   ]
+  },
+  "7th-armored-division/4": {
+   "org": "armoured-brigade",
+   "cap": [
+    "tank-brigade",
+    "tank-brigade-late"
+   ],
+   "fills": [
+    "armoured-brigade"
+   ]
+  },
+  "7th-armored-division/6 RTR": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "7th-armored-division/7 Hus": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "7th-armored-division/7#hq-bde": {
+   "org": "armoured-brigade",
+   "cap": [
+    "tank-brigade",
+    "tank-brigade-late"
+   ],
+   "fills": [
+    "armoured-brigade"
+   ]
+  },
+  "7th-armored-division/1 RTR": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "7th-armored-division/8 Hus": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "7th-armored-division/7 Spt": {
+   "org": "support-group",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "support-group",
+    "infantry-brigade"
+   ]
+  },
+  "7th-armored-division/7 Mtr": {
+   "org": "support-group",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "support-group",
+    "infantry-brigade"
+   ]
+  },
+  "7th-armored-division/1 KRRC": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "7th-armored-division/2 RflBde": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "7th-armored-division/3 RHA": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "7th-armored-division/4 RHA": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "7th-armored-division/11 Hus": {
+   "fills": [
+    "armoured-car-unit",
+    "unit"
+   ]
+  },
+  "8th-armored-division/8": {
+   "org": "armoured-division",
+   "cap": [
+    "armour-division",
+    "armour-division-late"
+   ],
+   "fills": [
+    "armoured-division"
+   ]
+  },
+  "8th-armored-division/23": {
+   "org": "armoured-brigade",
+   "cap": [
+    "tank-brigade",
+    "tank-brigade-late"
+   ],
+   "fills": [
+    "armoured-brigade"
+   ]
+  },
+  "8th-armored-division/40 RTR": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "8th-armored-division/46 RTR": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "8th-armored-division/50 RTR": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "8th-armored-division/7 RflBde": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "8th-armored-division/24": {
+   "org": "armoured-brigade",
+   "cap": [
+    "tank-brigade",
+    "tank-brigade-late"
+   ],
+   "fills": [
+    "armoured-brigade"
+   ]
+  },
+  "8th-armored-division/41 RTR": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "8th-armored-division/45 RTR": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "8th-armored-division/47 RTR": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "8th-armored-division/11 KRRC": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "8th-armored-division/2 DerYeo": {
+   "fills": [
+    "armoured-car-unit",
+    "unit"
+   ]
+  },
+  "44th-infantry-division/44#hq-div": {
+   "org": "infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "infantry-division"
+   ]
+  },
+  "44th-infantry-division/131": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "44th-infantry-division/1/5 Qns": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "44th-infantry-division/1/6 Qns": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "44th-infantry-division/1/7 Qns": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "44th-infantry-division/132": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "44th-infantry-division/4 RWK": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "44th-infantry-division/5 RWK": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "44th-infantry-division/2 Buffs": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "44th-infantry-division/133": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "44th-infantry-division/2 RSsx": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "44th-infantry-division/4 RSsx": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "44th-infantry-division/5 RSsx": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "44th-infantry-division/6 Ches": {
+   "fills": [
+    "machinegun-battalion",
+    "unit"
+   ]
+  },
+  "44th-infantry-division/44#reconnaissance": {
+   "fills": [
+    "armoured-recce-unit",
+    "unit"
+   ]
+  },
+  "44th-infantry-division/57": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "44th-infantry-division/57 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "44th-infantry-division/58 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "44th-infantry-division/65 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "44th-infantry-division/30 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "10th-armored-division/10": {
+   "org": "armoured-division",
+   "cap": [
+    "armour-division",
+    "armour-division-late"
+   ],
+   "fills": [
+    "armoured-division"
+   ]
+  },
+  "10th-armored-division/8": {
+   "org": "armoured-brigade",
+   "cap": [
+    "tank-brigade",
+    "tank-brigade-late"
+   ],
+   "fills": [
+    "armoured-brigade"
+   ]
+  },
+  "10th-armored-division/NottYeo": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "10th-armored-division/StffYeo": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "10th-armored-division/SctsGry": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "10th-armored-division/9": {
+   "org": "armoured-brigade",
+   "cap": [
+    "tank-brigade",
+    "tank-brigade-late"
+   ],
+   "fills": [
+    "armoured-brigade"
+   ]
+  },
+  "10th-armored-division/RWiYeo": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "10th-armored-division/WkYeo": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "50th-infantry-division/50#hq-div": {
+   "org": "infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "infantry-division"
+   ]
+  },
+  "50th-infantry-division/69": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "50th-infantry-division/5 EYork": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "50th-infantry-division/6 GrnHo": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "50th-infantry-division/7 GrnHo": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "50th-infantry-division/150": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "50th-infantry-division/4 EYork": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "50th-infantry-division/4 GrnHo": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "50th-infantry-division/5 GrnHo": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "50th-infantry-division/151": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "50th-infantry-division/6 DurLt": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "50th-infantry-division/8 DurLt": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "50th-infantry-division/9 DurLt": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "50th-infantry-division/2 Ches": {
+   "fills": [
+    "machinegun-battalion",
+    "unit"
+   ]
+  },
+  "50th-infantry-division/50#reconnaissance": {
+   "fills": [
+    "armoured-recce-unit",
+    "unit"
+   ]
+  },
+  "50th-infantry-division/72 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "50th-infantry-division/74 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "50th-infantry-division/124 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "1st-army-tank-brigade/1 Army": {
+   "org": "armoured-brigade",
+   "cap": [
+    "tank-brigade",
+    "tank-brigade-late"
+   ],
+   "fills": [
+    "armoured-brigade"
+   ]
+  },
+  "1st-army-tank-brigade/8 RTR": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "1st-army-tank-brigade/42 RTR": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "1st-army-tank-brigade/44 RTR": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "51st-infantry-division/51#hq-div": {
+   "org": "infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "infantry-division"
+   ]
+  },
+  "51st-infantry-division/152": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "51st-infantry-division/2 Sea": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "51st-infantry-division/5 Sea": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "51st-infantry-division/5 Cmrn": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "51st-infantry-division/153": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "51st-infantry-division/5 BlkWa": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "51st-infantry-division/1 Grdn": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "51st-infantry-division/5/7 Grdn": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "51st-infantry-division/154": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "51st-infantry-division/1 BlkWa": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "51st-infantry-division/7 BlkWa": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "51st-infantry-division/7 A&S": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "51st-infantry-division/1/7 Mdlsx": {
+   "fills": [
+    "machinegun-battalion",
+    "unit"
+   ]
+  },
+  "51st-infantry-division/51#reconnaissance": {
+   "fills": [
+    "armoured-recce-unit",
+    "unit"
+   ]
+  },
+  "51st-infantry-division/61": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "51st-infantry-division/126 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "51st-infantry-division/127 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "51st-infantry-division/128 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "51st-infantry-division/40 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "70th-infantry-division/70": {
+   "org": "infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "infantry-division"
+   ]
+  },
+  "70th-infantry-division/14#hq-bde": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "70th-infantry-division/1 B&H": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "70th-infantry-division/2 Y&L": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "70th-infantry-division/2 BlkWa": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "70th-infantry-division/14#anti-tank": {
+   "fills": [
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "70th-infantry-division/16#hq-bde": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "70th-infantry-division/2 Qns": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "70th-infantry-division/2 Leicst": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "70th-infantry-division/1 A&S": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "70th-infantry-division/16#anti-tank": {
+   "fills": [
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "70th-infantry-division/23#hq-bde": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "70th-infantry-division/1 Essex": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "70th-infantry-division/1 Dur Lt": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "70th-infantry-division/4 Bord": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "70th-infantry-division/23#anti-tank": {
+   "fills": [
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "22nd-armored-brigade/22": {
+   "org": "armoured-brigade",
+   "cap": [
+    "tank-brigade",
+    "tank-brigade-late"
+   ],
+   "fills": [
+    "armoured-brigade"
+   ]
+  },
+  "22nd-armored-brigade/2 Hus": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "22nd-armored-brigade/3 CLY": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "22nd-armored-brigade/4 CLY": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "selby-force-the-matruh-garrison/Selby Force / The Matruh Garrison HQ": {
+   "cap": [
+    "matruh-garrison",
+    "selby-force"
+   ],
+   "fills": []
+  },
+  "22nd-guards-brigade/22 Gds": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "unassigned-anti-tank-regiments/13": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-tank-regiments/65": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-tank-regiments/73": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-tank-regiments/84": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-tank-regiments/95": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-tank-regiments/102": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-tank-regiments/149": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-tank-regiments/106 RHA": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "unassigned-armor-class-units/3 Hus": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "unassigned-armor-class-units/2 RTR": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "unassigned-armor-class-units/7 RTR": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "unassigned-armor-class-units/4 RTR": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "unassigned-armor-class-units/10 QVG": {
+   "fills": [
+    "armoured-car-unit",
+    "unit"
+   ]
+  },
+  "unassigned-armor-class-units/1 Royals": {
+   "fills": [
+    "armoured-car-unit",
+    "unit"
+   ]
+  },
+  "unassigned-british-infantry-type-units/1 Buffs": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-british-infantry-type-units/3 CldGds": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-british-infantry-type-units/1 Hamp": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-british-infantry-type-units/2 KOR": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-british-infantry-type-units/1 SoStff": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-british-infantry-type-units/2 SctGds": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-british-infantry-type-units/1 Ches": {
+   "fills": [
+    "machinegun-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-british-infantry-type-units/1 RNF": {
+   "fills": [
+    "machinegun-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-british-infantry-type-units/\"A\"": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-british-infantry-type-units/SAS": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-british-infantry-type-units/1 Frstrs": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-british-infantry-type-units/RYugGd": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-british-infantry-type-units/14 Frstrs": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-british-infantry-type-units/YrkDrgn": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/3 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/4 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/8 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/11 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/18 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/32 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/51 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/53 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/60 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/78 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/98 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/111 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/121 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/146 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/154 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/7 Med": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/8 Med": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/27 Med": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/64 Med": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/67 Med": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/68 Med": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/69 Med": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/1 RHA": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/5 RHA": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/11 RHA": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/104 RHA": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-artillery-units/107 RHA": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/1 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/13 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/14 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/15 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/16 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/25 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/27 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/34 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/37 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/42 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/52 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/53 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/56 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/57 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/82 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/2 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/2 HAA": {
+   "fills": [
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/9 HAA": {
+   "fills": [
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/57 HAA": {
+   "fills": [
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/61 HAA": {
+   "fills": [
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/68 HAA": {
+   "fills": [
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/69 HAA": {
+   "fills": [
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/74 HAA": {
+   "fills": [
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/87 HAA": {
+   "fills": [
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/88 HAA": {
+   "fills": [
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/89 HAA": {
+   "fills": [
+    "unit"
+   ]
+  },
+  "unassigned-anti-aircraft-units/94 HAA": {
+   "fills": [
+    "unit"
+   ]
+  },
+  "6th-australian-division/6 Aus": {
+   "org": "infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "infantry-division"
+   ]
+  },
+  "6th-australian-division/16 Aus": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "6th-australian-division/2/1 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "6th-australian-division/2/2 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "6th-australian-division/2/3 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "6th-australian-division/17 Aus": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "6th-australian-division/2/5 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "6th-australian-division/2/6 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "6th-australian-division/2/7 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "6th-australian-division/19 Aus": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "6th-australian-division/2/4 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "6th-australian-division/2/8 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "6th-australian-division/2/11 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "6th-australian-division/6 AusCav": {
+   "fills": [
+    "armoured-recce-unit",
+    "unit"
+   ]
+  },
+  "6th-australian-division/2/1 AFld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "6th-australian-division/2/2 AFld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "9th-australian-division/9 Aus": {
+   "org": "infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "infantry-division"
+   ]
+  },
+  "9th-australian-division/20 Aus": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "9th-australian-division/2/13 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "9th-australian-division/2/15 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "9th-australian-division/2/17 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "9th-australian-division/24 Aus": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "9th-australian-division/2/28 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "9th-australian-division/2/32 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "9th-australian-division/2/43 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "9th-australian-division/26 Aus": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "9th-australian-division/2/23 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "9th-australian-division/2/24 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "9th-australian-division/2/48 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "9th-australian-division/9 AusCav": {
+   "fills": [
+    "armoured-recce-unit",
+    "unit"
+   ]
+  },
+  "9th-australian-division/2/3 Aus": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "9th-australian-division/2/2 Aus": {
+   "fills": [
+    "machinegun-battalion",
+    "unit"
+   ]
+  },
+  "9th-australian-division/2/7 AFld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "9th-australian-division/2/8 AFld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "9th-australian-division/2/12 AFld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "9th-australian-division/2/1 AusP": {
+   "fills": [
+    "infantry-battalion",
+    "engineer-battalion",
+    "unit"
+   ]
+  },
+  "9th-australian-division/2/3 LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "18th-australian-brigade/18 Aus": {
+   "org": "infantry-brigade-3sp",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade-3sp"
+   ]
+  },
+  "18th-australian-brigade/2/9 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "18th-australian-brigade/2/10 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "18th-australian-brigade/2/12 Aus": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "18th-australian-brigade/7 AusCav": {
+   "fills": [
+    "armoured-recce-unit",
+    "unit"
+   ]
+  },
+  "18th-australian-brigade/2/1 Aus#infantry": {
+   "fills": [
+    "machinegun-battalion",
+    "unit"
+   ]
+  },
+  "18th-australian-brigade/2/1 Aus#anti-tank": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "18th-australian-brigade/2/3 AFld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "4th-indian-division/4 In": {
+   "org": "infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "infantry-division"
+   ]
+  },
+  "4th-indian-division/5 In": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "4th-indian-division/1 RFslr": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "4th-indian-division/3/1 Pjb": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "4th-indian-division/4/6 RajRf": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "4th-indian-division/7 In": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "4th-indian-division/1 RSsx": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "4th-indian-division/4/11 Skh": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "4th-indian-division/4/16 Pjb": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "4th-indian-division/11 In": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "4th-indian-division/2 Cmrn": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "4th-indian-division/1/6 RajRf": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "4th-indian-division/4/7 Rajpt": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "4th-indian-division/1 CIH": {
+   "fills": [
+    "armoured-recce-unit",
+    "unit"
+   ]
+  },
+  "4th-indian-division/1 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "4th-indian-division/25 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "4th-indian-division/31 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "3rd-indian-motorized-brigade-group/3 In": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "3rd-indian-motorized-brigade-group/2 RLnc": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "3rd-indian-motorized-brigade-group/11 PAV": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "3rd-indian-motorized-brigade-group/18 KE": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "3rd-indian-motorized-brigade-group/2 InFld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "5th-indian-division/5 In": {
+   "org": "infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "infantry-division"
+   ]
+  },
+  "5th-indian-division/9 In": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "5th-indian-division/2 WYork": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "5th-indian-division/3/12 FFR": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "5th-indian-division/3/5 Mah": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "5th-indian-division/10 In": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "5th-indian-division/2 Hghlnd": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "5th-indian-division/3/18 RGR": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "5th-indian-division/4/10 Bal": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "5th-indian-division/29 In": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "5th-indian-division/1 Wshire": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "5th-indian-division/3/2 Pjb": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "5th-indian-division/6/13 FFR": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "5th-indian-division/144 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "5th-indian-division/28 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "5th-indian-division/1 DOYC": {
+   "fills": [
+    "armoured-car-unit",
+    "unit"
+   ]
+  },
+  "unassigned-indian-units/1 Wlch": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-indian-units/2/5 Mah": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-indian-units/3/10 Bal": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-indian-units/1/1 Pjb": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-indian-units/1/4 Essx": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-indian-units/2/4 Grka": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-indian-units/3/9 Jats": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-indian-units/1/5 Mah": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-indian-units/2/7 Grka": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-indian-units/2/8 Grka": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-indian-units/6 RajRf": {
+   "fills": [
+    "machinegun-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-indian-units/3/14 Pjb": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-indian-units/1/2 Grka": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "unassigned-indian-units/13 DCL": {
+   "fills": [
+    "armoured-car-unit",
+    "unit"
+   ]
+  },
+  "10th-indian-division/10 In": {
+   "org": "infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "infantry-division"
+   ]
+  },
+  "10th-indian-division/20 In": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "10th-indian-division/1 SWB": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "10th-indian-division/97 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "10th-indian-division/21 In": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "10th-indian-division/1 DCLI": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "10th-indian-division/4/13 FFR": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "10th-indian-division/157 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "10th-indian-division/25 In": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "10th-indian-division/1 KOR": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "10th-indian-division/2/11 Skh": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "10th-indian-division/164 Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "18th-indian-brigade/18 In": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "18th-indian-brigade/2/5 Essx": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "18th-indian-brigade/2/3 Grka": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "161st-indian-motor-brigade/161 In": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "161st-indian-motor-brigade/1/2 Pjb": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "161st-indian-motor-brigade/3/7 Rajpt": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-new-zealand-division/2 NZ": {
+   "org": "infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "infantry-division"
+   ]
+  },
+  "2nd-new-zealand-division/4 NZ": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "2nd-new-zealand-division/18 NZ": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-new-zealand-division/19 NZ": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-new-zealand-division/20 NZ": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-new-zealand-division/5 NZ": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "2nd-new-zealand-division/21 NZ": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-new-zealand-division/22 NZ": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-new-zealand-division/23 NZ": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-new-zealand-division/28 Mao": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-new-zealand-division/6 NZ": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "2nd-new-zealand-division/24 NZ": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-new-zealand-division/25 NZ": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-new-zealand-division/26 NZ": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-new-zealand-division/27 NZ": {
+   "fills": [
+    "machinegun-battalion",
+    "unit"
+   ]
+  },
+  "2nd-new-zealand-division/2 NZ Cv": {
+   "fills": [
+    "armoured-recce-unit",
+    "unit"
+   ]
+  },
+  "2nd-new-zealand-division/7 NZ": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "2nd-new-zealand-division/4 NZ Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "2nd-new-zealand-division/5 NZ Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "2nd-new-zealand-division/6 NZ Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "2nd-new-zealand-division/14 NZ Lt": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-new-zealand-units/10 NZ": {
+   "fills": [
+    "unit"
+   ]
+  },
+  "unassigned-new-zealand-units/13 NZ": {
+   "fills": [
+    "unit"
+   ]
+  },
+  "1st-south-african-infantry-division/1 SA#hq-div": {
+   "org": "infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "infantry-division"
+   ]
+  },
+  "1st-south-african-infantry-division/1 SA#hq-bde": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "1st-south-african-infantry-division/RNtlC": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-south-african-infantry-division/1 TrnsvS": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-south-african-infantry-division/DEORfl": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-south-african-infantry-division/2 SA": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "1st-south-african-infantry-division/NtlMRfl": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-south-african-infantry-division/CpTnHi": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-south-african-infantry-division/1/2 FF": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-south-african-infantry-division/5 SA": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "1st-south-african-infantry-division/SAIrish": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-south-african-infantry-division/2 Botha": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-south-african-infantry-division/3TrnsvS": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-south-african-infantry-division/PresStn": {
+   "fills": [
+    "machinegun-battalion",
+    "unit"
+   ]
+  },
+  "1st-south-african-infantry-division/3 SA": {
+   "fills": [
+    "armoured-car-unit",
+    "unit"
+   ]
+  },
+  "1st-south-african-infantry-division/1 SA#anti-tank": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "1st-south-african-infantry-division/3FldTHA": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "1st-south-african-infantry-division/4 SA Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "1st-south-african-infantry-division/7 SA Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "1st-south-african-infantry-division/1 SA LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "2nd-south-african-infantry-division/2 SA#hq-div": {
+   "org": "infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "infantry-division"
+   ]
+  },
+  "2nd-south-african-infantry-division/3 SA": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "2nd-south-african-infantry-division/1 ImLtH": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-south-african-infantry-division/1 RDrbn": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-south-african-infantry-division/1 RndLt": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-south-african-infantry-division/4 SA": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "2nd-south-african-infantry-division/UMtRf": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-south-african-infantry-division/2 RDrbn": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-south-african-infantry-division/KafrRfl": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-south-african-infantry-division/6 SA": {
+   "org": "infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade"
+   ]
+  },
+  "2nd-south-african-infantry-division/2 TrnsvS": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-south-african-infantry-division/1 SA Plc#infantry": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-south-african-infantry-division/1 SA Plc#2nd-police": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-south-african-infantry-division/Midlnd": {
+   "fills": [
+    "machinegun-battalion",
+    "unit"
+   ]
+  },
+  "2nd-south-african-infantry-division/7 SA": {
+   "fills": [
+    "armoured-recce-unit",
+    "unit"
+   ]
+  },
+  "2nd-south-african-infantry-division/2 SA#anti-tank": {
+   "fills": [
+    "anti-tank-regiment",
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "2nd-south-african-infantry-division/1SA CFA": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "2nd-south-african-infantry-division/2SA NFA": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "2nd-south-african-infantry-division/5 SA Fld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "2nd-south-african-infantry-division/2 SA LAA": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "unassigned-south-african-units/4 SA": {
+   "fills": [
+    "armoured-car-unit",
+    "unit"
+   ]
+  },
+  "unassigned-south-african-units/6 SA": {
+   "fills": [
+    "armoured-car-unit",
+    "unit"
+   ]
+  },
+  "unassigned-south-african-units/1 SARC": {
+   "fills": [
+    "unit"
+   ]
+  },
+  "1st-free-french-brigade/1 FreeFr": {
+   "org": "infantry-brigade-3sp",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade-3sp"
+   ]
+  },
+  "1st-free-french-brigade/2 LgEtr": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-free-french-brigade/3 LgEtr": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-free-french-brigade/2 Mrch": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-free-french-brigade/1 Marine": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-free-french-brigade/1 Pacf": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-free-french-brigade/1": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "1st-free-french-brigade/2 NA": {
+   "fills": [
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "1st-free-french-brigade/1 Fslrs": {
+   "fills": [
+    "light-aa-unit",
+    "unit"
+   ]
+  },
+  "1st-free-french-brigade/1 FFFC": {
+   "fills": [
+    "armoured-car-unit",
+    "unit"
+   ]
+  },
+  "2nd-free-french-brigade/2 FreeFr": {
+   "org": "allied-infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "allied-infantry-brigade"
+   ]
+  },
+  "2nd-free-french-brigade/5 Mrch": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-free-french-brigade/11 Mrch": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "2nd-free-french-brigade/23 NA": {
+   "fills": [
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "1st-greek-infantry-brigade-group/1 Greek#hq-bde": {
+   "org": "allied-infantry-brigade",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "allied-infantry-brigade"
+   ]
+  },
+  "1st-greek-infantry-brigade-group/1 Greek#infantry": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-greek-infantry-brigade-group/2 Greek": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-greek-infantry-brigade-group/3 Greek": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "1st-greek-infantry-brigade-group/1 GrkFld": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "polish-brigade/Polish": {
+   "org": "infantry-brigade-3sp",
+   "cap": [
+    "other-brigade"
+   ],
+   "fills": [
+    "infantry-brigade-3sp"
+   ]
+  },
+  "polish-brigade/1 Pol#infantry": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "polish-brigade/2 Pol": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "polish-brigade/3 Pol": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "polish-brigade/Kopnski": {
+   "fills": [
+    "unit"
+   ]
+  },
+  "polish-brigade/1 PolCv": {
+   "fills": [
+    "armoured-recce-unit",
+    "unit"
+   ]
+  },
+  "polish-brigade/1 Pol#anti-tank": {
+   "fills": [
+    "anti-tank-unit",
+    "unit"
+   ]
+  },
+  "polish-brigade/1 Pol#artillery": {
+   "fills": [
+    "artillery-unit",
+    "unit"
+   ]
+  },
+  "unassigned-allied-units/\"1\"": {
+   "fills": [
+    "unit"
+   ]
+  },
+  "unassigned-allied-units/11 Czech": {
+   "fills": [
+    "infantry-battalion",
+    "unit"
+   ]
+  },
+  "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|5th Light Panzer Div HQ": {
+   "org": "5-leichte-panzer-division",
+   "cap": [
+    "armour-division"
+   ],
+   "fills": [
+    "5-leichte-panzer-division"
+   ]
+  },
+  "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|21st Panzer Div HQ": {
+   "org": "21-panzer-division",
+   "cap": [
+    "armour-division"
+   ],
+   "fills": [
+    "21-panzer-division"
+   ]
+  },
+  "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|5th Panzer Regt HQ": {
+   "org": "armoured-regiment",
+   "cap": [
+    "infantry-or-armour-regiment"
+   ],
+   "fills": [
+    "armoured-regiment"
+   ]
+  },
+  "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|I/5 Panzer Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|II/5 Panzer Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|2nd Machinegewehr Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|8th Machinegewehr Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|39th Panzerjaeger Bn": {
+   "fills": [
+    "anti-tank-battalion",
+    "tank-destroyer-battalion"
+   ]
+  },
+  "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|605th SP Panzerjaeger Bn": {
+   "fills": [
+    "tank-destroyer-battalion"
+   ]
+  },
+  "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|I/75 Artillery Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|I/33 Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|606 Flak Bn": {
+   "fills": [
+    "heavy-aa-unit"
+   ]
+  },
+  "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|3rd Aufklarungs Bn": {
+   "fills": [
+    "armoured-recce-battalion"
+   ]
+  },
+  "5th Light (\"Leichte\") Panzer Division (later the 21st Panzer Division)|200th Pioneer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "Sonderverband 288|Sonderverband 288 HQ": {
+   "org": "288-sonderverband",
+   "cap": [
+    "infantry-or-armour-regiment"
+   ],
+   "fills": [
+    "288-sonderverband",
+    "infantry-regiment"
+   ]
+  },
+  "Sonderverband 288|2/288 Gebergs Inf Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Sonderverband 288|3/288 SchwInf Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Sonderverband 288|4/288 Machinegewehr": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Sonderverband 288|288 Panzerjaeger Bn": {
+   "fills": [
+    "anti-tank-battalion",
+    "tank-destroyer-battalion"
+   ]
+  },
+  "Sonderverband 288|288 Pioneer Coy": {
+   "fills": [
+    "engineer-company"
+   ]
+  },
+  "15th Panzer Division|15th Panzer Div HQ": {
+   "org": "15-panzer-division",
+   "cap": [
+    "armour-division"
+   ],
+   "fills": [
+    "15-panzer-division"
+   ]
+  },
+  "15th Panzer Division|8th Panzer Regiment HQ": {
+   "org": "armoured-regiment",
+   "cap": [
+    "infantry-or-armour-regiment"
+   ],
+   "fills": [
+    "armoured-regiment"
+   ]
+  },
+  "15th Panzer Division|I/8 Panzer Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "15th Panzer Division|II/8 Panzer Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "15th Panzer Division|200th Schutzen Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "infantry-or-armour-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "15th Panzer Division|15th Kradschutzen Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "15th Panzer Division|15th Schutzen Bde HQ": {
+   "org": "15-infantry-brigade",
+   "cap": [
+    "infantry-or-armour-regiment"
+   ],
+   "fills": [
+    "15-infantry-brigade"
+   ]
+  },
+  "15th Panzer Division|104th Schutzen Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "infantry-or-armour-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "15th Panzer Division|I/104 Schutzen Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "15th Panzer Division|II/104 Schutzen Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "15th Panzer Division|115th Schutzen Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "infantry-or-armour-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "15th Panzer Division|I/115 Schutzen Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "15th Panzer Division|II/115 Schutzen Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "15th Panzer Division|33rd Panzerjaeger Bn": {
+   "fills": [
+    "anti-tank-battalion",
+    "tank-destroyer-battalion"
+   ]
+  },
+  "15th Panzer Division|33rd Artillery Regt": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "15th Panzer Division|I/115 Artillery Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "15th Panzer Division|140th Artillery Regt": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "15th Panzer Division|33rd Aufklarungs Bn": {
+   "fills": [
+    "armoured-recce-battalion"
+   ]
+  },
+  "15th Panzer Division|33rd Pioneer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "300th Oasis Battalion|1st Oasis Koy": {
+   "fills": []
+  },
+  "300th Oasis Battalion|2nd Oasis Koy": {
+   "fills": []
+  },
+  "300th Oasis Battalion|3rd Oasis Koy": {
+   "fills": []
+  },
+  "300th Oasis Battalion|4th Oasis Koy": {
+   "fills": []
+  },
+  "300th Oasis Battalion|5th Oasis Koy": {
+   "fills": []
+  },
+  "300th Oasis Battalion|6th Oasis Koy": {
+   "fills": []
+  },
+  "300th Oasis Battalion|7th Oasis Koy": {
+   "fills": []
+  },
+  "300th Oasis Battalion|8th Oasis Koy": {
+   "fills": []
+  },
+  "300th Oasis Battalion|9th Oasis Koy": {
+   "fills": []
+  },
+  "300th Oasis Battalion|10th Oasis Koy": {
+   "fills": []
+  },
+  "300th Oasis Battalion|11th Oasis Koy": {
+   "fills": []
+  },
+  "300th Oasis Battalion|12th Oasis Koy": {
+   "fills": []
+  },
+  "300th Oasis Battalion|13th Oasis Koy": {
+   "fills": []
+  },
+  "164th Light Afrika Division|164th Light Div HQ": {
+   "org": "164-leichte-afrika-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "164-leichte-afrika-division"
+   ]
+  },
+  "164th Light Afrika Division|125th PnzrGrndr Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "infantry-or-armour-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "164th Light Afrika Division|I/125 PnzrGrndr Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "164th Light Afrika Division|II/125 PnzrGrndr Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "164th Light Afrika Division|III/125 PnzrGrndr Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "164th Light Afrika Division|382nd PnzrGrndr Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "infantry-or-armour-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "164th Light Afrika Division|I/382 PnzrGrndr Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "164th Light Afrika Division|II/382 PnzrGrndr Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "164th Light Afrika Division|III/382 PnzrGrndr Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "164th Light Afrika Division|433rd PnzrGrndr Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "infantry-or-armour-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "164th Light Afrika Division|I/433 PnzrGrndr Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "164th Light Afrika Division|II/433 PnzrGrndr Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "164th Light Afrika Division|III/433 PnzrGrndr Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "164th Light Afrika Division|165th Aufklarungs Bn": {
+   "fills": [
+    "armoured-recce-battalion"
+   ]
+  },
+  "164th Light Afrika Division|609 Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "164th Light Afrika Division|220th Artillery Regt HQ": {
+   "cap": [
+    "artillery-brigade-hq"
+   ],
+   "fills": [
+    "artillery-group"
+   ]
+  },
+  "164th Light Afrika Division|I/220 Artillery Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "164th Light Afrika Division|II/220 Artillery Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "164th Light Afrika Division|III/220 Artillery Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "164th Light Afrika Division|IV/220 Artillery Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "164th Light Afrika Division|200th Pioneer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "Fallschirmjaeger-Brigade Ramcke|Ramcke Bde HQ": {
+   "org": "ramcke-brigade",
+   "cap": [
+    "infantry-or-armour-regiment"
+   ],
+   "fills": [
+    "ramcke-brigade"
+   ]
+  },
+  "Fallschirmjaeger-Brigade Ramcke|I Bn (Kroh)": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Fallschirmjaeger-Brigade Ramcke|II Bn (von der Heydte)": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Fallschirmjaeger-Brigade Ramcke|III Bn (Hubner)": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Fallschirmjaeger-Brigade Ramcke|IV Bn (Schweiger)": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Fallschirmjaeger-Brigade Ramcke|V Bn (Burchardt)": {
+   "fills": [
+    "heavy-weapons-parachute-battalion"
+   ]
+  },
+  "Unassigned Infantry Units (German)|Deutsches Afrika Korps HQ": {
+   "cap": [],
+   "fills": []
+  },
+  "Unassigned Infantry Units (German)|707 SchwInf Koy": {
+   "fills": []
+  },
+  "Unassigned Infantry Units (German)|708 SchwInf Koy": {
+   "fills": []
+  },
+  "Unassigned Infantry Units (German)|13th Koy/Brandenburg Regt": {
+   "fills": []
+  },
+  "Unassigned Infantry Units (German)|778 Naval Engineer Koy": {
+   "fills": [
+    "engineer-company"
+   ]
+  },
+  "Non-Divisional Artillery Units (German)|1st Afrika Arty Regt HQ": {
+   "cap": [
+    "artillery-brigade-hq"
+   ],
+   "fills": [
+    "artillery-group"
+   ]
+  },
+  "Non-Divisional Artillery Units (German)|2nd Afrika Arty Regt HQ": {
+   "cap": [
+    "artillery-brigade-hq"
+   ],
+   "fills": [
+    "artillery-group"
+   ]
+  },
+  "Non-Divisional Artillery Units (German)|Artillery Command 104 HQ": {
+   "cap": [
+    "artillery-brigade-hq"
+   ],
+   "fills": []
+  },
+  "Non-Divisional Artillery Units (German)|149 Coastal Def Arty Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "Non-Divisional Artillery Units (German)|362 Artillery Bty": {
+   "fills": [
+    "anti-tank-battalion",
+    "tank-destroyer-battalion"
+   ]
+  },
+  "Non-Divisional Artillery Units (German)|408 SP Artillery Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "Non-Divisional Artillery Units (German)|528 Artillery Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "Non-Divisional Artillery Units (German)|155th Artillery Regt HQ": {
+   "cap": [
+    "artillery-brigade-hq"
+   ],
+   "fills": [
+    "artillery-group"
+   ]
+  },
+  "Non-Divisional Artillery Units (German)|I/155 Artillery Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "Non-Divisional Artillery Units (German)|II/155 Artillery Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "Non-Divisional Artillery Units (German)|III/155 Artillery Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "Non-Divisional Artillery Units (German)|364 Artillery Bty": {
+   "fills": []
+  },
+  "Non-Divisional Artillery Units (German)|523 Coastal Def Arty Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "Non-Divisional Artillery Units (German)|526 Coastal Def Arty Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "Non-Divisional Artillery Units (German)|529 Coastal Def Arty Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "Non-Divisional Artillery Units (German)|532 Coastal Def Arty Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "Non-Divisional Artillery Units (German)|533 Coastal Def Arty Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "Non-Divisional Artillery Units (German)|557 Artillery Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "Non-Divisional Artillery Units (German)|I/722 Artillery Bty": {
+   "fills": []
+  },
+  "Non-Divisional Artillery Units (German)|1/902 Artillery Bty": {
+   "fills": []
+  },
+  "Unassigned Anti-Air Units (German)|30th Flak Battery": {
+   "fills": [
+    "heavy-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|II/5 Flak Bn": {
+   "fills": [
+    "heavy-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|I/6 Flak Bn": {
+   "fills": [
+    "heavy-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|II/12 Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|I/18 Flak Bn": {
+   "fills": [
+    "heavy-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|II/25 Flak Bn": {
+   "fills": [
+    "heavy-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|I/43 Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|II/46 Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|I/53 Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|I/54 Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|114 Flak Bn": {
+   "fills": [
+    "heavy-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|192 Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|211 Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|243 Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|329 Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|358 Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|368 Heavy Flak Bn": {
+   "fills": [
+    "heavy-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|442 Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|612 Army Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|617 Army Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|841 Light Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "Unassigned Anti-Air Units (German)|860 Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "90th Light (\"The Afrika\") Division|90th Light Div HQ": {
+   "org": "90-leichte-afrika-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "90-leichte-afrika-division"
+   ]
+  },
+  "90th Light (\"The Afrika\") Division|155th Schutzen Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "infantry-or-armour-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "90th Light (\"The Afrika\") Division|I/155 Schutzen Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "90th Light (\"The Afrika\") Division|II/155 Schutzen Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "90th Light (\"The Afrika\") Division|III/155 Schutzen Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "90th Light (\"The Afrika\") Division|361st Afrika Regt HQ": {
+   "org": "361-afrika-regiment",
+   "cap": [
+    "infantry-or-armour-regiment"
+   ],
+   "fills": [
+    "361-afrika-regiment",
+    "infantry-regiment"
+   ]
+  },
+  "90th Light (\"The Afrika\") Division|I/361 Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "90th Light (\"The Afrika\") Division|II/361 Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "90th Light (\"The Afrika\") Division|361 Artillery Bn": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "90th Light (\"The Afrika\") Division|III/255 Schutzen Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "90th Light (\"The Afrika\") Division|III/347 Schutzen Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "90th Light (\"The Afrika\") Division|190th Artillery Regt": {
+   "fills": [
+    "artillery-unit"
+   ],
+   "part": [
+    "artillery-group"
+   ]
+  },
+  "90th Light (\"The Afrika\") Division|613 Flak Bn": {
+   "fills": [
+    "light-aa-unit"
+   ]
+  },
+  "90th Light (\"The Afrika\") Division|190th Panzerjaeger Bn": {
+   "fills": [
+    "anti-tank-battalion",
+    "tank-destroyer-battalion"
+   ]
+  },
+  "90th Light (\"The Afrika\") Division|580th Aufklarungs Bn": {
+   "fills": [
+    "armoured-recce-battalion"
+   ]
+  },
+  "90th Light (\"The Afrika\") Division|900th Pioneer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "132nd \"Ariete\" Divisione Corazzata (Armored)|Ariete (132nd) Div HQ": {
+   "org": "armoured-division",
+   "cap": [
+    "armour-division-or-tank-group"
+   ],
+   "fills": [
+    "armoured-division"
+   ]
+  },
+  "132nd \"Ariete\" Divisione Corazzata (Armored)|132 Regt Corazzata HQ": {
+   "org": "tank-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "tank-regiment"
+   ]
+  },
+  "132nd \"Ariete\" Divisione Corazzata (Armored)|VII(M) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "132nd \"Ariete\" Divisione Corazzata (Armored)|VIII(M) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "132nd \"Ariete\" Divisione Corazzata (Armored)|IX(M) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "132nd \"Ariete\" Divisione Corazzata (Armored)|8th Bersaglieri Regt HQ": {
+   "org": "bersaglieri-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "bersaglieri-regiment",
+    "infantry-regiment"
+   ]
+  },
+  "132nd \"Ariete\" Divisione Corazzata (Armored)|3rd Bersaglieri Mitrg Bn": {
+   "fills": [
+    "bersaglieri-battalion"
+   ]
+  },
+  "132nd \"Ariete\" Divisione Corazzata (Armored)|5th Bersaglieri Mitrg Bn": {
+   "fills": [
+    "bersaglieri-battalion"
+   ]
+  },
+  "132nd \"Ariete\" Divisione Corazzata (Armored)|12th Bersaglieri Mitrg Bn": {
+   "fills": [
+    "bersaglieri-battalion"
+   ]
+  },
+  "132nd \"Ariete\" Divisione Corazzata (Armored)|2nd Anti-tank Bn": {
+   "fills": [
+    "anti-tank-battalion"
+   ]
+  },
+  "132nd \"Ariete\" Divisione Corazzata (Armored)|RECo 'Nizza Cavalleria'": {
+   "fills": [
+    "armoured-car-regiment"
+   ]
+  },
+  "132nd \"Ariete\" Divisione Corazzata (Armored)|132nd Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "133rd \"Littorio\" Divisione Corazzata (Armored)|Littorio (133rd) Div HQ": {
+   "org": "armoured-division",
+   "cap": [
+    "armour-division-or-tank-group"
+   ],
+   "fills": [
+    "armoured-division"
+   ]
+  },
+  "133rd \"Littorio\" Divisione Corazzata (Armored)|133rd Regt Corazzata HQ": {
+   "org": "tank-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "tank-regiment"
+   ]
+  },
+  "133rd \"Littorio\" Divisione Corazzata (Armored)|X(M) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "133rd \"Littorio\" Divisione Corazzata (Armored)|XI(M) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "133rd \"Littorio\" Divisione Corazzata (Armored)|XII(M) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "133rd \"Littorio\" Divisione Corazzata (Armored)|12th Bersaglieri Regt HQ": {
+   "org": "bersaglieri-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "bersaglieri-regiment",
+    "infantry-regiment"
+   ]
+  },
+  "133rd \"Littorio\" Divisione Corazzata (Armored)|23rd Bersaglieri Mtr Bn": {
+   "fills": [
+    "bersaglieri-battalion"
+   ]
+  },
+  "133rd \"Littorio\" Divisione Corazzata (Armored)|36th Bersaglieri Mtr Bn": {
+   "fills": [
+    "bersaglieri-battalion"
+   ]
+  },
+  "133rd \"Littorio\" Divisione Corazzata (Armored)|RECo 'Lanceria di Novara'": {
+   "fills": [
+    "armoured-car-regiment"
+   ]
+  },
+  "133rd \"Littorio\" Divisione Corazzata (Armored)|21st Artillery Bn": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "133rd \"Littorio\" Divisione Corazzata (Armored)|V Articelere Bn": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "133rd \"Littorio\" Divisione Corazzata (Armored)|VI Articelere Bn": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "1st Libyan Infantry Division (Sibille)|1st Libyan Infantry HQ": {
+   "org": "libyan-or-parachute-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "libyan-or-parachute-infantry-division"
+   ]
+  },
+  "1st Libyan Infantry Division (Sibille)|1st Libyan Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "1st Libyan Infantry Division (Sibille)|VIII Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "1st Libyan Infantry Division (Sibille)|IX Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "1st Libyan Infantry Division (Sibille)|X Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "1st Libyan Infantry Division (Sibille)|2nd Libyan Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "1st Libyan Infantry Division (Sibille)|XI Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "1st Libyan Infantry Division (Sibille)|XII Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "1st Libyan Infantry Division (Sibille)|XIII Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "1st Libyan Infantry Division (Sibille)|1st Libyan Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "1st Libyan Infantry Division (Sibille)|1st Libyan Anti-tank Coy": {
+   "fills": [
+    "anti-tank-company"
+   ],
+   "part": [
+    "anti-tank-battalion"
+   ]
+  },
+  "2nd Libyan (Pescatori) Infantry Division|2nd Libyan Infantry HQ": {
+   "org": "libyan-or-parachute-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "libyan-or-parachute-infantry-division"
+   ]
+  },
+  "2nd Libyan (Pescatori) Infantry Division|3rd Libyan Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "2nd Libyan (Pescatori) Infantry Division|II Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "2nd Libyan (Pescatori) Infantry Division|VI Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "2nd Libyan (Pescatori) Infantry Division|VII Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "2nd Libyan (Pescatori) Infantry Division|4th Libyan Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "2nd Libyan (Pescatori) Infantry Division|XIV Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "2nd Libyan (Pescatori) Infantry Division|XV Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "2nd Libyan (Pescatori) Infantry Division|XVI Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "2nd Libyan (Pescatori) Infantry Division|2nd Libyan Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "The Libyan Tank Command (Babini Gruppo Corazzato)|Libyan Tank Command HQ": {
+   "org": "tank-group",
+   "cap": [
+    "armour-division-or-tank-group"
+   ],
+   "fills": [
+    "tank-group"
+   ]
+  },
+  "The Libyan Tank Command (Babini Gruppo Corazzato)|Aresca (1st) Regt HQ": {
+   "org": "tank-regiment-3sp",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "tank-regiment-3sp"
+   ]
+  },
+  "The Libyan Tank Command (Babini Gruppo Corazzato)|XXI(L) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "The Libyan Tank Command (Babini Gruppo Corazzato)|LXII(L) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "The Libyan Tank Command (Babini Gruppo Corazzato)|LXIII(L) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "The Libyan Tank Command (Babini Gruppo Corazzato)|I(M) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "The Libyan Tank Command (Babini Gruppo Corazzato)|Trivioli (2nd) Regt HQ": {
+   "org": "tank-regiment-3sp",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "tank-regiment-3sp"
+   ]
+  },
+  "The Libyan Tank Command (Babini Gruppo Corazzato)|IX(L) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "The Libyan Tank Command (Babini Gruppo Corazzato)|XX(L) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "The Libyan Tank Command (Babini Gruppo Corazzato)|LX(L) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "The Libyan Tank Command (Babini Gruppo Corazzato)|LXI(L) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "The Libyan Tank Command (Babini Gruppo Corazzato)|II(M) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "16th \"Pistoia\" Division (Semi-motorized)|16th Pistoia Div HQ": {
+   "org": "semi-motorised-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "semi-motorised-infantry-division"
+   ]
+  },
+  "16th \"Pistoia\" Division (Semi-motorized)|35th Fanteria Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "16th \"Pistoia\" Division (Semi-motorized)|I/35 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "16th \"Pistoia\" Division (Semi-motorized)|II/35 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "16th \"Pistoia\" Division (Semi-motorized)|III/35 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "16th \"Pistoia\" Division (Semi-motorized)|36th Fanteria Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "16th \"Pistoia\" Division (Semi-motorized)|I/36 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "16th \"Pistoia\" Division (Semi-motorized)|II/36 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "16th \"Pistoia\" Division (Semi-motorized)|III/36 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "16th \"Pistoia\" Division (Semi-motorized)|30th Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "16th \"Pistoia\" Division (Semi-motorized)|16th Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "16th \"Pistoia\" Division (Semi-motorized)|57th Bersaglieri Mitrg Coy": {
+   "fills": [
+    "bersaglieri-battalion"
+   ]
+  },
+  "16th \"Pistoia\" Division (Semi-motorized)|III Monferrato Squadrone": {
+   "fills": [
+    "armoured-car-battalion"
+   ]
+  },
+  "60th \"Sabratha\" Division (Semi-motorized)|60th Sabratha Div HQ": {
+   "org": "semi-motorised-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "semi-motorised-infantry-division"
+   ]
+  },
+  "60th \"Sabratha\" Division (Semi-motorized)|85th Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "60th \"Sabratha\" Division (Semi-motorized)|I/85 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "60th \"Sabratha\" Division (Semi-motorized)|II/85 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "60th \"Sabratha\" Division (Semi-motorized)|III/85 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "60th \"Sabratha\" Division (Semi-motorized)|86th Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "60th \"Sabratha\" Division (Semi-motorized)|I/86 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "60th \"Sabratha\" Division (Semi-motorized)|II/86 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "60th \"Sabratha\" Division (Semi-motorized)|III/86 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "60th \"Sabratha\" Division (Semi-motorized)|60th Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "60th \"Sabratha\" Division (Semi-motorized)|60th Anti-tank Coy": {
+   "fills": [
+    "anti-tank-company"
+   ],
+   "part": [
+    "anti-tank-battalion"
+   ]
+  },
+  "60th \"Sabratha\" Division (Semi-motorized)|42nd Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "60th \"Sabratha\" Division (Semi-motorized)|60th Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "60th \"Sabratha\" Division (Semi-motorized)|60th Bersaglieri Mitrg Coy": {
+   "fills": [
+    "bersaglieri-motorcycle-recce-company"
+   ]
+  },
+  "Gruppo Maletti|Maletti Div HQ": {
+   "org": "libyan-or-parachute-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "libyan-or-parachute-infantry-division"
+   ]
+  },
+  "Gruppo Maletti|I Libyan Mtr Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "Gruppo Maletti|I Libyan Mtr Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Gruppo Maletti|III Libyan Mtr Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Gruppo Maletti|V Libyan Mtr Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Gruppo Maletti|5th Libyan Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "Gruppo Maletti|XVII Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Gruppo Maletti|XIX Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Gruppo Maletti|Sahariano Camel Regt HQ": {
+   "org": "cavalry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "cavalry-regiment"
+   ]
+  },
+  "Gruppo Maletti|1 Sahariano Camel Bn": {
+   "fills": [
+    "cavalry-battalion"
+   ]
+  },
+  "Gruppo Maletti|2 Sahariano Camel Bn": {
+   "fills": [
+    "cavalry-battalion"
+   ]
+  },
+  "Gruppo Maletti|3 Sahariano Camel Bn": {
+   "fills": [
+    "cavalry-battalion"
+   ]
+  },
+  "Gruppo Maletti|1st Maletti Artillery Bn": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "Gruppo Maletti|2nd Maletti Artillery Bn": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "17th \"Pavia\" Division (Semi-motorized)|17th Pavia Div HQ": {
+   "org": "semi-motorised-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "semi-motorised-infantry-division"
+   ]
+  },
+  "17th \"Pavia\" Division (Semi-motorized)|27th Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "17th \"Pavia\" Division (Semi-motorized)|I/27 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "17th \"Pavia\" Division (Semi-motorized)|II/27 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "17th \"Pavia\" Division (Semi-motorized)|III/27 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "17th \"Pavia\" Division (Semi-motorized)|28th Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "17th \"Pavia\" Division (Semi-motorized)|I/28 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "17th \"Pavia\" Division (Semi-motorized)|II/28 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "17th \"Pavia\" Division (Semi-motorized)|III/28 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "17th \"Pavia\" Division (Semi-motorized)|17th Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "17th \"Pavia\" Division (Semi-motorized)|17th Anti-tank Coy": {
+   "fills": [
+    "anti-tank-company"
+   ],
+   "part": [
+    "anti-tank-battalion"
+   ]
+  },
+  "17th \"Pavia\" Division (Semi-motorized)|26th Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "17th \"Pavia\" Division (Semi-motorized)|17th Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "25th \"Bologna\" Division (Semi-motorized)|25th Bologna Div HQ": {
+   "org": "semi-motorised-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "semi-motorised-infantry-division"
+   ]
+  },
+  "25th \"Bologna\" Division (Semi-motorized)|39th Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "25th \"Bologna\" Division (Semi-motorized)|I/39 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "25th \"Bologna\" Division (Semi-motorized)|II/39 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "25th \"Bologna\" Division (Semi-motorized)|III/39 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "25th \"Bologna\" Division (Semi-motorized)|40th Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "25th \"Bologna\" Division (Semi-motorized)|I/40 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "25th \"Bologna\" Division (Semi-motorized)|II/40 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "25th \"Bologna\" Division (Semi-motorized)|III/40 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "25th \"Bologna\" Division (Semi-motorized)|25th Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "25th \"Bologna\" Division (Semi-motorized)|25th Anti-tank Coy": {
+   "fills": [
+    "anti-tank-company"
+   ],
+   "part": [
+    "anti-tank-battalion"
+   ]
+  },
+  "25th \"Bologna\" Division (Semi-motorized)|10th Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "25th \"Bologna\" Division (Semi-motorized)|25th Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|101st Trieste Div HQ": {
+   "org": "motorised-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "motorised-infantry-division"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|65th Regt Mtr HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|I/65 Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|II/65": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|III/65 Heavy Wpns Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|66th Regt Mtr HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|I/66 Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|II/66 Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|III/66 Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|IV/66 Support Coy": {
+   "fills": []
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|9th Bersaglieri Regt HQ": {
+   "org": "bersaglieri-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "bersaglieri-regiment",
+    "infantry-regiment"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|28th Bersaglieri Mtr Bn": {
+   "fills": [
+    "bersaglieri-battalion"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|30th Bersaglieri Mtr Bn": {
+   "fills": [
+    "bersaglieri-battalion"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|32nd Bersaglieri Mitrg Bn": {
+   "fills": [
+    "bersaglieri-battalion"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|40th Heavy Wpns Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|101st Heavy Wpns Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|21st Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|21st Anti-air Gruppo": {
+   "fills": [
+    "anti-aircraft-unit"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|8th Armored Bersaglieri Bn": {
+   "fills": [
+    "armoured-car-battalion"
+   ]
+  },
+  "101st \"Trieste\" Division Fanteria Motorizzate|101st Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "55th \"Savona\" Division (Semi-motorized)|55th Savona Div HQ": {
+   "org": "semi-motorised-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "semi-motorised-infantry-division"
+   ]
+  },
+  "55th \"Savona\" Division (Semi-motorized)|15th Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "55th \"Savona\" Division (Semi-motorized)|I/15 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "55th \"Savona\" Division (Semi-motorized)|II/15 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "55th \"Savona\" Division (Semi-motorized)|III/15 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "55th \"Savona\" Division (Semi-motorized)|16th Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "55th \"Savona\" Division (Semi-motorized)|I/16 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "55th \"Savona\" Division (Semi-motorized)|II/16 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "55th \"Savona\" Division (Semi-motorized)|III/16 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "55th \"Savona\" Division (Semi-motorized)|55th Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "55th \"Savona\" Division (Semi-motorized)|55th Anti-tank Coy": {
+   "fills": [
+    "anti-tank-company"
+   ],
+   "part": [
+    "anti-tank-battalion"
+   ]
+  },
+  "55th \"Savona\" Division (Semi-motorized)|12th Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "55th \"Savona\" Division (Semi-motorized)|55th Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "27th \"Brescia\" Division (Semi-motorized)|27 Brescia Div HQ": {
+   "org": "semi-motorised-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "semi-motorised-infantry-division"
+   ]
+  },
+  "27th \"Brescia\" Division (Semi-motorized)|19th Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "27th \"Brescia\" Division (Semi-motorized)|I/19 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "27th \"Brescia\" Division (Semi-motorized)|II/19 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "27th \"Brescia\" Division (Semi-motorized)|III/19 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "27th \"Brescia\" Division (Semi-motorized)|20th Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "27th \"Brescia\" Division (Semi-motorized)|I/20 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "27th \"Brescia\" Division (Semi-motorized)|II/20 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "27th \"Brescia\" Division (Semi-motorized)|III/20 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "27th \"Brescia\" Division (Semi-motorized)|27th Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "27th \"Brescia\" Division (Semi-motorized)|27th Anti-tank Coy": {
+   "fills": [
+    "anti-tank-company"
+   ],
+   "part": [
+    "anti-tank-battalion"
+   ]
+  },
+  "27th \"Brescia\" Division (Semi-motorized)|57th Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "27th \"Brescia\" Division (Semi-motorized)|27th Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "64th \"Catanzaro\" Division (Semi-motorized)|64th Catanzaro Div HQ": {
+   "org": "semi-motorised-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "semi-motorised-infantry-division"
+   ]
+  },
+  "64th \"Catanzaro\" Division (Semi-motorized)|141st Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "64th \"Catanzaro\" Division (Semi-motorized)|I/141 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "64th \"Catanzaro\" Division (Semi-motorized)|II/141 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "64th \"Catanzaro\" Division (Semi-motorized)|III/141 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "64th \"Catanzaro\" Division (Semi-motorized)|142nd Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "64th \"Catanzaro\" Division (Semi-motorized)|I/142 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "64th \"Catanzaro\" Division (Semi-motorized)|II/142 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "64th \"Catanzaro\" Division (Semi-motorized)|III/142 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "64th \"Catanzaro\" Division (Semi-motorized)|64th Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "64th \"Catanzaro\" Division (Semi-motorized)|64th Anti-tank Coy": {
+   "fills": [
+    "anti-tank-company"
+   ],
+   "part": [
+    "anti-tank-battalion"
+   ]
+  },
+  "64th \"Catanzaro\" Division (Semi-motorized)|203rd Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "64th \"Catanzaro\" Division (Semi-motorized)|64th Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|102nd Trento Div HQ": {
+   "org": "motorised-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "motorised-infantry-division"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|61st Regt Mtr HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|I/61 Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|II/61 Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|III/61": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|62nd Regt Mtr HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|I/62 Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|II/62 Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|III/62 Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|7th Bersaglieri Regt HQ": {
+   "org": "bersaglieri-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "bersaglieri-regiment",
+    "infantry-regiment"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|8th Bersaglieri Mitrg Bn": {
+   "fills": [
+    "bersaglieri-battalion"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|10th Bersaglieri Mtr Bn": {
+   "fills": [
+    "bersaglieri-battalion"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|11th Bersaglieri Mtr Bn": {
+   "fills": [
+    "bersaglieri-battalion"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|551st Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|102nd Anti-tank Bn": {
+   "fills": [
+    "anti-tank-battalion"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|46th Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|51st Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "102nd \"Trento\" Divisione Fanteria Motorizzate|102nd Anti-aircraft Bn": {
+   "fills": [
+    "anti-aircraft-unit"
+   ]
+  },
+  "136th \"Giovani Fascisti\" Divisione Fanteria|136th Giovani Fascisti Div HQ": {
+   "org": "semi-motorised-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "semi-motorised-infantry-division"
+   ]
+  },
+  "136th \"Giovani Fascisti\" Divisione Fanteria|136th Fanteria Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "136th \"Giovani Fascisti\" Divisione Fanteria|I/136 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "136th \"Giovani Fascisti\" Divisione Fanteria|II/136 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "136th \"Giovani Fascisti\" Divisione Fanteria|III/136 Heavy Wpns Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "136th \"Giovani Fascisti\" Divisione Fanteria|136th Artiglieria Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "185th \"Folgore\" Division|185th Folgore Div HQ": {
+   "org": "libyan-or-parachute-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "libyan-or-parachute-infantry-division"
+   ]
+  },
+  "185th \"Folgore\" Division|186th Airborne Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "185th \"Folgore\" Division|V/186 Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "185th \"Folgore\" Division|VI/186 Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "185th \"Folgore\" Division|VII/186 Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "185th \"Folgore\" Division|187th Airborne Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "185th \"Folgore\" Division|II/187 Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "185th \"Folgore\" Division|IV/187 Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "185th \"Folgore\" Division|IX/187 Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "185th \"Folgore\" Division|185th Artigliera Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Raggruppamento Esplorante del Corpo Di Manovra (RECAM)|RECAM HQ": {
+   "org": "recam",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "recam"
+   ]
+  },
+  "Raggruppamento Esplorante del Corpo Di Manovra (RECAM)|R. Gessi PAI Bn": {
+   "fills": [
+    "armoured-car-battalion"
+   ]
+  },
+  "Raggruppamento Esplorante del Corpo Di Manovra (RECAM)|I/Santamaria Machinegun Coy": {
+   "fills": [
+    "motorised-machinegun-company"
+   ]
+  },
+  "Raggruppamento Esplorante del Corpo Di Manovra (RECAM)|RECAM Artiglierie Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Raggruppamento Esplorante del Corpo Di Manovra (RECAM)|31 Guastatori Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "The Saharan Detachment|Saharan Detachment HQ": {
+   "org": "sahara-detachment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "sahara-detachment"
+   ]
+  },
+  "The Saharan Detachment|1 Saharan/Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "The Saharan Detachment|2 Saharan/Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "The Saharan Detachment|Sahara Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "The Saharan Detachment|Sahara Mtr Machinegun Coy": {
+   "fills": [
+    "motorised-machinegun-company"
+   ]
+  },
+  "The Saharan Detachment|Saharan Artillery Battery": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "The Saharan Detachment|Meharisiti Camel Cavalry": {
+   "fills": [
+    "cavalry-battalion"
+   ]
+  },
+  "Benghazi Garrison|II Libyan Coastal Defense Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Benghazi Garrison|VII Coastal Defense Arty/AA Group": {
+   "fills": [
+    "anti-aircraft-unit"
+   ]
+  },
+  "Benghazi Garrison|XX Corps Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Benghazi Garrison|VIII/II Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "The Tobruk Garrison|31st Gaf S di C HQ": {
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": []
+  },
+  "The Tobruk Garrison|I/31 Gaf S di C Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "The Tobruk Garrison|II/31 Gaf S di C Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "The Tobruk Garrison|III/31 Gaf S di C Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "The Tobruk Garrison|32nd Gaf S di C HQ": {
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": []
+  },
+  "The Tobruk Garrison|I/32 Gaf S di C Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "The Tobruk Garrison|II/32 Gaf S di C Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "The Tobruk Garrison|III/32 Gaf S di C Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "The Tobruk Garrison|Marine Regimental HQ": {
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": []
+  },
+  "The Tobruk Garrison|1st Marine Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "The Tobruk Garrison|2nd Marine Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "The Tobruk Garrison|3rd Marine Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "The Tobruk Garrison|XXXI Libyan Coast Def Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "The Tobruk Garrison|5th Artiglieri Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "The Tobruk Garrison|6th Artiglieri Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "The Tobruk Garrison|7th Artiglieri Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "The Tobruk Garrison|1st Tobruk CD Arty Group": {
+   "fills": []
+  },
+  "The Tobruk Garrison|2nd Tobruk CD Arty Group": {
+   "fills": []
+  },
+  "The Tobruk Garrison|3rd Tobruk CD Arty Group": {
+   "fills": []
+  },
+  "The Tobruk Garrison|4th Tobruk CD Arty Group": {
+   "fills": []
+  },
+  "The Tobruk Garrison|5th Tobruk CD Arty Group": {
+   "fills": []
+  },
+  "The Tobruk Garrison|Tobruk Light AA Bn": {
+   "fills": [
+    "anti-aircraft-unit"
+   ]
+  },
+  "Bardia Garrison|30th Gaf. S. di C. HQ": {
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": []
+  },
+  "Bardia Garrison|I/30 Gaf. S. di C. Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Bardia Garrison|II/30 Gaf. S. di C. Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Bardia Garrison|III/30 Gaf. S. di C. Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Bardia Garrison|VEC Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "Bardia Garrison|30 Gaf Antitank Bn": {
+   "fills": [
+    "anti-tank-battalion"
+   ]
+  },
+  "Bardia Garrison|8th Gaf S di C Arty Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Bardia Garrison|9th Gaf S di C Arty Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Bardia Garrison|10th Gaf S di C Arty Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Bardia Garrison|V Coastal Defense Arty Group": {
+   "fills": []
+  },
+  "Bardia Garrison|XVII Anti-air Group": {
+   "fills": [
+    "anti-aircraft-unit"
+   ]
+  },
+  "Derna Garrison|54th Territorial Inf. Regt": {
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "Derna Garrison|IV Coastal Def Arty Group": {
+   "fills": []
+  },
+  "Derna Garrison|VI Coastal Def Arty Group": {
+   "fills": []
+  },
+  "Derna Garrison|XV Coastal Def AA Group": {
+   "fills": [
+    "anti-aircraft-unit"
+   ]
+  },
+  "Giariabub Oasis Complex Garrison|Giariabub Oasis Mtr MG Bn": {
+   "fills": [
+    "motorised-machinegun-company"
+   ]
+  },
+  "Giariabub Oasis Complex Garrison|Giariabub Oasis Infantry Bn": {
+   "fills": []
+  },
+  "Giariabub Oasis Complex Garrison|Giariabub Oasis MG Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "Giariabub Oasis Complex Garrison|Giariabub Oasis Anti-tank Coy": {
+   "fills": [
+    "anti-tank-company"
+   ],
+   "part": [
+    "anti-tank-battalion"
+   ]
+  },
+  "Giariabub Oasis Complex Garrison|Giariabub Oasis Artillery Bty": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "Giariabub Oasis Complex Garrison|Giariabub Oasis Anti-Air Bty": {
+   "fills": [
+    "anti-aircraft-unit"
+   ]
+  },
+  "Minor Garrison Units|Sceferzen Oasis Garrison Bn": {
+   "fills": []
+  },
+  "Minor Garrison Units|Fort Maddalenna Garrison Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Minor Garrison Units|EGUG Garrison Bn": {
+   "fills": []
+  },
+  "Minor Garrison Units|Benina AA Battery": {
+   "fills": [
+    "anti-aircraft-unit"
+   ]
+  },
+  "Minor Garrison Units|Mechili Garrison Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Minor Garrison Units|Soluch Garrison AT Coy": {
+   "fills": [
+    "anti-tank-company"
+   ],
+   "part": [
+    "anti-tank-battalion"
+   ]
+  },
+  "Minor Garrison Units|Soluch Garrison Arty Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Armored Units (Italian)|I(L) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "Unassigned Armored Units (Italian)|II(L) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "Unassigned Armored Units (Italian)|III(M) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "Unassigned Armored Units (Italian)|IV(M) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "Unassigned Armored Units (Italian)|V(M) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "Unassigned Armored Units (Italian)|XIII(M) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "Unassigned Armored Units (Italian)|XXI(M) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "Unassigned Armored Units (Italian)|LI(M) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "Unassigned Armored Units (Italian)|LII(M) Tank Bn": {
+   "fills": [
+    "tank-battalion"
+   ]
+  },
+  "Assigned Units without a Parent Formation (Italian)|XVIII Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Assigned Units without a Parent Formation (Italian)|XXXII Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Assigned Units without a Parent Formation (Italian)|XXXIII Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Assigned Units without a Parent Formation (Italian)|XXXIV Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Assigned Units without a Parent Formation (Italian)|XXXV Libyan Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Assigned Units without a Parent Formation (Italian)|2/87 Fanterie Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Assigned Units without a Parent Formation (Italian)|1/78 Fanterie Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Assigned Units without a Parent Formation (Italian)|III/133 Fanterie Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Unassigned Infantry and Reconnaissance Units (Italian)|10th Bersaglieri Regt HQ": {
+   "org": "bersaglieri-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "bersaglieri-regiment",
+    "infantry-regiment"
+   ]
+  },
+  "Unassigned Infantry and Reconnaissance Units (Italian)|16th Bersaglieri Mtr Bn": {
+   "fills": [
+    "bersaglieri-battalion"
+   ]
+  },
+  "Unassigned Infantry and Reconnaissance Units (Italian)|34th Bersaglieri Mtr Bn": {
+   "fills": [
+    "bersaglieri-battalion"
+   ]
+  },
+  "Unassigned Infantry and Reconnaissance Units (Italian)|35th Bersaglieri Mtr Bn": {
+   "fills": [
+    "bersaglieri-battalion"
+   ]
+  },
+  "Unassigned Infantry and Reconnaissance Units (Italian)|22nd Bersaglieri Mitrg Coy": {
+   "fills": [
+    "bersaglieri-motorcycle-recce-company"
+   ]
+  },
+  "Unassigned Infantry and Reconnaissance Units (Italian)|5th Desert Patrol": {
+   "fills": []
+  },
+  "Unassigned Infantry and Reconnaissance Units (Italian)|23rd Desert Patrol": {
+   "fills": []
+  },
+  "Unassigned Infantry and Reconnaissance Units (Italian)|Libyan Parachute Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "Unassigned Infantry and Reconnaissance Units (Italian)|1st Libyan Parachute Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Unassigned Infantry and Reconnaissance Units (Italian)|1st Carabinieri (CCRR) Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Unassigned Infantry and Reconnaissance Units (Italian)|4th Fanterie Mtr Regt": {
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "Unassigned Infantry and Reconnaissance Units (Italian)|IV Genoa Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "Unassigned Infantry and Reconnaissance Units (Italian)|VI Aosta Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|6th Gaf S di C Arty Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|16th Gaf S di C Arty Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|22nd Gaf S di C Arty Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|42nd Gaf S di C Arty Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|350th Gaf S di C Arty Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|131st Artiglieri Bn": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|147th Artiglieri Bn": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|DLIV Articelere Bn": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|DLVI Articelere Bn": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|5th Bn, 1st Artiglieri": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|2nd Bn, 24th Artiglieri": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|I Articelere Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|II Articelere Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|1st Bn, 1 Arty Rgppmnto": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|2nd Bn, 1 Arty Rgppmnto": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|3rd Bn, 1 Arty Rgppmnto": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|4th Bn, 1 Arty Rgppmnto": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|1st Bn, 2 Arty Rgppmnto": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|2nd Bn, 2 Arty Rgppmnto": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|3rd Bn, 2 Arty Rgppmnto": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|4th Bn, 2 Arty Rgppmnto": {
+   "fills": [
+    "artillery-battalion"
+   ],
+   "part": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|X Corps Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|XXI Corps Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|XXII Corps Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|XXIII Corps Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|XXV Corps Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "Unassigned Gun Units (Italian)|XXVI Corps Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "1st CCNN (\"23rd March\") Division|1st CCNN Div HQ": {
+   "org": "semi-motorised-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "semi-motorised-infantry-division"
+   ]
+  },
+  "1st CCNN (\"23rd March\") Division|219th Legion HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "1st CCNN (\"23rd March\") Division|129th Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "1st CCNN (\"23rd March\") Division|133rd Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "1st CCNN (\"23rd March\") Division|146th Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "1st CCNN (\"23rd March\") Division|233rd Legion HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "1st CCNN (\"23rd March\") Division|114th Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "1st CCNN (\"23rd March\") Division|116th Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "1st CCNN (\"23rd March\") Division|118th Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "1st CCNN (\"23rd March\") Division|201st Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "1st CCNN (\"23rd March\") Division|201st Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "1st CCNN (\"23rd March\") Division|201st Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "1st CCNN (\"23rd March\") Division|201st Bersaglieri Mitrg Coy": {
+   "fills": [
+    "bersaglieri-motorcycle-recce-company"
+   ]
+  },
+  "2nd CCNN (\"28th October\") Division|2nd CCNN Div HQ": {
+   "org": "semi-motorised-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "semi-motorised-infantry-division"
+   ]
+  },
+  "2nd CCNN (\"28th October\") Division|238th Legion HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "2nd CCNN (\"28th October\") Division|138th Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "2nd CCNN (\"28th October\") Division|140th Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "2nd CCNN (\"28th October\") Division|145th Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "2nd CCNN (\"28th October\") Division|231st Legion HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "2nd CCNN (\"28th October\") Division|131st Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "2nd CCNN (\"28th October\") Division|132nd Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "2nd CCNN (\"28th October\") Division|135th Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "2nd CCNN (\"28th October\") Division|202nd Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "2nd CCNN (\"28th October\") Division|202nd Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "2nd CCNN (\"28th October\") Division|202nd Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "2nd CCNN (\"28th October\") Division|202nd Bersaglieri Mitrg Coy": {
+   "fills": [
+    "bersaglieri-motorcycle-recce-company"
+   ]
+  },
+  "3rd CCNN (\"21st April\") Division|250th Legion HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "3rd CCNN (\"21st April\") Division|81st Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "3rd CCNN (\"21st April\") Division|156th Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "3rd CCNN (\"21st April\") Division|158th Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "3rd CCNN (\"21st April\") Division|203rd Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "3rd CCNN (\"21st April\") Division|214th Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "3rd CCNN (\"21st April\") Division|203rd Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "4th CCNN (\"3 January\") Division|4th CCNN Div HQ": {
+   "org": "semi-motorised-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "semi-motorised-infantry-division"
+   ]
+  },
+  "4th CCNN (\"3 January\") Division|240th Legion HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "4th CCNN (\"3 January\") Division|70th Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "4th CCNN (\"3 January\") Division|119th Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "4th CCNN (\"3 January\") Division|176th Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "4th CCNN (\"3 January\") Division|270th Legion HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "4th CCNN (\"3 January\") Division|3rd Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "4th CCNN (\"3 January\") Division|17th Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "4th CCNN (\"3 January\") Division|170th Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "4th CCNN (\"3 January\") Division|204th Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "4th CCNN (\"3 January\") Division|204th Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "4th CCNN (\"3 January\") Division|204th Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "Unassigned Blackshirt Units|7th CCNN Legion HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "Unassigned Blackshirt Units|7th CCNN Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Unassigned Blackshirt Units|9th CCNN Legion HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "Unassigned Blackshirt Units|59th CCNN Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Unassigned Blackshirt Units|60th CCNN Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Unassigned Blackshirt Units|32nd CCNN Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Unassigned Blackshirt Units|33rd CCNN Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Unassigned Blackshirt Units|56th CCNN Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "Unassigned Blackshirt Units|140th CCNN Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "61 Sirte|61 Sirte Div HQ": {
+   "org": "semi-motorised-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "semi-motorised-infantry-division"
+   ]
+  },
+  "61 Sirte|69 Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "61 Sirte|70 Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "61 Sirte|I/69 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "61 Sirte|II/69 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "61 Sirte|III/69 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "61 Sirte|I/70 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "61 Sirte|II/70 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "61 Sirte|III/70 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "61 Sirte|61 Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "61 Sirte|61 Anti-tank Coy": {
+   "fills": [
+    "anti-tank-company"
+   ],
+   "part": [
+    "anti-tank-battalion"
+   ]
+  },
+  "61 Sirte|43 Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "61 Sirte|61 Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "61 Sirte|61 Bersaglieri Coy": {
+   "fills": [
+    "bersaglieri-motorcycle-recce-company"
+   ]
+  },
+  "62 Marmarica|62 Marmarica Div HQ": {
+   "org": "semi-motorised-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "semi-motorised-infantry-division"
+   ]
+  },
+  "62 Marmarica|115 Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "62 Marmarica|116 Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "62 Marmarica|I/115 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "62 Marmarica|II/115 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "62 Marmarica|III/115 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "62 Marmarica|I/116 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "62 Marmarica|II/116 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "62 Marmarica|III/116 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "62 Marmarica|62 Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "62 Marmarica|62 Anti-tank Coy": {
+   "fills": [
+    "anti-tank-company"
+   ],
+   "part": [
+    "anti-tank-battalion"
+   ]
+  },
+  "62 Marmarica|44 Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "62 Marmarica|62 Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "63 Cirene|63 Cirene Div HQ": {
+   "org": "semi-motorised-infantry-division",
+   "cap": [
+    "infantry-division"
+   ],
+   "fills": [
+    "semi-motorised-infantry-division"
+   ]
+  },
+  "63 Cirene|157 Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "63 Cirene|158 Infantry Regt HQ": {
+   "org": "infantry-regiment",
+   "cap": [
+    "brigade-or-regiment"
+   ],
+   "fills": [
+    "infantry-regiment"
+   ]
+  },
+  "63 Cirene|I/157 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "63 Cirene|II/157 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "63 Cirene|III/157 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "63 Cirene|I/158 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "63 Cirene|II/158 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "63 Cirene|III/158 Infantry Bn": {
+   "fills": [
+    "infantry-battalion"
+   ]
+  },
+  "63 Cirene|63 Machinegun Bn": {
+   "fills": [
+    "machinegun-battalion"
+   ]
+  },
+  "63 Cirene|63 Anti-tank Coy": {
+   "fills": [
+    "anti-tank-company"
+   ],
+   "part": [
+    "anti-tank-battalion"
+   ]
+  },
+  "63 Cirene|45 Artillery Regt": {
+   "fills": [
+    "artillery-regiment"
+   ]
+  },
+  "63 Cirene|63 Engineer Bn": {
+   "fills": [
+    "engineer-battalion"
+   ]
+  },
+  "63 Cirene|63 Bersaglieri Coy": {
+   "fills": [
+    "bersaglieri-motorcycle-recce-company"
+   ]
+  }
+ }
+}

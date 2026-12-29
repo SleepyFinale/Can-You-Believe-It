@@ -5,7 +5,7 @@ window.CNAPatrolUI = function (h) {
   const LEVEL = { stop: "Needed", illegal: "Not allowed", cost: "Limit", note: "Note", unknown: "Check" }, pct = (x) => (x > 0 && x < 0.005 ? "<1%" : `${Math.round(100 * x)}%`);
   const row = () => ({ name: "", type: "infantry", mot: false, toe: "" }), dice = () => ({ dieS: "", dieR: "", dieO: "", lose: {}, seen: [], hold: "", men: true, skip: {}, tell: {}, hit: "" });
   const fresh = () => ({ who: "out", out: { hex: "", use: {}, bare: false, shelled: false, ...dice() }, in: { hex: "", points: 1, recce: false, shelled: false, ...dice() }, by: { hex: "", ...row() }, dummy: { hex: "", name: "" } });
-  let s = fresh(), last = "", seen = {};
+  let s = fresh(), last = "", seen = {}; const raids = window.CNARaidUI ? window.CNARaidUI(h) : null;
   const at = (p) => `data-vf="${esc(p)}" data-k="v${esc(p)}"`, val = (p) => p.split(".").reduce((o, k) => (o == null ? o : o[k]), s);
   const sel = (p, label, list) => `<label class="f">${label}<select ${at(p)}>${opts(list, val(p))}</select></label>`, tick = (p, label) => check(at(p), val(p), label), hexBox = (p, label, ph = "") => `<label class="f">${label}<input class="hex" maxlength="6" ${at(p)} placeholder="${esc(ph)}" value="${esc(val(p))}"></label>`;
   const num = (p, label, o = "") => `<label class="f">${label}<input type="number" min="0" ${at(p)} ${o} value="${esc(val(p) == null ? "" : val(p))}"></label>`, name = (p, label) => `<label class="f">${label}<input list="foes" maxlength="60" ${at(p)} value="${esc(val(p))}"></label>`;
@@ -68,20 +68,21 @@ window.CNAPatrolUI = function (h) {
   let foes = null, foesFor = "";
   function tab() {
     const g = game(); sync(g); if (foesFor !== g.side) { foesFor = g.side; foes = `<datalist id="foes">${Object.values(REF.units).filter((u) => u.side !== g.side).map((u) => `<option value="${esc(u.name)}">`).join("")}</datalist>`; }
-    return `${foes}<div class="row views">${[["out", "We patrol"], ["in", "The enemy patrols us"]].map(([k, t]) => `<button data-act="v-who" data-id="${k}" data-k="vw${k}" aria-pressed="${s.who === k}">${t}</button>`).join("")}</div><div class="cols two"><section class="panel">${s.who === "out" ? out(g) : facing(g)}</section><div class="stackcol">${known(g)}${dummies(g)}</div></div>`;
+    return `${foes}<div class="row views">${[["out", "We patrol"], ["in", "The enemy patrols us"], ["raid", "Raiders and commandos"]].map(([k, t]) => `<button data-act="v-who" data-id="${k}" data-k="vw${k}" aria-pressed="${s.who === k}">${t}</button>`).join("")}</div>${s.who === "raid" ? raids.tab() : `<div class="cols two"><section class="panel">${s.who === "out" ? out(g) : facing(g)}</section><div class="stackcol">${known(g)}${dummies(g)}</div></div>`}`;
   }
 
   const safe = (fn) => (x) => { try { fn(x); } catch (e) { toast(e.message); } };
   return {
     tab,
     act: {
+      ...(raids ? raids.act : {}),
       "v-who": (k) => { s.who = k; h.render(); }, "v-more": () => { s.out.seen.push(row()); h.render(); },
       "v-roll": (p) => { const [k, d] = p.split("."); s[k][d] = 1 + Math.floor(Math.random() * 6); h.render(); },
       "v-do": safe((k) => { const a = jobs[k](), bad = broken(a); if (bad && bad !== seen[k]) { h.render(); return toast(a.issues.find((i) => i.level === "illegal").text); } const next = E.enact(game(), a); s[k] = k === "in" ? { ...fresh().in, hex: s.in.hex } : fresh()[k]; setGame(next); toast("Recorded. Undo takes it back."); }),
       "v-forget": safe((id) => setGame(E.enact(game(), E.forgetEnemy(game(), id)))), "v-drop": safe((id) => setGame(E.enact(game(), E.dropDummy(game(), id)))),
     },
     change(el) {
-      const d = el.dataset, g = game();
+      const d = el.dataset, g = game(); if (raids && raids.change(el)) return true;
       if (d.vtell) { if (el.checked) { const x = E.mayTell(g, s.in.hex, s.in.skip).ruled.find((y) => y.id === d.vtell); s.in.tell[d.vtell] = x && x.toe != null ? x.toe : 6; } else delete s.in.tell[d.vtell]; h.later(); return true; }
       if (!d.vf) return false;
       const v = el.type === "checkbox" ? el.checked : el.type === "number" ? (el.value === "" ? "" : Math.max(0, +el.value || 0)) : /\.die.$|\.points$/.test(d.vf) ? (el.value === "" ? "" : +el.value) : el.value;

@@ -80,3 +80,5 @@ dialog { border: 1px solid var(--line); border-radius: 8px; background: var(--pa
 #toast { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--ground); padding: .5rem 1rem; border-radius: 5px; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 90vw; } #toast.on { opacity: 1; }
 .home { max-width: 52rem; margin: 6vh auto; padding: 0 1rem; } .home h1 { font-size: 2.1rem; } .game { display: flex; gap: .8rem; align-items: center; padding: .7rem 0; border-bottom: 1px solid var(--line); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+#map { width: 100%; height: calc(100vh - 13rem); min-height: 22rem; border: 1px solid var(--line); border-radius: 6px; cursor: grab; touch-action: none; display: block; } #map:active { cursor: grabbing; }
+.mapbar { margin-bottom: .7rem; align-items: flex-end; } .mapcols { grid-template-columns: minmax(0, 1fr) 24rem; } @media (max-width: 1000px) { .mapcols { grid-template-columns: minmax(0, 1fr); } #map { height: 60vh; } }

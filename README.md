@@ -15,7 +15,7 @@ There is nothing to install or build. Download or clone this repository, then do
 - **Simplest:** open `app/index.html` in your browser.
 - **As a local web page:** with Python 3 installed, run this in the repository folder, then open <http://localhost:8137>.
 
-  ```
+  ``` py
   python -m http.server 8137 --bind 127.0.0.1 --directory app
   ```
 
@@ -39,7 +39,7 @@ The [player's guide](docs/guide.md) explains every page.
 ## What it does
 
 | Page | For |
-|---|---|
+| ---- | --- |
 | Set-up | Placing a scenario's units, trucks, dumps and air facilities |
 | This turn | Sequence of play, what needs attention, your own dated notes, initiative, Reserve, dice, arrivals |
 | Plan a move | Route finding, CP, fuel, water, breakdown odds, rule checks, comparing two plans |
@@ -68,7 +68,7 @@ The guide lists [what the app does not work out](docs/guide.md#what-the-app-does
 
 Plain JavaScript, no framework, no build step. To run the tests, which need Python 3 and Edge or Chrome:
 
-```
+``` py
 python tools/run_tests.py
 ```
 

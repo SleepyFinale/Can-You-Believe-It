@@ -82,5 +82,57 @@
     }
     return { steps: out, startTerrain: hexes[hexes.length - 1].terrain, turned: [...turned] };
   }
-  Object.assign(E, { wayBack, armyRows, ARMY_FILTERS: FILTERS, distribute, canLoad, outlook, suppliesShort: some });
+  /* ---------- who is on the books, and under whom (4.43, 19.6, 20.1) ---------- */
+  const setPlace = (x, at) => { x.hex = validHex(at) ? at : ""; if (!at || validHex(at)) delete x.camp; else x.camp = at; }, placeOf = (g, u) => { const t = topOf(g, u), h = normHex(t.hex); return validHex(h) ? h : t.camp || ""; };
+  function charge(n, id, cp) { const u = n.units[id], m = E.inPlace(n, id).find((x) => x.u.id === id), dp = E.dpFor(E.workCpa(n, id), spent(u), cp); u.stage.own += cp; u.coh -= dp; if (m && E.rides(m)) u.stage.rode = (u.stage.rode || 0) + cp; }
+  /** Units from the charts come on the books at `at`, a hex or a box off the map, at printed strength with full tanks. `link` puts them under their own headquarters, new or already there. */
+  function arrive(game, { keys, at = "", schooled = false, link = true }) {
+    const [issues, add] = E.issueList(), place = validHex(normHex(at)) ? normHex(at) : at, have = new Set(Object.values(game.units).map((u) => u.ref)), twice = keys.filter((k) => have.has(k)); if (!keys.length) add("stop", "Choose who arrives."); if (keys.some((k) => !REF.units[k])) add("stop", "The charts have no such unit.");
+    if (twice.length) add("stop", `${REF.units[twice[0]].name} is already on the books.`); if (place && !validHex(place) && !(game.side === "ax" && ["Tripoli", "Tunis"].includes(place))) add("stop", "Hex numbers are a map letter A to E and four digits, such as C4807.");
+    const early = keys.filter((k) => { const d = REF.units[k] && E.arrivalOf(game, k); return Array.isArray(d) && 3 * d[0] + d[1] > 3 * game.gt + game.ops; }); if (early.length) add("note", `${some(early.length, "unit")} not due yet.`, "4.43");
+    return E.action(game, `Added ${some(keys.length, "unit")}${place ? ` at ${place}` : ""}`, issues, (n, lines) => {
+      const ids = {}; for (const u of Object.values(n.units)) for (const k of [...(u.asRef || []), u.ref]) if (k) ids[k] = u.id;
+      for (const k of keys) { const u = E.makeUnit(k, `u${++n.seq}`); setPlace(u, place); if (!schooled) E.untrain(u); else if (REF.units[k].trainedCode) E.graduate(u, []); u.fuel = E.tankCapacity(u, n.rulings); n.units[u.id] = u; ids[k] = u.id; }
+      if (link) for (const k of keys) { const p = n.units[ids[E.parentRef(k, n.gt, n.ops)]], u = n.units[ids[k]]; if (p && p !== u && placeOf(n, p) === place && !topOf(n, p).trip && topOf(n, p).id !== u.id) u.parent = p.id; }
+      lines.push(...keys.slice(0, 40).map((k) => REF.units[k].name));
+    }, { keys });
+  }
+  /** 1 CP to each when the unit is assigned there, otherwise 2 (19.6). */
+  function attach(game, { id, hq, pay = true }) {
+    const [issues, add] = E.issueList(), u = game.units[id], h = game.units[hq], own = u && u.ref && E.parentRef(u.ref, game.gt, game.ops), cp = h && own && [h.ref, ...(h.asRef || [])].includes(own) ? 1 : 2; if (!u || !h || u === h || !h.hq) add("stop", "Choose a unit and a headquarters.");
+    else { if (!E.samePlace(game, u, h) || !!topOf(game, u).trip !== !!topOf(game, h).trip) add("stop", "They must be in the same hex, or the same place off the map."); if (E.membersOf(game, id).some((x) => x.id === hq)) add("stop", `${h.name} is under ${u.name}.`); if (u.parent) add("stop", `${u.name} is attached already. Detach it first.`);
+      if (pay) for (const x of [u, h]) { const dp = E.cohLoss(x, E.workCpa(game, x.id), cp); if (dp) add("cost", `${x.name} goes over its CPA: ${fmt(dp)} Disorganization.`, "6.21"); if (x.flags.working) add("cost", `${x.name} is building. Spending CP makes this stage not count for the work.`, "24.12"); } }
+    return E.action(game, u && h ? `${u.name} attached to ${h.name}` : "Attach", issues, (n, lines) => { if (pay) { charge(n, hq, cp); charge(n, id, cp); } n.units[id].parent = hq; delete n.units[id].trip; lines.push(pay ? `${fmt(cp)} CP to each` : "No CP charged"); }, { cp });
+  }
+  function detach(game, { id, pay = true }) {
+    const [issues, add] = E.issueList(), u = game.units[id], h = u && game.units[u.parent]; if (!h) add("stop", "Choose an attached unit."); else if (pay) for (const x of [u, h]) if (x.flags.working) add("cost", `${x.name} is building. Spending CP makes this stage not count for the work.`, "24.12");
+    return E.action(game, h ? `${u.name} detached from ${h.name}` : "Detach", issues, (n, lines) => { const x = n.units[id], t = topOf(game, u).trip, at = placeOf(game, u); if (pay) { charge(n, h.id, 1); charge(n, id, 1); } x.parent = null; setPlace(x, at); if (t) x.trip = { ...t }; lines.push(pay ? "1 CP to each" : "No CP charged"); });
+  }
+  /** Those chosen for a withdrawal, when a unit on the list goes and others stand for it (20.83). */
+  function repick(n, id, by) { const picks = (n.gone || {}).picks || {}; for (const [k, l] of Object.entries(picks)) if (Array.isArray(l) && l.includes(id)) picks[k] = [...new Set(l.flatMap((x) => (x === id ? by : [x])))]; }
+  /** A counter that has only just come may be swapped in anywhere. One with trucks, cargo or CP spent has to be on the spot. */
+  const canReplace = (game, a, b) => E.samePlace(game, a, b) || (!E.truckTotal(b) && !SUPPLIES.some((s) => b.cargo[s] > 0) && !spent(b) && !b.stage.moved && !b.flags.working && !b.flags.pinned && ["none", undefined].includes(b.stage.contact) && b.coh >= 0);
+  /** The schedule exchanges a headquarters for another: the new one takes over everything (4.43). `to` is a unit on the books or a chart key. */
+  function exchangeHq(game, { from, to }) {
+    const [issues, add] = E.issueList(), a = game.units[from], b = game.units[to] || null, r = b ? null : REF.units[to], name = b ? b.name : r ? r.name : ""; if (!a || !a.hq || !name || !(b ? b.hq : r.hq) || a === b) add("stop", "Choose two headquarters.");
+    if (!b && r && Object.values(game.units).some((u) => u.ref === to)) add("stop", `${name} is already on the books.`); if (a && b && E.membersOf(game, b.id).length > 1) add("illegal", `${name} has units of its own.`); if (a && b && E.membersOf(game, a.id).some((u) => u.id === b.id)) add("stop", `${name} is under ${a.name}. Detach it first.`);
+    if (a && b && a !== b && !canReplace(game, a, b)) add("stop", `${name} must be in the same place as ${a.name}, or have only just come.`); if (a && b && E.membersOf(game, b.id).some((u) => u.id === a.id)) add("stop", `${a.name} is under ${name}. Detach it first.`); if (b && b.flags.working) add("illegal", `${name} is building. Stop the work first.`, "24.12");
+    const key = b ? b.ref : to; if (REF.units[key] && Array.isArray(E.arrivalOf(game, key))) { const d = E.arrivalOf(game, key); if (3 * d[0] + d[1] > 3 * game.gt + game.ops) add("illegal", `${name} arrives in Game-Turn ${d[0]}, stage ${d[1] || 1}.`, "4.43"); }
+    return E.action(game, a && name ? `${name} replaces ${a.name}` : "Exchange a headquarters", issues, (n, lines) => {
+      const x = n.units[from], y = b ? n.units[to] : E.makeUnit(to, `u${++n.seq}`); n.units[y.id] = y; if (!b) { E.untrain(y); y.fuel = 0; }
+      for (const t of E.TRUCKS) y.trucks[t] += x.trucks[t]; for (const s of SUPPLIES) y.cargo[s] = (y.cargo[s] || 0) + (x.cargo[s] || 0);
+      const did = y.stage, flags = y.flags, coh = b ? y.coh : 0, was = b ? [y.short || 0, y.dry || 0] : [0, 0], had = E.toeOf(y); if (!had || had + E.toeOf(x) <= (y.max || 0)) for (const g of x.groups) { const m = y.groups.find((q) => q.w === g.w && !E.inParen(y, q)); if (m) m.toe += g.toe; else y.groups.push(E.clone(g)); } else if (E.toeOf(x)) lines.push(`${name} has its own TOE points and no room for those of ${x.name}, which are lost`);
+      Object.assign(y, { hex: x.hex, parent: x.parent, asRef: [...new Set([...(y.asRef || []), ...(x.asRef || []), x.ref])].filter(Boolean), carry: x.carry, coh: x.coh, short: x.short, dry: x.dry, stage: E.clone(x.stage), flags: E.clone(x.flags) }); for (const k of ["camp", "trip"]) if (x[k]) y[k] = E.clone(x[k]); else delete y[k];
+      if (b) for (const k of ["own", "enemy", "bp", "bpLight", "moveCp"]) y.stage[k] = Math.max(y.stage[k] || 0, did[k] || 0); if (b) { for (const [k, v] of Object.entries(flags)) if (v === true) y.flags[k] = true; y.coh = Math.min(y.coh, coh); y.short = Math.max(y.short || 0, was[0]); y.dry = Math.max(y.dry || 0, was[1]); if (did.contact === "engaged" || (did.contact === "contact" && y.stage.contact !== "engaged")) y.stage.contact = did.contact; } if (b && (did.moved || did.boxed)) for (const k of ["moved", "boxed"]) y.stage[k] = y.stage[k] || did[k];
+      repick(n, from, [y.id]); for (const u of Object.values(n.units)) if (u.forId === from) u.forId = y.id;
+      for (const u of Object.values(n.units)) if (u.parent === from) u.parent = y.id; for (const j of (n.works || {}).jobs || []) if (j.crew) j.crew = j.crew.map((c) => (c === from ? y.id : c)); E.forget(n, [x]); delete n.units[from]; y.fuel = Math.min(E.tankCapacity(y, n.rulings), (y.fuel || 0) + (x.fuel || 0)); lines.push("It takes over the units, trucks, cargo and CP spent");
+    });
+  }
+  /** A headquarters leaves the game and its units stay. */
+  function disband(game, id) {
+    const [issues, add] = E.issueList(), u = game.units[id]; if (!u || !u.hq) add("stop", "Choose a headquarters."); else if (E.truckTotal(u) || SUPPLIES.some((s) => u.cargo[s] > 0)) add("stop", "Hand over its trucks and cargo first."); if (u && u.flags.working) add("illegal", "It is building. Stop the work first.", "24.12");
+    return E.action(game, u ? `${u.name} is disbanded` : "Disband", issues, (n, lines) => { const at = placeOf(game, u), t = topOf(game, u).trip, up = u.parent && n.units[u.parent] ? u.parent : null, kids = Object.values(n.units).filter((x) => x.parent === id); for (const x of kids) { x.parent = up; setPlace(x, at); if (t && !up) x.trip = { ...t }; } repick(n, id, kids.map((x) => x.id)); E.forget(n, [n.units[id]]); delete n.units[id]; lines.push(kids.length ? `${kids.map((x) => x.name).join(", ")} ${up ? `now under ${game.units[up].name}` : "on their own"}` : "It had no units"); });
+  }
+
+  Object.assign(E, { canReplace, arrive, attach, detach, exchangeHq, disband, wayBack, armyRows, ARMY_FILTERS: FILTERS, distribute, canLoad, outlook, suppliesShort: some });
 })(typeof window !== "undefined" ? window : globalThis);

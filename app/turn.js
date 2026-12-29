@@ -112,7 +112,9 @@
     group(units.filter((u) => u.stage.contact === "engaged"), "note", "Engaged. Leaving costs 4 CP.", "8.66");
     group(units.filter((u) => SUPPLIES.some((s) => u.cargo[s] > 0) && E.truckLoad(u.cargo, u.trucks) > 1 + 1e-9), "illegal", "carries more than its trucks can hold.", "54.2");
     group(units.filter((u) => !u.parent && u.cls !== "convoy" && !hexOf(u) && !u.camp), "note", "not placed in a hex.", null);
-    group(units.filter((u) => u.gap && !u.groups.length), "note", "no printed strength. Enter it by hand.", null);
+    const blank = new Set(E.blankUnits(game).map((u) => u.id)), bare = units.filter((u) => u.gap && !u.groups.length);
+    group(bare.filter((u) => !blank.has(u.id)), "note", "no printed strength. Enter it by hand.", null);
+    group(bare.filter((u) => blank.has(u.id)), "note", "no printed strength. Enter it by hand, or let the similar Sabratha Division stand in if your opponent agrees.", null);
     const tanks = units.filter((u) => u.cls !== "convoy" && hexOf(u) && E.tankCapacity(u, rulings) > 0 && !(u.fuel > 0) && !E.have(game, hexOf(u), "fuel") && !(u.cargo.fuel > 0));
     group(tanks, "cost", "no fuel in its tanks or its hex.", "49.4");
     const guns = units.filter((u) => E.isCombat(u) && E.toeOf(u) > 0 && hexOf(u) && !E.have(game, hexOf(u), "ammo") && !Object.values(game.units).some((x) => x.cls !== "convoy" && hexOf(x) === hexOf(u) && x.cargo.ammo > 0));
@@ -129,7 +131,7 @@
     for (const [level, text, cite, go] of E.airDue(game)) add(level, text, cite, { view: go });
     const alone = E.recon(game).dummies.filter((d) => !units.some((u) => E.isCombat(u) && hexOf(u) === d.hex)); if (alone.length) add("note", `Dummy Tanks stand alone at ${alone.map((d) => d.hex).join(", ")}. They fool nobody there.`, "16.45", { view: "patrol" });
     if (rp.plan) add("note", `Plan next month's production now, from Game-Turn ${rp.plan} on.`, "20.72", view);
-    if (rp.idle.length) add("note", `Could train this stage: ${many(rp.idle)}.`, "17.3, 20.43", view); if (rp.ready.length) add("note", `Ready to join a unit: ${many(rp.ready)}.`, "20.41", view);
+    if (rp.alone.length) add("cost", `Not training for want of an instructor in the hex: ${many(rp.alone)}.`, "17.35", view); if (rp.idle.length) add("note", `Could train this stage: ${many(rp.idle)}.`, "17.3, 20.43", view); if (rp.ready.length) add("note", `Ready to join a unit: ${many(rp.ready)}.`, "20.41", view);
     const rank = { illegal: 0, cost: 1, note: 2 }; return out.sort((a, b) => rank[a.level] - rank[b.level]);
   }
   const SUPPLIES = E.SUPPLIES;

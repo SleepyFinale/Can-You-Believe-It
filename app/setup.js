@@ -165,7 +165,7 @@
       if (x.held) { const p = E.placeOf(n, clean[0].hex); if (!p.prisoners) { p.prisoners = x.held.prisoners; p.guards = (p.guards || 0) + x.held.guards; lines.push(`${clean[0].hex}: ${some(x.held.prisoners, "Prisoner Point")}, a POW Camp and ${some(x.held.guards, "Guard Point")}`); } }
       if (o.have) { lines.push(`Already there: ${clean.map((d) => d.hex).join(", ")}`); return; }
       for (const d of clean) {
-        const p = E.placeOf(n, d.hex), was = E.isDump(n, d.hex); if (d.dummy) { p.dump = "dummy"; lines.push(`${d.hex}: a dummy dump`); continue; } if (E.endless(n, d.hex)) continue;
+        const p = E.placeOf(n, d.hex), was = x.kind === "air_pool" || x.kind === "per_facility" ? E.isDump(n, d.hex) : E.placeAt(n, d.hex).dump === "real"; if (d.dummy) { p.dump = "dummy"; lines.push(`${d.hex}: a dummy dump`); continue; } if (E.endless(n, d.hex)) continue;
         const st = E.stockOf(n, d.hex); if (!was) p.dump = "real"; for (const s of SUPPLIES) st[s] = (Number(st[s]) || 0) + d[s]; lines.push(`${d.hex}: ${stockText(d)}`);
       }
     });
@@ -210,6 +210,21 @@
     if (g === game) add("stop", "Everything without a choice is already in place.");
     const made = g; return E.action(game, `Set up what the scenario fixes: ${some(count.units, "unit")}, ${some(count.dumps, "dump")}`, issues, (n, lines) => { for (const [k, v] of Object.entries(E.clone({ ...made, log: [] }))) if (!["log", "rev"].includes(k)) n[k] = v; if (told.length) lines.push(`Also: ${told.join(", ")}`); lines.push(...notes); }, { count });
   }
+  /* ---------- divisions without printed strength ---------- */
+  /** The rules name three Italian divisions but give no strength for them. The Sabratha Division has the same units, so it can stand in. */
+  const blankUnits = (game) => Object.values(game.units).filter((u) => u.gap && !u.groups.length && /no printed ratings/.test((U[u.ref] || {}).sheet || ""));
+  function likeUnit(ref) {
+    const role = (r) => (r.hq ? `hq${r.sp}` : /Infantry Bn/.test(r.name) ? "infantry" : (/Machinegun|Anti-tank|Artillery|Engineer|Bersaglieri/.exec(r.name) || [""])[0]), want = role(U[ref]);
+    return Object.keys(U).find((k) => /Sabratha/.test(U[k].sheet) && role(U[k]) === want);
+  }
+  function standIn(game) {
+    const [issues, add] = E.issueList(), list = blankUnits(game).filter((u) => likeUnit(u.ref)); if (!list.length) add("stop", "No unit here is missing its printed strength.");
+    else add("note", "The rules give no strength for these divisions. This is a choice for both players to agree on, not a printed figure.");
+    return E.action(game, `Sabratha figures for ${some(list.length, "unit")} without printed strength`, issues, (n, lines) => {
+      const open = settingUp(game); for (const { id } of list) { const u = n.units[id], was = E.tankCapacity(u, n.rulings), x = E.makeUnit(likeUnit(u.ref), id); for (const k of ["code", "cls", "eng", "morale", "max", "mob", "groups"]) u[k] = x[k]; u.gap = false; u.fuel = open ? E.tankCapacity(u, n.rulings) : (u.fuel || 0) + Math.max(0, E.tankCapacity(u, n.rulings) - was); }
+      lines.push(`Filled: ${[...new Set(list.map((u) => U[u.ref].sheet.replace(/ \(.*/, "")))].join(", ")}`);
+    });
+  }
   /** What is still open. */
   /** Dummy dumps a line still has to place. */
   const dummiesLeft = (game, x) => { const c = counters(game, x); return Math.max(0, c.dummy - sum(c.ids, (k) => dumpsOf(game, k).filter((d) => d.dummy).length)); };
@@ -250,5 +265,5 @@
     });
   }
 
-  Object.assign(E, { arrivalOf, placeAway, setupOf, settingUp, setupBook: book, setupRows: mine, setupParts: partsOf, setupHosts: hosts, setupRaw: raw, setupLearning: learning, needsHost, fixedRow: noChoice, placeRow, poolRest, fieldList, handOut, loadTrucks, supplyRest, dumpsOf, dumpCounters: counters, dummiesLeft, sitesLeft, placeSite, sitesAwaited: awaits, strangeStock: strange, fixedDumps, placeDumps, placeHurt, setupOthers: others, setAll, setupLeft, setupDue, setupByHand: byHand, upgradeGuns, truckText, stockText });
+  Object.assign(E, { blankUnits, standIn, arrivalOf, placeAway, setupOf, settingUp, setupBook: book, setupRows: mine, setupParts: partsOf, setupHosts: hosts, setupRaw: raw, setupLearning: learning, needsHost, fixedRow: noChoice, placeRow, poolRest, fieldList, handOut, loadTrucks, supplyRest, dumpsOf, dumpCounters: counters, dummiesLeft, sitesLeft, placeSite, sitesAwaited: awaits, strangeStock: strange, fixedDumps, placeDumps, placeHurt, setupOthers: others, setAll, setupLeft, setupDue, setupByHand: byHand, upgradeGuns, truckText, stockText });
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>Playthrough</title><pre id="out">Running</pre>
+<script src="/app/reference.js"></script><script src="/app/engine.js"></script><script src="/app/supply.js"></script><script src="/app/repair.js"></script><script src="/app/replace.js"></script><script src="/app/port.js"></script>
+<script src="/app/build.js"></script><script src="/app/rail.js"></script><script src="/app/patrol.js"></script><script src="/app/air.js"></script>
+<script src="/app/combat.js"></script><script src="/app/campaign.js"></script><script src="/app/captives.js"></script><script src="/app/army.js"></script><script src="/app/turn.js"></script>
+<script src="/app/airwar.js"></script><script src="/app/airhit.js"></script><script src="/app/malta.js"></script><script src="/app/fleet.js"></script><script src="/app/setup.js"></script>
+<script>window.addEventListener("error", (e) => fetch("/log", { method: "POST", body: "SCRIPT " + e.message + " " + e.filename + ":" + e.lineno }));</script><script src="core.js"></script><script src="land.js"></script><script src="base.js"></script><script src="staff.js"></script><script src="sea.js"></script><script src="air.js"></script>
+<script>
+const Q = new URLSearchParams(location.search), post = async (to, body) => { for (let i = 0; ; i++) try { return await fetch(to, { method: "POST", body }); } catch (e) { if (i > 5) throw e; await new Promise((ok) => setTimeout(ok, 500)); } };          // a lost connection must not end a long game
+(async () => {
+  const to = +(Q.get("to") || 1), t0 = performance.now();
+  const skip = (Q.get("skip") || "").split(","); P.modules = P.modules.filter((m) => !skip.includes(m.name));
+  try {
+    if (Q.get("load")) P.load(await (await fetch("/saves/" + Q.get("load"))).text()); else P.start(+(Q.get("seed") || 1));
+    while (P.cw.gt < to || (P.cw.gt === to && P.cw.ops <= +(Q.get("ops") || 3))) {
+      const gt = P.cw.gt, ops = P.cw.ops; if (gt > 111 || P.ref.over) break; P.stage();
+      const n = (g) => Object.keys(g.units).length; await post("/log", `GT ${gt}/${ops} ${Math.round((performance.now() - t0) / 1000)}s cw ${n(P.cw)} ax ${n(P.ax)} units, findings ${Object.keys(P.found).length}`);
+      if (ops === 3 && (gt % 10 === 0 || gt === to)) await post("/save/gt" + gt, P.save());
+    }
+  } catch (e) { await post("/log", "CRASH " + e.message + " " + e.stack); }
+  if (Q.get("eval")) try { await post("/log", "EVAL " + String((0, eval)(Q.get("eval")))); } catch (e) { await post("/log", "EVAL failed " + e.stack); }
+  await post("/save/last", P.save()); await post("/done", "done"); document.getElementById("out").textContent = "Done";
+})();
+</script>

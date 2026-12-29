@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Pages of the app with played games</title><iframe id="f" style="width:1280px;height:900px"></iframe>
+<script src="/app/store.js"></script>
+<script>
+/* Opens the real app with the two games of a save, imports them as a person would, and visits every page. */
+const Q = new URLSearchParams(location.search), post = (to, body) => fetch(to, { method: "POST", body }), wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), found = {};
+const note = (kind, what, text) => { const k = kind + what + text; (found[k] = found[k] || { kind, what, text, n: 0, side: side, first: "", last: "" }).n++; }; let side = "";
+(async () => {
+  try {
+    const save = JSON.parse(await (await fetch("/saves/" + Q.get("load"))).text()), f = document.getElementById("f");
+    for (side of ["cw", "ax"]) {
+      const g = { ...save[side], name: `Play ${side}` }; for (const x of await CNAStore.list()) await CNAStore.remove(x.id);
+      await new Promise((ok) => { f.onload = ok; f.src = "/app/index.html?" + side; }); const w = f.contentWindow, d = f.contentDocument; w.addEventListener("error", (e) => note("throw", at, e.message + " " + String(e.filename).split("/").pop() + ":" + e.lineno)); w.addEventListener("unhandledrejection", (e) => note("throw", at, String(e.reason))); let at = "import"; await wait(300);
+w.HTMLInputElement.prototype.click = function () { const dt = new w.DataTransfer(); dt.items.add(new w.File([JSON.stringify(g)], "game.json", { type: "application/json" })); this.files = dt.files; this.dispatchEvent(new w.Event("change", { bubbles: true })); };        // stands in for the file dialog
+      d.querySelector('[data-act="import"]').click(); await wait(1500);
+      if (!d.querySelector("nav")) { const b = d.querySelector('[data-act="open"]'); if (b) b.click(); } await wait(300); if (!d.querySelector("nav")) { note("throw", "import", "the game did not open: " + ((d.querySelector(".toast") || {}).innerText || "") + d.body.innerText.slice(0, 300)); continue; }
+      const look = (name) => { at = name; for (const x of d.querySelectorAll("details")) x.open = true; const t = d.body.innerText, bad = /.{0,60}(undefined|\bNaN\b|\[object|\bnull\b|Infinity).{0,40}/.exec(t); if (bad) note("check", name, bad[0].replace(/\s+/g, " ")); const over = d.documentElement.scrollWidth - d.documentElement.clientWidth; if (over > 4) note("check", name, `page is ${over} px too wide`); };
+      const click = (el, name) => { const t0 = performance.now(); at = name; try { el.click(); } catch (e) { note("throw", name, e.message); } const ms = performance.now() - t0; if (ms > 1500) note("check", name, `slow: over ${Math.floor(ms / 1000)} s`); (times[name] = Math.max(times[name] || 0, Math.round(ms))); look(name); }, times = {};
+      for (const id of [...d.querySelectorAll('nav [data-act="tab"]')].map((b) => b.dataset.id)) {
+        click(d.querySelector(`nav [data-act="tab"][data-id="${id}"]`), id);
+        for (const act of ["a-view", "p-view", "s-view", "pick", "a-pick", "r-hex", "x-pick", "s-hex", "c-pick", "w-pick"]) { const ids = [...new Set([...d.querySelectorAll(`main [data-act="${act}"], [data-act="${act}"]`)].map((b) => b.dataset.id))].slice(0, act.endsWith("view") ? 20 : 4); for (const v of ids) { const b = [...d.querySelectorAll(`[data-act="${act}"]`)].find((x) => x.dataset.id === v); if (b) click(b, `${id} ${act}${act.endsWith("view") ? " " + v : ""}`); await wait(0); } }
+      }
+      await post("/log", `${side}: ${Object.keys(times).length} views, slowest ${Object.entries(times).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => `${k} ${v} ms`).join(", ")}`);
+    }
+  } catch (e) { await post("/log", "CRASH " + e.stack); }
+  await post("/save/last", JSON.stringify({ found, stats: {} })); await post("/done", "");
+})();
+</script>

@@ -145,7 +145,7 @@
     const [issues, add] = E.issueList(), list = boxCheck(game, box, id, dir, amounts, add), u = game.units[id], k = dir === "load" ? 1 : -1;
     return E.action(game, `${u ? u.name : "Trucks"} ${dir === "load" ? "load" : "unload"} in ${box}: ${amount(amounts)}`, issues, (n, lines) => {
       const b = open(n).box[box], x = n.units[id]; for (const s of list) { if (s !== "water") b[s] = (b[s] || 0) - k * amounts[s]; x.cargo[s] = (x.cargo[s] || 0) + k * amounts[s]; }
-      lines.push("These trucks may not move this stage (8.88)");
+      x.stage.boxed = true; lines.push("These trucks may not move this stage (8.88)");
     });
   }
   /** A convoy not on the map yet waits in a box. */
@@ -243,6 +243,15 @@
       const b = open(n), plans = (n.replace || { plans: [] }).plans; let rp = 0;
       for (const c of list) for (const [id, k] of Object.entries(menOf(n, c))) { const p = plans.find((x) => x.id === +id), m = Math.min(k, E.planRest(p)); rp += m; if (pool) p.n -= m; else p.lost += m; }
       if (n.replace) n.replace.plans = plans.filter((p) => p.n > 0); drop(b, list.map((c) => c.id)); lines.push("It never sails"); if (rp) lines.push(`${fmt(rp)} Replacement Points ${pool ? "go back to the pool" : "are lost"}`);
+    });
+  }
+  /** The rules do not say what becomes of points that no port can take in for good. Both players agree: back to the pool, or lost. */
+  function leaveAboard(game, id, pool) {
+    const [issues, add] = E.issueList(), c = book(game).convoys.find((x) => x.id === id), men = c ? menOf(game, c) : {}, all = sum(Object.values(men), (x) => x); if (!c) add("stop", "Choose the cargo."); else if (!all) add("stop", "No Replacement Points are aboard.");
+    else { if (c.gt > game.gt || (c.gt === game.gt && c.ops > game.ops)) add("illegal", `This cargo arrives in Game-Turn ${c.gt}, stage ${c.ops}.`, "56.25"); add("note", "The rules do not cover this. Agree on it with your opponent.", "56.15"); }
+    return E.action(game, `${fmt(all)} Replacement Points ${pool ? "go back to the pool" : "are given up"}`, issues, (n, lines) => {
+      const b = open(n), x = b.convoys.find((y) => y.id === id), plans = (n.replace || { plans: [] }).plans; for (const [pid, k] of Object.entries(menOf(n, x))) { const p = plans.find((y) => y.id === +pid), m = Math.min(k, E.planRest(p)); if (pool) p.n -= m; else p.lost += m; }
+      if (n.replace) n.replace.plans = plans.filter((p) => p.n > 0); x.rp = {}; if (!KINDS.some((s) => x[s] > 0)) drop(b, [id]); lines.push(`They were aboard the convoy of Game-Turn ${c.gt} to ${laneOf(c.lane).to}`);
     });
   }
   /** Tons and flak of a lane (56.16), and the size told to a successful reconnaissance (42.53). */
@@ -391,10 +400,11 @@
       if (bizertaDue(game)) add("note", "Roll two dice: a 12 opens Bizerta.", "55.17"); const next = game.gt + 1;
       if (game.ops === 1 && next <= 111) { if (!b.turns[next]) add("cost", `Plan the convoys for Game-Turn ${next}: roll their tonnage.`, "56.21", "sea-plan"); else { const t = shipping(game, next), l = loose(game, next); if (l.length) add("cost", `${fmt(sum(l, ([, k]) => k))} Replacement Points due in Game-Turn ${next} are in no convoy.`, "56.24", "sea-plan"); if (t.left < 0) add("cost", `Replacements and supplies for Game-Turn ${next} need ${fmt(-t.left)} tons more than there are.`, "20.64", "sea-plan"); else if (t.left >= 1) add("note", `${fmt(t.left)} tons of the convoys for Game-Turn ${next} are still empty.`, "56.22", "sea-plan"); } }
       for (const l of LANES) if (portOf(game, l.to).held === "cw" && b.convoys.some((c) => c.lane === l.id && holds({ ...c, rp: menOf(game, c) }))) add("cost", `${l.to} is in enemy hands. Cancel the convoys to it.`, "56.15", "sea-plan");
-      const due = dueLots(game); if (due.length) add("cost", `Convoy cargo is due at ${[...new Set(due.map((c) => laneOf(c.lane).to))].join(" and ")}.`, "56.28", "sea-land");
+      const due = dueLots(game).filter((c) => portOf(game, laneOf(c.lane).to).held !== "cw"); const can = (c) => portsFor(game, c).some((p) => holds(landable(game, c, p))), where = (l) => [...new Set(l.map((c) => laneOf(c.lane).to))].join(" and "), now = due.filter(can), stuck = due.filter((c) => !can(c));
+      if (now.length) add("cost", `Convoy cargo is due at ${where(now)}.`, "56.28", "sea-land"); if (stuck.length) add("note", `Convoy cargo waits off ${where(stuck)}. The port can take none of it now.`, "56.28, 55.3", "sea-land");
     }
     for (const [name, p] of Object.entries(b.ports)) if (p.held === game.side && p.mines) add("note", `${fmt(p.mines)} mine${p.mines > 1 ? "s" : ""} in ${name}.`, "55.27");
     return out;
   }
-  Object.assign(E, { sea: book, aboard, menOf, portOf, portNow, checkPort, setPorts, fixPort, hitPort, canWork, workCost, harbor, bizertaDue, rollBizerta, portsEnd, haveAt, boxTrucks, toBox, laneOf, laneOpen, letterOf, chooseLevel, rollConvoy, shipping, loose, lots, loadConvoy, unloadConvoy, cancelConvoy, convoyInfo, raid, dueLots, fits, landable, spareTons, rpLoad: points, usePort, landConvoy, portForecast: forecast, roomFor, ship, shipMost, sail, placeShip, coastal, seaLoad, seaMove, seaDue, cargoTons: tons, seaAmount: amount, SEA_KINDS: KINDS });
+  Object.assign(E, { sea: book, aboard, menOf, portOf, portNow, checkPort, setPorts, fixPort, hitPort, canWork, workCost, harbor, bizertaDue, rollBizerta, portsEnd, haveAt, boxTrucks, toBox, laneOf, laneOpen, letterOf, chooseLevel, rollConvoy, shipping, loose, lots, loadConvoy, unloadConvoy, cancelConvoy, leaveAboard, convoyInfo, raid, dueLots, fits, landable, spareTons, rpLoad: points, usePort, landConvoy, portForecast: forecast, roomFor, ship, shipMost, sail, placeShip, coastal, seaLoad, seaMove, seaDue, cargoTons: tons, seaAmount: amount, SEA_KINDS: KINDS });
 })(typeof window !== "undefined" ? window : globalThis);

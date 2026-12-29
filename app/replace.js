@@ -228,7 +228,7 @@
     if (!teacherFor(game, u) && !gun && (commando || !u.rp || rulesOf(game).rpTeacher === "units")) {
       const tank = u.cls === "tank" || u.groups.some((g) => g.w && REF.weapons[g.w].cat === "tank");
       if (at === "Tripoli") out.push(["note", `${u.name} needs a trained ${tank ? "tank " : u.cls === "infantry" ? "infantry " : ""}battalion with it in Tripoli. The app cannot see units there.`, "17.35"]);
-      else out.push(["illegal", commando ? `${u.name}: Commando points are trained by the unit they are for. Set it first, and keep both in one hex.` : `${u.name} needs an instructor in the hex: a ${tank ? "tank" : u.cls === "infantry" ? "infantry" : "combat"} battalion at its full Basic Morale with at least a third of its points.`, commando ? "17.6" : "17.35"]);
+      else out.push(["illegal", commando ? `${u.name}: Commando points are trained by the unit they are for. Set it first, and keep both in one hex.` : `${u.name} needs an instructor in the hex: ${!tank && u.cls === "infantry" ? "an" : "a"} ${tank ? "tank" : u.cls === "infantry" ? "infantry" : "combat"} battalion at its full Basic Morale with at least a third of its points.`, commando ? "17.6" : "17.35"]);
     }
     return out;
   }
@@ -337,7 +337,7 @@
       lines.push(`${u.name}: ${fmt(cp)} CP${dp ? `, ${fmt(dp)} Disorganization` : ""}`);
     }
   }
-  function costs(game, b, cp, add) { for (const u of [b, b.parent && game.units[b.parent]].filter(Boolean)) { const dp = E.cohLoss(u, E.workCpa(game, u.id), cp); if (dp) add("cost", `${u.name} goes over its CPA: ${fmt(dp)} Disorganization.`, "6.21"); if (u.stage.train) add("illegal", `${u.name} trains this stage. Taking in points costs CP and interrupts that.`, "17.33"); } }
+  function costs(game, b, cp, add) { for (const u of [b, b.parent && game.units[b.parent]].filter(Boolean)) { const dp = E.cohLoss(u, E.workCpa(game, u.id), cp); if (dp) add("cost", `${u.name} goes over its CPA: ${fmt(dp)} Disorganization.`, "6.21"); if (u.stage.train) add("illegal", `${u.name} trains this stage. Taking in points costs CP and interrupts that.`, "17.33"); if (cp && u.flags.working) add("cost", `${u.name} is building. Spending CP makes this stage not count for the work.`, "24.12"); } }
   /** Take points off a counter with their share of the fuel, which is returned. An empty counter hands its trucks and cargo to `y`. */
   function takeOff(n, x, group, count, y, lines) {
     const room = E.tankCapacity(x, n.rulings); x.groups[group].toe -= count;
@@ -358,7 +358,7 @@
     const [gid, gi] = String(gun).split(":"), gu = game.units[gid], gg = gu && gu.groups[+gi || 0], guns = auto.gun && gg;
     if (!a || !a.rp || !g || !b || b.rp) add("stop", "Choose Replacement Points and a unit in the same hex.");
     else {
-      if (hexOf(game, a) !== hexOf(game, b)) add("stop", "They must be in the same hex.", "20.41");
+      if (!E.samePlace(game, a, b)) add("stop", "They must be in the same hex, or the same place off the map.", "20.41");
       if (!whole(count)) add("stop", "Enter how many points join."); else if (count > g.toe) add("stop", `There are ${fmt(g.toe)}.`); else if (count % k) add("stop", `Enter a multiple of ${k}: ${k} points make one TOE point.`);
       const wait = notReady(game, a); if (wait) add("illegal", wait, "20.43, 20.49");
       if (cat === "infantry") {
@@ -367,7 +367,7 @@
         else add("note", `${fmt(k)} Infantry point${k > 1 ? "s" : ""}${auto.gun ? " and 1 gun point" : ""} for each TOE point: ${rate ? "as you set it" : `it counts as ${auto.why}`}.`, "20.3");
         if (auto.why === "Commandos" && a.commando !== b.id) add("illegal", `${b.name} needs Commando points, trained twelve stages by the unit itself.`, "17.6");
         if (auto.gun && whole(count)) {
-          if (!gg || !gu.rp || !GUNS.includes(catOf(gu, gg)) || hexOf(game, gu) !== hexOf(game, b)) add("illegal", "Heavy Weapons also need one gun point in the hex for each TOE point.", "20.3, 19.64");
+          if (!gg || !gu.rp || !GUNS.includes(catOf(gu, gg)) || !E.samePlace(game, gu, b)) add("illegal", "Heavy Weapons also need one gun point in the hex for each TOE point.", "20.3, 19.64");
           else { if (gg.toe < toe) add("stop", `There are ${fmt(gg.toe)} gun points and ${fmt(toe)} are needed.`); const w = notReady(game, gu); if (w) add("illegal", w, "20.43"); }
         }
       }
@@ -442,7 +442,7 @@
     const [issues, add] = E.issueList(), a = game.units[from], g = a && a.groups[group], b = game.units[to], kind = b ? canUpgrade(b) : "", inf = kind === "infantry", count = inf ? ownStrength(b) : 1, cat = g ? catOf(a, g) : "";
     if (!a || !a.rp || !g || !b) add("stop", "Choose the points and the unit to upgrade."); else if (!kind) add("stop", `${b.name} cannot be upgraded.`, "20.51, 20.77");
     else {
-      if (hexOf(game, a) !== hexOf(game, b)) add("stop", "They must be in the same hex.", "20.41");
+      if (!E.samePlace(game, a, b)) add("stop", "They must be in the same hex, or the same place off the map.", "20.41");
       if (inf ? cat !== "infantry" : !(LIGHT[(b.code || "").split(":")[0]] || []).includes(g.w)) add("stop", inf ? "This upgrade takes Infantry points." : `This upgrade takes ${{ cw: "a Stuart", de: "a PzII", it: "an M11/39, L6/40 or Autoblinda 41" }[b.code.split(":")[0]]}.`, inf ? "20.77" : "20.53");
       if (count > g.toe || !count) add("stop", `It takes ${fmt(count)} points, one for each TOE point, all at once.`, "20.77");
       const first = inf ? 87 : 39; if (game.gt < first) add("illegal", `Not before Game-Turn ${first}.`, inf ? "20.77" : "20.55");
@@ -465,7 +465,8 @@
     const plan = game.side === "cw" && game.ops === 1 && monthStarts(game.gt) && k < end && k <= 111, some = (u) => !u.rp || E.toeOf(u) > 0;
     const idle = units.filter((u) => some(u) && needsTraining(u) && !u.stage.train && !problems(game, u).some(([l]) => l !== "note"));
     const ready = units.filter((u) => u.rp && some(u) && !notReady(game, u)), orphan = units.filter((u) => u.rp && u.forId && !game.units[u.forId]);
-    return { arrive, extra: extras(game), plan: plan ? k : 0, idle, ready, orphan };
+    const alone = units.filter((u) => some(u) && needsTraining(u) && !u.stage.train && problems(game, u).some(([l, , c]) => l === "illegal" && c === "17.35"));     // in or out of a training area, but with nobody to teach them
+    return { arrive, extra: extras(game), plan: plan ? k : 0, idle, ready, orphan, alone };
   }
 
   Object.assign(E, { replacements: book, planItem, poolLeft, periodsOf, unusedPoints, itemsOf, columnGt, nextMonth, monthStarts, tonsFor, rollProduction, dropPlan, setBefore, arrivingPlans, shareNow, suggestArrivals: suggest, extras, receive, receiveExtra, addPoints, planRest: rest, tonsOf, campOf: placeOf,

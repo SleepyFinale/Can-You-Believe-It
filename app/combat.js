@@ -67,6 +67,11 @@
     const plain = rows.some((x) => x.rate > 0 && !x.paren);
     return { rows, raw: sum(rows, (x) => (x.paren && plain ? 0 : x.toe * x.rate)) + (Number(f.extra) || 0), paren: rows.length > 0 && !plain && rows.some((x) => x.rate > 0) && !(Number(f.extra) > 0) };
   }
+  /** Raw points that the enemy's list of printed ratings misses, such as those of upgraded units. He enters them under Other Raw points. */
+  function beyond(game, f) {
+    const foe = ours(game, f).filter((x) => x.used > 0 && !x.pin && x.key).map((x) => ({ k: x.key, toe: x.used })); if (!foe.length) return 0;
+    const seen = theirs(game, { ...f, role: f.role === "att" ? "def" : "att", foe, extra: 0 }); return Math.round(100 * (strength(ours(game, f)) - seen.raw)) / 100;
+  }
   /** What a side may choose from: weapons, then troops with their own ratings. */
   function foeList(side) {
     const nats = side === "cw" ? ["cw"] : ["it", "de"], out = [], NAT = { cw: "", it: "Italian ", de: "German " }, seen = new Set();
@@ -404,5 +409,5 @@
   /** A new Combat Segment: pins end and the CP of the fighting start again (11.25, 12.44). */
   function newSegment(n) { for (const u of Object.values(n.units)) { delete u.stage.seg; delete u.stage.pin; delete u.stage.segBy; delete u.stage.shot; } }
 
-  Object.assign(E, { newFight, ratingsOf, ours, theirs, foeList, classOf, barrage, barrageLabel, armor, assault, reach, removed, recordFight, newSegment, columnOdds, moraleOdds, sizeOf, shellOf, rommelIn, assaultColumns: C.assault, unitsIn });
+  Object.assign(E, { newFight, ratingsOf, ours, theirs, beyond, foeList, classOf, barrage, barrageLabel, armor, assault, reach, removed, recordFight, newSegment, columnOdds, moraleOdds, sizeOf, shellOf, rommelIn, assaultColumns: C.assault, unitsIn });
 })(typeof window !== "undefined" ? window : globalThis);

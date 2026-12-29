@@ -36,7 +36,7 @@ window.CNAPortUI = function (h) {
     coast: () => E.coastal(game(), { from: s.from, to: s.to, amounts: ints(s.camt) }), move: () => E.seaMove(game(), { ids: movers(game()).filter((u) => s.move[u.id]).map((u) => u.id), from: s.from, to: s.to }),
   };
   const lotOf = (id) => E.sea(game()).convoys.find((c) => c.id === id);
-  const jobOf = (name) => (name.startsWith("land:") ? () => { const c = lotOf(+name.slice(5)); return E.landConvoy(game(), c.id, partOf(game(), c, goes(c)), goes(c)); } : JOBS[name]);
+  const jobOf = (name) => (/^(pool|gone):/.test(name) ? () => E.leaveAboard(game(), +name.slice(5), name.startsWith("pool")) : name.startsWith("land:") ? () => { const c = lotOf(+name.slice(5)); return E.landConvoy(game(), c.id, partOf(game(), c, goes(c)), goes(c)); } : JOBS[name]);
   const AFTER = { start: () => { s.view = "ports"; }, hit: () => { s.hl = s.hm = ""; }, work: () => { s.mines = {}; }, bizerta: () => { s.b1 = s.b2 = ""; }, letter: () => {}, roll: () => { s.die = ""; }, load: () => { s.amt = {}; s.rp = {}; }, raid: () => { s.pct = ""; }, box: () => { s.bamt = {}; }, wait: () => {}, sail: () => { s.sn = s.sh = s.sb = s.soff = ""; }, place: () => {}, coast: () => { s.camt = {}; }, move: () => { s.move = {}; } };
 
   function tab() {
@@ -112,7 +112,7 @@ window.CNAPortUI = function (h) {
   function lot(g, c) {
     const to = goes(c), r = E.portNow(g, to), p = partOf(g, c, to), g1 = (E.sea(g).turns[c.gt] || {}).letter === "G" && E.laneOf(c.lane).to !== "Tripoli", men = E.menOf(g, c);
     return `<div class="hexhead"><span>${esc(E.laneOf(c.lane).to)} <span class="soft">lane ${c.lane}, Game-Turn ${c.gt} stage ${c.ops}</span></span><span class="soft">${esc(to)} takes ${f(r.closed ? 0 : r.left)} more tons</span></div>
-      <div class="row" style="margin-top:.4rem">${E.SEA_KINDS.filter((k) => c[k]).map((k) => num(`part.${c.id}.${k}`, `${cap(E.supplyNames[k])}, of ${f(c[k])}`, `max="${c[k]}"`, String(p[k]))).join("")}${Object.entries(men).map(([k, n]) => num(`part.${c.id}.r${k}`, `${esc(item(g, k))}, of ${f(n)}`, `max="${n}"`, String(p.rp[k]))).join("")}</div><p class="soft small">Empty boxes use what ${to === E.laneOf(c.lane).to ? "the port can take, Replacement Points first" : `${esc(E.laneOf(c.lane).to)} cannot take`}.</p>${g1 ? `<div class="chips">${tick(`over.${c.id}`, `Land at Tripoli what does not fit${cite("55.3")}`)}</div>` : ""}${doing(`land:${c.id}`, `Land at ${esc(to)}`)}`;
+      <div class="row" style="margin-top:.4rem">${E.SEA_KINDS.filter((k) => c[k]).map((k) => num(`part.${c.id}.${k}`, `${cap(E.supplyNames[k])}, of ${f(c[k])}`, `max="${c[k]}"`, String(p[k]))).join("")}${Object.entries(men).map(([k, n]) => num(`part.${c.id}.r${k}`, `${esc(item(g, k))}, of ${f(n)}`, `max="${n}"`, String(p.rp[k]))).join("")}</div><p class="soft small">Empty boxes use what ${to === E.laneOf(c.lane).to ? "the port can take, Replacement Points first" : `${esc(E.laneOf(c.lane).to)} cannot take`}.</p>${g1 ? `<div class="chips">${tick(`over.${c.id}`, `Land at Tripoli what does not fit${cite("55.3")}`)}</div>` : ""}${doing(`land:${c.id}`, `Land at ${esc(to)}`)}${Object.keys(men).length && !r.men ? `<details data-keep="aboard${c.id}"${h.isOpen(`aboard${c.id}`)}><summary>Replacement Points that cannot land</summary>${doing(`pool:${c.id}`, "Send them back to the pool")}${doing(`gone:${c.id}`, "Give them up")}</details>` : ""}`;
   }
 
   /* ---------- coastal shipping ---------- */

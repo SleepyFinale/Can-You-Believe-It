@@ -152,18 +152,26 @@
       if (!g.dead) n.mend = { at: key, keys: [...((n.mend || {}).at === key ? n.mend.keys : []), once] };
       for (const u of r.squads) { n.units[u.id].stage.helped = true; lines.push(`${u.name} helped`); }
       lines.push(`${g.dead ? `Rolled ${dice.join(", ")}` : `Rolled ${o.die}`}${r.mod ? ` (${r.mod > 0 ? "+" : "\u2212"}${Math.abs(r.mod)})` : ""}: ${fmt(fixed)} of ${fmt(points)} repaired${junk ? `, ${fmt(junk)} lost for good` : ""}`);
-      const names = new Set(back.map((m) => { drop(n, m); return putBack(n, m); })); if (names.size) lines.push(`Now at ${hex}: ${[...names].join(", ")}. They need fuel to move (22.5)`);
+      const names = new Set(back.map((m) => { drop(n, m); return putBack(n, m, lines); })); if (names.size) lines.push(`Now at ${hex}: ${[...names].join(", ")}. They need fuel to move (22.5)`);
       tidy(n);
     }, { r });
   }
 
   /** Repaired trucks become a convoy; anything else becomes Replacement Points that need no training (22.5). */
-  function putBack(n, m) {
+  function putBack(n, m, lines = []) {
     const i = info(m), idle = (u) => !u.train && normHex(u.hex) === m.hex && !u.parent && !spent(u) && !u.stage.moved;
     if (i.truck) {
       let u = Object.values(n.units).find((x) => E.isConvoy(x) && x.fixed && (x.nat || "") === (i.nat === "de" ? "German" : i.nat === "it" ? "Italian" : "") && idle(x));
       if (!u) { u = { ...E.makeConvoy(`u${++n.seq}`, E.freeName(n, "Repaired trucks", 1), {}, m.hex, n.side), fixed: true, nat: i.nat === "de" ? "German" : i.nat === "it" ? "Italian" : "" }; n.units[u.id] = u; }
       u.trucks[i.truck] += m.n; for (const s of SUPPLIES) u.cargo[s] += (m.cargo || {})[s] || 0;
+      // The cargo left with broken-down trucks was rounded, so it can come out a point more than they hold.
+      const fits = () => E.truckLoad(u.cargo, u.trucks) <= 1 + 1e-9, cut = [];
+      while (!fits()) {
+        const s = SUPPLIES.filter((x) => u.cargo[x] > 0).sort((a, b) => u.cargo[b] - u.cargo[a])[0], was = u.cargo[s]; u.cargo[s] = 0;
+        if (fits()) { let lo = 0, hi = Math.floor(was); while (lo < hi) { const k = Math.ceil((lo + hi) / 2); u.cargo[s] = k; if (fits()) lo = k; else hi = k - 1; } u.cargo[s] = lo; }
+        cut.push(`${fmt(was - u.cargo[s])} ${s}`);
+      }
+      if (cut.length) lines.push(`${u.name} cannot hold ${cut.join(", ")}, which is lost`);
       return u.name;
     }
     const nat = { cw: "British", de: "German", it: "Italian" }[i.nat] || "", code = i.w ? null : m.code || null;

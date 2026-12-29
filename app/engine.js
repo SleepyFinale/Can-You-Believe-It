@@ -355,6 +355,8 @@
     for (const c of childrenOf(game, id)) out.push(...membersOf(game, c.id));
     return out;
   }
+  /** In the same hex, or off the map in the same box or on the same road. */
+  const samePlace = (game, a, b) => { const x = topOf(game, a), y = topOf(game, b), h = normHex(x.hex); return h === normHex(y.hex) && (validHex(h) || ((x.camp || "") === (y.camp || "") && JSON.stringify(x.trip || 0) === JSON.stringify(y.trip || 0))); };
   const topOf = (game, u) => { while (u.parent && game.units[u.parent]) u = game.units[u.parent]; return u; };
   const isCombat = (u) => !u.rp && !["hq", "engineer", "convoy", "squad"].includes(u.cls);       // rp: Replacement Points not yet in a unit
   /** Stacking Points a counter takes: a bare HQ is 0 (3.33), and a shell counts as the next smaller size (9.26). */
@@ -864,7 +866,7 @@
     if (validHex(endHex) && active.length) {
       const limit = REF.terrain[active[active.length - 1].terrain].stack, moving = sum(tops, (id) => spOf(game, game.units[id]));
       const there = sum(Object.values(game.units).filter((u) => !u.parent && normHex(u.hex) === endHex && !tops.includes(u.id)), (u) => spOf(game, u));
-      if (limit != null && moving + there > limit) add("illegal", `${endHex} would hold ${fmt(moving + there)} Stacking Points; its limit is ${limit}.`, "9.31");
+      if (limit != null && moving > 0 && moving + there > limit) add("illegal", `${endHex} would hold ${fmt(moving + there)} Stacking Points; its limit is ${limit}.`, "9.31");
     }
     const rank = { illegal: 0, unknown: 1, cost: 2, note: 3 };
     issues.sort((a, b) => rank[a.level] - rank[b.level]);
@@ -996,7 +998,11 @@
 
   /** How full a unit's trucks are: 1 is full, more is overloaded. */
   function truckLoad(cargo, trucks) {
-    return sum(SUPPLIES.filter((s) => cargo[s] > 0), (s) => { const room = sum(TRUCKS, (t) => (trucks[t] || 0) * REF.trucks[t].cap[s]); return room ? cargo[s] / room : Infinity; });
+    const load = SUPPLIES.filter((s) => cargo[s] > 0), types = TRUCKS.filter((t) => trucks[t] > 0), cap = (t, s) => REF.trucks[t].cap[s]; if (!load.length) return 0; if (!types.length) return Infinity;
+    // The best way to share the load among the types. Each type has a price per point; the hardest set of prices gives the answer, and it is one where some supplies fit two types equally well.
+    const at = (w) => sum(load, (s) => cargo[s] * Math.min(...types.map((t) => w[t] / cap(t, s)))) / sum(types, (t) => trucks[t] * w[t]); let worst = 0;
+    const grow = (w) => { const rest = types.filter((t) => !w[t]); if (!rest.length) { worst = Math.max(worst, at(w)); return; } for (const t of rest) for (const u of types) if (w[u]) for (const s of load) grow({ ...w, [t]: w[u] * cap(t, s) / cap(u, s) }); };
+    grow({ [types[0]]: 1 }); return worst;
   }
 
   /** CPA for anything but movement: CPA 0 counts as 10 (6.11). */
@@ -1051,6 +1057,11 @@
       if (n.sea) root.CNA.portsEnd(n, lines);
       if (n.fleet) root.CNA.shipsEnd(n, lines);
       n.fresh = {};
+      // Convoys without a truck and replacement entries without a point are only names, and a long campaign makes hundreds.
+      const used = new Set([...Object.values(n.units).map((u) => u.parent), ...((n.works || {}).jobs || []).flatMap((j) => j.crew || []), ...Object.values((n.gone || {}).picks || {}).flat()]);
+      const shells = Object.values(n.units).filter((u) => (u.cls === "convoy" || u.rp) && !used.has(u.id) && !u.trip && !truckTotal(u) && !sum(u.groups, (g) => g.toe || 0) && !u.fuel && !SUPPLIES.some((s) => u.cargo[s]));
+      for (const u of shells) delete n.units[u.id];
+      if (shells.length) lines.push(`Empty and taken off the list: ${shells.slice(0, 12).map((u) => u.name).join(", ")}${shells.length > 12 ? ` and ${shells.length - 12} more` : ""}`);
       n.gt = gt; n.ops = ops; n.weather = { kind: "normal", maps: [], set: false };
     });
     if (dry.length) lines.push(`No water recorded for: ${dry.slice(0, 12).join(", ")}${dry.length > 12 ? ` and ${dry.length - 12} more` : ""}. Infantry need 1 per unit each stage (52.41).`);
@@ -1062,6 +1073,6 @@
     return { format: 1, id: o.id, name: o.name, side: o.side, gt: o.gt, ops: o.ops || 1, weather: { kind: "normal", maps: [], set: false }, rulings: defaultRulings(), units: {}, stocks: {}, markers: [], routes: [], places: {}, supply: {}, fresh: {}, seq: 0, log: [] };
   }
 
-  root.CNA = { trimLog, airPinned, cohLoss, segmentBegins, madeOf, names, legsOf, ceilingFor, sum, ownToe, walks, codeOf, draw, placeAt, endless, railWater, piped, have, noStock, takeStock, stageKey, perFive, fuelFor, REF, RULINGS, TRUCKS, SUPPLIES, ROLLS, defaultRulings, makeUnit, profile, formation, inPlace, rides, membersOf, childrenOf, topOf, spOf, isCombat, stepCost, planMove, commitMove, commit, undo, spendCp, endStage, newGame, newStep, newPlan,
+  root.CNA = { samePlace, trimLog, airPinned, cohLoss, segmentBegins, madeOf, names, legsOf, ceilingFor, sum, ownToe, walks, codeOf, draw, placeAt, endless, railWater, piped, have, noStock, takeStock, stageKey, perFive, fuelFor, REF, RULINGS, TRUCKS, SUPPLIES, ROLLS, defaultRulings, makeUnit, profile, formation, inPlace, rides, membersOf, childrenOf, topOf, spOf, isCombat, stepCost, planMove, commitMove, commit, undo, spendCp, endStage, newGame, newStep, newPlan,
     odds, columnFor, percentFor, lossFor, spreadLoss, breakdownGroups, tankCapacity, fuelRates, waterFor, motorizing, truckLoad, parentRef, workCpa, barOf, ratingName, toeOf, dpFor, restsNeeded, seasonOf, dateOf, weatherAt, truckTotal, normHex, validHex, fmt, clone, emptyStage, emptyFlags };
 })(typeof window !== "undefined" ? window : globalThis);

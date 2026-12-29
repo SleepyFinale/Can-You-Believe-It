@@ -25,7 +25,7 @@ window.CNATurnUI = function (h) {
   }
   function watch(g) {
     const list = E.attention(g);
-    return `<section class="panel"><h2>Needs attention</h2>${list.length ? `<ul class="issues">${list.map((x) => `<li class="${x.level}">${esc(x.text)}${cite(x.cite)} ${x.ids && x.ids.length > 1 ? button(["See them", "arm-only", x.ids.join()]) : x.unit ? button(["Open", "t-unit", x.unit]) : x.view ? button(["Do it", "go", x.view]) : x.act ? button([x.act === "add" ? "Add them" : "Set it", x.act, x.id]) : ""}</li>`).join("")}</ul>` : `<p class="empty">Nothing stands out.</p>`}</section>`;
+    return `<section class="panel"><h2>Needs attention</h2>${list.length ? `<ul class="issues">${list.map((x) => `<li class="${x.level}">${esc(x.text)}${cite(x.cite)} ${x.ids && x.ids.length > 1 ? button(["See them", "arm-only", x.ids.join()]) : x.unit ? button(["Open", "t-unit", x.unit]) : x.view ? button(["Do it", "go", x.view]) : x.act ? button([x.act === "add" ? "Add them" : "Set it", x.act, x.id]) : ""}</li>`).join("")}</ul>` : `<p class="empty">Nothing stands out.</p>`}${E.blankUnits(g).length ? `<div class="row"><button data-act="t-blank">Use the Sabratha Division's figures</button></div>` : ""}</section>`;
   }
   /* ---------- Reserve (18) ---------- */
   const LEVEL = { stop: "Needed", illegal: "Not allowed", cost: "Limit", note: "Limit" }, bad = (a) => a.issues.filter((i) => i.level === "illegal").map((i) => i.text).join("|");
@@ -60,6 +60,7 @@ window.CNATurnUI = function (h) {
       "t-reserve": (name) => { try { const a = JOBS[name](), b = bad(a); if (b && b !== seen[name]) { h.render(); return h.toast(a.issues.find((i) => i.level === "illegal").text); } const next = E.enact(game(), a); hold = {}; free = {}; h.setGame(next); h.toast(a.title); } catch (e) { h.toast(e.message); } },
       "t-again": (part) => { const g = game(); if (part === g.side && (chosen(free).length || Object.values(g.units).some((u) => u.stage.reserve === "I" || u.stage.wasI || u.stage.freed))) { const next = E.enact(g, E.releaseReserves(g, chosen(free), true)), e = next.log[next.log.length - 1]; free = {}; h.setGame(next); if (e.lines.length) h.toast([/^Released/.test(e.title) ? e.title : "", ...e.lines.filter((l) => /^Now/.test(l))].filter(Boolean).join(". ")); } if (Object.values(g.units).some((u) => u.stage.seg || u.stage.pin || u.stage.segBy)) h.edit("New Combat Segment", (n) => E.newSegment(n), ["Pins end. Fighting costs CP again."]); quiet(E.again(game(), part)); },
       "t-unit": (id) => h.openUnit(id),
+      "t-blank": () => { const a = E.standIn(game()); if (a.blocked) return h.toast("No such unit is left."); h.setGame(E.enact(game(), a)); h.toast(a.title); },
     },
     change(el) {
       const d = el.dataset, g = game();

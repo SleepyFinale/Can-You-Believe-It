@@ -105,18 +105,19 @@
       hexes.push({ hex, oasis: place.kind === "oasis", units: (by.get(hex) || { units: [] }).units, guards: (place.guards || 0) * 2, from: place.feed && place.feed !== hex ? place.feed : null, rows: [] });
     }
     // Guards fed from elsewhere draw first, and only from the dump itself (51.17).
-    const afar = {};
+    const afar = {}, claims = {};
+    for (const h of hexes) if (h.guards) { const at = h.from || h.hex; if (placeAt(game, at).kind !== "oasis") claims[at] = (claims[at] || 0) + h.guards; }
     for (const h of hexes) if (h.guards && h.from) {
       const free = placeAt(game, h.from).kind === "oasis", dump = have(game, h.from, "stores") - (afar[h.from] || 0);
       h.sent = free ? h.guards : Math.min(h.guards, dump);
       if (!free) afar[h.from] = (afar[h.from] || 0) + h.sent;
-      if (h.sent < h.guards) add("illegal", `Guards at ${h.hex} need ${fmt(h.guards)} stores and the dump at ${h.from} can give ${fmt(h.sent)}.`, "51.17");
+      if (h.sent < h.guards) lacking(game, add, h.guards, h.from, `Guards at ${h.hex} need ${fmt(h.guards)} stores and the dump at ${h.from} can give ${fmt(h.sent)}.`, "51.17", claims);
     }
     for (const h of hexes) {
       const { hex, oasis, units } = h, need = new Map(units.map((u) => [u.id, storesNeed(u, rulings)]));
       h.dump = oasis ? Infinity : have(game, hex, "stores"); h.cargo = cargoOf(units, "stores"); h.have = h.dump + h.cargo;
       const here = h.from ? 0 : h.guards, after = h.have - (oasis ? 0 : afar[hex] || 0);
-      if (after < here) add("illegal", `${hex}: guards need ${fmt(here)} stores and there are ${fmt(after)}.`, "51.17");
+      if (after < here) lacking(game, add, here, hex, `${hex}: guards need ${fmt(here)} stores and there are ${fmt(after)}.`, "51.17", claims);
       let left = Math.max(0, after - here); h.fed = here ? Math.min(here, Math.max(0, after)) : 0;
       h.total = sum([...need.values()], (x) => x.full);
       const enough = left >= h.total, got = {};
@@ -172,7 +173,7 @@
           if (r.got === "none") { u.coh -= 1; lines.push(`${r.name}: no stores, turn ${r.short} in a row. Cohesion ${fmt(r.coh)} to ${fmt(u.coh)}`); }
           if (r.got === "half") lines.push(`${r.name}: half-rations`);
           if (u.flags.noPasta) lines.push(`${r.name}: no Pasta Point`);
-          if (r.loss) { removeMen(u, r.loss); lines.push(`${r.name}: ${r.loss} TOE lost to hunger (${r.pct}% of ${fmt(r.men)})`); }
+          if (r.loss) { removeMen(u, r.loss); u.fuel = Math.min(u.fuel, Math.max(0, E.tankCapacity(u, rulings))); lines.push(`${r.name}: ${r.loss} TOE lost to hunger (${r.pct}% of ${fmt(r.men)})`); }
         }
       }
       evaporate(n, pct, rulings.evapTanks === "yes", lines);
@@ -185,17 +186,24 @@
   }
 
   /* ---------- water and prisoners, each Operations Stage (52.4, 52.5, 28.15) ---------- */
+  /** Guards or prisoners go short: against the rules while another dump could feed them, and otherwise simply what happens. */
+  function lacking(game, add, need, from, text, cite, claims = {}) {
+    // `claims`: stores other camps draw from each dump in the same step. The unlimited sources have no stock line of their own.
+    const all = new Set([...Object.keys(game.stocks), ...(game.side === "cw" ? REF.supply.unlimited : [])]), other = [...all].filter((h) => h !== from && isDump(game, h) && have(game, h, "stores") - (claims[h] || 0) >= need);
+    if (other.length) add("illegal", `${text} Choose the nearest dump that has stores: ${other.slice(0, 3).join(", ")}${other.length > 3 ? " and others" : ""}.`, cite); else add("cost", `${text} No other dump has enough, so they go short.`, cite);
+  }
   function waterStage(game, opts = {}) {
     const rulings = { ...E.defaultRulings(), ...game.rulings }, hot = game.weather.kind === "hot", k = hot ? 2 : 1, [issues, add] = issueList(), hexes = [];
     const done = (game.supply || {}).water === stageKey(game);
     if (done) add("note", "Water was already issued this stage. Only units that still need it are listed.", null);
     if (!game.weather.set) add("note", "The weather is not set yet. Hot weather doubles the need.", "29.35");
     const by = unitsByHex(game), places = Object.entries(game.places || {}).filter(([, p]) => p.prisoners);
-    const feed = [];
+    const feed = [], claims = {};
+    for (const [hex, p] of places) { const at = p.feed || hex; if (placeAt(game, at).kind !== "oasis") claims[at] = (claims[at] || 0) + Math.ceil(p.prisoners / 5); }
     if ((game.supply || {}).prisoners !== stageKey(game)) for (const [hex, p] of places) {
       const from = p.feed || hex, need = Math.ceil(p.prisoners / 5), oasis = placeAt(game, from).kind === "oasis";
       const before = sum(feed.filter((f) => f.from === from), (f) => f.need), avail = oasis ? Infinity : have(game, from, "stores") - before;
-      if (avail < need) add("illegal", `Prisoners at ${hex} need ${need} stores and ${from} has ${fmt(Math.max(0, avail))}. Choose the nearest dump that has stores.`, "28.15");
+      if (avail < need) lacking(game, add, need, from, `Prisoners at ${hex} need ${need} stores and ${from} has ${fmt(Math.max(0, avail))}.`, "28.15", claims);
       feed.push({ hex, from, need, oasis });
     }
     for (const [hex, { units, convoys }] of by) {
@@ -235,7 +243,7 @@
           if (r.ok) { u.stage.waterPaid = Math.max(0, (u.stage.waterPaid || 0) - r.credit); u.stage.men = true; u.dry = 0; u.flags.noWater = false; continue; }
           u.flags.noWater = true; u.dry = r.dry; u.stage.went = true;
           const lose = !r.again && r.dry > 1 && E.ownToe(u) > 0;
-          if (lose) removeMen(u, 1);
+          if (lose) { removeMen(u, 1); u.fuel = Math.min(u.fuel, Math.max(0, E.tankCapacity(u, rulings))); }
           lines.push(`${r.name}: no water, stage ${r.dry} in a row${lose ? ". 1 TOE lost (52.53)" : ""}`);
         }
       }
@@ -443,11 +451,11 @@
    *  convoys split and join freely in the Truck Convoy Phase, taking CP, Breakdown Points and cargo with them (8.98). `to` may be "new". */
   function reassign(game, { from, to, trucks, cargo = {}, name }) {
     const [issues, add] = issueList(), a = game.units[from], split = to === "new", list = TRUCKS.filter((t) => trucks[t] > 0), load = SUPPLIES.filter((s) => cargo[s] > 0);
-    const b = split && a ? { ...makeConvoy("new", name || freeName(game, `${a.name.replace(/, part( \d+)?$/, "")}, part`), {}, hexOf(game, a), a.side) } : game.units[to], free = a && b && isConvoy(a) && isConvoy(b);
+    const b = split && a ? { ...makeConvoy("new", name || freeName(game, `${a.name.replace(/, part( \d+)?$/, "")}, part`), {}, hexOf(game, a), a.side), ...(validHex(hexOf(game, a)) ? {} : Object.fromEntries(["camp", "trip"].filter((k) => topOf(game, a)[k]).map((k) => [k, E.clone(topOf(game, a)[k])]))) } : game.units[to], free = a && b && isConvoy(a) && isConvoy(b);
     if (!a || !b || a === b) add("stop", "Choose two different units.");
     else {
       if (split && !isConvoy(a)) add("illegal", "Trucks leaving a unit become a convoy only in the Organization Phase.", "8.97");
-      if (hexOf(game, a) !== hexOf(game, b)) add("stop", "They must be in the same hex.");
+      if (!E.samePlace(game, a, b)) add("stop", "They must be in the same hex, or the same place off the map.");
       if (!list.length) add("stop", "Enter how many Truck Points to move.");
       for (const t of list) if (trucks[t] > a.trucks[t]) add("stop", `${a.name} has ${fmt(a.trucks[t])} ${t} Truck Points.`);
       if (!free && (spent(a) || spent(b))) add("illegal", "Attached trucks change hands only in the Organization Phase, before anyone spends CP.", "53.11, 8.97");
@@ -468,6 +476,7 @@
         const room = E.tankCapacity(x, n.rulings), tank = room ? Math.min(x.fuel, Math.round(Math.min(x.fuel, room) * trucks[t] * REF.trucks[t].tank / room)) : 0;       // every tank is equally full (49.14)
         x.trucks[t] -= trucks[t]; y.trucks[t] += trucks[t]; x.fuel -= tank; y.fuel += tank;
       }
+      if (x.stage.boxed) y.stage.boxed = true;                                             // 8.88 goes with the trucks
       x.stage.wateredTrucks = (x.stage.wateredTrucks || 0) - wet; y.stage.wateredTrucks = (y.stage.wateredTrucks || 0) + wet;
       if (free) {
         // Whoever joins counts as having done the most that any of the trucks did.
@@ -570,6 +579,19 @@
     }, { got });
   }
 
+  /** The other side of a capture: what the enemy finds, to be entered in their book, and our dump is gone. */
+  function dumpLost(game, { hex }) {
+    const [issues, add] = issueList(), ok = validHex(hex), p = ok ? placeAt(game, hex) : {}, st = (ok && game.stocks[hex]) || {}, had = Object.fromEntries(SUPPLIES.map((s) => [s, (Number(st[s]) || 0) + (ok ? E.landedOf(game, hex, s) : 0)]));
+    if (!ok) add("stop", "Enter the hex of the dump."); else if (!SUPPLIES.some((s) => had[s] > 0) && !["real", "dummy"].includes(p.dump)) add("stop", `We have no dump at ${hex}.`);
+    const men = ok ? Object.values(game.units).filter((u) => hexOf(game, u) === hex && u.cls !== "convoy" && !u.rp && E.toeOf(u) > 0) : []; if (men.length) add("illegal", `${men[0].name}${men.length > 1 ? ` and ${men.length - 1} more are` : " is"} still there. Record what became of them first.`);
+    if (p.guards > 0 || p.prisoners > 0) add("cost", "The guards and prisoners here go with it. Move them first if they got away.");
+    return action(game, `Dump at ${hex || "?"} lost to the enemy`, issues, (n, lines) => {
+      const q = placeOf(n, hex); if (p.guards > 0) lines.push(`${fmt(p.guards)} Guard Points are lost with it`); if (p.prisoners > 0) lines.push(`${fmt(p.prisoners)} Prisoner Points go free`); if (p.guards > 0) q.guards = 0; if (p.prisoners > 0) q.prisoners = 0;
+      if (n.stocks[hex]) n.stocks[hex] = E.noStock(); if (n.fresh) delete n.fresh[hex]; E.loseLanded(n, hex, 100, []); placeOf(n, hex).dump = "none";
+      lines.push(p.dump === "dummy" ? "It was a dummy. The enemy finds nothing." : `The enemy finds ${amount(had) || "nothing"}. Enter that under Capture an enemy dump in their book.`);
+    }, { had });
+  }
+
   /** What one truck type needs to bring a load over a route of `cp` CP, there and back (53.22, 54.2). */
   function convoyPlan({ amounts, cp, hot }) {
     const need = trucksFor(amounts);
@@ -615,5 +637,5 @@
     return out;
   }
 
-  Object.assign(E, { action, issueList, pay, stockOf, supplyOf, placeOf, nextConvoy, freeName, enact, storesNeed, storesWeek, waterStage, setWeather, capacity, isDump, buildDump, blowDump, transfer, trucksFor, makeConvoy, newConvoy, reassign, wellAction, railMove, closeRail, rollingStock, capture, convoyPlan, monthOf, forecast, dueNow, rateFor, eatsPasta, isConvoy, supplyNames: NAMES });
+  Object.assign(E, { action, issueList, pay, stockOf, supplyOf, placeOf, nextConvoy, freeName, enact, storesNeed, storesWeek, waterStage, setWeather, capacity, isDump, buildDump, blowDump, transfer, trucksFor, makeConvoy, newConvoy, reassign, wellAction, railMove, closeRail, rollingStock, capture, dumpLost, convoyPlan, monthOf, forecast, dueNow, rateFor, eatsPasta, isConvoy, supplyNames: NAMES });
 })(typeof window !== "undefined" ? window : globalThis);

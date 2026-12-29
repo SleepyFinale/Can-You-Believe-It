@@ -91,7 +91,7 @@
   function trimTrucks(n, u) { u.fuel = Math.min(u.fuel, Math.max(0, E.tankCapacity(u, rulesOf(n)))); u.stage.wateredTrucks = Math.min(u.stage.wateredTrucks || 0, E.truckTotal(u)); }
   /** The trucks a lost point of motorized infantry rode on: its own, or those of the headquarters that carries it. */
   function dropTruck(n, id, k, lines) {
-    for (let u = n.units[id]; u && k > 0; u = n.units[u.parent]) { if (u.id !== id && !u.carry) continue; for (const t of E.TRUCKS) { const x = Math.min(k, Math.floor(u.trucks[t])); if (x > 0) { u.trucks[t] -= x; k -= x; lines.push(`${u.name}: ${fmt(x)} ${t} Truck Point${x > 1 ? "s" : ""} lost with them`); } } trimTrucks(n, u); }
+    for (let u = n.units[id]; u && k > 0; u = n.units[u.parent]) { if (u.id !== id && !u.carry) continue; const parts = []; for (const t of E.TRUCKS) { const x = Math.min(k, Math.floor(u.trucks[t])); if (x > 0) { parts.push({ u, t, lost: x }); k -= x; } } if (parts.length) E.loseTrucks(n, parts, lines); }
   }
   const holds = (n, hex, k, lines) => { const p = E.placeOf(n, hex); p.prisoners = (p.prisoners || 0) + k; lines.push(`${fmt(k)} Prisoner Point${k > 1 ? "s" : ""} held at ${hex} (28.1)`); };
   function checkHold(game, hex, from, add, most = 3) {
@@ -196,7 +196,7 @@
       if (r.net > 0) lines.push(`Information: rolled ${o.dieR}: ${r.told === Infinity ? "every unit" : r.told ? `${fmt(r.told)} unit${r.told > 1 ? "s" : ""}` : "nothing"}`); else lines.push("The patrol was wiped out and learned nothing");
       for (const x of r.tell) lines.push(`We reported ${x.name}: ${typeName(x.type).toLowerCase()}${x.mot ? ", motorized" : ""}, ${fmt(x.say)} TOE${x.dummy ? " (Dummy Tanks)" : ` (true: ${fmt(x.toe)})`}`);
       lines.push(`Our losses: rolled ${o.dieO}: ${count(...r.hit)}`); if (!r.pick) return;
-      if (r.pick.truck) { const u = n.units[r.pick.u.id]; u.trucks[r.pick.truck] -= 1; trimTrucks(n, u); lines.push(`${u.name}: 1 ${r.pick.truck} Truck Point lost`); } else dropToe(n, r.pick.u.id, r.pick.i, 1, lines, "lost", r.hit[0] > 0);
+      if (r.pick.truck) { const u = n.units[r.pick.u.id]; E.loseTrucks(n, [{ u, t: r.pick.truck, lost: 1 }], lines); } else dropToe(n, r.pick.u.id, r.pick.i, 1, lines, "lost", r.hit[0] > 0);
     }, { r });
   }
 

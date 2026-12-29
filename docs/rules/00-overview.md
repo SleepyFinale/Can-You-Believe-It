@@ -6,7 +6,7 @@ This file joins the thirteen domain files into one design. It does not restate r
 
 **Decided by the user**
 
-- Web app. Forms are the main input; a Claude chat is optional.
+- Web app. Forms are the only input; there is no chat.
 - Full game tracker: state persists for a whole game.
 - Land game, full Logistics game, full Air game. The abstract rules (32, 47, 58, and set-ups 59.6, 60.9, 61.7, 62.6, 63.8, 64.6) are out.
 - A companion to the physical game. No playable map and no counter art.
@@ -387,7 +387,7 @@ Each one is usable by itself. The printed examples in each domain file are its t
 |---|---|---|---|
 | M2 | **Supply week** | Weekly stores, Pasta, evaporation, water draws, shortages, dumps, Second and Third Line trips, hand-off, rail, forecast by hex | 09, 10 |
 | M3 | **Combat** | ZOC and must-attack list, barrage, Anti-Armor, Close Assault with full odds, ammunition, losses, prisoners, Retreat Before Assault, Reaction, Reserve, patrols | 03, 04 |
-| M4 | **Claude chat** | Plain-language requests turned into the same plans the forms make. See 4.4 | all built so far |
+| M4 | **Claude chat** (dropped: the user does not want one) | Plain-language requests turned into the same plans the forms make. See 4.4 | all built so far |
 | M5 | **Force management** | Arrivals, withdrawals, assignment legality, training, replacements, production, repair, construction, one-click set-up of groups 60-63 | 04, 05, 06, 11-13 |
 | M6 | **Sea supply** | Ports, Axis convoys, coastal ships, naval transport, warships | 10, 06 |
 | M7 | **Air** | Facilities, squadrons, maintenance, missions, air combat, flak, bombing, convoy attack, Malta | 08 |
@@ -401,7 +401,7 @@ M6 before M7 because convoy attack needs convoys. Swap M5 and M3 if the players 
 - **A plan is not a commit.** What-ifs run on a copy. Only the player's click commits.
 - **Results are explained.** Each result is a list of lines: label, value, formula, case, ruling used.
 - **Warnings have levels:** illegal (case number), allowed but costly, unknown data. The player can override an illegal move, and the log says so.
-- **Chat.** Claude chooses an action type and fills its fields; the engine does all arithmetic. The chat shows the filled form for confirmation. It sees only the side in view. The app works fully without it. Keep the API key on the server, never in the page.
+- **Chat.** Dropped; kept here only as the old design. Claude chooses an action type and fills its fields; the engine does all arithmetic. The chat shows the filled form for confirmation. It sees only the side in view. The app works fully without it. Keep the API key on the server, never in the page.
 - **Hidden information (3.6).** Every query takes a side. Default to one side per game file.
 - **Storage.** Local first: one database file per game, plus export. No account is needed for a table-top companion.
 - **This computer** has Python 3.11 and 3.14 and the .NET 10 SDK. Node.js was not found, so a Node-based tool chain would need installing first. *Default*: a Python engine and small local server with a plain browser front end. The choice is open.

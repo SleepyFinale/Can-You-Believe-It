@@ -4,7 +4,7 @@ window.CNAMapUI = function (h) {
   const E = window.CNA, REF = E.REF, m = E.map, M = m.M, f = E.fmt, { esc, cap, opts, toast } = h, game = () => h.game(), R3 = Math.sqrt(3) / 2;
   const PALETTE = { light: { sea: "#a9cfe2", clear: "#f4ecd2", gravel: "#eadfa9", salt_marsh: "#dfe3a4", heavy_vegetation: "#bccb6a", rough: "#cdb06f", mountain: "#ab8a42", delta: "#bcc687", desert: "#e6bd45", major_city: "#d9b9ae", swamp: "#c7dcc4", ink: "#2b2a26", soft: "#6d675a", grid: "rgb(60 55 40 / .22)", up: "#6e4d16", cliff: "#33302a", river: "#3f86ad", wadi: "#5f9478", road: "#8c2b1c", track: "#6b5d4a", rail: "#26538a", halo: "rgb(255 252 240 / .85)" },
     dark: { sea: "#1f3947", clear: "#3c382b", gravel: "#4a4429", salt_marsh: "#454a2b", heavy_vegetation: "#4c5a22", rough: "#5a4826", mountain: "#6d551f", delta: "#3f4c2a", desert: "#6e5719", major_city: "#65463d", swamp: "#33483f", ink: "#efe9da", soft: "#b1a994", grid: "rgb(235 225 200 / .16)", up: "#d6a95a", cliff: "#efe9da", river: "#6fb4da", wadi: "#86bfa1", road: "#f0927c", track: "#b7a78c", rail: "#8fb8ee", halo: "rgb(25 24 18 / .8)" } };
-  let s = { x: 60, y: 45, z: 0, hex: "", from: "", find: "", units: true, stock: true, works: true, foe: true, grid: true }, last = "", way = null, frame = 0, drag = null;
+  let s = { x: 60, y: 45, z: 0, hex: "", from: "", find: "", units: true, stock: true, works: true, foe: true, grid: true, reach: false }, last = "", way = null, frame = 0, drag = null;
   const pos = (hex) => { const r = m.row(hex); return [m.east(hex) - (r % 2 ? 0.5 : 0), r * R3]; };
   /** The hex under a point of the map. */
   function under(x, y) { const r0 = Math.round(y / R3); let best = "", d = 1; for (const r of [r0 - 1, r0, r0 + 1]) { const c = Math.round(x + (r % 2 ? 0.5 : 0)); for (const k of [c - 1, c, c + 1]) { const n = m.nameAt(r, k); if (!n) continue; const [px, py] = pos(n), q = Math.hypot(px - x, py - y); if (q < d) { d = q; best = n; } } } return best; }
@@ -17,6 +17,10 @@ window.CNAMapUI = function (h) {
     if (all.length) { const p = all.map(pos); s.x = p.reduce((t, q) => t + q[0], 0) / p.length; s.y = p.reduce((t, q) => t + q[1], 0) / p.length; } s.z = 0;
   }
 
+  /* How far the chosen units get. Worked out once for each state of the game. */
+  let far = { key: "" }; const BAND = { in: ["--accent", "within their CPA"], over: ["--warn", "over their CPA, with Disorganization"], dry: ["--bad", "beyond the fuel they have"] };
+  function reach(g) { const ids = h.moving().map((u) => u.id); if (!s.reach || !ids.length) return null; const key = [g.id, g.rev, g.log.length, ...ids].join(); if (far.key !== key) far = { key, r: m.reach(g, ids) }; return far.r; }
+  const costText = (x) => `${f(x.cp)} CP and ${f(Math.round(10 * x.bp) / 10)} Breakdown Points, ${BAND[x.band][1]}`;
   /* ---------- drawing ---------- */
   const canvas = () => document.getElementById("map"), later = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; draw(); }); };
   const fit = (el) => Math.max(5, el.clientWidth / 60);
@@ -27,6 +31,7 @@ window.CNAMapUI = function (h) {
     const r1 = Math.max(1, Math.floor((s.y - H / 2 / z) / R3) - 1), r2 = Math.min(61, Math.ceil((s.y + H / 2 / z) / R3) + 1), c1 = Math.max(1, Math.floor(s.x - W / 2 / z) - 1), c2 = Math.min(166, Math.ceil(s.x + W / 2 / z) + 2), seen = [], a = z * 0.5, b = z / Math.sqrt(3);
     const CORNER = [[-a, -b / 2], [0, -b], [a, -b / 2], [a, b / 2], [0, b], [-a, b / 2]], shape = (x, y) => { c.beginPath(); CORNER.forEach(([p, q], i) => (i ? c.lineTo(x + p, y + q) : c.moveTo(x + p, y + q))); c.closePath(); };
     for (let r = r1; r <= r2; r++) for (let k = c1; k <= c2; k++) { const n = m.nameAt(r, k), t = n && m.groundAt(n); if (!t) continue; const [u, v] = pos(n), x = X(u), y = Y(v); seen.push([n, x, y, t]); if (t !== "sea") { c.fillStyle = P[t]; shape(x, y); c.fill(); c.strokeStyle = P[t]; c.lineWidth = 1; c.stroke(); } if (s.grid && z > 13) { c.strokeStyle = P.grid; c.lineWidth = 1; shape(x, y); c.stroke(); } }
+    const go = reach(g); if (go) { const st = getComputedStyle(document.documentElement); for (const [n, x, y] of seen) { const k = go.hexes.get(n); if (!k) continue; c.globalAlpha = k.band === "in" ? 0.42 : 0.5; c.fillStyle = st.getPropertyValue(BAND[k.band][0]); shape(x, y); c.fill(); c.globalAlpha = 1; } }
     const inView = new Map(seen.map(([n, x, y]) => [n, [x, y]])), pair = (k, go) => { for (const q of M.sides[k]) { const i = inView.get(q.slice(0, 5)), j = inView.get(q.slice(5)); if (i && j) go(i, j); } };
     const line = (color, w, dash = []) => { c.strokeStyle = color; c.lineWidth = w; c.setLineDash(dash); c.lineCap = dash.length ? "butt" : "round"; };
     /* The side between two neighbours, moved a little towards the first. */
@@ -63,6 +68,9 @@ window.CNAMapUI = function (h) {
     const rows = m.land(x) ? list.map(([d, n]) => { const c = m.crossing(x, n), way = m.land(n) ? [c.road && "road", c.track && "track", c.rail && "railroad", c.roadPlan && "unfinished road", c.railPlan && "unbuilt railroad"].filter(Boolean) : []; return `<tr><td>${d}</td><td><button class="link" data-act="m-pick" data-id="${n}" data-k="mp${n}">${n}</button></td><td>${esc(ground(m.groundAt(n)))}</td><td>${esc([...(c.water ? ["sea between"] : []), ...c.sides.map((k) => SHORT[k]), ...way].join(", "))}</td></tr>`; }).join("") : "";
     return `<h2>${x}${name ? ` <span class="soft">${esc(name)}</span>` : ""}</h2><p>${esc([ground(t), kind && kind !== "city" ? cap(kind) : "", m.coastal(x) ? "on the coast" : "", m.country(x)].filter(Boolean).join(", "))}.${t && t !== "sea" ? ` Up to ${f(REF.terrain[t].stack)} Stacking Points.` : ""}</p>
       ${us.length ? `<h3>Our units, ${f(us.reduce((k, u) => k + E.spOf(g, u), 0))} SP</h3><ul class="small">${us.map((u) => `<li><button class="link" data-act="m-unit" data-id="${u.id}" data-k="mu${u.id}">${esc(u.name)}</button></li>`).join("")}</ul>` : ""}
+      ${us.length ? (() => { const q = m.zone(g, x); return `<p class="small"><b>${q.on ? "Exerts a Zone of Control" : "No Zone of Control"}.</b> ${esc(q.why)}${q.on ? ` ${q.into.length ? `It reaches ${q.into.join(", ")}.` : "It reaches no hex beside it."}` : ""} [10.1]</p>`; })() : ""}
+      ${(() => { const q = reach(g), k = q && q.hexes.get(x); return k ? `<p class="small"><b>For ${esc(E.names(h.moving().map((u) => ({ u }))))}:</b> ${costText(k)}.</p>` : q && x !== q.from && m.land(x) ? `<p class="small">The chosen units do not get here this stage.</p>` : ""; })()}
+      ${E.notesOf(g).filter((q) => q.hex && m.onSheet(q.hex) === x).map((q) => `<p class="small"><b>Your note:</b> ${esc(q.text)}${q.gt ? ` (GT ${q.gt}/${q.ops})` : ""}</p>`).join("")}
       ${E.raidTeams(g).filter((r) => r.hex && m.onSheet(r.hex) === x).map((r) => `<p class="small"><b>Our raider:</b> ${esc(r.name)}</p>`).join("")}
       ${st && E.SUPPLIES.some((k) => st[k] > 0) ? `<p class="small"><b>Supplies:</b> ${E.SUPPLIES.filter((k) => st[k] > 0).map((k) => `${f(Math.floor(st[k]))} ${k}`).join(", ")}</p>` : ""}
       ${[w.fort ? `Fortification Level ${w.fort}` : "", w.mine ? `${w.mine === "enemy" ? "enemy" : "own"} minefield` : "", w.air ? "air facility" : "", w.boat ? "flying boat facility" : "", w.hit ? "repair facility" : "", w.road ? `road ${w.road}` : "", w.rail ? `railroad ${w.rail}` : ""].filter(Boolean).map((k) => `<p class="small">${esc(cap(k))}.</p>`).join("")}
@@ -72,12 +80,16 @@ window.CNAMapUI = function (h) {
       ${m.land(x) ? `<p class="soft small">${h.moving().length ? `Move here plans a move for ${esc(E.names(h.moving().map((u) => ({ u }))))}.` : "Choose units first, under Plan a move or here on the map."}</p>` : ""}
       ${rows ? `<h3>Going out of this hex</h3><table><tr><th>To</th><th>Hex</th><th>Terrain</th><th>Crossing</th></tr>${rows}</table>` : ""}`;
   }
+  function reachLine(g) {
+    const r = reach(g), who = h.moving(); if (!who.length) return `<p class="small">Choose units first: click their hex and press Plan with these units, or tick them under Plan a move.</p>`; if (!r) return `<p class="small">The chosen units are not on the map.</p>`;
+    return `<p class="small" style="max-width:none"><b>${esc(E.names(who.map((u) => ({ u }))))}</b>${r.several ? `. ${esc(r.name)} limits them:` : ","} CPA ${f(r.cpa)}${r.spent ? `, ${f(r.spent)} CP spent` : ""}: ${Object.values(BAND).map(([v, t]) => `<span style="white-space:nowrap"><span class="key" style="background:var(${v})"></span>${t}</span>`).join(" \u00a0 ")}.${r.leave ? ` Includes ${r.leave} CP to break off.` : ""}${r.one ? " Units in Reserve I may move one hex." : " Up to half as much again as the CPA is shown."} Hexes where the enemy was seen are left out; his Zones of Control and the limit on road traffic are not counted.</p>${r.bad.length ? `<ul class="issues">${r.bad.slice(0, 4).map((i) => `<li class="illegal">${esc(i.text)}${h.cite(i.cite)}</li>`).join("")}</ul>` : ""}`;
+  }
   function tab() {
     const g = game(); sync(g); requestAnimationFrame(draw);
     return `<div class="row mapbar"><label class="f">Find a hex or place<input data-mf="find" data-k="mfind" value="${esc(s.find)}" list="places" placeholder="C4807 or Tobruk"></label><datalist id="places">${[...new Set(Object.values(M.names))].sort().map((n) => `<option value="${esc(n)}">`).join("")}</datalist>
         <button data-act="m-zoom" data-id="1.5" data-k="mz1" aria-label="Zoom in">+</button><button data-act="m-zoom" data-id="0.667" data-k="mz2" aria-label="Zoom out">\u2212</button><button data-act="m-all" data-k="mall">Whole map</button>
-        ${[["units", "Our units"], ["stock", "Supplies"], ["works", "Works"], ["foe", "Enemy seen"], ["grid", "Hexes"]].map(([k, t]) => h.check(`data-mf="${k}" data-k="mt${k}"`, s[k], t)).join("")}</div>
-      <div class="cols mapcols"><canvas id="map" tabindex="0" role="img" aria-label="Map of Libya and Egypt. The panel beside it describes the chosen hex."></canvas><section class="panel stick" id="hexinfo">${about(g)}</section></div>
+        ${[["units", "Our units"], ["stock", "Supplies"], ["works", "Works"], ["foe", "Enemy seen"], ["grid", "Hexes"], ["reach", "How far they get"]].map(([k, t]) => h.check(`data-mf="${k}" data-k="mt${k}"`, s[k], t)).join("")}</div>
+      ${s.reach ? reachLine(g) : ""}<div class="cols mapcols"><canvas id="map" tabindex="0" role="img" aria-label="Map of Libya and Egypt. The panel beside it describes the chosen hex."></canvas><section class="panel stick" id="hexinfo">${about(g)}</section></div>
       <p class="soft small">Terrain and hexsides follow the printed sheets. Map facts: CNA Living Rules project (public domain), corrected against the sheets. Escarpment and slope marks point downhill.</p>`;
   }
   const pick = (n, move) => { s.hex = n; if (move) center(n); h.render(); };
@@ -92,7 +104,7 @@ window.CNAMapUI = function (h) {
     tab, draw, show(n) { if (n && E.validHex(n)) { const x = m.onSheet(n); if (!m.groundAt(x)) return toast(`${x} is not on the map.`); last = game().id; s.hex = x; s.z = Math.max(s.z, 34); center(x); } }, drawn(r) { way = r && r.ok ? r : null; },
     act: {
       "m-zoom": (k) => zoom(+k), "m-all": () => { const el = canvas(); s.x = 83; s.y = 26; s.z = Math.max(5, el.clientWidth / 170); later(); }, "m-pick": (n) => pick(n, true), "m-from": () => { s.from = s.hex; h.render(); },
-      "m-take": () => { h.take((stacks(game()).get(s.hex) || []).map((u) => u.id)); h.render(); toast("Now choose where they go and press Move here."); },
+      "m-take": () => { h.take((stacks(game()).get(s.hex) || []).map((u) => u.id)); s.reach = true; h.render(); toast("The map shows how far they get. Choose a hex and press Move here."); },
       "m-go": () => { if (!h.moving().length) return toast("Choose units first."); h.planTo(s.hex); }, "m-unit": (id) => h.openUnit(id),
     },
     change(el) { const k = el.dataset.mf; if (!k) return false; if (k === "find") { s.find = el.value; const n = m.findPlace(el.value); if (n && !m.groundAt(n)) toast(`${n} is not on the map.`); else if (n) { s.hex = n; s.z = Math.max(s.z, 30); center(n); } else if (el.value) toast("The map names no such place."); } else s[k] = el.checked; h.later(); return true; },

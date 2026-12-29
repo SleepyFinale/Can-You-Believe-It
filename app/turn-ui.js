@@ -13,7 +13,7 @@ window.CNATurnUI = function (h) {
 
   function tab() {
     const g = game(); if (g.id !== last) { last = g.id; dice = []; hold = {}; free = {}; }
-    return `<div class="cols turn"><section class="panel">${checklist(g)}</section><div>${watch(g)}${reserve(g)}${g.ops === 1 ? initiative(g) : ""}${dicePanel()}${coming(g)}</div></div>`;
+    return `<div class="cols turn"><section class="panel">${checklist(g)}</section><div>${watch(g)}${notes(g)}${reserve(g)}${g.ops === 1 ? initiative(g) : ""}${dicePanel()}${coming(g)}</div></div>`;
   }
   function checklist(g) {
     const list = E.steps(g), guide = E.guideOf(g), done = list.filter((s) => s.done).length; let part = "";
@@ -26,6 +26,13 @@ window.CNATurnUI = function (h) {
   function watch(g) {
     const list = E.attention(g);
     return `<section class="panel"><h2>Needs attention</h2>${list.length ? `<ul class="issues">${list.map((x) => `<li class="${x.level}">${esc(x.text)}${cite(x.cite)} ${x.ids && x.ids.length > 1 ? button(["See them", "arm-only", x.ids.join()]) : x.unit ? button(["Open", "t-unit", x.unit]) : x.view ? button(["Do it", "go", x.view]) : x.act ? button([x.act === "add" ? "Add them" : "Set it", x.act, x.id]) : ""}</li>`).join("")}</ul>` : `<p class="empty">Nothing stands out.</p>`}${E.blankUnits(g).length ? `<div class="row"><button data-act="t-blank">Fill in the missing ratings</button></div>` : ""}</section>`;
+  }
+  /* ---------- the player's own notes ---------- */
+  const typed = () => ({ text: document.getElementById("ntext").value, gt: document.getElementById("ngt").value, ops: document.getElementById("nops").value, hex: document.getElementById("nhex").value });
+  function notes(g) {
+    const list = E.notesOf(g);
+    return `<section class="panel" id="notes"><h2>Notes</h2>${list.length ? `<ul class="issues">${list.map((x) => `<li class="${E.noteDue(g, x) ? "cost" : "note"}">${esc(E.noteWhen(x))}${esc(x.text)} <button class="link" data-act="t-noted" data-id="${x.id}" data-k="nd${x.id}">Done</button></li>`).join("")}</ul>` : `<p class="soft small">Plans and promises the app cannot know. A dated note comes up under Needs attention when it is due.</p>`}
+      <label class="f" style="display:flex">Note<input id="ntext" data-hold data-k="ntext" maxlength="300" placeholder="Send the empty convoy back to Tobruk"></label><div class="row" style="margin-top:.4rem"><label class="f">Game-Turn<input id="ngt" data-hold data-k="ngt" type="number" min="1" max="111"></label><label class="f">Stage<select id="nops" data-hold data-k="nops">${opts([[1, 1], [2, 2], [3, 3]], 1)}</select></label><label class="f">Hex<input class="hex" id="nhex" data-hold data-k="nhex" maxlength="6"></label><button data-act="t-note" data-k="tnote">Add the note</button></div></section>`;
   }
   /* ---------- Reserve (18) ---------- */
   const LEVEL = { stop: "Needed", illegal: "Not allowed", cost: "Limit", note: "Limit" }, bad = (a) => a.issues.filter((i) => i.level === "illegal").map((i) => i.text).join("|");
@@ -48,13 +55,15 @@ window.CNATurnUI = function (h) {
   function coming(g) {
     const list = E.upcoming(g, 4), WHAT = { arrive: "Arrives", withdraw: "Withdraw", return: "Returns", replace_hq: "Exchange", replacement_points: "Replacements" };
     return `<section class="panel" id="arrivals"><h2>The next four Game-Turns</h2>${list.length ? list.map((x) => { const now = x.gt === g.gt && x.ops === g.ops; return `<h3>${esc(E.dateOf(x.gt))}, GT ${x.gt}/${x.ops}${now ? ", now" : ""}</h3>
-      <ul class="small">${x.events.map((e) => `<li>${esc(e)}</li>`).join("")}${x.printed.map((s) => `<li><b>${WHAT[s.what]}:</b> ${esc(s.text)}${s.trucks ? `. ${s.what === "withdraw" ? "It must" : "Trucks:"} ${esc(s.trucks)}` : ""}</li>`).join("")}</ul>
+      <ul class="small">${x.events.map((e) => `<li>${esc(e)}</li>`).join("")}${x.printed.map((s) => `<li><b>${WHAT[s.what]}:</b> ${esc(s.text)}${s.trucks ? `. ${s.what === "withdraw" ? "It must" : "Trucks:"} ${esc(s.trucks)}` : ""}${s.why ? ` <span class="soft">Not on the printed schedule. ${esc(s.why)}</span>` : ""}</li>`).join("")}</ul>
       ${x.units.length ? `<details data-keep="arr${x.gt}/${x.ops}"${h.isOpen(`arr${x.gt}/${x.ops}`)}><summary class="small">${x.units.length} unit${x.units.length > 1 ? "s" : ""} on the organization sheets</summary><p class="small">${x.units.map((k) => esc(REF.units[k].name)).join(", ")}</p></details>${now ? `<button data-act="add" data-id="${x.gt}/${x.ops}">Add them to the game</button>` : ""}` : ""}`; }).join("") : `<p class="empty">Nothing is scheduled.</p>`}</section>`;
   }
   const d6 = () => 1 + Math.floor(Math.random() * 6);
   return {
     tab,
     act: {
+      "t-note": () => { const a = E.addNote(game(), typed()); if (a.blocked) return h.toast(a.issues[0].text); for (const id of ["ntext", "ngt", "nhex"]) document.getElementById(id).value = ""; h.setGame(E.enact(game(), a)); },
+      "t-noted": (id) => { const a = E.endNote(game(), id); if (!a.blocked) h.setGame(E.enact(game(), a)); },
       "t-dice": (k) => { const a = d6(), b = d6(), c = d6(); dice.unshift(k === "1" ? `${a}` : k === "2" ? `${a} + ${b} = ${a + b}` : k === "66" ? `${a}${b}` : `${a} + ${b} + ${c} = ${a + b + c}`); dice.length = Math.min(dice.length, 12); h.render(); },
       "t-init": () => quiet(E.setGuide(game(), { diceAt: game().gt, dice: { cw: d6(), ax: d6() } })),
       "t-reserve": (name) => { try { const a = JOBS[name](), b = bad(a); if (b && b !== seen[name]) { h.render(); return h.toast(a.issues.find((i) => i.level === "illegal").text); } const next = E.enact(game(), a); hold = {}; free = {}; h.setGame(next); h.toast(a.title); } catch (e) { h.toast(e.message); } },

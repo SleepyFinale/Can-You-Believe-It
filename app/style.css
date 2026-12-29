@@ -82,3 +82,14 @@ dialog { border: 1px solid var(--line); border-radius: 8px; background: var(--pa
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 #map { width: 100%; height: calc(100vh - 13rem); min-height: 22rem; border: 1px solid var(--line); border-radius: 6px; cursor: grab; touch-action: none; display: block; } #map:active { cursor: grabbing; }
 .mapbar { margin-bottom: .7rem; align-items: flex-end; } .mapcols { grid-template-columns: minmax(0, 1fr) 24rem; } @media (max-width: 1000px) { .mapcols { grid-template-columns: minmax(0, 1fr); } #map { height: 60vh; } }
+
+#sheet { display: none; }
+.key { display: inline-block; width: .9rem; height: .9rem; border: 1px solid var(--line); vertical-align: -2px; margin-right: .3rem; }
+@media print {
+  :root { --ground: #fff; --panel: #fff; --sunk: #eee; --line: #999; --ink: #000; --soft: #444; --accent: #000; --bad: #000; --warn: #000; color-scheme: light; }
+  body { font-size: 9.5pt; line-height: 1.3; }
+  body:has(#sheet) > :not(#sheet) { display: none !important; }
+  #sheet { display: block; } #sheet h2 { margin: 1rem 0 .3rem; break-after: avoid; } #sheet td, #sheet th { padding: .1rem .5rem .1rem 0; vertical-align: top; }
+  #sheet td.box { width: 1rem; padding: 0; } #sheet td.box:empty::before { content: ""; display: inline-block; width: .65rem; height: .65rem; border: 1px solid #000; }
+  #sheet tr { break-inside: avoid; } #sheet tr.hex td { border-bottom: 1.5px solid #000; padding-top: .5rem; } #sheet tr.hex { break-after: avoid; }
+}

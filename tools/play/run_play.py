@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as prof:
     ok = done.wait(a.minutes * 60); p.terminate()
 if not ok:
     sys.exit("Timed out")
-x = json.loads((out / "last.json").read_text(encoding="utf-8")); rank = ["throw", "check", "stop", "illegal", "unknown", "due", "wish"]
+x = json.loads((out / ("ui.json" if a.ui else "last.json")).read_text(encoding="utf-8")); rank = ["throw", "check", "stop", "illegal", "unknown", "due", "wish"]
 print("\nPlayed:", ", ".join(f"{k} {v}" for k, v in sorted(x["stats"].items(), key=lambda kv: -kv[1])))
 for f in sorted(x["found"].values(), key=lambda f: (rank.index(f["kind"]), -f["n"])):
     print(f'{f["kind"]:8}{f["n"]:5}x {f["side"]} {f["first"]}-{f["last"]} [{f["what"]}] {f["text"]}' + (f'  << {f["more"]}' if f.get("more") and f["kind"] in ("throw", "check") else ""))

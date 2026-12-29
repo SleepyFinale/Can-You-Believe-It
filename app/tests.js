@@ -2122,6 +2122,53 @@ const key = Object.keys(E.REF.units).find((k) => { const u = E.REF.units[k]; ret
       const own = bs.map((b) => KEYS.filter((k) => E.REF.units[k].parent === b)), g = { ...game(put("d", div), ...bs.map((b, n) => put(`b${n}`, b, "d")), ...own.flatMap((l, n) => l.map((k, m) => put(`o${n}${m}`, k, `b${n}`))), put("x", inf[0]), put("y", inf[1])), gt: 90 }; g.units.x.parent = "b0"; is(fit(g, "y", "b1").includes("illegal 19.46"), true);
     });
   }
+  /* ---------- player aids: reach, our Zone of Control, notes, sheets, charts ---------- */
+  {
+    const armed = (g, h = "C1010") => { g.stocks[h] = { ammo: 100, fuel: 5000, stores: 0, water: 5000 }; return g; };
+    test("How far they get: every hex costs what the planner charges, and the bands agree with it", () => {
+      const slow = game({ ...unit("i", INF10) }, { ...crusaders(), stage: { ...crusaders().stage, own: 6 } }), poor = game(crusaders({ fuel: 0 })); poor.stocks.C1010.fuel = 60;
+      for (const [g, ids] of [[slow, ["i"]], [slow, ["t"]], [slow, ["i", "t"]], [poor, ["t"]]]) {
+        const r = E.map.reach(g, ids), list = [...r.hexes]; if (list.length < 10) throw new Error(`only ${list.length} hexes`);
+        for (const [h, x] of list.filter((y, i) => i % Math.ceil(list.length / 12) === 0)) {
+          const w = E.map.way(g, { ids, from: "C1010", to: h }), p = E.planMove(g, { ...E.newPlan(ids), startTerrain: E.map.groundAt("C1010"), steps: w.steps }); if (ids.length === 1) near(x.cp, w.cp, `${h} by the way`); near(x.cp, p.total, `${h} by the planner`);
+          is(x.band, p.fuel.short > 0 ? "dry" : p.parts.some((q) => q.dp > 0) ? "over" : "in", `${h} band`);
+        }
+      }
+      is(new Set([...E.map.reach(poor, ["t"]).hexes.values()].map((x) => x.band)).has("dry"), true);
+    });
+    test("How far they get: Reserve I, water, and stacks whose units have spent different CP", () => {
+      const at = (o, c = {}) => ({ ...c, stage: { ...crusaders().stage, ...o } }), R = (g, ids) => E.map.reach(g, ids), legal = (g, ids, h) => E.planMove(g, { ...E.newPlan(ids), startTerrain: E.map.groundAt(E.topOf(g, g.units[ids[0]]).hex), steps: E.map.way(g, { ids, from: E.topOf(g, g.units[ids[0]]).hex, to: h }).steps });
+      const mix = game(unit("i", INF10), crusaders(at({ own: 14 }))), m = R(mix, ["i", "t"]); is(m.hexes.has("C1011"), true); is(m.hexes.size > 15, true, "hexes for the stack");
+      const edge = game(crusaders(at({ reserve: "I" }, { hex: "E2031" }))); edge.stocks.E2031 = { ammo: 0, fuel: 5000, stores: 0, water: 5000 }; const e = R(edge, ["t"]).hexes; is([e.has("E2030"), e.has("E2131")], [true, true]);
+      const tired = game(crusaders(at({ reserve: "I", own: 37 }))); is(R(tired, ["t"]).hexes.size > 0, true); tired.rulings.reserveHex = "free"; is([...R(tired, ["t"]).hexes.values()].every((x) => x.cp === 0 && x.n === 1), true);
+      const thirsty = game(unit("i", INF10)); thirsty.stocks.C1010.water = 0; const d = [...R(thirsty, ["i"]).hexes]; is(d.length > 5 && d.every(([, x]) => x.band === "in"), true); for (const [h] of d.filter((x, i) => i % 9 === 0)) is(illegal(legal(thirsty, ["i"], h)), [], h);
+    });
+    test("How far they get: no hex where the enemy was seen, none for units that may not move", () => {
+      const g = game(crusaders()), all = E.map.reach(g, ["t"]).hexes, h = [...all].find(([, x]) => x.n === 1)[0]; is(E.map.reach({ ...g, recon: { ...E.recon(g), seen: [{ hex: h, name: "x", gt: 40, ops: 1 }] } }, ["t"]).hexes.has(h), false);
+      const c = game(crusaders({ coh: -26 })); is(E.map.reach(c, ["t"]).hexes.size, 0); const b = game({ ...crusaders(), stage: { ...crusaders().stage, contact: "engaged" } }); is(E.map.reach(b, ["t"]).leave, 4); is(E.map.reach(g, ["nobody"]), null);
+      const res = game({ ...crusaders(), stage: { ...crusaders().stage, reserve: "I" } }); is([...E.map.reach(res, ["t"]).hexes.values()].every((x) => x.n === 1), true);
+    });
+    test("10.11 to 10.21, 50.12: when our hex exerts a Zone of Control", () => {
+      const two = () => [unit("a", INF10), unit("b", INF10)], z = (g, h = "C1010") => E.map.zone(g, h), g = armed(game(...two())); is([z(g).on, z(g).into.length > 0], [true, true], z(g).why); is(z(game(...two())).on, false); is(z(armed(game(unit("a", INF10)))).on, false);
+      const weak = armed(game(...two())); weak.rulings.shells = "no"; for (const u of Object.values(weak.units)) u.groups[0].toe = 1; is([z(weak).on, /it takes 10/.test(z(weak).why)], [false, true]); const low = armed(game(...two())); for (const u of Object.values(low.units)) u.coh = -26; is(z(low).on, false); is(z(g, "C1012").on, false); const seam = armed(game(...two().map((u) => ({ ...u, hex: "C1034" }))), "C1034"); is([z(seam, "D1001").on, z(seam, "C1034").on], [true, true]);
+      const cliff = E.map.M.sides.escarpment.map((x) => [x.slice(0, 5), x.slice(5)]).find(([a, b]) => E.map.land(a) && E.map.land(b)), on = armed(game(...two().map((u) => ({ ...u, hex: cliff[0] }))), cliff[0]); is(z(on, cliff[0]).into.includes(cliff[1]), false);
+      const river = E.map.M.sides.major_river.map((x) => [x.slice(0, 5), x.slice(5)]).find(([a, b]) => E.map.land(a) && E.map.land(b)), by = armed(game(...two().map((u) => ({ ...u, hex: river[0] }))), river[0]); is(z(by, river[0]).into.includes(river[1]), false);
+    });
+    test("Notes come up when due, can be undone, and need sense", () => {
+      let g = game(); is(E.addNote(g, { text: " " }).blocked, true); is(E.addNote(g, { text: "x", gt: 112 }).blocked, true); is(E.addNote(g, { text: "x", hex: "Z9" }).blocked, true); g = E.enact(g, E.addNote(g, { text: "Fetch the convoy", gt: "41", ops: "2", hex: "c4807" })); g = E.enact(g, E.addNote(g, { text: "Any time" }));
+      is(E.notesOf(g).map((x) => [x.text, x.gt, x.ops, x.hex]), [["Fetch the convoy", 41, 2, "C4807"], ["Any time", undefined, undefined, undefined]]); const due = (x) => E.attention(x).filter((i) => /Your note/.test(i.text)).length; is([due(g), due({ ...g, gt: 41, ops: 1 }), due({ ...g, gt: 41, ops: 2 }), due({ ...g, gt: 42, ops: 1 })], [0, 0, 1, 1]);
+      const n = E.enact(g, E.endNote(g, E.notesOf(g)[0].id)); is(E.notesOf(n).length, 1); is(E.notesOf(E.undo(n)).length, 2); is(E.notesOf(E.undo(E.undo(E.undo(n)))).length, 0);
+    });
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    test("The printed sheet lists every unit and dump once, and only the maps chosen", () => {
+      const g = game(unit("h", TANKS, { name: "<b>Odd</b>" }), unit("i", INF10, { hex: "D3714" })), S = window.CNASheetUI({ esc, place: () => "", game: () => g }), t = S.sheet(g, { units: true, stocks: true, steps: true, due: true, maps: "ABCDE" }), c = S.sheet(g, { maps: "C" });
+      is([t.includes("<b>Odd</b>"), t.includes("&lt;b&gt;Odd"), t.includes("D3714"), c.includes("D3714"), c.includes("C1010")], [false, true, true, false, true]); is(/undefined|NaN|\[object/.test(t), false);
+    });
+    test("Charts: every page and every printed unit can be looked up", () => {
+      const g = game(unit("i", INF10)), C = window.CNAChartsUI({ esc, opts: () => "", cite: (x) => `[${x}]`, game: () => g, render: () => {}, later: () => {} }); for (const v of ["units", "guns", "planes", "ground", "tables", "loads", "cohesion"]) { C.show(v); const t = C.tab(); if (/undefined|NaN|\[object/.test(t)) throw new Error(`${v}: ${t.match(/.{60}(undefined|NaN|\[object).{40}/)}`); }
+      for (const k of Object.keys(E.REF.units)) { const x = C.facts(k); if (/undefined|NaN/.test(JSON.stringify([x.type, x.men, x.arms, x.when]))) throw new Error(k); }
+    });
+  }
   const bad = results.filter((r) => !r[0]);
   document.getElementById("sum").textContent = `${results.length - bad.length} of ${results.length} tests passed`;
   document.title = bad.length ? "FAILED" : "PASSED";

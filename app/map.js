@@ -55,30 +55,69 @@
   }
 
   /* ---------- the best way (8.1, 8.3) ---------- */
-  /** Shortest way over land for these units. `want`: "cp" fewest Capability Points, "bp" fewest Breakdown Points, "hexes" fewest hexes. `avoid`: hexes to keep out of. */
-  function way(game, { ids, from, to, want = "cp", avoid = [] }) {
-    if (!land(from) || !land(to)) return null; const rulings = { ...E.defaultRulings(), ...game.rulings }, tops = ids.filter((id) => game.units[id]), forms = tops.map((id) => E.formation(game, [id])), closed = new Set(avoid.filter((h) => h !== from));
+  /** Searches outward from a hex, as far as `to` if it is given, else to every hex within `limits` (CP for each of `ids`) and `hops` hexes. Returns hex -> { cp, cps, bp, n, from, step }: cps is the total of each formation, cp the highest. */
+  function search(game, { ids, from, to, want = "cp", avoid = [], limits = [], hops = Infinity }) {
+    const rulings = { ...E.defaultRulings(), ...game.rulings }, tops = ids.filter((id) => game.units[id]), forms = tops.map((id) => E.formation(game, [id])), closed = new Set(avoid.filter((h) => h !== from));
     const engineer = forms.some((f) => f.members.some((m) => m.u.cls === "engineer" || (m.u.eng && m.u.side === "cw"))), kept = new Map(), wx = new Map(), net = E.railNet(game).near;
     const west = tops.some((id) => game.units[id].side === "cw"), barred = (h) => h[0] === "A" && west && east(h) - (lies(h).r % 2 ? 0.5 : 0) < 8.5;                                     // 8.19
     const cost = (step, prev) => {
       const s = step.hex[0]; if (!wx.has(s)) wx.set(s, E.weatherAt(game, step.hex)); const weather = wx.get(s), key = [step.terrain, step.path, step.sides, step.mine, prev === "salt_marsh" || prev === "delta" ? prev : "", weather].join();
-      if (!kept.has(key)) { const all = (forms.length ? forms : [null]).map((form) => (form ? E.stepCost(step, { rulings, form, weather, engineer, prevTerrain: prev }) : { cp: 1, bp: 1, bad: [], unknown: [] })); kept.set(key, all.some((x) => x.bad.length || x.unknown.length) ? null : { cp: Math.max(...all.map((x) => x.cp)), bp: all[0].bp }); }
+      if (!kept.has(key)) { const all = (forms.length ? forms : [null]).map((form) => (form ? E.stepCost(step, { rulings, form, weather, engineer, prevTerrain: prev }) : { cp: 1, bp: 1, bad: [], unknown: [] })); kept.set(key, all.some((x) => x.bad.length || x.unknown.length) ? null : { cp: Math.max(...all.map((x) => x.cp)), cps: all.map((x) => x.cp), bp: all[0].bp }); }
       return kept.get(key);
     };
-    const best = new Map([[from, { v: 0, cp: 0, bp: 0, n: 0 }]]), done = new Set(), heap = [[0, from]];
+    const best = new Map([[from, { v: 0, cp: 0, cps: forms.map(() => 0), bp: 0, n: 0 }]]), done = new Set(), heap = [[0, from]];
     const push = (x) => { let i = heap.push(x) - 1; while (i) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
     const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; for (let i = 0; ;) { let k = 2 * i + 1; if (k >= heap.length) break; if (k + 1 < heap.length && heap[k + 1][0] < heap[k][0]) k++; if (heap[i][0] <= heap[k][0]) break; [heap[i], heap[k]] = [heap[k], heap[i]]; i = k; } } return top; };
     while (heap.length) {
-      const [, a] = pop(); if (done.has(a)) continue; done.add(a); if (a === to) break; const at = best.get(a), prev = groundAt(a);
+      const [, a] = pop(); if (done.has(a)) continue; done.add(a); if (to && a === to) break; const at = best.get(a), prev = groundAt(a); if (at.n >= hops) continue;
       for (const b of near(a)) {
         if (done.has(b) || closed.has(b) || !land(b) || barred(b) || crossing(a, b).water) continue;
         for (const path of pathsOf(game, a, b, net)) {
-          const step = stepOn(game, a, b, path, net), c = cost(step, prev); if (!c) continue;
-          const add = want === "bp" ? c.bp + c.cp / 1e3 : want === "hexes" ? 1 + c.cp / 1e3 : c.cp + c.bp / 1e3, v = at.v + add, old = best.get(b); if (!old || v < old.v - 1e-9) { best.set(b, { v, cp: at.cp + c.cp, bp: at.bp + c.bp, n: at.n + 1, from: a, step }); push([v, b]); }
+          const step = stepOn(game, a, b, path, net), c = cost(step, prev); if (!c) continue; const cps = c.cps.map((x, i) => (at.cps[i] || 0) + x); if (cps.some((x, i) => x > (limits[i] == null ? Infinity : limits[i]) + 1e-9)) continue;
+          const add = want === "bp" ? c.bp + c.cp / 1e3 : want === "hexes" ? 1 + c.cp / 1e3 : c.cp + c.bp / 1e3, v = at.v + add, old = best.get(b); if (!old || v < old.v - 1e-9) { best.set(b, { v, cp: Math.max(...cps), cps, bp: at.bp + c.bp, n: at.n + 1, from: a, step }); push([v, b]); }
         }
       }
     }
-    const end = best.get(to); if (!end) return null; const steps = []; for (let h = to; h !== from; h = best.get(h).from) steps.unshift(best.get(h).step); return { cp: end.cp, bp: end.bp, n: end.n, steps };
+    return best;
+  }
+  /** Shortest way over land for these units. `want`: "cp" fewest Capability Points, "bp" fewest Breakdown Points, "hexes" fewest hexes. `avoid`: hexes to keep out of. */
+  function way(game, o) {
+    const { from, to } = o; if (!land(from) || !land(to)) return null; const best = search(game, o), end = best.get(to); if (!end) return null; const steps = []; for (let h = to; h !== from; h = best.get(h).from) steps.unshift(best.get(h).step); return { cp: end.cp, bp: end.bp, n: end.n, steps };
+  }
+  /** Every hex these units can reach now in our own half, by the cheapest way in CP. Each has a band: "in" their CPA, "over" it (Disorganization), or "dry" (more fuel than they have).
+   * Hexes where the enemy was seen are left out. His Zones of Control are not known here. */
+  function reach(game, ids) {
+    const first = game.units[ids[0]], from = first ? onSheet(E.topOf(game, first).hex) : ""; if (!first || !land(from)) return null;
+    const base = E.planMove(game, { ...E.newPlan(ids), startTerrain: groundAt(from), steps: [], extraCp: 0.5 }); if (!base) return null; const rulings = { ...E.defaultRulings(), ...game.rulings };
+    const held = (m) => m.u.stage.reserve === "I", used = (m) => m.u.stage.own + m.u.stage.enemy, all = base.parts.flatMap((x) => x.form.members), state = all.map((m) => m.u.stage.contact), leave = state.includes("engaged") ? 4 : state.includes("contact") ? 2 : 0;
+    // Each formation pays its own costs and answers to its own limits, as in planMove. A unit in Reserve I moves its one hex whatever the CP (18.22).
+    const parts = base.parts.map((x) => {
+      const free = rulings.reserveHex === "free" && x.form.members.every(held), cpa = x.form.cpa, caps = x.form.members.flatMap((m) => {
+        const stop = E.ceilingFor(m.u, m.p, cpa, rulings), out = cpa == null ? [0] : []; if (stop && (!held(m) || !stop.total)) out.push(stop.left); if (!stop && !held(m) && cpa != null) out.push(cpa * 1.5 - used(m));
+        if (base.water.draw.shortBy[m.u.id] && !m.p.vehicles && !m.p.motorized && cpa != null) out.push(cpa - used(m)); return out;                                                       // 52.52
+      });
+      return { x, free, cpa, spent: Math.max(...x.form.members.map(used)), cap: Math.max(0, Math.min(...caps) - (free ? 0 : leave)) };
+    });
+    const best = search(game, { ids: base.tops, from, limits: parts.map((p) => p.cap), hops: all.some(held) ? 1 : Infinity, avoid: E.recon(game).seen.map((x) => onSheet(x.hex)) }), hexes = new Map(), known = new Map();
+    const dry = (cps) => { const k = cps.join(); if (!known.has(k)) known.set(k, E.fuelShort(game, base.parts.map((x, i) => ({ members: x.form.members, cp: cps[i] })), base.start) > 1e-9); return known.get(k); };
+    for (const [h, b] of best) if (b.n) {
+      const lead = parts.map((p, i) => { const cp = p.free ? 0 : leave + b.cps[i]; return { cp, dp: Math.max(...p.x.form.members.map((m) => E.cohLoss(m.u, p.cpa, cp))) }; }).reduce((a, y) => (y.dp > a.dp || (y.dp === a.dp && y.cp > a.cp) ? y : a));
+      hexes.set(h, { cp: lead.cp, bp: b.bp, n: b.n, band: dry(b.cps) ? "dry" : lead.dp > 0 ? "over" : "in" });
+    }
+    const tight = parts.reduce((a, p) => (p.cap < a.cap ? p : a));
+    return { from, hexes, leave, name: tight.x.name, cpa: tight.cpa, spent: tight.spent, several: parts.length > 1, one: all.some(held), bad: base.issues.filter((i) => i.level === "illegal") };
+  }
+  /** Does this hex exert a Zone of Control for us, and into which hexes (10.1, 10.21, 50.12)? */
+  function zone(game, hex) {
+    const h = one(hex), here = Object.values(game.units).filter((u) => u.cls !== "convoy" && onSheet(E.topOf(game, u).hex) === h), troops = here.filter((u) => E.isCombat(u) && E.toeOf(u) > 0); if (!troops.length) return { on: false, why: "No combat units are here.", into: [] };
+    const spots = [...new Set(here.map((u) => normHex(E.topOf(game, u).hex)))], armed = [...new Set([h, normHex(hex), ...spots])].some((x) => E.have(game, x, "ammo") > 0) || here.some((u) => u.cargo.ammo > 0), fit = troops.filter((u) => u.coh > -26 && !(u.flags.noPasta && u.nat === "Italian" && u.coh <= -10));
+    const rows = E.ours(game, { ...E.newFight(), kind: "assault", role: "def", hexes: Object.fromEntries(spots.map((x) => [x, true])) }).filter((x) => fit.includes(x.u) && x.rate > 0);
+    const test = (list) => { const ids = new Set(list.map((u) => u.id)), plain = rows.some((x) => ids.has(x.u.id) && !x.paren), raw = rows.filter((x) => ids.has(x.u.id) && !(x.paren && plain)).reduce((t, x) => t + x.g.toe * x.rate, 0), sp = [...new Set(list.map((u) => E.topOf(game, u)))].reduce((t, u) => t + E.spOf(game, u), 0); return { raw, sp, ok: sp > 1 && raw >= 10 }; };
+    const t = test(fit), n = E.fmt(Math.round(100 * t.raw) / 100), why = !fit.length ? "Their Cohesion is \u221226 or worse." : !armed ? "They have no ammunition." : t.sp <= 1 ? "It takes more than 1 Stacking Point." : t.raw < 10 ? `They have ${n} raw Defensive Close Assault Points; it takes 10.` : `${n} raw Defensive Close Assault Points and ${E.fmt(t.sp)} Stacking Points.`;
+    if (!armed || !t.ok) return { on: false, why, raw: t.raw, sp: t.sp, into: [] }; const rulings = { ...E.defaultRulings(), ...game.rulings }, forms = new Map(fit.map((u) => [u.id, E.formation(game, [u.id])])), prev = groundAt(h);
+    const enters = (u, b) => pathsOf(game, h, b).some((p) => { const c = E.stepCost(stepOn(game, h, b, p), { rulings, form: forms.get(u.id), weather: E.weatherAt(game, b), engineer: false, prevTerrain: prev }); return !c.bad.length && !c.unknown.length; });
+    const into = near(h).filter((b) => { const x = crossing(h, b); return land(b) && !x.water && !x.sides.some((k) => k === "major_river" || /escarpment/.test(k)) && test(fit.filter((u) => enters(u, b))).ok; });
+    return { on: true, why, raw: t.raw, sp: t.sp, into };
   }
   /** Join steps alike in everything but the hex, so that one line can stand for several. */
   function joined(steps) { const out = [], like = (a, b) => a.hex[0] === b.hex[0] && ["terrain", "path", "mine"].every((k) => a[k] === b[k]) && a.sides.join() === b.sides.join() && !a.zoc && !b.zoc; for (const s of steps) { const l = out[out.length - 1]; if (l && like(l, s)) { l.n += s.n; l.hex = s.hex; } else out.push({ ...s, sides: [...s.sides] }); } return out; }
@@ -140,5 +179,5 @@
   function seaWay(from, to) {
     const seen = new Map([[from, 0]]), todo = [from]; for (let i = 0; i < todo.length; i++) { const h = todo[i], n = seen.get(h); if (h === to) return n; for (const x of near(h)) if (!seen.has(x) && (x === to || groundAt(x) === "sea")) { seen.set(x, n + 1); todo.push(x); } } return null;
   }
-  E.map = { seaWay, paved, unfinished, startFacts, along, M, onSheet, groundAt, land, coastal, kindOn, near, touch, apart, country, crossing, pathsOf, stepOn, way, route, joined, findPlace, checkStep, printedLine, placeName, east, row: (h) => lies(h).r, nameAt, sail: (h) => groundAt(h) === "sea" || coastal(h) };
+  E.map = { seaWay, paved, unfinished, startFacts, along, M, onSheet, groundAt, land, coastal, kindOn, near, touch, apart, country, crossing, pathsOf, stepOn, way, reach, zone, route, joined, findPlace, checkStep, printedLine, placeName, east, row: (h) => lies(h).r, nameAt, sail: (h) => groundAt(h) === "sea" || coastal(h) };
 })(typeof window !== "undefined" ? window : globalThis);

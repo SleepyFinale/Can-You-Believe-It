@@ -22,6 +22,6 @@ w.HTMLInputElement.prototype.click = function () { const dt = new w.DataTransfer
       await post("/log", `${side}: ${Object.keys(times).length} views, slowest ${Object.entries(times).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => `${k} ${v} ms`).join(", ")}`);
     }
   } catch (e) { await post("/log", "CRASH " + e.stack); }
-  await post("/save/last", JSON.stringify({ found, stats: {} })); await post("/done", "");
+  await post("/save/ui", JSON.stringify({ found, stats: {} })); await post("/done", "");
 })();
 </script>

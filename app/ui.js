@@ -13,7 +13,7 @@
   const PATHS = [["none", "Off road"], ["road", "Road"], ["track", "Track"], ["rail", "Railroad"]];
   const SIDE = { cw: "Commonwealth", ax: "Axis" };
   const WEATHER = [["normal", "Normal"], ["hot", "Hot"], ["sandstorm", "Sandstorm"], ["rainstorm", "Rainstorm"]];
-  const TABS = [["setup", "Set-up"], ["turn", "This turn"], ["plan", "Plan a move"], ["map", "Map"], ["forces", "Forces"], ["fight", "Fight"], ["supply", "Supplies"], ["repair", "Repair"], ["replace", "Replacements"], ["sea", "Ports"], ["works", "Construction"], ["patrol", "Patrols"], ["air", "Air"], ["campaign", "Campaign"], ["log", "Log"], ["rules", "House rules"]];
+  const TABS = [["setup", "Set-up"], ["turn", "This turn"], ["plan", "Plan a move"], ["map", "Map"], ["forces", "Forces"], ["fight", "Fight"], ["supply", "Supplies"], ["repair", "Repair"], ["replace", "Replacements"], ["sea", "Ports"], ["works", "Construction"], ["patrol", "Patrols"], ["air", "Air"], ["campaign", "Campaign"], ["log", "Log"], ["charts", "Charts"], ["rules", "House rules"]];
 
   let games = [], game = null, tab = "plan", plan = E.newPlan([]), rolls = {}, optionA = null, picked = null, saveError = false, conflict = false, table = false, lastRoute = null, lastStart = "", logq = "";
   const openUnit = (id) => { picked = id; tab = "forces"; table = false; render(); };
@@ -66,13 +66,13 @@
   let shown = "";
   function render() {
     due = false;
-    const a = document.activeElement, d = (a && a.dataset) || {}, y = window.scrollY, box = $("#result"), top = box ? box.scrollTop : 0;
+    const a = document.activeElement, d = (a && a.dataset) || {}, y = window.scrollY, box = $("#result"), top = box ? box.scrollTop : 0, caret = a && a.type === "search" ? [a.selectionStart, a.selectionEnd] : null;
     const key = d.k ? `[data-k="${CSS.escape(d.k)}"]` : d.act ? `[data-act="${d.act}"]${d.id ? `[data-id="${CSS.escape(d.id)}"]` : ""}` : null;
     const page = game ? [game.id, tab, picked].join("|") : "", kept = page === shown ? [...document.querySelectorAll("[data-hold]")].map((x) => [x.id, x.type === "checkbox" ? x.checked : x.value]) : []; shown = page;
     $("#app").innerHTML = game ? shell() : home();
     for (const [id, v] of kept) { const x = $(`#${id}`); if (!x) continue; if (x.type === "checkbox") x.checked = v; else if (x.tagName !== "SELECT" || [...x.options].some((o) => o.value === v)) x.value = v; }
     document.title = game ? `${game.name}: Campaign Staff` : "Campaign Staff";
-    if (key) { let el = $(key); if (!el || el.disabled) el = $("nav [aria-current]"); if (el) { el.focus({ preventScroll: true }); if (el.type === "number" || el.type === "text") el.select(); } }
+    if (key) { let el = $(key); if (!el || el.disabled) el = $("nav [aria-current]"); if (el) { el.focus({ preventScroll: true }); if (el.type === "number" || el.type === "text") el.select(); else if (caret && el.type === "search") el.setSelectionRange(...caret); } }
     if ($("#result")) $("#result").scrollTop = top;
     window.scrollTo(0, y);
   }
@@ -94,7 +94,7 @@
       <div class="grow"></div>
       <div class="row"><button data-act="undo" ${game.log.length && game.log[game.log.length - 1].undo ? `title="${esc(game.log[game.log.length - 1].title)}"` : "disabled"}>Undo</button><button data-act="end">End Operations Stage</button><button data-act="home">All games</button></div></header>
       <nav>${TABS.filter(([k]) => k !== "setup" || setting).map(([k, t]) => `<button data-act="tab" data-id="${k}"${tab === k ? ' aria-current="page"' : ""}>${t}${k === "supply" && E.dueNow(game).length ? ` (${E.dueNow(game).length} due)` : ""}</button>`).join("")}</nav>
-      <main>${{ setup: setupUI.tab, turn: turnUI.tab, fight: fightUI.tab, plan: planTab, map: mapUI.tab, forces: forcesTab, supply: supplyTab, repair: repairUI.tab, replace: replaceUI.tab, sea: portUI.tab, works: buildUI.tab, patrol: patrolUI.tab, air: airUI.tab, campaign: campaignUI.tab, log: logTab, rules: rulesTab }[tab]()}</main>`;
+      <main>${{ setup: setupUI.tab, turn: turnUI.tab, fight: fightUI.tab, plan: planTab, map: mapUI.tab, forces: forcesTab, supply: supplyTab, repair: repairUI.tab, replace: replaceUI.tab, sea: portUI.tab, works: buildUI.tab, patrol: patrolUI.tab, air: airUI.tab, campaign: campaignUI.tab, log: logTab, charts: chartsUI.tab, rules: rulesTab }[tab]()}</main>`;
   }
 
   /* ---------- unit lists ---------- */
@@ -131,9 +131,9 @@
         <label class="f">Starting terrain<select data-plan="startTerrain" data-k="startTerrain">${opts(HEXES, plan.startTerrain)}</select></label></div>
       <p style="margin-top:.5rem">${check('data-plan="nearEnemy" data-k="nearEnemy"', plan.nearEnemy, "Starts within 2 hexes of an enemy unit larger than a battalion, with nothing friendly between")}</p>
       ${saved.length ? `<div class="row" style="margin-top:.6rem"><label class="f">Saved routes<select id="route" data-hold data-k="route">${opts(saved.map((x, i) => [i, x.name]), 0)}</select></label><button data-act="route-use">Use</button><button data-act="route-del">Remove</button></div>` : ""}
-      <h3>Find the way on the map</h3><div class="row"><label class="f grow">To<input data-trip="to" data-k="tripto" value="${esc(trip.to)}" list="placenames" placeholder="C4807 or Tobruk; more than one with commas"></label><datalist id="placenames">${[...new Set(Object.values(E.map.M.names))].sort().map((n) => `<option value="${esc(n)}">`).join("")}</datalist>
+      <h3>Find the way on the map</h3><div class="row"><label class="f grow" style="min-width:11rem">To<input data-trip="to" data-k="tripto" value="${esc(trip.to)}" list="placenames" placeholder="C4807 or Tobruk; more than one with commas"></label><datalist id="placenames">${[...new Set(Object.values(E.map.M.names))].sort().map((n) => `<option value="${esc(n)}">`).join("")}</datalist>
         <label class="f">Save<select data-trip="want" data-k="tripwant">${opts([["cp", "CP"], ["bp", "Breakdown Points"], ["hexes", "Hexes"]], trip.want)}</select></label><label class="f">Keep out of<input data-trip="avoid" data-k="tripavoid" value="${esc(trip.avoid)}" placeholder="hexes, optional"></label><button class="main" data-act="way" data-k="way">Find the way</button><button data-act="go" data-id="map" data-k="tomap">Show the map</button></div>
-      <p class="soft small">The app does not know where the enemy is. List hexes he holds or controls under "Keep out of".</p>
+      <p class="soft small">The app does not know where the enemy is. List hexes he holds or controls under "Keep out of".${E.recon(game).seen.length ? ` <button class="link" data-act="seen" data-k="tripseen">Add the hexes where he was seen</button>` : ""}</p>
       <h3>Hexes, in order</h3><p class="soft small">One line can cover several hexes of the same kind. Type the number of the next hex and the map fills in the rest; change anything that differs in your game.</p>
       ${plan.steps.map((s, i) => stepRow(s, i, r && r.steps.length === plan.steps.length ? r.steps[i] : null)).join("")}
       <div class="row" style="margin-top:.6rem"><button data-act="step-add" data-k="stepadd">Add hexes</button>${lastRoute ? `<button data-act="route-last">Last route again</button>` : ""}<button data-act="route-back">Turn it round</button><button data-act="route-save">Save this route</button><button data-act="plan-clear">Clear</button></div>
@@ -202,7 +202,7 @@
   }
   function commitBox(r, ill) {
     const due = r.groups.filter((g) => g.due), ready = E.validHex(r.endHex) && r.steps.length;
-    return `${due.length ? `<p class="small">Roll two dice for each group, larger die first, or let the app roll.</p>${due.map((g) => `<div class="row" style="margin-bottom:.35rem"><span class="grow">${esc(g.label)}</span><input type="number" min="11" max="66" data-roll="${esc(g.key)}" data-k="r${esc(g.key)}" aria-label="Roll for ${esc(g.label)}" value="${rolls[g.key] || ""}"><button data-act="roll" data-id="${esc(g.key)}">Roll</button></div>`).join("")}` : ""}
+    return `${due.length ? `<p class="small">Roll two dice for each group, the larger die as tens, or let the app roll.</p>${due.map((g) => `<div class="row" style="margin-bottom:.35rem"><span class="grow">${esc(g.label)}</span><input type="number" min="11" max="66" data-roll="${esc(g.key)}" data-k="r${esc(g.key)}" aria-label="Roll for ${esc(g.label)}" value="${rolls[g.key] || ""}"><button data-act="roll" data-id="${esc(g.key)}">Roll</button></div>`).join("")}` : ""}
       ${ill ? `<label class="f" style="display:flex">Why play it anyway? Kept in the log<input data-plan="override" data-k="override" value="${esc(plan.override)}"></label>` : ""}
       <p><button class="main" data-act="commit" ${ready ? "" : "disabled"}>${ill ? "Commit against the rules" : "Commit this move"}</button> ${ready ? "" : `<span class="soft small">Enter the last hex first.</span>`}</p>`;
   }
@@ -217,7 +217,7 @@
   function forcesTab() {
     if (picked && !game.units[picked]) picked = null;
     const views = `<div class="row views"><button data-act="army-table" data-id="0" aria-pressed="${!table}">By hex</button><button data-act="army-table" data-id="1" aria-pressed="${table}">As a table</button></div>`; if (table) return views + armyUI.table();
-    return `${views}<div class="cols forces"><section class="panel"><div class="row"><h2 class="grow" style="margin:0">Units</h2><button class="main" data-act="add">Add units</button></div>
+    return `${views}<div class="cols forces"><section class="panel"><div class="row"><h2 class="grow" style="margin:0">Units</h2><button data-act="print" data-k="print">Print</button><button class="main" data-act="add">Add units</button></div>
       ${Object.keys(game.units).length ? unitTree((u) => `<button class="unit${picked === u.id ? " on" : ""}" data-act="pick" data-id="${u.id}" data-k="p${u.id}"><span class="name">${esc(u.name)}</span>${cohText(u)}${cpText(u)}</button>`) : `<p class="empty">Add units one at a time, or a whole formation with its headquarters.</p>`}</section>
       <section class="panel">${picked ? unitPage(game.units[picked]) : `<p class="empty">Choose a unit to see and change its details.</p>`}</section></div>`;
   }
@@ -301,6 +301,7 @@
   const shared = { esc, opts, cite, check, place, toast, edit, setGame, quiet, later: () => later(), render: () => render(), game: () => game, isOpen: (k) => (openSet.has(k) ? " open" : ""), openUnit };
   const fightUI = CNAFightUI(shared), turnUI = CNATurnUI(shared), repairUI = CNARepairUI(shared), replaceUI = CNAReplaceUI(shared), portUI = CNAPortUI(shared), buildUI = CNABuildUI(shared), setupUI = CNASetupUI(shared), patrolUI = CNAPatrolUI(shared), airUI = CNAAirUI(shared), campaignUI = CNACampaignUI({ ...shared, addUnits: (keys) => addDialog(keys) }), armyUI = CNAArmyUI({ ...shared, showArmy: () => { tab = "forces"; table = true; } });
   const mapUI = CNAMapUI({ ...shared, cap, moving: () => plan.ids.map((id) => game.units[id]).filter(Boolean), take: (ids) => { plan.ids = ids; rolls = {}; }, planTo: (hex) => { trip.to = hex; tab = "plan"; findWay(); } });
+  const chartsUI = CNAChartsUI(shared), sheetUI = CNASheetUI({ ...shared, dialog: (x) => dialog(x), closeDialog: () => closeDialog() });
   /* The way there, taken from the map. */
   let trip = { to: "", want: "cp", avoid: "" };
   function findWay() {
@@ -315,7 +316,7 @@
   const startOn = () => { const u = game.units[plan.ids[0]], a = u ? E.map.onSheet(E.topOf(game, u).hex) : ""; if (E.validHex(a) && E.map.land(a)) plan.startTerrain = E.map.groundAt(a); };
   const go = (to) => {
     if (/^map/.test(to)) { mapUI.show(to.slice(4)); tab = "map"; return render(); }
-    if (to === "arrivals" || to === "reserve") { const box = $(`#${to}`); if (to === "reserve") { openSet.add("hold"); render(); } return ($(`#${to}`) || box).scrollIntoView(); }
+    if (to === "arrivals" || to === "reserve" || to === "notes") { const box = $(`#${to}`); if (to === "reserve") { openSet.add("hold"); render(); } return ($(`#${to}`) || box).scrollIntoView(); }
     if (to === "repair" || to === "replace" || to === "works" || to === "patrol" || to === "campaign" || to === "setup") { tab = to; return render(); }
     if (/^air/.test(to)) { if (to !== "air") airUI.show(to.slice(4)); tab = "air"; return render(); }
     if (/^sea/.test(to)) { if (to !== "sea") portUI.show(to.slice(4)); tab = "sea"; return render(); }
@@ -330,7 +331,7 @@
   const rulesTab = () => `<section class="panel"><h2>House rules</h2><p>The rulebook is silent or contradicts itself on these points. Every one is settled, so you need not choose anything: the first answer is the one to play by. A change applies from now on.</p>${unsettled().length ? `<p>This game still uses another answer for ${esc(unsettled().map((r) => r.title).join("; "))}. <button data-act="settle" data-k="settle">Use the settled answers</button></p>` : ""}
     ${E.RULINGS.map((r) => `<h3>${esc(r.title)}${cite(r.cases)}</h3><p class="soft small">${esc(r.why)} ${{ players: "Settled as other players rule it.", text: "Settled by the wording of the rules.", sense: "No ruling by other players was found; this is the more sensible reading." }[E.basisOf(r.key)]}</p><div class="chips">${r.options.map(([k, t], i) => `<label class="c"><input type="radio" name="${r.key}" data-rule="${r.key}" data-k="q${r.key}${k}" value="${k}"${game.rulings[r.key] === k ? " checked" : ""}> ${esc(t)}${i ? "" : " (default)"}</label>`).join("")}</div>`).join("")}
     <h2 style="margin-top:1.6rem">What this version does not work out</h2><p>Which guns are Forward or Back in a fight stays with you. Planes that join a raid on Malta from outside the game fly from Italy and Sicily in the same proportion as the planes there. Commonwealth planes the enemy captures are not kept. The app cannot know when the enemy captures your broken-down vehicles, or where his raiders are, until he tells you. At set-up, a few limits given in words, such as "not east of", are shown but not checked. If your board differs from the map in the app, trust your board.</p>
-    <h2 style="margin-top:1.6rem">Sources</h2><p class="small">Charts, scenarios and units come from the 1979 game and the rules with errata of 2021. The hex map, and which unit fills which place in a formation, come from the <a href="https://github.com/memoriesadrift/cna" target="_blank" rel="noopener">CNA Living Rules</a> (data CC0, rulings CC BY-SA 4.0). House rules were compared with those rulings, with the <a href="https://friendorfoe.com/war/cfna/houserules/" target="_blank" rel="noopener">Friend or Foe house rules</a> and with the <a href="https://www.spigames.net/db_pages/ERR_CampaignforNorthAfrica.pdf" target="_blank" rel="noopener">SPI errata</a>.</p></section>`;
+    <h2 style="margin-top:1.6rem">Sources</h2><p class="small">Charts, scenarios and units come from the 1979 game and the rules with errata of 2021. The hex map, and which unit fills which place in a formation, and the ratings of the 61st Sirte, 62nd Marmarica and 63rd Cirene Divisions (from SPI's errata sheets), come from the <a href="https://github.com/memoriesadrift/cna" target="_blank" rel="noopener">CNA Living Rules</a> (data CC0, rulings CC BY-SA 4.0). House rules were compared with those rulings, with the <a href="https://friendorfoe.com/war/cfna/houserules/" target="_blank" rel="noopener">Friend or Foe house rules</a> and with the <a href="https://www.spigames.net/db_pages/ERR_CampaignforNorthAfrica.pdf" target="_blank" rel="noopener">SPI errata</a>.</p></section>`;
 
   /* ---------- dialogs ---------- */
   function dialog(html) { const d = $("#dialog"); d.innerHTML = html; if (!d.open) d.showModal(); }
@@ -357,7 +358,7 @@
   function weatherDialog() {
     const w = game.weather, season = E.seasonOf(game.gt), row = REF.seasons.find((s) => s.season === season);
     const maps = () => `<div class="chips">${"ABCDE".split("").map((m) => check(`value="${m}" class="wm"`, w.maps.includes(m), `Map ${m}`)).join("")}</div>`;
-    dialog(`<h2>Weather</h2><p>${season ? `${season}.` : ""} Enter your two-dice roll, larger die first, or set the result directly.</p><div class="row"><label class="f">Roll<input id="wr" type="number" min="11" max="66"></label><button id="wroll">Roll</button><label class="f">Result<select id="wk">${opts(WEATHER, w.kind)}</select></label></div>
+    dialog(`<h2>Weather</h2><p>${season ? `${season}.` : ""} Enter your two-dice roll, the larger die as tens, or set the result directly.</p><div class="row"><label class="f">Roll<input id="wr" type="number" min="11" max="66"></label><button id="wroll">Roll</button><label class="f">Result<select id="wk">${opts(WEATHER, w.kind)}</select></label></div>
       <div id="wmaps"><h3>Maps with the storm</h3><p class="soft small">One die gives the maps. Change them if your table says otherwise.${cite("29.0")}</p><div class="row"><label class="f">Location die<select id="ws">${opts([["", "Not rolled"], ...Object.entries(REF.campaign.storm).map(([d, m]) => [d, `${d}: maps ${m.join(", ")}`])], "")}</select></label><button id="wsroll">Roll</button></div>${maps()}</div><div class="row end" style="margin-top:1rem"><button data-close>Cancel</button><button class="main" id="wok">Set weather</button></div>`);
     const show = () => { $("#wmaps").hidden = !$("#wk").value.endsWith("storm"); }, read = () => { const v = +$("#wr").value, hit = row && ["normal", "hot", "sandstorm", "rainstorm"].find((k) => row[k] && v >= row[k][0] && v <= row[k][1]); if (E.ROLLS.includes(v) && hit) $("#wk").value = hit; show(); };
     const spot = () => { const on = REF.campaign.storm[$("#ws").value]; if (on) for (const x of document.querySelectorAll(".wm")) x.checked = on.includes(x.value); }; $("#ws").onchange = spot; $("#wsroll").onclick = () => { $("#ws").value = 1 + Math.floor(Math.random() * 6); spot(); };
@@ -416,6 +417,7 @@
       gt: (v) => int(v) && v >= 1 && v <= 111, ops: (v) => [1, 2, 3].includes(v), seq: int, name: str, side: (v) => str(v) && !!SIDE[v], note: str,
       weather: (v) => { wx(v); return true; }, markers: (v) => { marks(v); return true; },
       rulings: (v) => obj(v) && Object.values(v).every(str),
+      notes: (v) => Array.isArray(v) && v.every((x) => obj(x) && int(x.id) && str(x.text) && x.text.length <= 300 && ((x.gt == null && x.ops == null) || (int(x.gt) && x.gt >= 1 && x.gt <= 111 && [1, 2, 3].includes(x.ops))) && (x.hex == null || E.validHex(x.hex))),
       routes: (v) => Array.isArray(v) && v.every((r) => obj(r) && str(r.name) && Array.isArray(r.steps) && r.steps.every((s) => obj(s) && num(s.n) && REF.terrain[s.terrain] && Array.isArray(s.sides) && s.sides.every((x) => REF.terrain[x]))),
       places: (v) => { extra({ places: v }); return true; }, supply: (v) => { extra({ supply: v }); return true; }, fresh: (v) => { extra({ fresh: v }); return true; }, replace: (v) => obj(v) && Array.isArray(v.plans) && v.plans.every((p) => obj(p) && ["id", "n", "gt", "at", "got", "lost"].every((k) => int(p[k])) && !!REF.production.items[p.item] && (p.alex == null || int(p.alex)) && (p.from == null || int(p.from)) && (p.city == null || str(p.city)))
         && obj(v.rolled) && obj(v.before) && Object.entries(v.before).every(([k, n]) => REF.production.items[k] && int(n)) && Array.isArray(v.extra) && v.extra.every(str) && (v.now == null || (obj(v.now) && str(v.now.at) && int(v.now.n))),
@@ -476,7 +478,7 @@
       mend: (v) => obj(v) && str(v.at) && Array.isArray(v.keys) && v.keys.every(str),
     };
     if (g && g.guide != null) need(obj(g.guide) && (g.guide.done == null || (Array.isArray(g.guide.done) && g.guide.done.every(str))) && (g.guide.dice == null || (obj(g.guide.dice) && Object.values(g.guide.dice).every((d) => d === "" || (int(d) && d >= 1 && d <= 6)))));
-    const OPTIONAL = ["note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air", "fleet", "rail", "gone", "score", "rommel", "scenario", "setup", "raids"];
+    const OPTIONAL = ["note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air", "fleet", "rail", "gone", "score", "rommel", "scenario", "setup", "raids", "notes"];
     need(obj(g) && g.format === 1 && obj(g.units) && Array.isArray(g.log));
     for (const k of Object.keys(TEST)) need(g[k] == null ? OPTIONAL.includes(k) : TEST[k](g[k]));
     Object.entries(g.units).forEach(([k, u]) => unit(k, u)); kin(g.units); stocks(g.stocks);
@@ -506,7 +508,7 @@
   function army(a) { const bad = a.issues.find((i) => i.level === "stop") || a.issues.find((i) => i.level === "illegal"); if (bad) { toast(bad.text); return false; } setGame(E.enact(game, a)); return true; }
 
   const ACT = {
-    ...supplyUI.act, ...fightUI.act, ...turnUI.act, ...repairUI.act, ...replaceUI.act, ...portUI.act, ...buildUI.act, ...setupUI.act, ...patrolUI.act, ...airUI.act, ...campaignUI.act, ...armyUI.act, ...mapUI.act, way: findWay, settle: () => { const l = unsettled(); edit(`House rules settled: ${l.map((r) => r.title).join("; ")}`, (n) => { for (const r of l) n.rulings[r.key] = r.options[0][0]; }); }, go, "army-table": (x) => { table = x === "1"; render(); },
+    ...supplyUI.act, ...fightUI.act, ...turnUI.act, ...repairUI.act, ...replaceUI.act, ...portUI.act, ...buildUI.act, ...setupUI.act, ...patrolUI.act, ...airUI.act, ...campaignUI.act, ...armyUI.act, ...mapUI.act, ...chartsUI.act, ...sheetUI.act, seen: () => { const hexes = [...new Set(E.recon(game).seen.map((x) => E.map.onSheet(x.hex)))], had = trip.avoid.split(/[,;]+/).map((x) => x.trim()).filter(Boolean); trip.avoid = [...new Set([...had, ...hexes])].join(", "); render(); }, way: findWay, settle: () => { const l = unsettled(); edit(`House rules settled: ${l.map((r) => r.title).join("; ")}`, (n) => { for (const r of l) n.rulings[r.key] = r.options[0][0]; }); }, go, "army-table": (x) => { table = x === "1"; render(); },
     new: newDialog, import: importFile, add: (id) => addDialog(id ? E.arriving(game, id) : null), weather: weatherDialog,
     open: async (id) => { const mine = games.find((g) => g.id === id); if (!saveError) await reload(); openGame(games.find((g) => g.id === id) || mine); },
     export: async (id) => { const mine = games.find((g) => g.id === id); if (!saveError) await reload(); download(games.find((g) => g.id === id) || mine); },

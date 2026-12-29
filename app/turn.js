@@ -91,12 +91,25 @@
   }
   const arriving = (game, k) => { const g = upcoming(game, 4).find((x) => `${x.gt}/${x.ops}` === k); return g ? g.units : []; };
 
+  /* ---------- the player's own notes ---------- */
+  const notesOf = (game) => [...(game.notes || [])].sort((a, b) => (a.gt || 999) - (b.gt || 999) || (a.ops || 0) - (b.ops || 0) || a.id - b.id);
+  const noteWhen = (x) => `${x.gt ? `GT ${x.gt}/${x.ops}` : ""}${x.gt && x.hex ? ", " : ""}${x.hex || ""}${x.gt || x.hex ? ": " : ""}`;
+  const noteDue = (game, x) => !!x.gt && (x.gt < game.gt || (x.gt === game.gt && x.ops <= game.ops));
+  /** Write a note, with or without a date and a hex. */
+  function addNote(game, { text, gt, ops, hex }) {
+    const [issues, add] = E.issueList(), t = String(text || "").trim().slice(0, 300), date = gt === "" || gt == null ? null : +gt, at = normHex(hex || ""), stage = +(ops || 1);
+    if (!t) add("stop", "Write the note first."); if (date != null && !(Number.isInteger(date) && date >= 1 && date <= 111 && [1, 2, 3].includes(stage))) add("stop", "Game-Turns run from 1 to 111, with stages 1 to 3."); if (at && !E.validHex(at)) add("stop", "Enter a hex, such as C4807, or leave it empty.");
+    return E.action(game, `Note: ${t.length > 60 ? `${t.slice(0, 57)}...` : t}`, issues, (n) => { n.notes = [...(n.notes || []), { id: ++n.seq, text: t, ...(date != null ? { gt: date, ops: stage } : {}), ...(at ? { hex: at } : {}) }]; });
+  }
+  function endNote(game, id) { const [issues, add] = E.issueList(), x = (game.notes || []).find((y) => y.id === +id); if (!x) add("stop", "That note is gone."); return E.action(game, `Note done: ${x ? x.text.slice(0, 60) : ""}`, issues, (n) => { n.notes = n.notes.filter((y) => y.id !== +id); }); }
+
   /* ---------- what needs attention ---------- */
   function attention(game) {
     const out = [], add = (level, text, cite, go) => out.push({ level, text, cite, ...go }), units = Object.values(game.units), rulings = { ...E.defaultRulings(), ...game.rulings };
     const many = (list) => (list.length > 4 ? `${list.slice(0, 3).map((u) => u.name).join(", ")} and ${list.length - 3} more` : list.map((u) => u.name).join(", "));
     const group = (list, level, text, cite) => { if (list.length) add(level, `${many(list)}: ${text}`, cite, { unit: list[0].id, ids: list.map((u) => u.id) }); };
     const hexOf = (u) => normHex(topOf(game, u).hex);
+    for (const x of notesOf(game).filter((y) => noteDue(game, y))) add("cost", `Your note, ${noteWhen(x)}${x.text}`, null, { view: "notes" });
     if (!game.weather.set) add("cost", "The weather for this stage is not set.", "29.0", { act: "weather" });
     for (const k of E.dueNow(game)) add("cost", k === "stores" ? "Weekly stores and evaporation are not recorded for this Game-Turn." : "Water, or stores for prisoners, is not issued for this stage.", k === "stores" ? "51.1" : "52.4", { view: k });
     const now = upcoming(game, 0).filter((g) => g.gt === game.gt && g.ops === game.ops); const due = sum(now, (g) => g.units.length);
@@ -142,5 +155,5 @@
     const rank = { illegal: 0, cost: 1, note: 2 }; return out.sort((a, b) => rank[a.level] - rank[b.level]);
   }
   const SUPPLIES = E.SUPPLIES;
-  Object.assign(E, { guideOf, steps, tick, setGuide, again, mayHold, designate, releaseReserves, initiative, upcoming, arriving, attention });
+  Object.assign(E, { guideOf, steps, tick, setGuide, again, mayHold, designate, releaseReserves, initiative, upcoming, arriving, attention, notesOf, noteWhen, noteDue, addNote, endNote });
 })(typeof window !== "undefined" ? window : globalThis);

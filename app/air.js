@@ -159,7 +159,7 @@
     const m = A.comes.find((x) => x.side === g.side && g.gt >= x.gt[0] && g.gt <= x.gt[1]); if (!m) return null;
     let list = m.planes.map((x) => ({ ...x })); if (g.side === "cw" && m.gt[0] === 15 && rulesOf(g).jan41 === "book") { list = list.map((x) => (x.t === "cw|Wellington Mk. I" ? { ...x, n: 2 } : x)); list.push({ t: "cw|167 Maryland", n: 1 }); }
     const came = air(g).came[m.gt[0]] || {}, weeks = m.gt[1] - m.gt[0] + 1, total = countOf(list.filter((x) => x.n != null)), due = (w) => Math.floor(total / weeks) * w + Math.min(w, total % weeks), [bg, bo] = (air(g).begun || "0/1").split("/").map(Number), missed = Math.max(0, Math.min(weeks, bg - m.gt[0] + (bo > 1 ? 1 : 0))), by = Math.max(0, due(g.gt - m.gt[0] + 1) - due(missed));      // planes of the weeks before the scenario are in its set-up
-    const rows = [...new Map(list.map((x) => [x.t, x])).keys()].map((t) => { const l = list.filter((x) => x.t === t), n = l.some((x) => x.n == null) ? null : countOf(l); return { t, n, came: (came.by || {})[t] || 0, as: l[0].as }; }), got = sum(Object.values(came.by || {}), (x) => x);
+    const rows = [...new Map(list.map((x) => [x.t, x])).keys()].map((t) => { const l = list.filter((x) => x.t === t), n = l.some((x) => x.n == null) ? null : countOf(l); return { t, n, came: (came.by || {})[t] || 0, as: l[0].as, filled: (l.find((x) => x.filled) || {}).filled }; }), got = sum(Object.values(came.by || {}), (x) => x);
     return { month: m.month, key: m.gt[0], rows, total, got, by, missed: due(missed), left: Math.max(0, by - got), malta: { most: Math.floor(total / 10), got: came.malta || 0 }, leave: m.leave || [] };
   }
   const maltaPlanes = (g) => sum(Object.keys(A.off).filter((k) => A.off[k].kind === "malta"), (k) => planesAt(g, k));

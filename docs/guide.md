@@ -1,0 +1,181 @@
+# Player's guide
+
+How to use CNA Campaign Staff during a game. To get it running, see the [README](../README.md).
+
+- [How the app works](#how-the-app-works)
+- [Starting a game](#starting-a-game)
+- [Playing a stage](#playing-a-stage)
+- [The pages](#the-pages)
+- [Saving, backing up and moving games](#saving-backing-up-and-moving-games)
+- [House rules](#house-rules)
+- [What the app does not work out](#what-the-app-does-not-work-out)
+- [If something goes wrong](#if-something-goes-wrong)
+
+## How the app works
+
+**Plan first, then record.** Most pages have the same two halves. You fill in what you want to do, and the app shows what it takes and what stands in the way. Nothing changes in your game until you press the button that records it.
+
+**Messages.** A plan can carry several kinds:
+
+| Message | Meaning |
+|---|---|
+| Not allowed (red) | Breaks a rule. You can still do it, and the log notes it. Most buttons ask for a second press. On **Plan a move** the button reads **Commit against the rules** and records at once. |
+| Cost or warning (amber) | Allowed, but it costs something or puts you at risk. |
+| Note (gray) | Worth knowing. |
+| Needed | Something is missing or impossible. Fill it in first. |
+
+Numbers in brackets, such as [8.17], are case numbers in the rulebook.
+
+**Dice.** Roll your own dice and type the result, or press **Roll**. A two-dice result is read as one number, with the physically larger die as the tens. If your dice are the same size, agree which one is the tens before you roll. A 3 on that die and a 5 on the other are 35, not 53.
+
+**Undo** takes back the last entry, and can go back through the last three stages. Everything recorded is on the **Log** page.
+
+**Your side only.** A game holds one side's books. Where a result depends on the enemy, you type in what they tell you, such as the size of a defending force. When a fight ends, each player records their own losses.
+
+## Starting a game
+
+Press **New game** and choose a name, your side and a scenario. The app has the eight printed scenarios with their set-ups, from Graziani's Offensive to the full campaign.
+
+A scenario opens on the **Set-up** page:
+
+1. **Place everything that is fixed** puts every unit, dump and facility with a printed position on its hex.
+2. The rest is your choice. The page lists each group with where it may go and how much is left: units, trucks, air facilities, supplies.
+3. Planes and pilots are entered on the **Air** page.
+4. Attach units to headquarters on the **Forces** page.
+
+The Set-up page stays until you end the first Operations Stage, in case you want to look something up.
+
+**Joining a game already under way?** Choose **Another date** and add your units by hand on the **Forces** page. For a scenario, **I set this game up by hand** stops the reminders to finish its set-up.
+
+## Playing a stage
+
+A usual Operations Stage goes like this:
+
+1. **This turn:** follow the sequence of play from the top. Links beside the steps open the right page. Steps the app records tick themselves; tick the others yourself.
+2. Set the weather with the **Weather** button at the top. It changes movement, breakdown, water and flying.
+3. In the first stage of a Game-Turn, issue **Weekly stores**. In every stage, issue **Water**.
+4. Move, fight, move again, using **Map**, **Plan a move** and **Fight**.
+5. Look at **Needs attention** on **This turn**. It lists what is overdue, short or over a limit.
+6. Press **End Operations Stage**. The app lists what is still open. It then recovers Cohesion for units that spent no CP, and clears CP and Breakdown Points.
+
+**Playing the full game?** Air and sea steps are hidden at first. Tick **Air game** and **Ships and coastal shipping** on **This turn** to add them. In a land-only game, leave them off.
+
+## The pages
+
+### This turn
+
+The sequence of play, what needs attention, and what arrives in the next four Game-Turns. It also has initiative odds, Reserve status and dice.
+
+**Notes** are for plans and promises the app cannot know, such as "send the empty convoy back to Tobruk". Give a note a Game-Turn and stage, and it comes up under Needs attention when it is due. Give it a hex, and it shows on the map page when you click that hex.
+
+### Plan a move
+
+1. Tick **who moves**. A headquarters brings everything attached to it.
+2. Set the route. Either type a destination under **Find the way on the map**, or enter the hexes in order. The route can save CP, Breakdown Points or hexes, and pass through places on the way if you list them with commas.
+3. Read the result: CP, fuel, water, Breakdown Points, the odds of losing vehicles, and any rule in the way.
+4. **Keep as option A to compare** holds a plan beside the next one.
+5. Record the move, with your breakdown rolls.
+
+The route finder avoids only the hexes under **Keep out of**. **Add the hexes where he was seen** fills in the enemy units you have written down. Add the hexes their Zones of Control cover yourself.
+
+### Map
+
+Maps A to E, with terrain, hexsides, roads, your units and supplies. Drag to move and use the wheel or the buttons to zoom. Find a hex by number or a place by name.
+
+Click a hex for its terrain, what is there, and what lies on the way to each neighbor: slopes, escarpments, wadis, rivers, roads. The costs are on **Charts**, under **Terrain**. From there:
+
+- **Plan with these units** chooses the units in the hex, and turns on **How far they get**.
+- **Move here** plans a move there for the chosen units.
+- **Measure from here** counts hexes.
+
+**How far they get** colors every hex the chosen units can reach now: within their CPA, over it (which costs Cohesion), or farther than their fuel lasts. For several formations, the one with the least CP left sets the limit. It does not count enemy Zones of Control or the limit on road traffic.
+
+For a hex with your units, the page says whether it exerts a **Zone of Control**, why, and into which hexes.
+
+### Forces
+
+All units, **By hex** or **As a table**. Click a unit to change its strength, trucks, cargo, Cohesion or headquarters. **Add units** finds any unit in the game by name.
+
+**Print** makes sheets for the table: units by hex with a box to tick each off against the board, supplies by hex, the sequence of play, and what needs attention. Choose the maps you want. Your browser can save the sheets as a PDF.
+
+### Fight
+
+**Barrage**, **Anti-armor fire** and **Close Assault**, for the attacker or the defender. Choose your units, enter what faces them and the ground, and the page works out the column, the shifts and the odds of each result. Enter the dice to record losses, Cohesion, ammunition and prisoners. **New Combat Segment** clears what was fired and pinned, for another round.
+
+Forward and Back guns stay with you, so choose only the guns that may fire.
+
+### Supplies
+
+- **Dumps and hexes:** what is where, and what each hex may hold.
+- **Weekly stores** and **Water:** issue them to everyone, by hex, and see who goes without.
+- **Trucks:** load, move and unload convoys. **What would it take?** works out the trucks and fuel to carry a load over a distance.
+- **Railroad:** where the line is working and what it carries.
+- **Prisoners:** points held, guards and stores.
+- **Outlook:** what the army needs, and how long each supply lasts.
+
+### Repair and Replacements
+
+**Repair** lists broken-down vehicles, where each can be repaired and at what odds, and plans towing. **Replacements** covers production, arrivals, training, and joining Replacement Points to units.
+
+### Ports, Construction, Patrols
+
+- **Ports:** port levels, convoys for the Axis, coastal ships, troops by sea, and the Commonwealth fleet.
+- **Construction:** fortifications, minefields, roads, railroads, pipelines, air facilities, with who works and how long it takes. **Correct a hex** changes the fortifications, minefields, roads, railroads and air facilities the app has for a hex.
+- **Patrols:** patrols in both directions, what is known of the enemy, Dummy Tanks, raiders and commandos.
+
+### Air
+
+Squadrons and pilots, readying planes, planning missions, air combat, bombing results, Malta and the convoys, air bases, and arrivals.
+
+### Campaign
+
+Withdrawals and returns, Rommel's journeys, units traveling off the map, and the victory score.
+
+### Charts
+
+Ratings and tables to look up without the books: units, tanks and guns, planes, terrain, breakdown and weather, trucks and dumps, Cohesion. Units, guns and planes can be searched by name.
+
+## Saving, backing up and moving games
+
+Every change is saved at once **in your browser, on this computer**. This has three consequences:
+
+- Clearing the browser's site data deletes your games. So can private windows.
+- Another browser has its own games. So does another address: `localhost:8137`, `127.0.0.1:8137` and the opened file are three separate places.
+- Only a file you export is safe from all this.
+
+| To do this | Use |
+|---|---|
+| Back up a game | **Export** on the first page, or tick **Download a backup file** when ending a stage. It is ticked for you at the end of each Game-Turn. |
+| Restore a game, or move it to another computer | **Import a saved file** on the first page |
+| Go back to an earlier stage | **Earlier copies** on the first page. The last twelve stages are kept. Opening one makes a new game and leaves the present one alone. |
+| Go back a step or two | **Undo** |
+
+## House rules
+
+The rulebook is silent or contradicts itself on many points. The **House rules** page lists 63 of them, each with a default answer and the reason for it. Of the defaults, 27 follow other players' published rulings, 28 follow the wording of the rules, and 8 are the more sensible reading where neither helped.
+
+You need not change anything. If your table plays a point differently, choose the other answer; it applies from then on. Agree on the answers with your opponent if you both use the app.
+
+A few printed charts have gaps or cannot be read. Where the app fills a value from another source, or by judgment, it says so beside it. The full list is in `data/16-rulings/gaps.json`.
+
+## What the app does not work out
+
+- **Where the enemy is.** It knows only the units you write down, and none of their Zones of Control. The same goes for Reaction and other things your opponent does in your half of the stage.
+- **Forward and Back guns.** You choose which guns may fire.
+- **Captured vehicles.** It cannot know when the enemy takes your broken-down vehicles or where his raiders are, until he tells you. Commonwealth planes the enemy captures are not kept.
+- **Outside planes on raids against Malta.** They fly from Italy and Sicily in the same proportion as the planes based there.
+- **Set-up limits in words.** A few, such as "not east of", are shown but not checked.
+- **Your own copy of the map.** If it differs from the app, trust yours.
+
+The abstract versions of the air and logistics rules are not included. The app always uses the full ones.
+
+## If something goes wrong
+
+| Problem | Try |
+|---|---|
+| My games are gone | Check that you are using the same browser and the same address as before. If they really are gone, import your last backup. |
+| The app says the game was changed in another tab | Close one of the tabs, and keep the game open in only one. |
+| A number looks wrong | Open the unit from **Forces** and correct it, or press **Undo**. The case number beside a message says which rule it used. |
+| Terrain or a hexside looks wrong | Change it in the route of each move. The route finder and **How far they get** keep using the app's map. |
+| A road, railroad, fortification, minefield or air facility looks wrong | Change it on the **Construction** page, under **Correct a hex**. |
+| `python` is not found | Open `app/index.html` directly, or install Python 3. On some systems the command is `python3` or `py`. |

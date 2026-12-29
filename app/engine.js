@@ -904,6 +904,11 @@
   }
 
   /** Greatest movement CP the fuel allows, in one segment. */
+  /** Fuel Points short when each formation of a stack spends its own `cp` moving. */
+  function fuelShort(game, parts, start) {
+    const rulings = { ...defaultRulings(), ...game.rulings }, ms = parts.flatMap((x) => x.members.map((m) => ({ u: m.u, cp: x.cp })));
+    return draw(ms.map(({ u, cp }) => ({ id: u.id, n: legFuel(u, perFive(fuelRates(u, rulings)), cp, rulings) })), { hex: have(game, start, "fuel"), cargo: sum(ms, (m) => Number(m.u.cargo.fuel) || 0), tanks: Object.fromEntries(ms.map((m) => [m.u.id, Number(m.u.fuel) || 0])) }, ["hex", "cargo", "tanks"]).short;
+  }
   function greatestCp(movers, pools, order, rulings) {
     const cost = (cp) => draw(movers.map(({ u }) => ({ id: u.id, n: legFuel(u, perFive(fuelRates(u, rulings)), cp, rulings) })), pools, order).short;
     const step = 0.5;
@@ -914,7 +919,7 @@
 
   /* ---------- committing: every change is one undoable log entry ---------- */
   const clone = (x) => JSON.parse(JSON.stringify(x));
-  const FIELDS = ["gt", "ops", "weather", "rulings", "routes", "markers", "seq", "name", "side", "note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air", "fleet", "rail", "gone", "score", "rommel", "scenario", "setup", "raids"];
+  const FIELDS = ["gt", "ops", "weather", "rulings", "routes", "markers", "seq", "name", "side", "note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air", "fleet", "rail", "gone", "score", "rommel", "scenario", "setup", "raids", "notes"];
   function commit(game, title, lines, change) {
     const next = clone({ ...game, log: [] });
     change(next);
@@ -1104,6 +1109,6 @@
     return { format: 1, id: o.id, name: o.name, side: o.side, gt: o.gt, ops: o.ops || 1, weather: { kind: "normal", maps: [], set: false }, rulings: defaultRulings(), units: {}, stocks: {}, markers: [], routes: [], places: {}, supply: {}, fresh: {}, seq: 0, log: [] };
   }
 
-  root.CNA = { basisOf, samePlace, trimLog, airPinned, cohLoss, segmentBegins, madeOf, names, legsOf, ceilingFor, sum, ownToe, walks, codeOf, draw, placeAt, endless, railWater, piped, have, noStock, takeStock, stageKey, perFive, fuelFor, REF, RULINGS, TRUCKS, SUPPLIES, ROLLS, defaultRulings, makeUnit, profile, formation, inPlace, rides, membersOf, childrenOf, topOf, spOf, isCombat, stepCost, planMove, commitMove, commit, undo, spendCp, endStage, newGame, newStep, newPlan,
+  root.CNA = { fuelShort, basisOf, samePlace, trimLog, airPinned, cohLoss, segmentBegins, madeOf, names, legsOf, ceilingFor, sum, ownToe, walks, codeOf, draw, placeAt, endless, railWater, piped, have, noStock, takeStock, stageKey, perFive, fuelFor, REF, RULINGS, TRUCKS, SUPPLIES, ROLLS, defaultRulings, makeUnit, profile, formation, inPlace, rides, membersOf, childrenOf, topOf, spOf, isCombat, stepCost, planMove, commitMove, commit, undo, spendCp, endStage, newGame, newStep, newPlan,
     odds, columnFor, percentFor, lossFor, spreadLoss, breakdownGroups, tankCapacity, fuelRates, waterFor, motorizing, truckLoad, loadOf, parentRef, workCpa, barOf, ratingName, toeOf, dpFor, restsNeeded, seasonOf, dateOf, weatherAt, truckTotal, normHex, validHex, fmt, clone, emptyStage, emptyFlags };
 })(typeof window !== "undefined" ? window : globalThis);

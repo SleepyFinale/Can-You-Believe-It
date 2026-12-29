@@ -1,20 +1,32 @@
 # 00. Overview and build design input
 
-This file joins the thirteen domain files into one design. It does not restate rules or tables: the domain file and its JSON are the reference, and this file says how they fit together.
+This file joins the thirteen domain files into one design. It does not restate
+rules or tables: the domain file and its JSON are the reference, and this file
+says how they fit together.
 
-**What we are building.** A web app that keeps the paperwork for *The Campaign for North Africa* and does the arithmetic. A player says what they want to do, sees what it costs and what could go wrong, and then commits it.
+**What we are building.** A web app that keeps the paperwork for *The Campaign
+for North Africa* and does the arithmetic. A player says what they want to do,
+sees what it costs and what could go wrong, and then commits it.
 
-**Decided by the user**
+## Decided by the user
 
 - Web app. Forms are the only input; there is no chat.
+
 - Full game tracker: state persists for a whole game.
-- Land game, full Logistics game, full Air game. The abstract rules (32, 47, 58, and set-ups 59.6, 60.9, 61.7, 62.6, 63.8, 64.6) are out.
+
+- Land game, full Logistics game, full Air game. The abstract rules (32, 47, 58,
+  and set-ups 59.6, 60.9, 61.7, 62.6, 63.8, 64.6) are out.
+
 - A companion to the physical game. No playable map and no counter art.
 
-**Marks used here.** *Default* is a proposal where the rules are silent or conflict, not a rule. *Judgement* is our own estimate. GT = Game-Turn, OpS = Operations Stage, CP(A) = Capability Point (Allowance), DP = Disorganization Point, BP = Breakdown Point, BAR = Breakdown Adjustment Rating, SP = Stacking Point, TOE = TOE Strength Point, RP = Replacement Point.
+**Marks used here.** *Default* is a proposal where the rules are silent or
+conflict, not a rule. *Judgement* is our own estimate. GT = Game-Turn, OpS =
+Operations Stage, CP(A) = Capability Point (Allowance), DP = Disorganization
+Point, BP = Breakdown Point, BAR = Breakdown Adjustment Rating, SP = Stacking
+Point, TOE = TOE Strength Point, RP = Replacement Point.
 
 | Domain file | Covers |
-|---|---|
+| --- | --- |
 | [01](01-core-sequence-capability.md) | Units, sequence, CP, Cohesion, Initiative |
 | [02](02-movement-stacking-zoc.md) | Movement, stacking, Zones of Control, trucks as transport |
 | [03](03-combat.md) | Barrage, Retreat Before Assault, Anti-Armor, Close Assault |
@@ -34,12 +46,16 @@ There is no file 07.
 
 ## 1. Turn flow and the calculations at each step
 
-Use the ids of `data/01-core-sequence-capability/sequence-of-play.json`. They follow the Logistics sequence (48.0), where the three Operations Stages are V, VI and VII and Strategic Air Recovery is VIII. File 08 quotes the Air sequence (33.0), whose numbers are one lower from that point: its "IV-VI.F" is V.F here, and its "VII" is VIII.
+Use the ids of `data/01-core-sequence-capability/sequence-of-play.json`. They
+follow the Logistics sequence (48.0), where the three Operations Stages are V,
+VI and VII and Strategic Air Recovery is VIII. File 08 quotes the Air sequence
+(33.0), whose numbers are one lower from that point: its "IV-VI.F" is V.F here,
+and its "VII" is VIII.
 
 ### Once per Game-Turn, before the Operations Stages
 
 | Id | Step | What the app calculates | Domain |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | - | GT opens | Date; due arrivals, withdrawals and rule changes; warnings for withdrawals coming up | 14, 05, 12, 13 |
 | I | Initiative | Rommel in Germany; each side's rating; win odds | 01, 06 |
 | II.A-D | Strategic air | Planes kept Strategic; Malta raid force and losses | 08 |
@@ -50,7 +66,7 @@ Use the ids of `data/01-core-sequence-capability/sequence-of-play.json`. They fo
 ### Three times per Game-Turn, once for both sides
 
 | Id | Step | What the app calculates | Domain |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | V.A | Declaration | Player A and B; clears CP, BP and per-stage flags | 01 |
 | V.B | Weather | Season and result by map section; 5% hot-weather loss; wells refilled by rain | 06, 09 |
 | V.C.1 | Water | Need by hex (doubled when hot), draws, restrictions for dry units | 09 |
@@ -66,10 +82,11 @@ Use the ids of `data/01-core-sequence-capability/sequence-of-play.json`. They fo
 
 ### Three times per Game-Turn, by Player A and then by Player B
 
-48.0 omits the instruction to repeat for Player B; it is restored from 33.0 (01, ambiguity 1).
+48.0 omits the instruction to repeat for Player B; it is restored from 33.0 (01,
+ambiguity 1).
 
 | Id | Step | What the app calculates | Domain |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | V.G | Reserve | CP ceiling after release | 04 |
 | V.H.1 | Movement | Path CP, DP, BP, fuel, road and stacking limits, ZOC stops, Reaction | 02, 01, 09 |
 | V.H.2 | Breakdown | Column, loss, truck shortfall (unit no longer motorized) | 05 |
@@ -86,7 +103,7 @@ Use the ids of `data/01-core-sequence-capability/sequence-of-play.json`. They fo
 ### Closing
 
 | Id | Step | What the app calculates | Domain |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | End of each OpS | Clean-up | Rest recovery (+5 toward 0) **before** CP is cleared; Engaged and Reserve markers off; port recovery; stacking check | 01, 02, 10 |
 | VIII | Strategic Air Recovery | Return and strategic maintenance | 08 |
 | IX | End of GT | Scenario end, victory test | 11 |
@@ -94,13 +111,24 @@ Use the ids of `data/01-core-sequence-capability/sequence-of-play.json`. They fo
 ### Rules about order that the engine must respect
 
 1. Rest recovery is tested before CP is reset.
+
 2. Combat CP and the DP they cause apply before the Morale roll of that assault.
-3. Anti-Armor losses come off before Close Assault strengths are totalled. Barrage results apply together after all barrages.
+
+3. Anti-Armor losses come off before Close Assault strengths are totalled.
+   Barrage results apply together after all barrages.
+
 4. Add all Raw points first, divide by 10 once.
+
 5. Water is issued before movement, so the app must ask which vehicles will act.
+
 6. Weekly evaporation comes after stores and Pasta water are issued (*default*).
-7. CP counts through both players' halves of the stage. Keep own-half and enemy-half totals apart, because the 150% limit reads only the first (*default*).
-8. Convoy tonnage is known one GT ahead but RPs are scheduled two GTs ahead. Show such plans as provisional.
+
+7. CP counts through both players' halves of the stage. Keep own-half and
+   enemy-half totals apart, because the 150% limit reads only the first
+   (*default*).
+
+8. Convoy tonnage is known one GT ahead but RPs are scheduled two GTs ahead.
+   Show such plans as provisional.
 
 ---
 
@@ -108,13 +136,16 @@ Use the ids of `data/01-core-sequence-capability/sequence-of-play.json`. They fo
 
 Two kinds of data, kept strictly apart:
 
-- **Reference data**: read-only, generated from `data/`, versioned. Null stays null and must be handled, never treated as 0.
-- **Game state**: everything that changes. It is the result of replaying an append-only list of events.
+- **Reference data**: read-only, generated from `data/`, versioned. Null stays
+  null and must be handled, never treated as 0.
+
+- **Game state**: everything that changes. It is the result of replaying an
+  append-only list of events.
 
 ### 2.1 Core records
 
 | Entity | Main fields | Defining cases |
-|---|---|---|
+| --- | --- | --- |
 | **Game** | scenario, modules, GT, OpS, phase id, loop number, initiative holder, Player A, weather by map section, rulings, reference data version | 5.2, 33.0, 48.0, 7.1, 29.1, 59-64 |
 | **Side view** | side, what the opponent may see | 3.6 |
 | **Event** | id, GT, OpS, phase, actor, action type, inputs, dice, computed breakdown, state changes, note, undone-by | - (replaces pencil and eraser) |
@@ -123,7 +154,7 @@ Two kinds of data, kept strictly apart:
 ### 2.2 Land
 
 | Entity | Main fields | Defining cases |
-|---|---|---|
+| --- | --- | --- |
 | **Unit** (one per counter) | key, name, side, nationality, type, size, ID code, is-HQ, engineering, hex or box, status (not arrived, in play, withdrawn, eliminated, captured) | 3.2-3.4, 4.2, 4.45 |
 | - organization | assigned parent, attached parent, slot, substitute flag, may-not-be-reassigned flag, garrison hex | 3.1, 19.1-19.6, 9.16 |
 | - strength | list of **TOE groups** | 3.5, 4.46 |
@@ -146,7 +177,7 @@ Two kinds of data, kept strictly apart:
 ### 2.3 Sea, ports and special units
 
 | Entity | Main fields | Defining cases |
-|---|---|---|
+| --- | --- | --- |
 | **Port** | owner, bomb damage, blocks, mines, San Giorgio (four separate reductions), tons and SP used this stage | 55, 30.5 |
 | **Axis convoy** | lane, sailing GT, arrival OpS, cargo, losses | 56.1-56.2, 41.6 |
 | **Coastal ship** | place, cargo type and amount, CP | 56.3 |
@@ -158,7 +189,7 @@ Two kinds of data, kept strictly apart:
 ### 2.4 Air
 
 | Entity | Main fields | Defining cases |
-|---|---|---|
+| --- | --- | --- |
 | **Air facility** | type, hex or box, printed and current level, owner, stock | 36, 44.1 |
 | **Squadron** (SGSU) | id, nationality, class, facility, CP used, upkeep paid | 35 |
 | **Plane group** | type, load row, count, fueled, refitted, guns armed, bombs loaded, reserve, strategic, repair until | 34, 38 |
@@ -167,23 +198,40 @@ Two kinds of data, kept strictly apart:
 
 ### 2.5 Derived, never stored as truth
 
-Effective CPA, motorized or not, Raw and Actual strengths, effective SP, shell status, ZOC, truck balance, port capacity, days of supply. Store them only inside an event, as the record of what was shown when it was committed.
+Effective CPA, motorized or not, Raw and Actual strengths, effective SP, shell
+status, ZOC, truck balance, port capacity, days of supply. Store them only
+inside an event, as the record of what was shown when it was committed.
 
 ### 2.6 Conventions
 
 - **OpS index** = `3 x (GT - 1) + OpS`. Use it for every delay.
-- **Hex** = map letter plus four digits. Overlap rows give one hex two names (4.1), so normalize on input.
-- **Numbers.** CP are multiples of 1/2; under a track they can be 1/4 (half of a half-point cost), so use exact fractions, not floats. Percent 33 on the breakdown table means one third.
-- **Dice.** Each roll is either entered by the player or rolled by the app, and stored. In a "sequential" roll the tens die is the physically larger die, not the higher number.
-- **Overrides.** Any rating or stock can be edited by hand, with a note. Misprints and house rules need this from day one.
-- **Terrain.** There is no digital map. The player enters terrain step by step, and the app saves named routes ("Mersa Matruh to Sidi Barrani by road") for reuse.
+
+- **Hex** = map letter plus four digits. Overlap rows give one hex two names
+  (4.1), so normalize on input.
+
+- **Numbers.** CP are multiples of 1/2; under a track they can be 1/4 (half of a
+  half-point cost), so use exact fractions, not floats. Percent 33 on the
+  breakdown table means one third.
+
+- **Dice.** Each roll is either entered by the player or rolled by the app, and
+  stored. In a "sequential" roll the tens die is the physically larger die, not
+  the higher number.
+
+- **Overrides.** Any rating or stock can be edited by hand, with a note.
+  Misprints and house rules need this from day one.
+
+- **Terrain.** There is no digital map. The player enters terrain step by step,
+  and the app saves named routes ("Mersa Matruh to Sidi Barrani by road") for
+  reuse.
 
 ### 2.7 Which file to load where copies exist
 
-Several tables were transcribed twice. The checkers found the numbers equal except where stated. The build step should load one and assert that the other agrees.
+Several tables were transcribed twice. The checkers found the numbers equal
+except where stated. The build step should load one and assert that the other
+agrees.
 
 | Table | Load | Note |
-|---|---|---|
+| --- | --- | --- |
 | Sequence of play | 01 `sequence-of-play.json` | 09's version is a view of it |
 | Truck characteristics 54.2 | 10 | Same as 02 |
 | Terrain combat shifts 8.37 | 03 `8.37-combat-shifts.json` | 02's copy for movement, breakdown and stacking only |
@@ -198,7 +246,13 @@ Several tables were transcribed twice. The checkers found the numbers equal exce
 | Log sheet fields | 14 | 09 and 10 are partial |
 | Flak shift 46.4 | none | `46.4-flak-adjustment-superseded.json` is known wrong. Do not load |
 
-**Keys.** Commonwealth units use `unit_key`. Axis units have none: the scenario files point to them as `sheet|name`. We checked that this is unique across all 556 Axis rows; use it as the key. In the Italian file, skip rows of type `attached_cross_reference` (13) and `group_heading` (6), or units will be created twice. Scenario references resolve except 15 deliberate nulls and the headquarters of Cirene and Marmarica, which live in `4.45-missing-italian-divisions.json`.
+**Keys.** Commonwealth units use `unit_key`. Axis units have none: the scenario
+files point to them as `sheet|name`. We checked that this is unique across all
+556 Axis rows; use it as the key. In the Italian file, skip rows of type
+`attached_cross_reference` (13) and `group_heading` (6), or units will be
+created twice. Scenario references resolve except 15 deliberate nulls and the
+headquarters of Cirene and Marmarica, which live in
+`4.45-missing-italian-divisions.json`.
 
 ---
 
@@ -300,9 +354,13 @@ flowchart TD
   MAINT --> SUPPLY
 ```
 
-The loops are real (losses change strength, shortage limits movement) but each passes through a commit. Within one what-if the graph is evaluated once, top to bottom, on a copy of the state.
+The loops are real (losses change strength, shortage limits movement) but each
+passes through a commit. Within one what-if the graph is evaluated once, top to
+bottom, on a copy of the state.
 
-**Build order this implies:** unit profile, trucks and motorization, CPA; then path, ledger, fuel, supply balance; then breakdown; then strengths and ZOC; then combat. Air and convoys hang off the supply balance and can come later.
+**Build order this implies:** unit profile, trucks and motorization, CPA; then
+path, ledger, fuel, supply balance; then breakdown; then strengths and ZOC; then
+combat. Air and convoys hang off the supply balance and can come later.
 
 ---
 
@@ -310,10 +368,12 @@ The loops are real (losses change strength, shortage limits movement) but each p
 
 ### 4.1 Ranking by effort x frequency
 
-*Judgement*, not measured. Effort 1-5 is lookups, arithmetic and records touched for one instance by hand. Frequency 1-5 is how often it occurs in a typical Operations Stage of a mid-size scenario.
+*Judgement*, not measured. Effort 1-5 is lookups, arithmetic and records touched
+for one instance by hand. Frequency 1-5 is how often it occurs in a typical
+Operations Stage of a mid-size scenario.
 
 | # | Calculation | Effort | Freq. | Score | Why it hurts |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 1 | Movement of a stack: CP, limits, DP, BP, fuel by vehicle type | 4 | 5 | 20 | Every moving stack, every segment, both halves; five records each time |
 | 2 | Supply held against supply needed, by hex and by truck | 4 | 5 | 20 | Touches everything; totals hide distance |
 | 3 | Effective CPA and Raw/Actual totals of mixed formations | 4 | 4 | 16 | Slowest unit rules; redo after each loss or attachment |
@@ -326,46 +386,74 @@ The loops are real (losses change strength, shortage limits movement) but each p
 | 10 | Barrage and Anti-Armor | 3 | 3 | 9 | Column and damage allocation |
 | 11 | Weekly stores and evaporation | 4 | 2 | 8 | Every dump and truck load on the map |
 | 12 | Attachment and assignment legality | 4 | 2 | 8 | Slots, substitutes, extras, nesting |
-| 13 | Repair | 3 | 2 | 6 |  |
+| 13 | Repair | 3 | 2 | 6 | |
 | 14 | Arrivals and withdrawals | 5 | 1 | 5 | Five charts chained for each new formation |
 | 15 | Axis convoy and replacement planning | 4 | 1 | 4 | Two horizons, three caps, tonnage and port limits |
-| 16 | Patrols | 2 | 2 | 4 |  |
-| 17 | Construction | 3 | 1 | 3 |  |
+| 16 | Patrols | 2 | 2 | 4 | |
+| 17 | Construction | 3 | 1 | 3 | |
 | 18 | Scenario set-up | 5 | once | - | Hours by hand, one time only |
 
-Items 1, 2 and 3, and parts of water and breakdown, share the same inputs. That is the MVP.
+Items 1, 2 and 3, and parts of water and breakdown, share the same inputs. That
+is the MVP.
 
 ### 4.2 MVP: "Plan a move"
 
-One sentence: *pick a stack, describe where it is going, see the full cost and the risks, commit, and have every record updated.*
+One sentence: *pick a stack, describe where it is going, see the full cost and
+the risks, commit, and have every record updated.*
 
-**In**
+#### In
 
 1. Create a game: scenario start date, one side, rulings at their defaults.
-2. Build a roster by picking units from the OA data, or a whole formation at once. Ratings fill in from the characteristics charts. Every value can be overridden.
-3. Place units and set attachments, First Line trucks, Cohesion, and hex stocks of the four supplies.
+
+2. Build a roster by picking units from the OA data, or a whole formation at
+   once. Ratings fill in from the characteristics charts. Every value can be
+   overridden.
+
+3. Place units and set attachments, First Line trucks, Cohesion, and hex stocks
+   of the four supplies.
+
 4. Set weather by map section.
-5. **Move planner.** Choose units; enter the route as steps (terrain, hexside, road or track, minefield, enemy ZOC) or reuse a saved route. Output:
+
+5. **Move planner.** Choose units; enter the route as steps (terrain, hexside,
+   road or track, minefield, enemy ZOC) or reuse a saved route. Output:
+
    - CP by step, total, CPA left, DP, projected Cohesion and any threshold crossed;
+
    - the applicable ceiling and why;
+
    - fuel by vehicle type, where it can be drawn, shortfall, and how far the fuel would go;
+
    - water needed and issued;
+
    - BP, breakdown column, odds and expected loss for each group;
+
    - every illegal step with its case number.
-6. Compare two alternatives side by side (by road or across country; with or without the slow unit).
-7. Commit. Resolve breakdown with entered or rolled dice. State and log update together. Undo works.
+
+6. Compare two alternatives side by side (by road or across country; with or
+   without the slow unit).
+
+7. Commit. Resolve breakdown with entered or rolled dice. State and log update
+   together. Undo works.
+
 8. End the Operations Stage: rest recovery, then reset.
+
 9. Every number expands into its working, with case references.
+
 10. Save, load, export and import a game as one file.
 
-**Out of the MVP:** combat, convoy trucks, weekly stores, air, chat, automatic scenario set-up, organization legality (warn only), Reaction by the other side beyond recording CP.
+**Out of the MVP:** combat, convoy trucks, weekly stores, air, chat, automatic
+scenario set-up, organization legality (warn only), Reaction by the other side
+beyond recording CP.
 
-**First data to support:** all counters in files 12 and 13, since the MVP lets the player add any of them. Test the flow on scenario group 61 (*default*). It is the smallest list of set-up rows and does not need the three Italian divisions whose sheets were never printed.
+**First data to support:** all counters in files 12 and 13, since the MVP lets
+the player add any of them. Test the flow on scenario group 61 (*default*). It
+is the smallest list of set-up rows and does not need the three Italian
+divisions whose sheets were never printed.
 
-**Acceptance tests**
+#### Acceptance tests
 
 | Test | Expected |
-|---|---|
+| --- | --- |
 | 10 TOE of Crusader Mk.I (CPA 25, fuel 3, BAR 1R), normal weather: two road hexes, a ridge into Rough, then Clear | CP 0.5 + 0.5 + 8 + 2 = 11. No DP. Fuel 10 x 3 x 3 = 90. Water 10. BP 15, column 11-20 shifted to 21-30. No loss 12 in 36, expected loss 1.19 TOE |
 | Same, hot weather | Water 20. Column 31-40. No loss 9 in 36, expected loss 1.44 |
 | 6.14: CPA 8, three Clear hexes in Retreat Before Assault | 6 CP, 2 left |
@@ -377,14 +465,16 @@ One sentence: *pick a stack, describe where it is going, see the full cost and t
 | 8.95: 4 light, 2 medium, 1 heavy truck points | Carry 6 infantry TOE |
 | Commit then undo | State identical to before |
 
-The first two rows are ours, computed from the data files; the rest are printed examples.
+The first two rows are ours, computed from the data files; the rest are printed
+examples.
 
 ### 4.3 Later milestones
 
-Each one is usable by itself. The printed examples in each domain file are its tests.
+Each one is usable by itself. The printed examples in each domain file are its
+tests.
 
 | # | Milestone | Adds | Domains |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | M2 | **Supply week** | Weekly stores, Pasta, evaporation, water draws, shortages, dumps, Second and Third Line trips, hand-off, rail, forecast by hex | 09, 10 |
 | M3 | **Combat** | ZOC and must-attack list, barrage, Anti-Armor, Close Assault with full odds, ammunition, losses, prisoners, Retreat Before Assault, Reaction, Reserve, patrols | 03, 04 |
 | M4 | **Claude chat** (dropped: the user does not want one) | Plain-language requests turned into the same plans the forms make. See 4.4 | all built so far |
@@ -393,19 +483,42 @@ Each one is usable by itself. The printed examples in each domain file are its t
 | M7 | **Air** | Facilities, squadrons, maintenance, missions, air combat, flak, bombing, convoy attack, Malta | 08 |
 | M8 | **Whole campaign** | Raiders, SAS, Layforce, Rommel raid, Chariot Raid, escapees, victory scoring, printable log sheets | 06, 11, 14 |
 
-M6 before M7 because convoy attack needs convoys. Swap M5 and M3 if the players are about to start a scenario rather than continue one.
+M6 before M7 because convoy attack needs convoys. Swap M5 and M3 if the players
+are about to start a scenario rather than continue one.
 
 ### 4.4 Technical input
 
-- **Engine first.** Pure functions: `(reference, state, rulings, plan) -> result + breakdown + warnings + events`. No screen code inside. Forms and chat call the same functions.
-- **A plan is not a commit.** What-ifs run on a copy. Only the player's click commits.
-- **Results are explained.** Each result is a list of lines: label, value, formula, case, ruling used.
-- **Warnings have levels:** illegal (case number), allowed but costly, unknown data. The player can override an illegal move, and the log says so.
-- **Chat.** Dropped; kept here only as the old design. Claude chooses an action type and fills its fields; the engine does all arithmetic. The chat shows the filled form for confirmation. It sees only the side in view. The app works fully without it. Keep the API key on the server, never in the page.
-- **Hidden information (3.6).** Every query takes a side. Default to one side per game file.
-- **Storage.** Local first: one database file per game, plus export. No account is needed for a table-top companion.
-- **This computer** has Python 3.11 and 3.14 and the .NET 10 SDK. Node.js was not found, so a Node-based tool chain would need installing first. *Default*: a Python engine and small local server with a plain browser front end. The choice is open.
-- **Copyright.** `data/` holds transcribed charts from a published game and is meant for people who own it. Keep the repository and any hosted copy private.
+- **Engine first.** Pure functions: `(reference, state, rulings, plan) -> result
+  plus breakdown, warnings and events`. No screen code inside. Forms and chat call
+  the same functions.
+
+- **A plan is not a commit.** What-ifs run on a copy. Only the player's click
+  commits.
+
+- **Results are explained.** Each result is a list of lines: label, value,
+  formula, case, ruling used.
+
+- **Warnings have levels:** illegal (case number), allowed but costly, unknown
+  data. The player can override an illegal move, and the log says so.
+
+- **Chat.** Dropped; kept here only as the old design. Claude chooses an action
+  type and fills its fields; the engine does all arithmetic. The chat shows the
+  filled form for confirmation. It sees only the side in view. The app works
+  fully without it. Keep the API key on the server, never in the page.
+
+- **Hidden information (3.6).** Every query takes a side. Default to one side
+  per game file.
+
+- **Storage.** Local first: one database file per game, plus export. No account
+  is needed for a table-top companion.
+
+- **This computer** has Python 3.11 and 3.14 and the .NET 10 SDK. Node.js was
+  not found, so a Node-based tool chain would need installing first. *Default*:
+  a Python engine and small local server with a plain browser front end. The
+  choice is open.
+
+- **Copyright.** `data/` holds transcribed charts from a published game and is
+  meant for people who own it. Keep the repository and any hosted copy private.
 
 ---
 
@@ -416,7 +529,7 @@ M = milestone that delivers it. "Uses" names the calculation in the domain file.
 ### Movement and fuel
 
 | Question | Uses | M |
-|---|---|---|
+| --- | --- | --- |
 | Can this stack get there this stage, and at what cost? | Path (02-1), CPA (01-4.1), ledger (01-4.2), limits | 1 |
 | How far can it go with the fuel in this hex? | Greatest affordable CP (09, movement fuel) | 1 |
 | What does the slowest unit cost me? What if I leave it behind? | CPA with and without, detach CP (19.43) | 1 |
@@ -430,7 +543,7 @@ M = milestone that delivers it. "Uses" names the calculation in the domain file.
 ### Supply
 
 | Question | Uses | M |
-|---|---|---|
+| --- | --- | --- |
 | Does each hex have enough for the week, and for how many stages? | Stores, water, fuel and ammunition need by hex (09, 14) | 2 |
 | How many trucks do I need to bring 1000 fuel to this hex, and how much arrives? | Trucks for a load, convoy trip (10-53) | 2 |
 | Can a second convoy take the load on this stage? | Cargo hand-off (53.25) | 2 |
@@ -443,7 +556,7 @@ M = milestone that delivers it. "Uses" names the calculation in the domain file.
 ### Combat
 
 | Question | Uses | M |
-|---|---|---|
+| --- | --- | --- |
 | What are my odds against this hex? | Close Assault (03-15) over all dice, with both Morale rolls (17.4) | 3 |
 | What if I barrage first, or commit fewer points? | Same, chained; Probe test (15.25) | 3 |
 | What will it cost in CP, ammunition and expected losses? | 11.2, 50.2, 15.8 | 3 |
@@ -454,12 +567,13 @@ M = milestone that delivers it. "Uses" names the calculation in the domain file.
 | Will they surrender? | 15.15, 15.88, 17.25, 17.26 | 3 |
 | Is a patrol worth it? | Patrol odds (04-16) | 3 |
 
-An opponent's strength is secret, so combat queries take the player's estimate or a range.
+An opponent's strength is secret, so combat queries take the player's estimate
+or a range.
 
 ### Forces
 
 | Question | Uses | M |
-|---|---|---|
+| --- | --- | --- |
 | What arrives or must leave in the next few turns, and can it get to Cairo in time? | Schedules (4.43), withdrawal readiness (05) | 5 |
 | Is this attachment legal and what does it cost? | 04-19 | 5 |
 | What do I need to rebuild this unit, and when could it be ready? | Conversion (20.3), planning lead, training (17.6), CP (19.68) | 5 |
@@ -471,7 +585,7 @@ An opponent's strength is secret, so combat queries take the player's estimate o
 ### Sea and air
 
 | Question | Uses | M |
-|---|---|---|
+| --- | --- | --- |
 | What should next week's convoy carry, and can the ports take it? | Convoy plan, port capacity (10-55, 10-56) | 6 |
 | Can I ship this brigade into Tobruk, and what does that do to supply? | Naval transport (30.5) | 6 |
 | Can these planes reach the target and come home? | Range (08-37) | 7 |
@@ -486,14 +600,17 @@ An opponent's strength is secret, so combat queries take the player's estimate o
 
 ## 6. House rulings
 
-Each ruling is a visible setting with a default. Changing one affects later events only. "Ref" gives the domain file and its ambiguity number (03 has no numbers). Wrong cross-references and settled misprints are left in the domain files.
+Each ruling is a visible setting with a default. Changing one affects later
+events only. "Ref" gives the domain file and its ambiguity number (03 has no
+numbers). Wrong cross-references and settled misprints are left in the domain
+files.
 
 ### 6.1 Ask the players first
 
 These change results often, or block a milestone.
 
 | Key | Question | Suggested default | M | Ref |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | CP-1 | Is the 150% limit on foot units measured with CP spent in the enemy's half? | No, own half only (8.17) | 1 | 01-8, 02-9 |
 | CP-2 | Half CP: round? | Never. Keep fractions; DP counts the exact excess | 1 | 02-8 |
 | FUEL-1 | Fuel: round up to 5 CP, or prorate as the 1979 chart does? Per segment or per stage? | Round up, per Movement Segment. 49.13's example does so, and 49.16 pays when each segment starts | 1 | 02-16, 09-1 |
@@ -514,7 +631,7 @@ These change results often, or block a milestone.
 ### 6.2 Movement, CP and stacking
 
 | Key | Question | Suggested default | Ref |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | CP-3 | 150% of an odd CPA | Round down | 01-9 |
 | CP-4 | Defender's refund when the final differential is -4 or worse | 1 CP only if neither barraged nor barraging; restore the DP; no refund against a Probe beyond 15.96, which makes it 0 | 01-4, 5 |
 | CP-5 | Phasing unit that Probes and is barraged | 3, the higher cost | 01-6, 03 |
@@ -535,7 +652,7 @@ These change results often, or block a milestone.
 ### 6.3 Combat, morale and patrols
 
 | Key | Question | Suggested default | Ref |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | CA-2 | Recce Probe losses "reduced by 10%" | Raw loss x 0.9, then round | 03-Q2 |
 | CA-3 | 30% test: which losses, which base? | TOE lost in the assault, including extra loss for not retreating, over TOE committed. Anti-Armor losses excluded | 01-11, 03 |
 | CA-4 | Low strengths: one side under 5 Raw, both under 10 | Use Raw for both | 03 |
@@ -554,7 +671,7 @@ These change results often, or block a milestone.
 ### 6.4 Supply, trucks and ports
 
 | Key | Question | Suggested default | Ref |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | AMMO-2 | Infantry's 1 ammunition: close assault only? Recce without armor? | Close assault only; Anti-Armor 3, AA 2. Such recce pay 1 | 09-6, 7 |
 | AMMO-3 | How much ammunition does a unit carry itself? | Highest single rate x TOE | 09-8 |
 | STORE-1 | HQ and Engineers: 1 per unit? Do trucks eat? | Per unit, plus 4 per weapon TOE assigned. Trucks do not | 09-11, 12 |
@@ -580,7 +697,7 @@ These change results often, or block a milestone.
 ### 6.5 Forces, breakdown, construction and special units
 
 | Key | Question | Suggested default | Ref |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | PROD-1 | Which GT picks the production column? | Month of arrival (20.72) | 05-1, 12-8 |
 | PROD-2 | Truck and infantry rolls | One set per arrival GT | 05-2 |
 | ARR-1 | Schedule, OA sheet and track disagree on dates | Follow the schedule. Use the OA date only for units the schedule omits (146 Fld, 27 LAA) | 05-11, 12-2, 3, 4, 13-7 |
@@ -607,7 +724,7 @@ These change results often, or block a milestone.
 ### 6.6 Air
 
 | Key | Question | Suggested default | Ref |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | AIR-2 | Kill range at +2: 11-16 (table) or 11-22 (example) | Table | 08-1 |
 | AIR-3 | Refit modifier by plane or by SGSU nationality | Plane | 08-2 |
 | AIR-4 | African-based CAP over convoys | Commonwealth yes, Axis no | 08-3 |
@@ -627,7 +744,7 @@ These change results often, or block a milestone.
 ### 6.7 Unit data and scenarios
 
 | Key | Question | Suggested default | Ref |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | DATA-1 | 28/2 trucks for 42 RTR, printed "4M 64 2" | 4 medium. File 05 stores this, file 12 stores null | 05-10, 12-1 |
 | DATA-2 | 5cm Pak 38 Close Assault, printed "1½1" | 1/1 | 13-4 |
 | DATA-3 | 362 Artillery Battery: code x or w | w | 13-3 |
@@ -643,18 +760,22 @@ These change results often, or block a milestone.
 | SCEN-5 | Ties and zero scores in victory | No victory on a tie; zero against points is Smashing | 11 |
 | SCEN-6 | Garrison becomes Selby Force | GT 12 OpS 2 | 12-10, 14-4 |
 
-The domain files hold a few narrower items that need no setting before their milestone.
+The domain files hold a few narrower items that need no setting before their
+milestone.
 
 ---
 
 ## 7. Data status
 
-**Overall:** 198 JSON files, all of which parse. Each domain was read once by an author and once by a checker. No page of either source was physically illegible: the gaps are misprints, omissions in the game itself, or material not yet transcribed.
+**Overall:** 198 JSON files, all of which parse. Each domain was read once by an
+author and once by a checker. No page of either source was physically illegible:
+the gaps are misprints, omissions in the game itself, or material not yet
+transcribed.
 
 ### 7.1 Not in any source we have
 
 | Item | Effect | Blocks |
-|---|---|---|
+| --- | --- | --- |
 | OA sheets for Sirte, Cirene, Marmarica | 41 units with no ID code, Morale or TOE. The 2021 Land book (p.10) says "See below" but nothing follows. It adds that they are gone by February 1941 | Group 60 scenarios and the full campaign |
 | Chart 20.67, Axis Replacement Point Type Limitations | Any limits it held are unknown. The Max columns of 20.66 may cover it | Axis planning, slightly |
 | Ratings for planes named in 62 and 63 | See AIR-1 | Air set-up for those groups |
@@ -662,12 +783,15 @@ The domain files hold a few narrower items that need no setting before their mil
 | Raider's weekly water amount (27.35) | Not printed | Nothing much |
 | Hex map | Terrain, roads, hexsides. By design the player enters them | - |
 
-For the first two we also looked at every page image of the three 2021 books and at scan pages 145-178 (the Axis charts) as thumbnails, because earlier checks were text searches. Neither is there. A reader with the original boxed charts, or the publisher's later errata, may be able to supply them.
+For the first two we also looked at every page image of the three 2021 books and
+at scan pages 145-178 (the Axis charts) as thumbnails, because earlier checks
+were text searches. Neither is there. A reader with the original boxed charts,
+or the publisher's later errata, may be able to supply them.
 
 ### 7.2 Null or doubtful cells
 
 | Item | File | State |
-|---|---|---|
+| --- | --- | --- |
 | 15.79 defender +2, dice 34-36 | 03 | null; CRT-1 |
 | 15.79 retreat cells in the -11 column | 03 | Hidden by labels; stored as no retreat |
 | 17.4 Cohesion -4, dice 56 | 04 | Unassigned; CRT-2 |
@@ -684,24 +808,40 @@ For the first two we also looked at every page image of the three 2021 books and
 | 4.43a, 4/3, 3rd Hussars' parent | 05 | Read as 7th; could be another character |
 | 4.43b, 68/2, I/722 battery | 05, 13 | Counter says I/772 |
 
-Some units start over their maximum TOE exactly as printed. Accept them; do not "correct" them.
+Some units start over their maximum TOE exactly as printed. Accept them; do not
+"correct" them.
 
 ### 7.3 Transcribed but checked by one reading only
 
-- By eye only, with no second transcription: 6.3, 7.2, 8.37, 8.89, 9.4, 12.6, 15.53, 15.89, 54.2, important locations.
-- About 150 of 169 rows of 4.43a in file 05 were checked by agreement with file 12 rather than against the page. The checker of file 12 did read all 169 rows.
-- Commonwealth counters (sections 5-8) were not compared with the roster. The unit file holds no Commonwealth Stacking Points; derive them from 9.4 and 19.31.
+- By eye only, with no second transcription: 6.3, 7.2, 8.37, 8.89, 9.4, 12.6,
+  15.53, 15.89, 54.2, important locations.
+
+- About 150 of 169 rows of 4.43a in file 05 were checked by agreement with file
+  12 rather than against the page. The checker of file 12 did read all 169 rows.
+
+- Commonwealth counters (sections 5-8) were not compared with the roster. The
+  unit file holds no Commonwealth Stacking Points; derive them from 9.4 and
+  19.31.
+
 - Blackshirt headquarters Stacking Points are hard to read.
-- Scenario unit links resolve, but not every link was reopened to confirm it names the right counter.
+
+- Scenario unit links resolve, but not every link was reopened to confirm it
+  names the right counter.
+
 - `turn-track-events.json`: some `rule_agrees` flags were not traced.
+
 - `16-patrol-odds-derived.json` was spot-checked. Recompute it in the engine.
+
 - Map-based hexes were not checked against the map.
-- Text differences between the 1979 rules and the 2021 books were recorded where found, not by a line-by-line comparison. The 2021 text is the one used, so this affects history, not results.
+
+- Text differences between the 1979 rules and the 2021 books were recorded where
+  found, not by a line-by-line comparison. The 2021 text is the one used, so
+  this affects history, not results.
 
 ### 7.4 Work needed before use
 
 | Task | For |
-|---|---|
+| --- | --- |
 | Build step: load once, normalize field names, assert duplicates agree, fail on unknown null | M1 |
 | Link the schedule's display names to unit keys (05 and 12 to the rosters) | M5 |
 | Expand "all German units due before GT 26 OpS 3" for group 61 from the schedule | M5 |
@@ -712,9 +852,15 @@ Some units start over their maximum TOE exactly as printed. Accept them; do not 
 
 Do not use these as tests. The tables and rule text win.
 
-- Land p.27 combat example: barrage pins, one Anti-Armor result, and 33% prisoners.
+- Land p.27 combat example: barrage pins, one Anti-Armor result, and 33%
+  prisoners.
+
 - 15.35: Level 2 fortification at 2 columns.
+
 - 45.21 example a.
+
 - 15.64e: Commonwealth Morale +2 (the result given is right for +1).
+
 - Chart 54.2 light truck note: prints 18 where its own terms give 10.
+
 - 56.26: Alexandria to Cairo printed as 31; the other rows imply 26.

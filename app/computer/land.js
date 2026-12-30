@@ -25,13 +25,14 @@
 
   /** Units the schedule wants back go to Alexandria in good time (20.83). */
   const HOME = ["E3613", "E3714"];
-  function recalled() {
+  function* recalling() {
     for (const id of P.ref.recall || []) {
       let g = G("cw"), u = g.units[id]; if (!u || HOME.includes(normHex(E.topOf(g, u).hex)) || E.topOf(g, u).trip) continue; if (E.membersOf(g, id).some((x) => spent(x) > 2 || x.flags.working)) continue;
       if (u.parent && !(P.ref.recall || []).includes(u.parent)) { act("cw", "a unit is detached", (n) => E.detach(n, { id })); g = G("cw"); u = g.units[id]; } if (u.parent) continue;
-      const from = normHex(u.hex); if (!validHex(from) || /^E(18|19|20|21)/.test(from)) continue; const r = P.march("cw", "units go back to be withdrawn", [id], HOME[id.length % 2], { quiet: true, breakOff: legalContact("cw", from) }); if (!r) P.count("a unit to be withdrawn could not move");
+      const from = normHex(u.hex); if (!validHex(from) || /^E(18|19|20|21)/.test(from)) continue; const r = yield* P.marching("cw", "units go back to be withdrawn", [id], HOME[id.length % 2], { quiet: true, breakOff: legalContact("cw", from) }); if (!r) P.count("a unit to be withdrawn could not move");
     }
   }
+  const recalled = () => P.run(recalling());
   function moves(s) {
     if (s === "cw") recalled();
     const line = M.front(G(s).gt + (M.attacker() === s ? 1 : 0)), want = slots(s, line), back = s === "cw" ? 1 : -1; P.ref.front = { ...P.ref.front, [s]: P.road[line] }; let n = 0;
@@ -192,7 +193,8 @@
     field = null;
   }
   /** Move one of the attackers into the empty hex. */
-  function follow(s, from, T) { if (P.zoc(s).hold.has(T)) return; for (const h of from) for (const u of tops(s, h)) if (sp(G(s), u) <= 5 && (E.workCpa(G(s), u.id) || 0) - spent(u) >= 2) { if (P.march(s, "move after combat", [u.id], T, { quiet: true, breakOff: "none" })) { takeOver(s); return; } } }
+  const follow = (s, from, T) => P.run(following(s, from, T));
+  function* following(s, from, T) { if (P.zoc(s).hold.has(T)) return; for (const h of from) for (const u of tops(s, h)) if (sp(G(s), u) <= 5 && (E.workCpa(G(s), u.id) || 0) - spent(u) >= 2) { if (yield* P.marching(s, "move after combat", [u.id], T, { quiet: true, breakOff: "none" })) { if (!P.solo) takeOver(s); return; } } }
   /* ---------- practice battles ---------- */
   /** Real units of both games fight on copies of the books, which are thrown away afterwards. It tests far more combat than the campaign itself brings about. */
   function drill() {
@@ -210,6 +212,6 @@
   }
   M.close = (s) => { if (!P.fast && s === "cw" && G(s).ops === 3) for (let i = 0; i < 3; i++) P.safe("practice battle", drill, s); };
   M.land = (s) => { demolish(other(s)); moves(s); takeOver(s); fights(s); takeOver(s); };
-  Object.assign(M, { follow, takeOver, recalled, demolish, retreat, tops });
+  Object.assign(M, { follow, following, takeOver, recalled, recalling, demolish, retreat, tops, rows, afford, lose, useOf, kept, climbs, base, setField: (x) => { field = x; } });
   M.attackerNow = M.attacker; P.land = M; P.modules.push(M);
 })(window.P);

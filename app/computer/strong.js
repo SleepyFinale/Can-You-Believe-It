@@ -145,7 +145,7 @@
     return { v, r, toe, from, at: r.col.at };
   }
   /** The best attacks of this segment: each unit takes part in one. */
-  function attacks(b, job, moved) {
+  function* attacks(b, job, moved) {
     const s = b.s, g = P[s], zoc = b.zoc, hold = new Set(b.foe.keys()), out = [], taken = new Set(), full = new Map(), near = new Set([...b.foe.keys()]);
     const men = b.army.filter((x) => { const j = job.get(x.id); return !(j && j.errand) && !(x.u.stage.assaults > 0) && x.u.stage.contact !== "engaged" && x.coh > -14 && x.cpa > 0 && supplied(g, x) && !x.u.flags.noWater; }), can = new Map();
     const tpow = new Map(); for (const x of men) {
@@ -160,7 +160,7 @@
     for (let round = 0; round < 8; round++) {
       let top = null;
       for (const [T, list0] of can) {
-        if (out.some((a) => a.T === T)) continue; const list = list0.filter((p) => !taken.has(p.x.id)).sort((p, q) => q.x.power - p.x.power || p.c - q.c); if (!list.length) continue;
+        if (out.some((a) => a.T === T)) continue; yield; const list = list0.filter((p) => !taken.has(p.x.id)).sort((p, q) => q.x.power - p.x.power || p.c - q.c); if (!list.length) continue;
         const foe = b.foe.get(T); if (sum([...new Set(list.map((p) => p.x))], (x) => x.power) < 0.5 * foe.power && !foe.quiet) continue;
         let parts = [], best = null; const tried = new Set();
         for (let k = 0; k < 7; k++) {
@@ -177,22 +177,23 @@
 
   /* ---------- moving ---------- */
   /** Walk one unit to `to` by the way the search found, stopping at the first Zone of Control he turns out to have. */
-  function walk(b, x, to, found, what, o = {}) {
+  function* walk(b, x, to, found, what, o = {}) {
     const s = b.s, g = P[s], steps = []; for (let h = to; h !== x.hex; h = found.get(h).from) steps.unshift({ ...found.get(h).step, zoc: false }); const real = P.trueZoc(s); let n = steps.findIndex((y) => real.zoc.has(y.hex) || real.hold.has(y.hex)); if (n >= 0 && real.hold.has(steps[n].hex)) n--; else if (n >= 0) steps[n].zoc = true; const go = n === -1 && !steps.some((y) => real.hold.has(y.hex)) ? steps : steps.slice(0, n + 1); if (!go.length) return null;
     const c = E.membersOf(g, x.id).map((m) => m.stage.contact), inZone = real.zoc.has(x.hex), plan = { ...E.newPlan([x.id]), startTerrain: MAP.groundAt(x.hex), breakOff: !inZone ? "none" : c.includes("engaged") ? "engaged" : "contact", steps: MAP.joined(go) };
-    const r = P.move(s, what, plan, { quiet: true, ...o }); if (r) { x.hex = go[go.length - 1].hex; x.used = Math.max(...E.membersOf(P[s], x.id).map((m) => spent(P[s].units[m.id]))); x.moved = true; } return r;
+    const r = yield* P.moving(s, what, plan, { quiet: true, ...o }); if (r) { x.hex = go[go.length - 1].hex; x.used = Math.max(...E.membersOf(P[s], x.id).map((m) => spent(P[s].units[m.id]))); x.moved = true; } return r;
   }
   function legal(b, x, to, found) { const g = P[b.s], steps = []; for (let h = to; h !== x.hex; h = found.get(h).from) steps.unshift({ ...found.get(h).step, zoc: b.zoc.has(h) }); const c = E.membersOf(g, x.id).map((m) => m.stage.contact); return E.planMove(g, { ...E.newPlan([x.id]), startTerrain: MAP.groundAt(x.hex), breakOff: !b.zoc.has(x.hex) ? "none" : c.includes("engaged") ? "engaged" : "contact", steps: MAP.joined(steps) }); }
   function look(b, x, limit) { const g = P[b.s], leave = b.zoc.has(x.hex) ? (x.u.stage.contact === "engaged" ? 4 : 2) : 0; return limit - leave <= 0 ? new Map() : MAP.search(g, { ids: [x.id], from: x.hex, avoid: [...b.foe.keys()], stops: b.zoc, held: b.zoc.has(x.hex), limits: [limit - leave] }); }
   const threat = (b, h) => { if (b.fear.has(h)) return b.fear.get(h); const l = []; for (const e of b.foe.values()) { const d = MAP.apart(e.hex, h); if (d <= 8) l.push(e.power * (e.quiet ? 0.3 : 1) * (d <= 2 ? 1 : 1 - (d - 2) / 7)); } const v = sum(l.sort((x, y) => y - x).slice(0, 5), (x) => x); b.fear.set(h, v); return v; };
   const support = (b, h, me) => { let v = 0; for (const x of b.army) if (x !== me && x.toe > 0) { const d = MAP.apart(x.hex, h); if (x.moved || x.set) { if (d <= 3) v += x.power * (d <= 1 ? 1 : d === 2 ? 0.6 : 0.3); } else if (!x.fixed && d <= 0.6 * x.cpa) v += b.set.trust * x.power; } return v; };
-  function march(b, job, late) {
+  function* march(b, job, late) {
     const s = b.s, g = () => P[s], room = (h) => (MAP.groundAt(h) === "mountain" ? 3 : MAP.groundAt(h) === "major_city" ? 8 : 5), full = new Map(), seat = (h, n) => full.set(h, (full.get(h) || 0) + n);
     springs(b); const mineNow = P.fighters(s), prizeAt = new Map(b.prizes.filter((p) => p.mine + p.his > 0 && !p.hexes.some((h) => mineNow.has(h) || b.foe.has(h))).flatMap((p) => p.hexes.map((h) => [h, p.mine + p.his]))); const go = b.army.filter((x) => { const j = job.get(x.id), stay = x.fixed || x.moved || (j && j.stay) || x.busy || x.cpa <= 0; if (stay) { x.set = true; seat(x.hex, x.sp); drink(b, x); } return !stay; }).sort((x, y) => y.power - x.power);
     const depots = Object.keys(g().stocks).filter((h) => E.isDump(g(), h) && !b.zoc.has(h) && E.have(g(), h, "ammo") > 40 && E.have(g(), h, "fuel") + E.have(g(), h, "stores") > 100); if (s === "cw") depots.push("E3613");
     /* An objective we outnumber is surrounded: whoever stands next to it at the start of a stage can assault with all his CP, and from more sides. */
     const aim = b.mode === "attack" && b.goals.find((x) => x.hex === b.goal), ring = new Set(aim && aim.ratio >= b.set.bold ? [...b.foe.keys()].filter((T) => MAP.apart(T, b.goal) <= 2).flatMap((T) => P.near(T).filter((h) => !b.foe.has(h) && !MAP.crossing(h, T).water)) : []);
     for (const x of go) {
+      yield;
       if (late && ![...b.foe.keys()].some((h) => MAP.apart(h, x.hex) <= 2)) { x.set = true; seat(x.hex, x.sp); drink(b, x); continue; }                      // 8.23: only units near the enemy move again
       const j = job.get(x.id), low = !supplied(g(), x) && b.set.dry, thirsty = low && depots.length, goal = thirsty ? depots : [j ? j.hex : b.goal], f = field(goal, x.mot), keep = 0, found = look(b, x, x.cpa - x.used - keep), away = thirsty || j ? 0 : 1.5, pace = Math.max(5, x.cpa);
       /* What a hex promises is quick to work out; its dangers are looked at only while they can still change the choice. */
@@ -201,32 +202,36 @@
       const rest = [{ h: x.hex, v: good(x.hex) + 0.05 }]; for (const [h, y] of found) if (y.n) rest.push({ h, v: good(h) - 0.004 * y.cp }); rest.sort((p, q) => q.v - p.v); const list = []; let sure = -1e9;
       for (const y of rest) { if (y.v < sure) break; const v = y.v - bad(y.h); list.push({ h: y.h, v }); if (list.length >= 14) sure = list.map((z) => z.v).sort((p, q) => q - p)[13]; }
       if (!list.some((y) => y.h === x.hex)) list.push({ h: x.hex, v: good(x.hex) + 0.05 - bad(x.hex) }); list.sort((p, q) => q.v - p.v); let cap = Infinity, done = false, why = "";
-      for (let i = 0, tries = 0; i < list.length && tries < 14; i++) { const h = list[i].h; if (h === x.hex) { done = true; break; } if (found.get(h).cp > cap) continue; tries++; const r = legal(b, x, h, found); if (!r) break; if (!r.legal) { if (P.tell) why = `${h} ${found.get(h).cp}cp ${(r.issues.find((i) => i.level === "illegal") || {}).text}`.slice(0, 160); if (r.fuel && r.fuel.short > 0) cap = Math.max(0.4, Math.min(found.get(h).cp - 0.5, r.fuel.reach || 0)); else if (r.water && r.water.short > 0) { P.count("computer: no water to move"); break; } continue; } if (walk(b, x, h, found, "units move")) { done = true; break; } }
+      for (let i = 0, tries = 0; i < list.length && tries < 14; i++) { const h = list[i].h; if (h === x.hex) { done = true; break; } if (found.get(h).cp > cap) continue; tries++; const r = legal(b, x, h, found); if (!r) break; if (!r.legal) { if (P.tell) why = `${h} ${found.get(h).cp}cp ${(r.issues.find((i) => i.level === "illegal") || {}).text}`.slice(0, 160); if (r.fuel && r.fuel.short > 0) cap = Math.max(0.4, Math.min(found.get(h).cp - 0.5, r.fuel.reach || 0)); else if (r.water && r.water.short > 0) { P.count("computer: no water to move"); break; } continue; } if (yield* walk(b, x, h, found, "units move")) { done = true; break; } }
       if (P.tell && x.power > 12 && MAP.apart(x.hex, b.goal) <= 8) P.say(`${s} choice ${x.name.slice(0, 14)} @${x.hex} pw${x.power.toFixed(0)} low${low} job${JSON.stringify(j || 0)} used${x.used}/${x.cpa} ring ${[...ring]} : ${list.slice(0, 4).map((y) => `${y.h} ${y.v.toFixed(2)}=${good(y.h).toFixed(2)}-${bad(y.h).toFixed(2)}`).join(" ")} | ${[...ring].map((h) => `${h} ${found.has(h) ? found.get(h).cp : "x"} ${good(h).toFixed(1)}-${bad(h).toFixed(1)}`).join(" ")}`);
       if (!done) { P.count("computer: could not move"); if (P.tell) P.say(`${s} stuck ${x.name.slice(0, 20)} ${x.toe}T @${x.hex} used ${x.used}/${x.cpa} fuel ${sum(E.membersOf(g(), x.id), (m) => m.fuel).toFixed(0)} found ${found.size}: ${why}`); } x.set = true; seat(x.hex, x.sp); drink(b, x); prizeAt.delete(x.hex);
     }
   }
+  /** What else happens at the table while the strong player moves and fights, when both books are here. pilot.js has its own for one book. */
+  const BOOKS = {
+    *open(s, o) { LAND.demolish(o); if (s === "cw") yield* LAND.recalling(); }, segment: () => LAND.segment(), takeOver: (s) => LAND.takeOver(s), *follow(s, from, T) { yield* LAND.following(s, from, T); },
+    *fight(b, from, T, o) { const fought = P.stats.assault || 0, end = LAND.fight(b.s, from, T, o); if ((P.stats.assault || 0) > fought) { learn(b, [T]); b.forts[T] = LAND.ground(other(b.s), from, T).fort; } yield; return end; },
+  };
   /** The whole Movement and Combat Phase: move, fight, and once or twice more with whoever still can. */
-  function land(b) {
-    const s = b.s, o = other(s); LAND.demolish(o); if (s === "cw") LAND.recalled();
+  function* land(b) {
+    const s = b.s, o = other(s), table = b.table || BOOKS; yield* table.open(s, o);
     const refresh = () => { const was = new Map((b.army || []).map((x) => [x.id, x])); b.foe = sight(b); b.fear = new Map(); b.zoc = zones(b); b.army = army(b); b.touch = new Set([...b.foe.keys()].flatMap((h) => P.near(h))); return was; };
     b.army = []; refresh(); strategy(b); P.ref.front = { ...P.ref.front, [s]: b.front }; const job = (b.job = errands(b));
     for (let seg = 0; seg < 3; seg++) {
-      if (seg) { LAND.segment(); refresh(); }
-      const plan = attacks(b, job, seg > 0);
+      if (seg) { table.segment(s); refresh(); }
+      const plan = yield* attacks(b, job, seg > 0);
       for (const a of plan) for (const p of a.parts) {
-        p.x.busy = true; if (p.hex === p.x.hex) continue; const found = look(b, p.x, p.x.cpa + p.x.over - p.x.used - 5); if (!found.has(p.hex) || !walk(b, p.x, p.hex, found, "units move")) P.count("computer: attacker held up");
+        p.x.busy = true; if (p.hex === p.x.hex) continue; const found = look(b, p.x, p.x.cpa + p.x.over - p.x.used - 5); if (!found.has(p.hex) || !(yield* walk(b, p.x, p.hex, found, "units move"))) P.count("computer: attacker held up");
       }
-      march(b, job, seg > 0); LAND.takeOver(s); let any = false;
+      yield* march(b, job, seg > 0); table.takeOver(s); let any = false;
       for (const a of plan) {
         if (!P.fighters(o).has(a.T)) continue; b.army = army(b); const here = a.parts.map((p) => b.army.find((x) => x.id === p.x.id)).filter((x) => x && P.near(x.hex).includes(a.T)); if (!here.length) continue; const w = weigh(b, here.map((x) => ({ x, hex: x.hex })), a.T); if (!w || w.v < b.set.least * 0.5) { P.count("computer: attack called off"); continue; }
-        const ids = new Set(here.map((x) => x.id)), mine = (x) => ids.has(E.topOf(P[s], x.u).id), foe = b.foe.get(a.T), armour = sum(foe.rows.filter((x) => x.r.prot != null), (x) => x.toe), from = [...new Set(here.map((x) => x.hex))]; any = true; const fought = P.stats.assault || 0; P.count("computer: attacks");
-        const before = [sum(Object.values(P[s].units), E.toeOf), sum(Object.values(P[o].units), E.toeOf)], end = LAND.fight(s, from, a.T, { guns: mine, shoots: (x) => mine(x) && (x.cat === "anti_tank" || (x.cat === "tank" && armour > 0.6 * foe.toe)), storms: mine });
+        const ids = new Set(here.map((x) => x.id)), mine = (x) => ids.has(E.topOf(P[s], x.u).id), foe = b.foe.get(a.T), armour = sum(foe.rows.filter((x) => x.r.prot != null), (x) => x.toe), from = [...new Set(here.map((x) => x.hex))]; any = true; P.count("computer: attacks");
+        const before = [sum(Object.values(P[s].units), E.toeOf), sum(Object.values(P[o].units), E.toeOf)], end = yield* table.fight(b, from, a.T, { guns: mine, shoots: (x) => mine(x) && (x.cat === "anti_tank" || (x.cat === "tank" && armour > 0.6 * foe.toe)), storms: mine, ids: [...ids], heavy: armour > 0.6 * foe.toe });
         if (P.tell) P.say(`${s} attack ${a.T} from ${from.join("+")} v ${w.v.toFixed(1)} col ${w.at}: ours -${(before[0] - sum(Object.values(P[s].units), E.toeOf)).toFixed(0)} his -${(before[1] - sum(Object.values(P[o].units), E.toeOf)).toFixed(0)} ${end || ""}`);
-        if ((P.stats.assault || 0) > fought) { learn(b, [a.T]); b.forts[a.T] = LAND.ground(o, from, a.T).fort; }
-        if (end === "gone") { P.count("computer: hexes taken"); LAND.follow(s, from, a.T); }
+        if (end === "gone") { P.count("computer: hexes taken"); yield* table.follow(s, from, a.T); }
       }
-      LAND.takeOver(s); if (!any) break;
+      table.takeOver(s); if (!any) break;
     }
     if (P.tell) { const f = field([b.goal], true); P.say(`${s} body: ${b.army.filter((x) => x.power > 12).sort((x, y) => cost(f, x.hex) - cost(f, y.hex)).slice(0, 9).map((x) => `${x.name.slice(0, 14)}@${x.hex} ${x.toe}T ${cost(f, x.hex).toFixed(0)}cp w${(x.water / Math.max(1, x.wet)).toFixed(1)}/${thirst(b, x, x.hex).toFixed(1)} a${(x.ammo / Math.max(1, x.fire)).toFixed(1)} c${x.coh}${(job.get(x.id) || {}).guard ? "G" : x.fixed ? "F" : ""}`).join("; ")}`); }
     if (P.tell) P.say(`${s} ${b.mode} ${b.goal} front ${b.front} goals ${b.goals.slice(0, 3).map((x) => `${x.hex} r${x.ratio.toFixed(2)} u${x.u.toFixed(1)}`).join(", ")} danger ${b.danger.slice(0, 2).map((x) => `${x.hex} ${x.foe.toFixed(0)}`).join(", ")}`);
@@ -271,7 +276,7 @@
   }
   /** Convoys may load only at a constructed dump or an endless source (24.9); an air facility alone is not enough. */
   const stockpile = (g, h) => E.placeAt(g, h).dump === "real" || E.endless(g, h);
-  function haul(b) {
+  function* haul(b) {
     b.tap = null; const hold = (h, k) => holds(b, h, k);
     const s = b.s, G = () => P[s]; BASE.merge(s); b.foe = sight(b); b.zoc = zones(b); b.army = army(b); const real = P.trueZoc(s), mine = P.fighters(s), closed = new Set([...b.zoc].filter((h) => !mine.has(h)).concat([...real.hold]));
     for (const n of needs(b).values()) if (n.toe >= 2 || n.worth > 5) layDump(b, n.hex);
@@ -283,10 +288,10 @@
     const sources = () => [...new Set([...Object.keys(G().stocks), ...(s === "cw" ? ["E3613", "E1829"] : [])])].map((h) => ({ h, has: spare(h) })).filter((x) => x.has && (x.has.stores > 60 || x.has.fuel > 300 || x.has.ammo > 40));
     /** How well one load from `has` fills the lack, 0 to 1, and what it would be. */
     const mix = (u, lack, has) => { const load = {}, res = reserve(u), room0 = 1; let room = room0; for (const k of ["water", "fuel"]) { const w = Math.min(res[k], Math.max(has[k], (has.all || has)[k], u.cargo[k] || 0)); load[k] = w; room -= w / Math.max(1, truckRoom(u, k)); } const share = SUPPLIES.map((k) => [k, Math.min(lack[k], has[k]) / Math.max(1, truckRoom(u, k))]), all = sum(share, (x) => x[1]), f = all > room ? room / all : 1; for (const [k, x] of share) load[k] = Math.floor((load[k] || 0) + Math.max(0, x * f) * truckRoom(u, k) * 0.98); return { load, use: Math.min(room0, all) }; };
-    const drive = (id, to) => {                                                            // as near to `to` as its CP, fuel and water allow
+    const drive = function* (id, to) {                                                            // as near to `to` as its CP, fuel and water allow
       for (let k = 0; k < 2 && at(id) !== to; k++) {
         const from = at(id), cp = left(id) - 2; if (cp < 0.5 || closed.has(from) && real.hold.has(from)) return false; const f = wheel(to), found = MAP.search(G(), { ids: [id], from, avoid: [...closed], limits: [cp] }), list = [...found.keys()].filter((h) => cost(f, h) < cost(f, from) - 0.4).sort((x, y) => cost(f, x) - cost(f, y) || found.get(x).cp - found.get(y).cp); let cap = Infinity, ok = false;
-        for (let i = 0, n = 0; i < list.length && n < 7; i++) { const h = list[i]; if (found.get(h).cp > cap) continue; n++; const steps = []; for (let y = h; y !== from; y = found.get(y).from) steps.unshift({ ...found.get(y).step, zoc: false }); const stop = steps.findIndex((y) => real.zoc.has(y.hex) && !mine.has(y.hex)); if (stop >= 0) { closed.add(steps[stop].hex); steps.length = stop + 1; }                 /* he learns of a Zone of Control by driving into it, and has to stop there */ const plan = { ...E.newPlan([id]), startTerrain: MAP.groundAt(from), steps: MAP.joined(steps) }, r = E.planMove(G(), plan); if (r && r.legal && P.move(s, "convoy drives", plan, { quiet: true })) { ok = true; break; } if (r && r.fuel && r.fuel.short > 0) cap = Math.min(cap, Math.max(0.4, Math.min(found.get(h).cp - 0.5, r.fuel.reach || 0))); else if (r && r.water && r.water.short > 0) { P.count("computer: convoy without water"); return false; } }
+        for (let i = 0, n = 0; i < list.length && n < 7; i++) { const h = list[i]; if (found.get(h).cp > cap) continue; n++; const steps = []; for (let y = h; y !== from; y = found.get(y).from) steps.unshift({ ...found.get(y).step, zoc: false }); const stop = steps.findIndex((y) => real.zoc.has(y.hex) && !mine.has(y.hex)); if (stop >= 0) { closed.add(steps[stop].hex); steps.length = stop + 1; }                 /* he learns of a Zone of Control by driving into it, and has to stop there */ const plan = { ...E.newPlan([id]), startTerrain: MAP.groundAt(from), steps: MAP.joined(steps) }, r = E.planMove(G(), plan); if (r && r.legal && (yield* P.moving(s, "convoy drives", plan, { quiet: true }))) { ok = true; break; } if (r && r.fuel && r.fuel.short > 0) cap = Math.min(cap, Math.max(0.4, Math.min(found.get(h).cp - 0.5, r.fuel.reach || 0))); else if (r && r.water && r.water.short > 0) { P.count("computer: convoy without water"); return false; } }
         if (!ok) { P.count("computer: convoy stuck"); return false; } if (at(id) !== to) return false;
       }
       return at(id) === to;
@@ -307,14 +312,15 @@
     const petrol = (u) => (u.fuel || 0) + (u.cargo.fuel || 0), poor = (u) => petrol(u) < 10 * E.truckTotal(u) || (u.cargo.water || 0) < 1.5 * E.truckTotal(u);
     const refill = (id) => { const h = at(id), u = unit(id), res = reserve(u), g = G(); if (!stockpile(g, h)) return false; const amounts = E.noStock(); for (const k of ["fuel", "water"]) amounts[k] = Math.floor(Math.max(0, Math.min(hold(h, k), res[k] - (u.cargo[k] || 0)))); while (E.loadOf(u, Object.fromEntries(SUPPLIES.map((y) => [y, (u.cargo[y] || 0) + amounts[y]]))) > 1 && amounts.fuel + amounts.water > 0) { amounts.fuel = Math.floor(amounts.fuel * 0.8); amounts.water = Math.floor(amounts.water * 0.8); } return amounts.fuel + amounts.water > 0 && !!act(s, "convoy loads", (x) => E.transfer(x, { id, hex: h, dir: "load", amounts }), { quiet: true }); };
     for (const id of idle) if (poor(unit(id))) {
+      yield;
       if (refill(id) && !poor(unit(id))) continue; const u = unit(id), n = E.truckTotal(u), dryFuel = petrol(u) < 10 * n, dryWet = (u.cargo.water || 0) < 1.5 * n, taps = Object.keys(G().stocks).concat(s === "cw" ? ["E3613", "E1829"] : [], [...DRINK].filter((h) => E.placeAt(G(), h).kind === "city" && P.fighters(s).has(h))).filter((h) => !closed.has(h) && stockpile(G(), h) && (!dryFuel || hold(h, "fuel") >= 10 * n) && (!dryWet || hold(h, "water") >= 3 * n)); if (!taps.length) continue;
       const f = field(taps, true), h = taps.sort((x, y) => cost(wheel(x), at(id)) - cost(wheel(y), at(id)))[0]; if (petrol(u) < 1.5 * n || cost(f, at(id)) > 300) { P.count("computer: convoy stranded"); if (n >= 5 && !want.has(at(id))) todo.push({ hex: at(id), rescue: id, dump: true, toe: 1, worth: 6 + n, short: 1.5, lack: { ammo: 0, stores: 0, fuel: 14 * n, water: 4 * n }, goal: { ammo: 0, stores: 0, fuel: 14 * n, water: 4 * n }, cargo: E.noStock() }); idle.delete(id); continue; }
-      delete route[id]; if (drive(id, h)) refill(id); if (left(id) < 6) idle.delete(id);
+      delete route[id]; if (yield* drive(id, h)) refill(id); if (left(id) < 6) idle.delete(id);
     }
-    const go = (id, n) => { route[id] = n.hex; if (drive(id, n.hex)) { drop(id, n); delete route[id]; return true; } return false; };
-    for (const id of idle) if (route[id]) { const n = todo.find((x) => x.hex === route[id]); if (!go(id, n)) idle.delete(id); }
+    const go = function* (id, n) { route[id] = n.hex; if (yield* drive(id, n.hex)) { drop(id, n); delete route[id]; return true; } return false; };
+    for (const id of idle) if (route[id]) { const n = todo.find((x) => x.hex === route[id]); if (!(yield* go(id, n))) idle.delete(id); }
     for (let k = 0; k < 90 && idle.size; k++) {
-      let top = null; const src = sources();
+      let top = null; const src = sources(); yield;
       for (const id of idle) {
         const here = at(id), cpa = Math.max(10, E.workCpa(G(), id) || 30), u = unit(id), full = laden(id); if (left(id) < 4) { idle.delete(id); continue; }
         for (const n of todo) {
@@ -324,12 +330,12 @@
         }
       }
       if (!top) break; const { id, n, x } = top; if (P.tell) P.say(`${s} cart ${id} ${at(id)} ${x ? `via ${x.h}` : ""} to ${n.hex} v${top.v.toFixed(1)} ${x ? list(top.load) : "full"}`);
-      if (!x) { cut(n, unit(id).cargo); if (!go(id, n) || left(id) < 6) idle.delete(id); continue; }
-      cut(n, top.load); if (!drive(id, x.h)) { idle.delete(id); continue; }
+      if (!x) { cut(n, unit(id).cargo); if (!(yield* go(id, n)) || left(id) < 6) idle.delete(id); continue; }
+      cut(n, top.load); if (!(yield* drive(id, x.h))) { idle.delete(id); continue; }
       const u = unit(id), has = spare(x.h) || { ...E.noStock(), all: E.noStock() }, want2 = {}, res = reserve(u); for (const y of SUPPLIES) want2[y] = Math.floor(Math.max(0, Math.min(Math.max(has[y], Math.min(has.all[y], Math.max(0, res[y] - (u.cargo[y] || 0)))), top.load[y] - (u.cargo[y] || 0)))); while (E.loadOf(u, Object.fromEntries(SUPPLIES.map((y) => [y, (u.cargo[y] || 0) + want2[y]]))) > 1 && SUPPLIES.some((y) => want2[y] > 0)) for (const y of SUPPLIES) want2[y] = Math.floor(want2[y] * 0.9);
       if (SUPPLIES.some((y) => want2[y] > 0) && !act(s, "convoy loads", (g) => E.transfer(g, { id, hex: x.h, dir: "load", amounts: want2 }), { quiet: true })) { P.count("computer: convoy could not load"); if (P.tell) P.say(`${s} cannot load ${JSON.stringify(want2)} at ${x.h}: ${P.why(E.transfer(G(), { id, hex: x.h, dir: "load", amounts: want2 })).join(" ")}`); idle.delete(id); continue; }
       if (!laden(id)) { idle.delete(id); continue; }
-      if (!go(id, n) || left(id) < 6) idle.delete(id);
+      if (!(yield* go(id, n)) || left(id) < 6) idle.delete(id);
     }
   }
   /** Trucks of convoys go to units that have none, so that they can carry their own water and food. */
@@ -342,9 +348,9 @@
   }
   P.makers.strong = (s, set) => {
     const b = { s, set: { ...DEF, ...set }, know: {}, met: new Set(), forts: {}, goal: "", front: "" };
-    b["land.land"] = () => land(b);
+    b.land = () => land(b); b.haul = () => haul(b); b["land.land"] = () => P.run(land(b));
     b["base.organize"] = () => { BASE.wells(s); equip(b); fill(b); BASE.feed(s); act(s, "water", (g) => E.waterStage(g)); };
-    b["base.trucks"] = () => haul(b);
+    b["base.trucks"] = () => P.run(haul(b));
     /** Troops of the field force do not dig or build. */
     b.busy = (u) => { const g = P[s]; if (!g.units[u.id]) return false; const t = E.topOf(g, u), j = b.job && b.job.get(t.id); const toe = sum(E.membersOf(g, t.id), E.toeOf); return toe > 5 && !(j && j.guard && toe <= 20); };
     b.fires = (x, T) => x.cat === "anti_tank" || (x.cat === "tank" && E.unitsIn(P[s], T).some((u) => u.cls === "infantry" && E.toeOf(u) >= 3));
@@ -355,5 +361,7 @@
       const g = P[s], o = other(s), prize = P.prizes(P.scenario).find((p) => p.hexes.includes(T)); if (prize && prize[s] + prize[o] >= 20) return false; b.foe = sight(b); const me = powerOf(E.unitsIn(g, T).flatMap((m) => m.groups.filter((x) => x.toe > 0 && (x.w || m.code)).map((x) => ({ toe: x.toe, r: rate(g, x.w || m.code) }))), 0), his = sum(from.map((h) => b.foe.get(h)).filter(Boolean), (x) => x.power); return his > 1.8 * me; };
     return b;
   };
-  P.strong = { field, cost, sight, weigh, DEF };
+  /** Work out the plan of a stage without moving anybody: the convoys need it when the army has already moved. */
+  const think = (b) => { b.foe = sight(b); b.fear = new Map(); b.zoc = zones(b); b.army = army(b); b.touch = new Set([...b.foe.keys()].flatMap((h) => P.near(h))); strategy(b); P.ref.front = { ...P.ref.front, [b.s]: b.front }; b.job = errands(b); };
+  P.strong = { field, cost, sight, weigh, think, equip, fill, under, DEF };
 })(window.P);

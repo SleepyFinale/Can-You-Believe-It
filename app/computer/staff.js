@@ -4,7 +4,7 @@
   const E = window.CNA, { REF, TRUCKS, SUPPLIES, sum, normHex, validHex } = E, act = P.act, M = { name: "staff" }, G = (s) => P[s], other = P.other, hexOf = (g, u) => P.hexOf(g, u), spent = (u) => u.stage.own + u.stage.enemy, isTop = (g, u) => !u.parent || !g.units[u.parent];
   const CAIRO = ["E1829", "E1830", "E1930", "E1931", "E1730"], ALEX = ["E3613", "E3714"], ref = () => (P.ref.staff = P.ref.staff || { score: {}, esc: [], tried: {}, crews: [] }), ord = (g) => 3 * g.gt + g.ops, idsOf = (l) => l.map((u) => u.id);
   const names = Object.fromEntries(Object.entries(REF.units).filter(([, u]) => u.side === "cw").map(([k, u]) => [u.name, k])), plain = (t) => t.replace(/\b[A-E]\d{4}\b/g, "HEX").replace(/\d[\d,.]*/g, "#").slice(0, 110);
-  const check = (what, ok, text) => { P.count("checks"); if (!ok) P.note("check", what, text); }, once = (k) => { const t = ref().tried; if (t[k]) return false; t[k] = true; return true; };
+  const check = (what, ok, text) => { P.count("checks"); if (!ok) P.note("check", what, text); }, once = (k) => { if (P.solo) return false; const t = ref().tried; if (t[k]) return false; t[k] = true; return true; };
   /** Why a try of a search failed, for the statistics only. */
   const whyNot = (what, a) => { const x = a && a.issues.find((i) => i.level === "stop" || i.level === "illegal"); if (x) P.count(`why not ${what}: ${plain(/cannot do this\. It takes/.test(x.text) ? "wrong crew" : x.text)}`); };
   const okay = (a) => !!a && !a.blocked && a.legal;
@@ -24,7 +24,7 @@
   function addUnits(s, keys, place) {
     if (!keys.length) return []; const was = new Set(Object.keys(G(s).units)), at = new Map(); for (const k of keys) { const p = s === "ax" ? "Tripoli" : place(k); at.set(p, [...(at.get(p) || []), k]); }
     for (const [p, list] of at) act(s, "units arrive", (g) => E.arrive(g, { keys: list, at: validHex(p) || p === "Tripoli" ? p : "", schooled: s === "ax" })); const got = Object.keys(G(s).units).filter((id) => !was.has(id)); check("units arrive", got.length === keys.length, `${got.length} of ${keys.length} were added`); P.count("units arrived", got.length);
-    standIn(s); if (Object.values(G(s).units).some(bare)) P.byHand(s, "Strength of units without printed figures", (n) => { for (const u of Object.values(n.units)) if (bare(u)) { fill(n, u); u.fuel = E.tankCapacity(u, n.rulings); } }); return got;
+    standIn(s); if (!P.solo && Object.values(G(s).units).some(bare)) P.byHand(s, "Strength of units without printed figures", (n) => { for (const u of Object.values(n.units)) if (bare(u)) { fill(n, u); u.fuel = E.tankCapacity(u, n.rulings); } }); return got;
   }
   const detach = (s, id) => { if ((G(s).units[id] || {}).parent) act(s, "a unit is detached", (g) => E.detach(g, { id })); };
   function attachLoose(s) {
@@ -58,6 +58,7 @@
     if (s === "ax" && ids.length) benghazi(ids);
   }
   function benghazi(ids) {
+    if (P.solo) return;                                                                    // the enemy would have to say where he stands (20.15)
     const g = G("ax"), limit = P.at("D3714"), clear = ![...P.fighters("cw").keys()].some((h) => P.at(h) >= 0 && P.at(h) <= limit) && !P.fighters("cw").has("D3714"), u = ids.map((i) => g.units[i]).find((x) => x && isTop(g, x) && E.membersOf(g, x.id).length === 1 && E.isCombat(x) && E.spOf(g, x) <= 1 && E.truckTotal(x) <= 10);
     if (!u || !clear || E.portNow(g, "Benghazi").held !== "ax" || E.portNow(g, "Benghazi").level < 3) return; act("ax", "land at Benghazi", (x) => E.toBenghazi(x, { ids: [u.id], clear }));
   }
@@ -77,14 +78,15 @@
     const ids = new Set(idsOf(list)); for (const u of list) for (const m of E.childrenOf(g, u.id)) if (!ids.has(m.id)) detach("cw", m.id); if (list.length !== keys.size && !row[0].includes("any three")) P.count("withdrawal with units missing", 1);
     act("cw", "choose who withdraws", (n) => E.setPicks(n, x.key, [...ids]));
   }
-  const setHold = () => { const r = ref(); r.recall = r.recall || []; P.ref.recall = r.recall; const mine = new Set(r.held || []), now = [...new Set([...Object.values(P.ref.teach || {}).map((id) => `cw${id}`), ...r.crews, ...(r.still || []), ...(r.rr || []).map((id) => `cw${id}`), ...r.recall.filter((id) => G("cw").units[id] && [...CAIRO, ...ALEX].includes(hexOf(G("cw"), G("cw").units[id]))).map((id) => `cw${id}`)])]; P.ref.hold = [...new Set([...(P.ref.hold || []).filter((x) => !mine.has(x)), ...now])]; r.held = now; };
+  const isRR = (u) => /RR Construction/.test(u.name);
+  const setHold = () => { const r = ref(); if (P.solo) r.rr = idsOf(Object.values(G("cw") ? G("cw").units : {}).filter(isRR)); r.recall = r.recall || []; P.ref.recall = r.recall; const mine = new Set(r.held || []), now = [...new Set([...Object.values(P.ref.teach || {}).map((id) => `cw${id}`), ...r.crews, ...(r.still || []), ...(r.rr || []).map((id) => `cw${id}`), ...r.recall.filter((id) => G("cw").units[id] && [...CAIRO, ...ALEX].includes(hexOf(G("cw"), G("cw").units[id]))).map((id) => `cw${id}`)])]; P.ref.hold = [...new Set([...(P.ref.hold || []).filter((x) => !mine.has(x)), ...now])]; r.held = now; };
   function withdraw(last) {
     const list = E.withdrawals(G("cw"), 9); ref().recall = []; if (!last) carts(list);
     for (const x of list) {
       if (!x.ids.length && x.left <= 24 && x.left >= 0) choose(x); const y = E.withdrawals(G("cw"), 9).find((z) => z.key === x.key); if (!y) continue;
-      if (!y.ids.length) { if (y.left <= 0 && last) act("cw", "withdrawal without units is set aside", (g) => E.setAside(g, [y.key])); continue; }
+      if (!y.ids.length) { if (P.solo) continue; if (y.left <= 0 && last) act("cw", "withdrawal without units is set aside", (g) => E.setAside(g, [y.key])); continue; }
       ref().recall.push(...y.ids); if (y.left > 0) continue; lorries(y); const z = E.withdrawals(G("cw"), 5).find((w) => w.key === y.key), a = E.sendAway(G("cw"), y.key);
-      if (okay(a)) { act("cw", "withdraw", (g) => E.sendAway(g, y.key)); check("withdrawals", !z.ids.some((id) => G("cw").units[id]), "Withdrawn units are still on the map"); } else if (last) { whyNot("withdraw", a); act("cw", "withdrawal missed, units eliminated", (g) => E.sendAway(g, y.key, { lost: true })); }
+      if (okay(a)) { act("cw", "withdraw", (g) => E.sendAway(g, y.key)); check("withdrawals", !z.ids.some((id) => G("cw").units[id]), "Withdrawn units are still on the map"); } else if (last && !P.solo) { whyNot("withdraw", a); act("cw", "withdrawal missed, units eliminated", (g) => E.sendAway(g, y.key, { lost: true })); }
     }
     setHold();
   }
@@ -93,7 +95,7 @@
     const need = sum(list.filter((x) => x.left <= 9 && x.ids.length), (x) => Math.max(0, x.least - x.trucks)); P.ref.carts = (P.ref.carts || []).filter((id) => need > 0 && G("cw").units[id]); let have = sum(P.ref.carts, (id) => E.truckTotal(G("cw").units[id]));
     for (const c of P.haulers("cw").filter((c) => !P.ref.carts.includes(c.id) && c.trucks.medium >= 5).sort((a, b) => P.dist(hexOf(G("cw"), a), ALEX[0]) - P.dist(hexOf(G("cw"), b), ALEX[0]))) { if (have >= need) break; P.ref.carts.push(c.id); have += E.truckTotal(c); }
   }
-  function cartsMove() { for (const id of P.ref.carts || []) { const g = G("cw"), u = g.units[id]; if (u && !spent(u) && !ALEX.includes(hexOf(g, u))) P.march("cw", "trucks go to units that leave", [id], ALEX[0], { convoy: true, quiet: true, cp: E.workCpa(g, id) || 0 }); } }
+  function* cartsMove() { for (const id of P.ref.carts || []) { const g = G("cw"), u = g.units[id]; if (u && !spent(u) && !ALEX.includes(hexOf(g, u))) yield* P.marching("cw", "trucks go to units that leave", [id], ALEX[0], { convoy: true, quiet: true, cp: E.workCpa(g, id) || 0 }); } }
   /** Truck Points for units that leave: the schedule says how many must go along. */
   function lorries(x) {
     let need = x.least - x.trucks; if (need <= 0) return; const g = G("cw"), out = new Set(idsOf(x.units)), here = x.units.filter((u) => u.hq || E.isCombat(u)); for (const u of here.slice(0, 6)) for (const c of Object.values(g.units).filter((c) => !out.has(c.id) && c.trucks.medium >= 1 && c.cls !== "squad" && c.coh > -5 && hexOf(g, c) === hexOf(g, u)).sort((a, b) => b.trucks.medium - a.trucks.medium).slice(0, 8)) { if (need <= 0) return; const n = Math.min(Math.ceil(need), Math.floor((G("cw").units[c.id] || c).trucks.medium)); if (n < 1) continue; const x = G("cw").units[c.id], full = E.reassign(G("cw"), { from: c.id, to: u.id, trucks: { medium: n } }).issues.some((i) => /Unload first/.test(i.text)); if (full) act("cw", "trucks unload before they change hands", (y) => E.transfer(y, { id: c.id, hex: hexOf(g, c), dir: "unload", free: true, amounts: { ...x.cargo } }), { quiet: true }); const a = E.reassign(G("cw"), { from: c.id, to: u.id, trucks: { medium: n } }); if (okay(a) && act("cw", "trucks for units that leave", () => a)) need -= n; else whyNot("trucks for units that leave", a); }
@@ -129,7 +131,7 @@
   function receive(s) {
     const g = G(s), plans = E.arrivingPlans(g), sug = E.suggestArrivals(g), item = (p) => REF.production.items[p.item]; for (const x of E.extras(g)) act(s, "extra convoy", (n) => E.receiveExtra(n, { name: x.name, where: "E3613" }));
     const go = (where, list) => { const amounts = Object.fromEntries(list.filter((p) => sug[p.id] > 0).map((p) => [p.id, sug[p.id]])); if (Object.keys(amounts).length) { const n = sum(Object.values(amounts), (x) => x); if (act(s, "replacements arrive", (x) => E.receive(x, { where, amounts }))) P.count("replacement points", n); } };
-    if (s === "ax") { go("Tripoli", plans.filter((p) => item(p).delay)); go("Tunis", plans.filter((p) => !item(p).delay)); for (const u of Object.values(G(s).units).filter((x) => x.camp === "Tunis" && x.rp && !x.trip)) act(s, "points go to Tripoli", (n) => E.toTripoli(n, u.id)); return; }
+    if (s === "ax") { go("Tripoli", plans.filter((p) => item(p).delay)); go("Tunis", plans.filter((p) => !item(p).delay)); if (!P.solo) for (const u of Object.values(G(s).units).filter((x) => x.camp === "Tunis" && x.rp && !x.trip)) act(s, "points go to Tripoli", (n) => E.toTripoli(n, u.id)); return; }
     const truck = E.replacements(g).plans.filter((p) => item(p).truck && p.gt === g.gt), all = sum(truck, (p) => p.n), here = g.gt % 4 === 0 && !truck.some((q) => q.alex) ? truck.find((p) => sug[p.id] > 0 && sug[p.id] <= Math.floor(all / 4)) : null;
     const men = plans.filter((p) => item(p).cat === "infantry" && p.gt === g.gt && g.gt >= 19 && g.gt <= 27 && !E.replacements(g).plans.some((q) => q.gt === p.gt && q.city === "Cairo")), alex = [...(here ? [here.id] : []), ...idsOf(men)]; if (alex.length) go("E3613", plans.filter((p) => alex.includes(p.id))); go("E1829", plans.filter((p) => !alex.includes(p.id)));
   }
@@ -141,7 +143,7 @@
     for (const k of ["infantry", "tank"]) {
       if (!Object.values(g.units).some((u) => u.rp && u.train && (k === "tank") === (u.cls === "tank"))) { delete t[k]; continue; }
       if (!fit(G("cw").units[t[k]], k)) { const l = Object.values(G("cw").units).filter((u) => fit(u, k) && !u.flags.working && !spent(u) && validHex(hexOf(G("cw"), u))).sort((a, b) => P.dist(hexOf(g, a), at) - P.dist(hexOf(g, b), at)); if (!l.length) { delete t[k]; P.count(`no ${k} battalion can teach`); continue; } t[k] = l[0].id; }
-      const u = G("cw").units[t[k]]; if (hexOf(G("cw"), u) !== at && u.parent) detach("cw", u.id); if (hexOf(G("cw"), G("cw").units[t[k]]) !== at) P.march("cw", "instructors go to Cairo", [t[k]], at, { quiet: true, breakOff: P.zoc("cw").zoc.has(hexOf(G("cw"), u)) ? "contact" : "none" });
+      const u = G("cw").units[t[k]]; if (P.solo) { if (hexOf(G("cw"), u) !== at) delete t[k]; continue; } if (hexOf(G("cw"), u) !== at && u.parent) detach("cw", u.id); if (hexOf(G("cw"), G("cw").units[t[k]]) !== at) P.march("cw", "instructors go to Cairo", [t[k]], at, { quiet: true, breakOff: P.zoc("cw").zoc.has(hexOf(G("cw"), u)) ? "contact" : "none" });
     }
   }
   function train(s) {
@@ -149,7 +151,7 @@
     const g = G(s), idle = E.replaceDue(g).idle, rp = idle.filter((u) => u.rp), men = idle.filter((u) => !u.rp && isTop(g, u)).sort((a, b) => (b.school || 0) - (a.school || 0)).slice(0, 8);
     if (rp.length) act(s, "train points", (n) => E.train(n, idsOf(rp.slice(0, 80)))); if (men.length) act(s, "train units", (n) => E.train(n, idsOf(men)));
     if (rp[0] && once(`${s} stop`)) { act(s, "stop training", (n) => E.stopTraining(n, [rp[0].id])); check("training", !G(s).units[rp[0].id].stage.train, "Training did not stop"); act(s, "train points", (n) => E.train(n, [rp[0].id])); }
-    if (g.gt % 10 === 5 && g.ops === 1) { const u = Object.values(G(s).units).find((x) => x.rp && x.groups.some((y) => y.toe >= 6)); if (u) { const i = u.groups.findIndex((y) => y.toe >= 6), all = E.toeOf(u), had = Object.keys(G(s).units).length; if (act(s, "split points", (n) => E.splitPoints(n, { from: u.id, group: i, n: 3 }))) check("split points", Object.keys(G(s).units).length === had + 1 && E.toeOf(G(s).units[u.id]) === all - 3, "Points were lost in the split"); } }
+    if (!P.solo && g.gt % 10 === 5 && g.ops === 1) { const u = Object.values(G(s).units).find((x) => x.rp && x.groups.some((y) => y.toe >= 6)); if (u) { const i = u.groups.findIndex((y) => y.toe >= 6), all = E.toeOf(u), had = Object.keys(G(s).units).length; if (act(s, "split points", (n) => E.splitPoints(n, { from: u.id, group: i, n: 3 }))) check("split points", Object.keys(G(s).units).length === had + 1 && E.toeOf(G(s).units[u.id]) === all - 3, "Points were lost in the split"); } }
     const c = s === "cw" && Object.values(G(s).units).find((u) => /Special Service|Special Air/.test(u.name) && ALEX.concat(CAIRO).includes(hexOf(G(s), u)));
     if (c && !Object.values(G(s).units).some((u) => u.commando === c.id || (u.train && u.train.need === 12))) {
       const u = Object.values(G(s).units).find((x) => x.rp && x.cls === "infantry" && x.train && E.toeOf(x) >= 3 && hexOf(G(s), x) === hexOf(G(s), c)); if (u) { let id = u.id; if (E.toeOf(u) > 3 && act(s, "split points", (n) => E.splitPoints(n, { from: u.id, group: 0, n: 3 }))) id = `u${G(s).seq}`; act(s, "points for a unit", (n) => E.assign(n, { from: id, to: c.id })); act(s, "commando training", (n) => E.commando(n, id, true)); }
@@ -182,11 +184,11 @@
     }
   }
   /** Points for units farther forward go along the road in the Truck Convoy Phase. */
-  function forward(s) {
+  function* forward(s) {
     let k = 0; const g = G(s); for (const a of E.replaceDue(g).ready) {
       if (k >= 25) break; const at = hexOf(g, a); if (!validHex(at) || spent(a)) continue; const w = (a.groups.find((x) => x.toe > 0) || {}).w, cat = w ? REF.weapons[w].cat : a.cls;
       const b = (a.forId && g.units[a.forId]) || Object.values(g.units).filter((u) => !u.rp && E.isCombat(u) && validHex(hexOf(g, u)) && E.takes(u, cat, w, a.code) && u.max && E.toeOf(u) > 0 && E.ownStrength(u) < u.max - 1).sort((p, q) => P.dist(hexOf(g, p), at) - P.dist(hexOf(g, q), at))[0]; if (!b || hexOf(g, b) === at) continue; k++;
-      if (!a.forId || !g.units[a.forId]) act(s, "points for a unit", (n) => E.assign(n, { from: a.id, to: b.id })); const r = P.march(s, "points go forward", [a.id], hexOf(g, b), { convoy: true, quiet: true }); if (!r) P.count("points could not go forward");
+      if (!a.forId || !g.units[a.forId]) act(s, "points for a unit", (n) => E.assign(n, { from: a.id, to: b.id })); const r = yield* P.marching(s, "points go forward", [a.id], hexOf(g, b), { convoy: true, quiet: true }); if (!r) P.count("points could not go forward");
     }
   }
 
@@ -194,8 +196,8 @@
   const WANT = ["fort", "mine", "dummy", "shop", "landing", "airfield", "road", "pipe", "cutrail", "railfix", "clear", "strip", "alight", "rail", "cutpipe", "airfix", "shopfix", "basin", "basinfix"];
   function build(s) {
     const g = G(s), jobs = E.works(g).jobs, now = E.stageKey(g), z = P.zoc(s), r = ref();
-    for (const j of jobs.filter((x) => x.at !== now)) { const crew = j.crew.filter((id) => G(s).units[id]); act(s, "resume work", (n) => E.resumeWork(n, j.n, crew, z.zoc.has(j.hex)), { quiet: true }) || (whyNot("resume work", E.resumeWork(G(s), j.n, crew, z.zoc.has(j.hex))), P.count("work given up") , act(s, "give up work", (n) => E.stopWork(n, j.n, true))); }
-    if (E.works(G(s)).jobs.length < 4 && ["normal", "hot"].includes(g.weather.kind)) {
+    for (const j of jobs.filter((x) => x.at !== now)) { const crew = j.crew.filter((id) => G(s).units[id]); act(s, "resume work", (n) => E.resumeWork(n, j.n, crew, z.zoc.has(j.hex)), { quiet: true }) || P.solo || (whyNot("resume work", E.resumeWork(G(s), j.n, crew, z.zoc.has(j.hex))), P.count("work given up") , act(s, "give up work", (n) => E.stopWork(n, j.n, true))); }
+    if (!P.solo && E.works(G(s)).jobs.length < 4 && ["normal", "hot"].includes(g.weather.kind)) {
       const camps = [...P.camps(s)].filter(([, l]) => l.some((u) => u.cls === "engineer" || (u.eng && u.hq) || /Construction|Pioneer|Engineer/.test(u.name) || E.isCombat(u))).sort((a, b) => a[0].localeCompare(b[0])), did = (k) => P.stats[`start ${k}`] || 0; let k = 0;
       for (const kind of WANT.filter((x) => (s === "cw" || x !== "rail")).sort((a, b) => did(a) - did(b))) { if (k >= 1) break; for (const [hex, list] of camps) { if (site(s, kind, hex) && begin(s, kind, hex, list, z)) { k++; break; } } }
     }
@@ -217,10 +219,9 @@
     whyNot(`start ${kind}`, last); return false;
   }
   /** The New Zealand companies lay track west from Mersa Matruh. New arrivals, so they move here and not with the army. */
-  const isRR = (u) => /RR Construction/.test(u.name);
-  function railway() {
+  function* railway() {
     const g = G("cw"), r = ref(), list = Object.values(g.units).filter((u) => isRR(u) && validHex(hexOf(g, u))); r.rr = idsOf(list); let i = 0; while (i < P.PLAN.length - 1 && ["built", "cut"].includes(E.worksAt(g, P.PLAN[i]).rail)) i++; const goal = P.PLAN[i], z = P.zoc("cw"), cut = Object.keys(E.works(g).hexes).find((h) => E.worksAt(g, h).rail === "cut" && !z.zoc.has(h) && !z.hold.has(h)), to = cut || goal; if (z.zoc.has(to) || z.hold.has(to)) return;
-    for (const u of list) { if (u.flags.working || spent(u) || u.stage.moved) continue; if (hexOf(g, u) !== to) { P.march("cw", "railroad company goes to its work", [u.id], to, { shy: true, quiet: true }); continue; } const a = E.startWork(G("cw"), { kind: cut ? "railfix" : "rail", hex: to, ids: [u.id], own: true, more: [], coast: E.map.coastal(to), terrain: E.map.groundAt(to), zoc: false }); if (okay(a)) act("cw", `start ${cut ? "railfix" : "rail"}`, () => a); else whyNot("start rail", a); }
+    for (const u of list) { if (u.flags.working || spent(u) || u.stage.moved) continue; if (hexOf(g, u) !== to) { yield* P.marching("cw", "railroad company goes to its work", [u.id], to, { shy: true, quiet: true }); continue; } const a = E.startWork(G("cw"), { kind: cut ? "railfix" : "rail", hex: to, ids: [u.id], own: true, more: [], coast: E.map.coastal(to), terrain: E.map.groundAt(to), zoc: false }); if (okay(a)) act("cw", `start ${cut ? "railfix" : "rail"}`, () => a); else whyNot("start rail", a); }
   }
   /** Without the land player the new divisions would never leave Cairo; their engineers are wanted elsewhere. */
   function toAlexandria() { if (P.modules.some((m) => m.name === "land")) return; const g = G("cw"); let k = 0; for (const u of Object.values(g.units)) { if (k >= 2 || !isTop(g, u) || u.rp || ["convoy", "squad"].includes(u.cls) || !CAIRO.includes(hexOf(g, u)) || spent(u) || u.id.length % 2 || E.membersOf(g, u.id).some((x) => x.flags.working || x.stage.reserve || E.needsTraining(x))) continue; if (P.march("cw", "new units go to Alexandria", [u.id], g.gt % 2 ? "E3613" : "E3714", { quiet: true })) k++; } }
@@ -252,8 +253,8 @@
     const was = E.workCpa(g, ids[0]); if (act("ax", "Rommel stays with units", (n) => E.rommelWith(n, ids)) && was != null) { ref().withHim = ids[0]; const now = E.workCpa(G("ax"), ids[0]); check("Rommel", now === was + 5, `CPA ${was} becomes ${now} with Rommel (31.0: +5)`); }
   }
   function rommelMoves() {
-    const g = G("ax"); if (!E.rommelDue(g) || E.guideOf(g).awayAt === g.gt) return; const him = ref().withHim && g.units[ref().withHim]; ref().withHim = ""; const list = german(g), front = (P.ref.front || {}).ax || "C4807", to = him && him.stage.rommel ? hexOf(g, him) : list.length ? hexOf(g, list.sort((a, b) => P.dist(hexOf(g, a), front) - P.dist(hexOf(g, b), front))[0]) : "", from = E.rommelHex(g);
-    if (!from) { act("ax", "Rommel arrives", (n) => E.moveRommel(n, { hex: to || "A2802", cp: 0 })); return; } if (!to || to === from) return; const way = P.way(from, to), cp = sum(way, (x) => (x[1] ? 0.5 : 2)), k = way.length; let i = k; if (cp > 60) { let left = 60; i = 0; for (const x of way) { left -= x[1] ? 0.5 : 2; if (left < 0) break; i++; } }
+    const g = G("ax"); if (!E.rommelDue(g) || E.guideOf(g).awayAt === g.gt) return; const him = P.solo ? Object.values(g.units).find((u) => u.stage.rommel && !g.units[u.parent]) : ref().withHim && g.units[ref().withHim]; ref().withHim = ""; const list = german(g), front = (P.ref.front || {}).ax || "C4807", to = him && him.stage.rommel ? hexOf(g, him) : list.length ? hexOf(g, list.sort((a, b) => P.dist(hexOf(g, a), front) - P.dist(hexOf(g, b), front))[0]) : "", from = E.rommelHex(g);
+    if (!from && P.solo) return; if (!from) { act("ax", "Rommel arrives", (n) => E.moveRommel(n, { hex: to || "A2802", cp: 0 })); return; } if (!to || to === from) return; const way = P.way(from, to), cp = sum(way, (x) => (x[1] ? 0.5 : 2)), k = way.length; let i = k; if (cp > 60) { let left = 60; i = 0; for (const x of way) { left -= x[1] ? 0.5 : 2; if (left < 0) break; i++; } }
     if (i) act("ax", "Rommel moves", (n) => E.moveRommel(n, { hex: way[i - 1][0], cp: Math.ceil(sum(way.slice(0, i), (x) => (x[1] ? 0.5 : 2))) }));
   }
   /** Fuel for the stages after the first has to go along on trucks. Loading takes the stage, so they leave in the next one (8.88). */
@@ -322,9 +323,9 @@
   function prisoners(s) {
     const o = other(s); for (const [h, p] of Object.entries(G(s).places).filter(([x, y]) => y.prisoners > 0 && validHex(x))) {
       const here = P.camps(s).get(h) || [], moving = Math.ceil(p.prisoners / 5), want = Math.max(1, moving), lack = want - (p.guards || 0), u = here.filter((x) => x.cls === "infantry" && !x.hq && !x.rp && x.groups.some((y) => !y.w && y.toe > lack)).sort((a, b) => E.toeOf(b) - E.toeOf(a))[0];
-      if (lack > 0 && u) act(s, "post guards", (g) => E.formGuards(g, { id: u.id, n: lack })); const q = E.placeAt(G(s), h); if (!q.guards) { if (act(s, "prisoners escape", (g) => E.escapePrisoners(g, { hex: h, n: p.prisoners }))) if ([...P.fighters(o).keys()].some((x) => P.dist(x, h) <= 8)) ref().esc.push({ s: o, at: ord(G(o)) + 12, n: p.prisoners }); continue; }
+      if (lack > 0 && u) act(s, "post guards", (g) => E.formGuards(g, { id: u.id, n: lack })); const q = E.placeAt(G(s), h); if (!q.guards) { if (P.solo) continue; if (act(s, "prisoners escape", (g) => E.escapePrisoners(g, { hex: h, n: p.prisoners }))) if ([...P.fighters(o).keys()].some((x) => P.dist(x, h) <= 8)) ref().esc.push({ s: o, at: ord(G(o)) + 12, n: p.prisoners }); continue; }
       if (q.walked === E.stageKey(G(s))) continue; const cap = Math.min(q.prisoners, 5 * q.guards); if (cap < q.prisoners && q.guards < 2) continue;
-      if (s === "ax" && h === "A2802") { act(s, "prisoners leave the game", (g) => E.marchPrisoners(g, { from: h, to: "Sirte", n: cap, guards: q.guards, cp: 1 })); continue; } const goal = s === "cw" ? "E3613" : "A2802"; if (h === goal) continue; const way = P.way(h, goal).slice(0, 8); let i = way.length; const foe = P.zoc(s); while (i > 0 && (foe.zoc.has(way[i - 1][0]) || (E.placeAt(G(s), way[i - 1][0]).prisoners || 0) + cap > 40)) i--; if (!i) continue; const to = way[i - 1][0], sent = (G(s).supply || {}).sent || 0;
+      if (s === "ax" && h === "A2802") { act(s, "prisoners leave the game", (g) => E.marchPrisoners(g, { from: h, to: "Sirte", n: cap, guards: q.guards, cp: 1 })); continue; } const goal = s === "cw" ? "E3613" : "A2802"; if (h === goal) continue; let way = P.way(h, goal).slice(0, 8); if (P.solo) { const k = way.findIndex((x) => !x[1]); if (k >= 0) way = way.slice(0, k); } let i = way.length; const foe = P.zoc(s); while (i > 0 && (foe.zoc.has(way[i - 1][0]) || (E.placeAt(G(s), way[i - 1][0]).prisoners || 0) + cap > 40)) i--; if (!i) continue; const to = way[i - 1][0], sent = (G(s).supply || {}).sent || 0;
       if (act(s, "prisoners march", (g) => E.marchPrisoners(g, { from: h, to, n: cap, guards: cap === q.prisoners ? q.guards : q.guards - 1, cp: i }))) { if (to === "E3613") check("prisoners", ((G(s).supply || {}).sent || 0) === sent + cap, "Delivered prisoners were not counted"); else check("prisoners", E.placeAt(G(s), to).prisoners >= cap, "Prisoners did not arrive"); }
     }
     for (const [h, p] of Object.entries(G(s).places)) if (p.guards > 0 && !p.prisoners && validHex(h)) { const u = (P.camps(s).get(h) || []).find((x) => x.cls === "infantry" && !x.hq && !x.rp && x.max >= E.ownToe(x) + p.guards); if (u) act(s, "guards rejoin", (g) => E.formGuards(g, { id: u.id, n: p.guards, back: true })); }
@@ -347,11 +348,13 @@
   };
   const events2 = (s) => { const t = E.stageKey(G(s)); if (t === "51/1" || t === "58/2") events(s); };
   M.organize = (s) => { if (s === "ax") rommelStage(); receive(s); reserves(s); train(s); build(s); setHold(); join(s); upgrade(s); attachLoose(s); };
-  M.land = (s) => { if (s === "ax") { leaveTripoli(); rommelMoves(); } else { railway(); toAlexandria(); } release(s); };
-  M.trucks = (s) => { if (s === "cw") cartsMove(); forward(s); };
+  M.land = (s) => { if (s === "ax") { leaveTripoli(); rommelMoves(); } else { P.run(railway()); toAlexandria(); } release(s); };
+  M.trucks = (s) => { if (s === "cw") P.run(cartsMove()); P.run(forward(s)); };
   M.close = (s) => {
     if (s === "cw") { withdraw(true); const d = E.railDue(G(s)); if (d && !Object.values(E.railUsed(G(s))).some((x) => x === true)) act(s, "the railroad stood idle", (n) => E.closeRail(n)); } prisoners(s); for (const [h, p] of Object.entries(G(s).places)) if ((p.prisoners > 0 || p.guards > 0) && !p.feed && E.have(G(s), h, "stores") < 40) { const from = Object.keys(G(s).stocks).filter((x) => E.have(G(s), x, "stores") >= 40).sort((a, b) => P.dist(a, h) - P.dist(b, h))[0]; if (from) P.byHand(s, "Prisoners and guards fed from another dump", (n) => { n.places[h].feed = from; }); } if (E.thirsty(G(s)).length) for (const j of E.thirsty(G(s))) if (!act(s, "water for work", (n) => E.waterWork(n, j.n), { quiet: true })) act(s, "halt work, no water", (n) => E.stopWork(n, j.n)); const steps = E.steps(G(s)), left = steps.filter((x) => !x.done); ref().jobs = { ...(ref().jobs || {}), [s]: E.works(G(s)).jobs.map((j) => ({ n: j.n, kind: j.kind, hex: j.hex, done: j.done, need: j.need })) };
     if (G(s).gt % 20 === 1 && G(s).ops === 1) { P.safe("turn guide", () => { for (const x of left) P[s] = E.tick(G(s), x.key || x.id, true); const rest = E.steps(G(s)).filter((x) => !x.done); check("turn guide", !rest.length, `${rest.length} steps stay open after ticking all: ${rest.slice(0, 3).map((x) => x.id).join(", ")}`); P[s] = E.again(G(s), s); P.count("turn guide ticked"); }, s); }
   };
-  P.modules.push(M);
+  /* The parts pilot.js uses for one player's own book. */
+  Object.assign(M, { rommelDue: () => E.rommelDue(G("ax")), events, comeBack, arrive, withdraw, setHold, orders, buy, receive, train, build, join, upgrade, attachLoose, rommelStage, rommelMoves, leaveTripoli, railway, carts, cartsMove, forward, prisoners, ref });
+  P.staff = M; P.modules.push(M);
 })(window.P);

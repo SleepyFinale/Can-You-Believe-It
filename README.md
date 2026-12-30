@@ -11,9 +11,13 @@ the whole campaign of 111 Game-Turns.
 
 ![Planning a move: the route, its cost, and what is short](docs/images/plan.png)
 
-**You still need the game.** This is a companion, not a computer version. It has
-no opponent, and it does not replace the counters, the board or the rulebook. It
-is unofficial and has no connection with the publisher.
+It can also play a turn for you: press a button and the computer plans and books
+your side's Operations Stage, stops whenever you must roll dice, and lists what
+to do on the board or in VASSAL.
+
+**You still need the game.** This is a companion, not a computer version. It
+does not replace the counters, the board or the rulebook. It is unofficial and
+has no connection with the publisher.
 
 ## Run it
 

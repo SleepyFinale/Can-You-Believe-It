@@ -112,6 +112,46 @@ empty convoy back to Tobruk". Give a note a Game-Turn and stage, and it comes up
 under Needs attention when it is due. Give it a hex, and it shows on the map
 page when you click that hex.
 
+### Computer
+
+Lets the computer play your side for one Operations Stage. It works beside
+VASSAL or a real board: it cannot see or move the counters there, so you do that
+from its list.
+
+1. **Enter the enemy's counters** on the right. Paste lines such as `C4321
+   II/62`, lines from VASSAL's chat, or the text of its Inventory window. The app
+   finds the unit from the text on the counter, and asks when several fit. A
+   counter that a chat line moves off the map is taken off the list. A counter
+   you leave out does not exist for the computer.
+
+2. Press **Play our turn**. It does the stage step by step: weather,
+   Organization, ports, movement and combat, truck convoys, the railroad and
+   repair.
+
+3. **When dice are needed it stops.** Roll in VASSAL or on the table, type the
+   result and press **Go on**. It never rolls by itself. If you prefer, **Roll
+   the dice in the app** fills them in, and one tick lets the app roll all
+   breakdown dice from then on.
+
+4. **Before movement and combat it waits.** If the enemy goes first, let him
+   finish, correct his hexes, then go on.
+
+5. In a fight it asks what only the enemy knows, such as his fortifications or
+   his Raw points, and says what to tell him.
+
+6. **To do on the board** lists every move and result in order. Tick them off as
+   you do them.
+
+Everything goes into your books as usual. **Undo** goes back one stop at a time,
+and **Take back what the computer did this stage** goes back to the start. You
+can stop, do something yourself and let it go on. A fight you stop halfway goes
+on from the same question.
+
+It leaves to you: air missions, raids, the fleet, Reserves, patrols, new
+construction, raiders, the enemy's half of the stage, and ending the stage. It
+judges the enemy by printed strengths unless you enter his TOE, and takes his
+supplies to be in order.
+
 ### Plan a move
 
 1. Tick **who moves**. A headquarters brings everything attached to it.

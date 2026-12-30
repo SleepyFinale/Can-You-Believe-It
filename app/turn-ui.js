@@ -17,7 +17,7 @@ window.CNATurnUI = function (h) {
   }
   function checklist(g) {
     const list = E.steps(g), guide = E.guideOf(g), done = list.filter((s) => s.done).length; let part = "";
-    return `<h2>Sequence of play</h2><p class="soft small">${done} of ${list.length} done. Tick a step when you finish it. Steps this app records tick themselves.</p>
+    return `<h2>Sequence of play</h2><div class="row"><button class="main" data-act="go" data-id="pilot" data-k="gopilot">Let the computer play our turn</button></div><p class="soft small">${done} of ${list.length} done. Tick a step when you finish it. Steps this app records tick themselves.</p>
       <div class="row">${check('data-guide="air" data-k="gair"', guide.air, "Air game")}${check('data-guide="sea" data-k="gsea"', guide.sea, "Ships and coastal shipping")}<label class="f">This stage we go<select data-guide="first" data-k="gfirst">${opts([["", "First"], ["them", "Second"]], guide.first === "them" ? "them" : "")}</select></label></div>
       <ol class="steps">${list.map((s) => {
         const title = s.part ? `${SIDE[s.part]} part` : s.scope === "game_turn" ? "Whole Game-Turn" : `Operations Stage ${g.ops}, both sides`, head = title !== part ? `<li class="part">${title}${s.part ? ` <button class="link" data-act="t-again" data-id="${s.part}">Another round of movement and combat</button>` : ""}</li>` : ""; part = title;

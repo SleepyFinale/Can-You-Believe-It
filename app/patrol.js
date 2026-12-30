@@ -103,10 +103,10 @@
   const jail = (game, k, men) => (k && (men || rulesOf(game).patrolPow === "all") ? k : 0);
   /** Keep a report. It replaces an older one only for a name that belongs to a single enemy unit; `keep` holds the ids just added. */
   function addSeen(n, x, lines, keep = new Set()) {
-    const r = reconRef(n), name = x.name.trim(), same = (s) => s.toLowerCase() === name.toLowerCase();
-    if (Object.values(REF.units).filter((u) => u.side !== n.side && same(u.name)).length === 1) r.seen = r.seen.filter((y) => { if (!same(y.name) || keep.has(y.id)) return true; lines.push(`Replaces the report of ${y.name} at ${y.hex}, GT ${y.gt}/${y.ops}`); return false; });
+    const r = reconRef(n), name = x.name.trim(), same = (s) => s.toLowerCase() === name.toLowerCase(); let old = "";
+    if (Object.values(REF.units).filter((u) => u.side !== n.side && same(u.name)).length === 1) r.seen = r.seen.filter((y) => { if (!same(y.name) || keep.has(y.id)) return true; if (y.ref) old = y.ref; lines.push(`Replaces the report of ${y.name} at ${y.hex}, GT ${y.gt}/${y.ops}`); return false; });
     keep.add(n.seq + 1);
-    r.seen.push({ id: ++n.seq, hex: x.hex, name, type: x.type, mot: !!x.mot, toe: x.toe === "" || x.toe == null ? null : Number(x.toe), gt: n.gt, ops: n.ops });
+    r.seen.push({ id: ++n.seq, hex: x.hex, name, type: x.type, mot: !!x.mot, toe: x.toe === "" || x.toe == null ? null : Number(x.toe), gt: n.gt, ops: n.ops, ...(old ? { ref: old } : {}) });
   }
   const typeName = (k) => (TYPES.find((t) => t[0] === k) || ["", "Other"])[1], seenText = (x) => `${x.name.trim()}: ${typeName(x.type).toLowerCase()}${x.mot ? ", motorized" : ""}${x.toe === "" || x.toe == null ? "" : `, about ${fmt(Number(x.toe))} TOE (${fmt(Math.max(0, x.toe - 2))} to ${fmt(Number(x.toe) + 2)})`}`;
 

@@ -1,5 +1,5 @@
-/* Two-sided playthrough: one game object per player, as at a real table, and a referee that passes results between them.
- * Everything goes through the app's own actions. What an action refuses, finds illegal or throws is written down in P.found. */
+/* What the computer players share. They play through the app's own actions; what an action refuses, finds illegal or throws is written down in P.found.
+ * tools/play uses it with one game object per player, as at a real table. pilot.js uses it for one player of a game on a real board. */
 (function (root) {
   "use strict";
   const E = root.CNA, { REF, normHex, validHex } = E;
@@ -9,7 +9,7 @@
   /* ---------- dice that can be repeated ---------- */
   let state = 1; const rand = () => { state = (state + 0x6d2b79f5) | 0; let t = Math.imul(state ^ (state >>> 15), 1 | state); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   P.reseed = (n) => { state = P.seed = n | 0; }; P.rng = () => state; P.setRng = (n) => { state = n; };
-  P.rand = rand; P.d6 = () => 1 + Math.floor(rand() * 6); P.d66 = () => 10 * P.d6() + P.d6(); P.pick = (l) => l[Math.floor(rand() * l.length)]; P.dice = (n) => Array.from({ length: n }, P.d6);
+  P.rand = rand; P.d6 = () => { if (P.solo) throw new Error("a die was rolled that the player should roll"); return 1 + Math.floor(rand() * 6); }; P.d66 = () => 10 * P.d6() + P.d6(); P.pick = (l) => l[Math.floor(rand() * l.length)]; P.dice = (n) => Array.from({ length: n }, P.d6);
 
   /* ---------- writing down what happens ---------- */
   const plain = (t) => String(t).replace(/\b[A-E]\d{4}\b/g, "HEX").replace(/[\u2212-]?\d[\d,.]*/g, "#");
@@ -34,14 +34,22 @@
     if (a.blocked || !a.legal) { P.count(`refused ${what}`); if (!o.quiet) for (const i of a.issues) if (["stop", "illegal"].includes(i.level)) P.note(i.level, what, i.text, a.title); return null; }
     P[side] = E.enact(g, a); P.count(what); P.check(side, what); return a;
   }, side) || null;
-  /** A move through the planner. Rolls the breakdown dice it asks for. */
-  P.move = (side, what, plan, o = {}) => P.safe(what, () => {
+  /* Work that may need dice or an answer is a generator: it yields a question and is given the answer, or yields nothing to let the page breathe. */
+  /** Who answers when both sides are played here: the seeded dice. */
+  P.answer = (q) => { if (q.kind !== "breakdown") throw new Error(`Nobody answers ${q.kind}`); return Object.fromEntries(q.due.map((x) => [x.key, P.d66()])); };
+  P.run = (gen) => { let x = gen.next(); while (!x.done) x = gen.next(x.value ? P.answer(x.value) : undefined); return x.value; };
+  /** A move through the planner. Asks for the breakdown dice it needs. */
+  P.move = (...a) => P.safe(a[1], () => P.run(P.moving(...a)), a[0]) || null;
+  P.moving = function* (side, what, plan, o = {}) {
+    const r = P.safe(what, () => planned(side, what, plan, o), side); if (!r) return null; const due = r.groups.filter((x) => x.due), rolls = due.length ? yield { kind: "breakdown", side, what, due, r } : {};
+    return P.safe(what, () => { P[side] = E.commitMove(P[side], plan, rolls); if (P.heard) P.heard(side, r, plan); P.count(what); P.check(side, what); return r; }, side) || null;
+  };
+  function planned(side, what, plan, o) {
     const g = P[side], r = E.planMove(g, plan); if (!r) { P.note("throw", what, "no plan"); return null; }
     for (const i of r.issues) if (i.level === "unknown") P.note("unknown", what, i.text);
     if (!r.legal) { P.count(`refused ${what}`); if (!o.quiet) for (const i of r.issues) if (i.level === "illegal") P.note("illegal", what, i.text, r.tops.map((id) => g.units[id].name).join(", ")); return null; }
-    const rolls = {}; for (const x of r.groups) if (x.due) rolls[x.key] = P.d66();
-    P[side] = E.commitMove(g, plan, rolls); P.count(what); P.check(side, what); return r;
-  }, side) || null;
+    return r;
+  }
 
   /* ---------- checks after every action ---------- */
   const bad = (n) => typeof n !== "number" || !Number.isFinite(n) || n < -1e-6;
@@ -101,7 +109,8 @@
   const steps = (list, z) => MAP.joined(list.map(([hex, , was]) => ({ ...MAP.stepOn((z && z.game) || P.cw, was, hex), zoc: z ? z.zoc.has(hex) : false })));
   P.steps = steps;
   /** The farthest legal move of a stack along a way, stopping where the enemy controls. Returns the plan's result or null. */
-  P.march = (side, what, ids, to, o = {}) => {
+  P.march = (...a) => P.run(P.marching(...a));
+  P.marching = function* (side, what, ids, to, o = {}) {
     const g = P[side], u = g.units[ids[0]]; if (!u) return null; const from = top(g, u); if (!validHex(from) || from === to) return null;
     const z = o.convoy ? { hold: new Set(), zoc: new Set() } : P.zoc(side), all = P.way(from, to), way = []; const bar = P.zoc(side);
     for (const s of all) { if (bar.hold.has(s[0])) break; if (o.convoy && bar.zoc.has(s[0])) break; if (o.shy && bar.zoc.has(s[0])) break; way.push(s); if (bar.zoc.has(s[0])) break; } if (!way.length) return null;
@@ -110,7 +119,7 @@
     const near = (k) => { const r = E.planMove(g, plan(k)); return !!r && !r.issues.some((i) => i.level === "illegal" && !/Stacking Points/.test(i.text)) && (o.over || !r.units.some((x) => x.dp > 0)) && r.total <= cap; };
     let lo = 0, hi = way.length; if (ok(hi)) lo = hi; else { while (lo < hi - 1) { const m = Math.ceil((lo + hi) / 2); if (near(m)) lo = m; else hi = m; } if (!lo && ok(1)) lo = 1; for (let k = 0; lo > 0 && k < 8 && !ok(lo); k++) lo--; if (lo > 0 && !ok(lo)) lo = 0; }
     while (lo > 0 && o.stop && !o.stop(way[lo - 1][0])) lo--; if (!lo) { if (!o.quiet) { const r = E.planMove(g, plan(1)); if (r) for (const i of r.issues) if (i.level === "illegal") P.note("illegal", what, i.text, u.name); } return null; }
-    return P.safe(what, () => { const r = P.move(side, what, plan(lo), o); return r && { ...r, hex: way[lo - 1][0], left: way.length - lo }; }, side);
+    const r = yield* P.moving(side, what, plan(lo), o); return r && { ...r, hex: way[lo - 1][0], left: way.length - lo };
   };
 
   /* ---------- running ---------- */

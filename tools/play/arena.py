@@ -19,7 +19,7 @@ BROWSERS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C
 
 
 def play(jobs, threads=16, minutes=60.0, on_result=None, on_log=None):
-    """Play the jobs and return their results in the order of the jobs. Each job is a dict for P.match in computer.js."""
+    """Play the jobs and return their results in the order of the jobs. Each job is a dict for P.match in app/computer/computer.js."""
     jobs = [{**j, "n": i} for i, j in enumerate(jobs)]
     results, done = [None] * len(jobs), threading.Event()
 

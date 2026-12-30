@@ -13,7 +13,7 @@
   const PATHS = [["none", "Off road"], ["road", "Road"], ["track", "Track"], ["rail", "Railroad"]];
   const SIDE = { cw: "Commonwealth", ax: "Axis" };
   const WEATHER = [["normal", "Normal"], ["hot", "Hot"], ["sandstorm", "Sandstorm"], ["rainstorm", "Rainstorm"]];
-  const TABS = [["setup", "Set-up"], ["turn", "This turn"], ["plan", "Plan a move"], ["map", "Map"], ["forces", "Forces"], ["fight", "Fight"], ["supply", "Supplies"], ["repair", "Repair"], ["replace", "Replacements"], ["sea", "Ports"], ["works", "Construction"], ["patrol", "Patrols"], ["air", "Air"], ["campaign", "Campaign"], ["log", "Log"], ["charts", "Charts"], ["rules", "House rules"]];
+  const TABS = [["setup", "Set-up"], ["turn", "This turn"], ["pilot", "Computer"], ["plan", "Plan a move"], ["map", "Map"], ["forces", "Forces"], ["fight", "Fight"], ["supply", "Supplies"], ["repair", "Repair"], ["replace", "Replacements"], ["sea", "Ports"], ["works", "Construction"], ["patrol", "Patrols"], ["air", "Air"], ["campaign", "Campaign"], ["log", "Log"], ["charts", "Charts"], ["rules", "House rules"]];
 
   let games = [], game = null, tab = "plan", plan = E.newPlan([]), rolls = {}, optionA = null, picked = null, saveError = false, conflict = false, table = false, lastRoute = null, lastStart = "", logq = "";
   const openUnit = (id) => { picked = id; tab = "forces"; table = false; render(); };
@@ -94,7 +94,7 @@
       <div class="grow"></div>
       <div class="row"><button data-act="undo" ${game.log.length && game.log[game.log.length - 1].undo ? `title="${esc(game.log[game.log.length - 1].title)}"` : "disabled"}>Undo</button><button data-act="end">End Operations Stage</button><button data-act="home">All games</button></div></header>
       <nav>${TABS.filter(([k]) => k !== "setup" || setting).map(([k, t]) => `<button data-act="tab" data-id="${k}"${tab === k ? ' aria-current="page"' : ""}>${t}${k === "supply" && E.dueNow(game).length ? ` (${E.dueNow(game).length} due)` : ""}</button>`).join("")}</nav>
-      <main>${{ setup: setupUI.tab, turn: turnUI.tab, fight: fightUI.tab, plan: planTab, map: mapUI.tab, forces: forcesTab, supply: supplyTab, repair: repairUI.tab, replace: replaceUI.tab, sea: portUI.tab, works: buildUI.tab, patrol: patrolUI.tab, air: airUI.tab, campaign: campaignUI.tab, log: logTab, charts: chartsUI.tab, rules: rulesTab }[tab]()}</main>`;
+      <main>${{ setup: setupUI.tab, turn: turnUI.tab, pilot: pilotUI.tab, fight: fightUI.tab, plan: planTab, map: mapUI.tab, forces: forcesTab, supply: supplyTab, repair: repairUI.tab, replace: replaceUI.tab, sea: portUI.tab, works: buildUI.tab, patrol: patrolUI.tab, air: airUI.tab, campaign: campaignUI.tab, log: logTab, charts: chartsUI.tab, rules: rulesTab }[tab]()}</main>`;
   }
 
   /* ---------- unit lists ---------- */
@@ -299,7 +299,7 @@
   /* Keep something that is not part of the log, such as a tick on the turn list. */
   const quiet = (g) => { g.rev = (game.rev || 0) + 1; game = g; save(); later(); };
   const shared = { esc, opts, cite, check, place, toast, edit, setGame, quiet, later: () => later(), render: () => render(), game: () => game, isOpen: (k) => (openSet.has(k) ? " open" : ""), openUnit };
-  const fightUI = CNAFightUI(shared), turnUI = CNATurnUI(shared), repairUI = CNARepairUI(shared), replaceUI = CNAReplaceUI(shared), portUI = CNAPortUI(shared), buildUI = CNABuildUI(shared), setupUI = CNASetupUI(shared), patrolUI = CNAPatrolUI(shared), airUI = CNAAirUI(shared), campaignUI = CNACampaignUI({ ...shared, addUnits: (keys) => addDialog(keys) }), armyUI = CNAArmyUI({ ...shared, showArmy: () => { tab = "forces"; table = true; } });
+  const fightUI = CNAFightUI(shared), pilotUI = CNAPilotUI(shared), turnUI = CNATurnUI(shared), repairUI = CNARepairUI(shared), replaceUI = CNAReplaceUI(shared), portUI = CNAPortUI(shared), buildUI = CNABuildUI(shared), setupUI = CNASetupUI(shared), patrolUI = CNAPatrolUI(shared), airUI = CNAAirUI(shared), campaignUI = CNACampaignUI({ ...shared, addUnits: (keys) => addDialog(keys) }), armyUI = CNAArmyUI({ ...shared, showArmy: () => { tab = "forces"; table = true; } });
   const mapUI = CNAMapUI({ ...shared, cap, moving: () => plan.ids.map((id) => game.units[id]).filter(Boolean), take: (ids) => { plan.ids = ids; rolls = {}; }, planTo: (hex) => { trip.to = hex; tab = "plan"; findWay(); } });
   const chartsUI = CNAChartsUI(shared), sheetUI = CNASheetUI({ ...shared, dialog: (x) => dialog(x), closeDialog: () => closeDialog() });
   /* The way there, taken from the map. */
@@ -317,7 +317,7 @@
   const go = (to) => {
     if (/^map/.test(to)) { mapUI.show(to.slice(4)); tab = "map"; return render(); }
     if (to === "arrivals" || to === "reserve" || to === "notes") { const box = $(`#${to}`); if (to === "reserve") { openSet.add("hold"); render(); } return ($(`#${to}`) || box).scrollIntoView(); }
-    if (to === "repair" || to === "replace" || to === "works" || to === "patrol" || to === "campaign" || to === "setup") { tab = to; return render(); }
+    if (to === "repair" || to === "replace" || to === "works" || to === "patrol" || to === "campaign" || to === "setup" || to === "pilot") { tab = to; return render(); }
     if (/^air/.test(to)) { if (to !== "air") airUI.show(to.slice(4)); tab = "air"; return render(); }
     if (/^sea/.test(to)) { if (to !== "sea") portUI.show(to.slice(4)); tab = "sea"; return render(); }
     if (["barrage", "armor", "assault"].includes(to)) { fightUI.show(to); tab = "fight"; return render(); }
@@ -435,7 +435,7 @@
       },
       recon: (v) => {
         need(obj(v) && Array.isArray(v.seen) && Array.isArray(v.dummies)); const hexed = (x) => obj(x) && int(x.id) && str(x.name) && str(x.hex) && E.validHex(x.hex);
-        need(v.seen.every((x) => hexed(x) && E.PATROL_TYPES.some((t) => t[0] === x.type) && typeof x.mot === "boolean" && (x.toe === null || num(x.toe)) && int(x.gt) && int(x.ops)) && v.dummies.every(hexed));
+        need(v.seen.every((x) => hexed(x) && E.PATROL_TYPES.some((t) => t[0] === x.type) && typeof x.mot === "boolean" && (x.toe === null || num(x.toe)) && int(x.gt) && int(x.ops) && (x.ref == null || (str(x.ref) && Object.prototype.hasOwnProperty.call(REF.units, x.ref) && REF.units[x.ref].side !== g.side))) && v.dummies.every(hexed));
         need(v.sent == null || (obj(v.sent) && str(v.sent.at) && [v.sent.from, v.sent.to].every((o) => obj(o) && Object.entries(o).every(([k, n]) => E.validHex(k) && int(n))))); need(v.fights == null || (obj(v.fights) && str(v.fights.at) && [v.fights.own, v.fights.any, v.fights.all].every((x) => x == null || x === true))); return true;
       },
       air: (v) => {
@@ -475,10 +475,13 @@
         const strs = (l) => Array.isArray(l) && l.every(str), n0 = (o, keys) => keys.every((k) => int(o[k]) && o[k] >= 0); need(obj(v) && strs(v.land) && strs(v.did) && obj(v.trucks) && obj(v.dumps));
         return Object.values(v.trucks).every((l) => Array.isArray(l) && l.every((x) => obj(x) && str(x.at) && obj(x.n) && n0(x.n, E.TRUCKS))) && Object.values(v.dumps).every((l) => Array.isArray(l) && l.every((x) => obj(x) && str(x.hex) && E.validHex(x.hex) && n0(x, E.SUPPLIES) && [undefined, true].includes(x.dummy) && [undefined, true].includes(x.have)));
       },
+      pilot: (v) => { const strs = (l) => Array.isArray(l) && l.every(str); return obj(v) && strs(v.did) && strs(v.met) && strs(v.shuttle) && [v.at, v.goal, v.tunis].every(str) && [v.route, v.ships, v.boxed, v.forts].every(obj) && Object.values(v.route).every((h) => str(h) && E.validHex(h)) && Object.values(v.forts).every((x) => int(x) && x >= 0 && x <= 3)
+        && (v.teach == null || (obj(v.teach) && Object.values(v.teach).every(str))) && (v.now == null || (obj(v.now) && str(v.now.at) && strs(v.now.hold) && (v.now.free == null || strs(v.now.free)) && (v.now.said == null || (obj(v.now.said) && Object.values(v.now.said).every(obj)))))
+        && (v.fight == null || (obj(v.fight) && str(v.fight.key) && ["start", "leave", "armor", "assault", "result"].includes(v.fight.at) && E.validHex(v.fight.T) && [v.fight.from, v.fight.ids, v.fight.told].every(strs) && v.fight.from.every(E.validHex) && typeof v.fight.tanks === "boolean" && (v.fight.v3 == null ? v.fight.at !== "result" : obj(v.fight.v3) && Object.values(v.fight.v3).every((x) => x === null || num(x) || str(x))))); },
       mend: (v) => obj(v) && str(v.at) && Array.isArray(v.keys) && v.keys.every(str),
     };
     if (g && g.guide != null) need(obj(g.guide) && (g.guide.done == null || (Array.isArray(g.guide.done) && g.guide.done.every(str))) && (g.guide.dice == null || (obj(g.guide.dice) && Object.values(g.guide.dice).every((d) => d === "" || (int(d) && d >= 1 && d <= 6)))));
-    const OPTIONAL = ["note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air", "fleet", "rail", "gone", "score", "rommel", "scenario", "setup", "raids", "notes"];
+    const OPTIONAL = ["note", "places", "supply", "fresh", "mend", "replace", "sea", "works", "recon", "air", "fleet", "rail", "gone", "score", "rommel", "scenario", "setup", "raids", "notes", "pilot"];
     need(obj(g) && g.format === 1 && obj(g.units) && Array.isArray(g.log));
     for (const k of Object.keys(TEST)) need(g[k] == null ? OPTIONAL.includes(k) : TEST[k](g[k]));
     Object.entries(g.units).forEach(([k, u]) => unit(k, u)); kin(g.units); stocks(g.stocks);
@@ -508,7 +511,7 @@
   function army(a) { const bad = a.issues.find((i) => i.level === "stop") || a.issues.find((i) => i.level === "illegal"); if (bad) { toast(bad.text); return false; } setGame(E.enact(game, a)); return true; }
 
   const ACT = {
-    ...supplyUI.act, ...fightUI.act, ...turnUI.act, ...repairUI.act, ...replaceUI.act, ...portUI.act, ...buildUI.act, ...setupUI.act, ...patrolUI.act, ...airUI.act, ...campaignUI.act, ...armyUI.act, ...mapUI.act, ...chartsUI.act, ...sheetUI.act, seen: () => { const hexes = [...new Set(E.recon(game).seen.map((x) => E.map.onSheet(x.hex)))], had = trip.avoid.split(/[,;]+/).map((x) => x.trim()).filter(Boolean); trip.avoid = [...new Set([...had, ...hexes])].join(", "); render(); }, way: findWay, settle: () => { const l = unsettled(); edit(`House rules settled: ${l.map((r) => r.title).join("; ")}`, (n) => { for (const r of l) n.rulings[r.key] = r.options[0][0]; }); }, go, "army-table": (x) => { table = x === "1"; render(); },
+    ...supplyUI.act, ...fightUI.act, ...turnUI.act, ...pilotUI.act, ...repairUI.act, ...replaceUI.act, ...portUI.act, ...buildUI.act, ...setupUI.act, ...patrolUI.act, ...airUI.act, ...campaignUI.act, ...armyUI.act, ...mapUI.act, ...chartsUI.act, ...sheetUI.act, seen: () => { const hexes = [...new Set(E.recon(game).seen.map((x) => E.map.onSheet(x.hex)))], had = trip.avoid.split(/[,;]+/).map((x) => x.trim()).filter(Boolean); trip.avoid = [...new Set([...had, ...hexes])].join(", "); render(); }, way: findWay, settle: () => { const l = unsettled(); edit(`House rules settled: ${l.map((r) => r.title).join("; ")}`, (n) => { for (const r of l) n.rulings[r.key] = r.options[0][0]; }); }, go, "army-table": (x) => { table = x === "1"; render(); },
     new: newDialog, import: importFile, add: (id) => addDialog(id ? E.arriving(game, id) : null), weather: weatherDialog,
     open: async (id) => { const mine = games.find((g) => g.id === id); if (!saveError) await reload(); openGame(games.find((g) => g.id === id) || mine); },
     export: async (id) => { const mine = games.find((g) => g.id === id); if (!saveError) await reload(); download(games.find((g) => g.id === id) || mine); },
@@ -590,7 +593,7 @@
     else if (readPlan(el)) { if (d.field === "hex") fillStep(+d.step); later(); }                            // after focus has moved on
     else if (d.logq != null) { logq = el.value; later(); }
     else if (d.rule) edit(`House rule: ${E.RULINGS.find((r) => r.key === d.rule).title}`, (n) => { n.rulings[d.rule] = el.value; });
-    else if (supplyUI.change(el) || fightUI.change(el) || turnUI.change(el) || repairUI.change(el) || replaceUI.change(el) || portUI.change(el) || buildUI.change(el) || setupUI.change(el) || patrolUI.change(el) || airUI.change(el) || campaignUI.change(el) || armyUI.change(el) || mapUI.change(el)) { /* done */ }
+    else if (supplyUI.change(el) || fightUI.change(el) || turnUI.change(el) || pilotUI.change(el) || repairUI.change(el) || replaceUI.change(el) || portUI.change(el) || buildUI.change(el) || setupUI.change(el) || patrolUI.change(el) || airUI.change(el) || campaignUI.change(el) || armyUI.change(el) || mapUI.change(el)) { /* done */ }
     else if (d.stock) { const v = numeric(el); edit(`${cap(d.s)} at ${d.stock}: ${f((game.stocks[d.stock] || {})[d.s] || 0)} to ${f(v)}`, (n) => { n.stocks[d.stock] = n.stocks[d.stock] || { ammo: 0, fuel: 0, stores: 0, water: 0 }; n.stocks[d.stock][d.s] = v; }); }
     else if (d.u) editUnit(el);
   });

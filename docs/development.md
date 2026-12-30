@@ -78,7 +78,7 @@ The players are simple. They exercise the rules; they do not play well.
 
 ## The computer player
 
-`tools/play/strong.js` is a player that tries to win. `simple` is the player described above. Let them play each other:
+`app/computer/strong.js` is a player that tries to win. `simple` is the player described above. Let them play each other:
 
 ```console
 python tools/play/arena.py --cw strong --ax simple --scenario graziani --seeds 1-4
@@ -111,6 +111,21 @@ In each Operations Stage the strong player:
 It does not look ahead by playing the game forward, and it leaves the air, the sea, repairs and patrols to the simple player's routines.
 
 The numbers it weighs things by are in `DEF` at the top of the file. `python tools/play/tune.py` looks for better ones by self-play and takes hours. Measure a change on seeds that were not used to find it, from both seats.
+
+### In the app
+
+The **Computer** page lets the strong player play one side of a game on a real board:
+
+| File in `app/computer` | What it does |
+| --- | --- |
+| `core.js`, `land.js`, `base.js`, `staff.js`, `sea.js`, `computer.js`, `strong.js` | Shared with `tools/play` |
+| `enemy.js` | Reads lists of enemy counters, and builds a stand-in for the enemy's game from them |
+| `pilot.js` | The steps of a stage, the questions, and fights from one player's side |
+| `pilot-ui.js` | The page |
+
+Work that may need dice is a generator. It yields a question and is resumed with the answer, or yields nothing so that the page can redraw. `P.run` answers with seeded dice in `tools/play`; `pilot.js` asks the player. While `P.solo` is set, `P.d6` throws, so that no die can be rolled behind the player's back, and code that needs both players' games is skipped.
+
+At each stop everything since the last one becomes a single log entry, so Undo goes from stop to stop. `game.pilot` keeps the steps done, the plans that have to outlive a stop, and how far a fight has come (`memory()` in `pilot.js` writes it at every stop). After a reload or an Undo a fight goes on from its last question, and the rest of the step is planned afresh from the book.
 
 ## Data
 

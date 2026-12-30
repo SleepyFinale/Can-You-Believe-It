@@ -118,14 +118,15 @@ The **Computer** page lets the strong player play one side of a game on a real b
 
 | File in `app/computer` | What it does |
 | --- | --- |
-| `core.js`, `land.js`, `base.js`, `staff.js`, `sea.js`, `computer.js`, `strong.js` | Shared with `tools/play` |
+| `core.js`, `land.js`, `base.js`, `staff.js`, `sea.js`, `air.js`, `raid.js`, `computer.js`, `strong.js` | Shared with `tools/play` |
 | `enemy.js` | Reads lists of enemy counters, and builds a stand-in for the enemy's game from them |
 | `pilot.js` | The steps of a stage, the questions, and fights from one player's side |
+| `pilot-air.js`, `pilot-sea.js`, `pilot-land.js` | Further steps: the air war; the fleet and harbors; Reserves, patrols, raiders, construction and what still needs attention |
 | `pilot-ui.js` | The page |
 
 Work that may need dice is a generator. It yields a question and is resumed with the answer, or yields nothing so that the page can redraw. `P.run` answers with seeded dice in `tools/play`; `pilot.js` asks the player. While `P.solo` is set, `P.d6` throws, so that no die can be rolled behind the player's back, and code that needs both players' games is skipped.
 
-At each stop everything since the last one becomes a single log entry, so Undo goes from stop to stop. `game.pilot` keeps the steps done, the plans that have to outlive a stop, and how far a fight has come (`memory()` in `pilot.js` writes it at every stop). After a reload or an Undo a fight goes on from its last question, and the rest of the step is planned afresh from the book.
+At each stop everything since the last one becomes a single log entry, so Undo goes from stop to stop. `game.pilot` keeps the steps done, the plans that have to outlive a stop, and how far a fight has come (`memory()` in `pilot.js` writes it at every stop). Answers already given in a step are kept in `game.pilot.now.said` (`once()`), so they are not asked again. `rolled()` runs a routine that throws dice: it works out which dice are due, asks for them all together, and runs it again with the answers. After a reload or an Undo a fight goes on from its last question, and the rest of the step is planned afresh from the book.
 
 ## Data
 

@@ -41,12 +41,12 @@
     }
   }
   /** An engineer battalion, detached if it must be, walks to the port that needs one most. */
-  function sendCrew(s) {
+  function* sendCrew(s) {
     const g = G(s), b = book(), crews = (b.crew = b.crew || {}), down = LAND.filter((k) => E.portOf(g, k).held === s && !P.zoc(s).zoc.has(hexIn(k)) && DOWN.slice(1).some((d) => E.portOf(g, k)[d])), name = down[0]; if (!name) { delete crews[s]; return; }
     const able = (u) => u && E.canWork(u) && !u.hq && validHex(hexOf(g, u)) && !spent(u) && !u.stage.moved && !u.flags.working && E.toeOf(u) >= 1 && P.dist(hexOf(g, u), hexIn(name)) < 60, all = Object.values(g.units).filter(able); let u = g.units[crews[s]]; if (u && !able(u)) return;
     if (!u) { u = all.sort((x, y) => P.dist(hexOf(g, x), hexIn(name)) - P.dist(hexOf(g, y), hexIn(name)))[0]; if (!u) return; crews[s] = u.id; }
     P.ref.hold = [...new Set([...(P.ref.hold || []), s + u.id])]; if (hexOf(g, u) === hexIn(name)) return;
-    if (!isTop(g, u)) P.byHand(s, "Engineers detached", (n) => { const x = n.units[u.id], h = n.units[x.parent]; x.hex = hexOf(n, x); x.parent = null; x.stage.own += 1; if (h) h.stage.own += 1; }); P.march(s, "engineers go to a port", [u.id], hexIn(name), { shy: true, quiet: true });
+    if (!isTop(g, u)) P.byHand(s, "Engineers detached", (n) => { const x = n.units[u.id], h = n.units[x.parent]; x.hex = hexOf(n, x); x.parent = null; x.stage.own += 1; if (h) h.stage.own += 1; }); yield* P.marching(s, "engineers go to a port", [u.id], hexIn(name), { shy: true, quiet: true });
   }
   /** Air attacks on ports, when no air module plays them: a raid every fourth Game-Turn, worked out on table 41.5. */
   function portRaids() {
@@ -254,6 +254,7 @@
   function bases() {
     if (alone() || P.cw.ops !== 2 || P.cw.gt % 2) return; const jobs = [["cw", "Luqa", "Malta scouts", null, 9], ["cw", "Takali", "Malta bombers", /Wellington|Blenheim Mk. IV$|Swordfish/, 12], ["ax", "Sicily", "Bombers in Sicily", /S.M. 79|Cant Z. 1007|S.M. 84|B.R. 20/, 12]];
     for (const [s, base, name, type, n] of jobs) {
+      if (P.solo && s !== P.solo) continue;
       if (s === "cw" && !E.maltaLevel(P.cw, base)) continue; const have = E.squads(G(s)).find((q) => q.name === name && !q.dead); if (have && have.lots.length) continue; const x = E.airReach(G(s), "transfer", base).find((y) => !y.why.length && !y.s.raid && !(validHex(y.l.at) && ["sandstorm", "rainstorm"].includes(E.weatherAt(G(s), y.l.at))) && !E.planeOf(y.l.t).boat && (type ? type.test(y.l.t) : scout(y.l) >= 0) && ready(G(s), y) >= 2 && y.l.at !== base && !(s === "cw" ? E.MALTA : ["Sicily", "Italy"]).includes(y.l.at) && y.l.n >= 2); if (!x) { P.count(`no planes to send to ${base}`); continue; }
       if (!have && !act(s, "raise a squadron", (g) => E.raiseSquad(g, { nat: E.planeOf(x.l.t).nat, name, base, role: "bomber", boat: false, sgsu: false }))) continue; const q = E.squads(G(s)).find((y) => y.name === name), was = q.lots.length, k = Math.min(ready(G(s), x), n, (E.squadSize(G(s), q) || { all: 12 }).all); act(s, "bombers change theatre", (g) => E.flyMission(g, { what: "transfer", to: base, take: { [x.key]: k }, join: q.id })); if (E.squads(G(s)).find((y) => y.name === name).lots.length === was) P.count(`the transfer to ${base} is not there yet`);
     }
@@ -311,13 +312,13 @@
   };
   M.sea = () => {
     holders(); mends(); if (P.cw.ops === 1) { P.safe("planes", planes); P.safe("convoy raids", convoys, "cw"); P.safe("raid on Malta", malta, "ax"); }
-    P.safe("planes to the islands", bases); P.safe("fleet", fleet, "cw"); P.safe("Chariot raid", chariot, "ax"); portRaids(); for (const s of P.order()) P.safe("harbor works", () => { sendCrew(s); works(s); }, s);
+    P.safe("planes to the islands", bases); P.safe("fleet", fleet, "cw"); P.safe("Chariot raid", chariot, "ax"); portRaids(); for (const s of P.order()) P.safe("harbor works", () => { P.run(sendCrew(s)); works(s); }, s);
     P.safe("supplies by sea", coast, "cw"); P.safe("convoys land", land, "ax"); P.safe("boxes off the map", () => { P.run(boxes()); boxLoads(); }, "ax");
   };
   M.land = (s) => { if (s === "cw") { bombard(); answer(); } };
   M.trucks = (s) => { if (s === "cw") troops(); else ships(); };
   M.close = (s) => { readyAll(s); if (s === "cw") keepShips(); };
   /* The parts pilot.js uses for one player's own book. */
-  Object.assign(M, { plan, landConvoys: land, boxes, boxLoads, coast, troops, ships, LAND, hexIn, book }); P.sea = M;
+  Object.assign(M, { sendCrew, toeNear, plan, landConvoys: land, boxes, boxLoads, coast, troops, ships, LAND, hexIn, book, come, bases, crew, fly, atSea, scout, ground, SHORE }); P.sea = M;
   P.modules.push(M);
 })(window.P);

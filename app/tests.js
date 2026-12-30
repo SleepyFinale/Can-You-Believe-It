@@ -2182,12 +2182,18 @@ const key = Object.keys(E.REF.units).find((k) => { const u = E.REF.units[k]; ret
     }
     const shut = (f) => () => { try { f(); } finally { PI.close(); } };
     test("The computer stops for dice and rolls none itself", shut(() => {
-      const r = pilot(book2.g, () => true); is(r.asked, ["Weather"]); is([PI.tick(), r.g.weather.set, PI.answer({}).ok, PI.answer({ roll: "17" }).ok], ["ask", false, false, false]); is(PI.answer({ roll: "33" }).ok, true);
+      const r = pilot(book2.g, (q) => q.title === "Weather"); is(r.asked, ["Does the enemy raid Malta?", "Weather"]); is([PI.tick(), r.g.weather.set, PI.answer({}).ok, PI.answer({ roll: "17" }).ok], ["ask", false, false, false]); is(PI.answer({ roll: "33" }).ok, true);
       let threw = ""; try { PL.d66(); } catch (e) { threw = e.message; } is(/player should roll/.test(threw), true); PI.close(); is(PL.d66() > 10, true);
     }));
     test("The computer plays a whole stage, asks about the enemy first, and Undo gives everything back", shut(() => {
-      const r = pilot(book2.g); is(r.faults, []); is(PI.steps(r.g).every((x) => x.done), true); is(r.asked.filter((x) => x === "gate").length, 1); is(r.asked.includes("Breakdown rolls"), true); is(r.g.log.length > book2.g.log.length + 4, true);
+      const r = pilot(book2.g); is(r.faults, []); is(PI.steps(r.g).every((x) => x.done), true); is(r.asked.filter((x) => x === "gate").length, 2); is(r.asked.includes("Breakdown rolls"), true); is(r.g.log.length > book2.g.log.length + 4, true);
       let u = r.g; while (u.log.length > book2.g.log.length) u = E.undo(u); is(bare(u) === bare(book2.g), true, "Undo gives the same book"); is(r.g.log.some((e) => /undefined|NaN/.test(e.title + e.lines.join())), false); is(r.g.log.filter((e) => e.title.startsWith("Computer: ")).length, r.g.log.length - book2.g.log.length);
+    }));
+    for (const [id, side] of [["campaign", "cw"], ["campaign", "ax"], ["crusader", "cw"], ["last-chance", "ax"]]) test(`The computer places the whole set-up: ${id}, ${side}`, shut(() => {
+      const sc = E.REF.scenarios.find((x) => x.id === id), g = E.newGame({ id: "t", side, name: "t", gt: sc.gt, ops: sc.ops }); g.scenario = id; const r = pilot(g, () => true), l = E.setupLeft(r.g); is(r.faults, []); is([l.land.length, l.trucks.length, l.supply.length, l.sites.length], [0, 0, 0, 0]); is(E.openForce(r.g, E.setupOf(r.g).id).rows.filter((x) => x.placed < x.n).map((x) => x.t), []); is(Object.keys(r.g.units).length > 20, true);
+    }));
+    test("The computer keeps what the player placed, and places the rest", shut(() => {
+      const g0 = E.newGame({ id: "t", side: "cw", name: "t", gt: 1, ops: 1 }); g0.scenario = "campaign"; let g = E.enact(g0, E.setAll(g0)); const x = E.setupRows(g, E.setupOf(g).trucks).find((y) => y.id === "60-t5"), all = E.poolRest(g, x), some = { light: 1, medium: 2, heavy: 0 }; g = E.enact(g, E.handOut(g, { id: "60-t5", to: "D3714", trucks: some })); const mine = Object.keys(g.units), r = pilot(g, () => true); is(r.faults, []); is(mine.filter((id) => !r.g.units[id]), []); is(E.poolRest(r.g, x), { light: 0, medium: 0, heavy: 0 }); is(all.medium > 2, true);
     }));
     test("The computer goes on from the book after a stop", shut(() => { const r = pilot(book2.g, (q) => q.kind === "breakdown"), done = PI.steps(r.g).filter((x) => x.done).map((x) => x.k); PI.close(); is(done.includes("weather"), true); const next = pilot(JSON.parse(JSON.stringify(r.g))); is([next.faults, next.asked.includes("Weather"), PI.steps(next.g).every((x) => x.done)], [[], false, true]); }));
     test("Breakdown dice typed in advance are used in order", shut(() => { const r = pilot(book2.g, (q) => q.kind === "breakdown"), n = PI.run().q.fields[0].n; is(PI.answer({ rolls: `${"11 ".repeat(n)}66 65` }).ok, true); is(PI.run().pool, [66, 65]); is(r.faults, []); }));

@@ -27,5 +27,5 @@
   }
   M.organize = (s) => { if (s === "ax") groups(); for (const r of E.raidTeams(G(s))) { if (!r.hex && G(s).gt > 3 && !(r.back != null && E.ordOf(G(s)) < r.back)) { const u = E.raidFormers(G(s)).find((x) => E.toeOf(x) >= 2); if (u) act(s, "raider forms", (g) => E.formTeam(g, { name: r.name, id: u.id })); } feed(s, r.name); } };
   M.patrol = (s) => { for (const r of E.raidTeams(G(s))) P.safe("raiders", () => go(s, r.name), s); };
-  P.modules.push(M);
+  P.raid = Object.assign(M, { feed, near, city }); P.modules.push(M);
 })(window.P);

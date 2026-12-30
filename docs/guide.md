@@ -124,20 +124,27 @@ from its list.
    counter that a chat line moves off the map is taken off the list. A counter
    you leave out does not exist for the computer.
 
-2. Press **Play our turn**. It does the stage step by step: weather,
-   Organization, ports, movement and combat, truck convoys, the railroad and
-   repair.
+2. Press **Play our turn**. It does the stage step by step: strategic air
+   missions, weather, Organization, air bases, ports, the fleet, air missions,
+   movement and combat, truck convoys, the railroad and repair, and patrols. At
+   the end it looks once more for units without water or with too much aboard.
+   Units, planes and ships that arrive are placed as they come.
+
+   If the scenario is not fully set up, it first places what is left: units,
+   trucks, supplies, sites and planes. What you placed yourself stays.
 
 3. **When dice are needed it stops.** Roll in VASSAL or on the table, type the
    result and press **Go on**. It never rolls by itself. If you prefer, **Roll
    the dice in the app** fills them in, and one tick lets the app roll all
    breakdown dice from then on.
 
-4. **Before movement and combat it waits.** If the enemy goes first, let him
-   finish, correct his hexes, then go on.
+4. **Before air missions, and again before movement and combat, it waits.** If
+   the enemy goes first, let him finish, correct his hexes, then go on.
 
-5. In a fight it asks what only the enemy knows, such as his fortifications or
-   his Raw points, and says what to tell him.
+5. It asks what only the enemy knows, such as his fortifications, his Raw
+   points, the planes he sends up, his Flak, where he attacks from the air,
+   whether he raids Malta, or what your patrol finds. It also says what to tell
+   him.
 
 6. **To do on the board** lists every move and result in order. Tick them off as
    you do them.
@@ -147,9 +154,10 @@ and **Take back what the computer did this stage** goes back to the start. You
 can stop, do something yourself and let it go on. A fight you stop halfway goes
 on from the same question.
 
-It leaves to you: air missions, raids, the fleet, Reserves, patrols, new
-construction, raiders, the enemy's half of the stage, and ending the stage. It
-judges the enemy by printed strengths unless you enter his TOE, and takes his
+It leaves to you: the damage the enemy's planes do, landings of Layforce and the
+SAS, blowing up works, what you capture, units the scenario names without
+figures, and ending the stage. Whatever it could not do is under **Left to you**.
+It judges the enemy by printed strengths unless you enter his TOE, and takes his
 supplies to be in order.
 
 ### Plan a move

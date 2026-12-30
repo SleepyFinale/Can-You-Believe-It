@@ -9,58 +9,70 @@
   /* ---------- set-up ---------- */
   /* Where the choices of the later set-ups go. Hexes with a minus are dummy dumps. */
   const PLAN = {
-    "61": { land: { "61-4": ["A4830", "B5501", "A4827"], "61-7": ["E3613", "E3714"], "61-8": ["D3714"], "61-9": ["E1829", "E1830", "E1930"], "61-10": ["A1816", "A1716", "A1815"], "61-11": ["A1815", "A1715", "A1716"], "61-12": ["A2010", "A2109", "A2703", "A2108"] },
+    "61": { land: { "61-4": ["A4830", "B5501", "A4827"], "61-7": ["E3613", "E3714"], "61-8": ["D3714"], "61-9": ["E1829", "E1830", "E1930"], "61-10": ["A1816", "A1716"], "61-11": ["A1716", "A1816"], "61-12": ["A2010", "A2109", "A2703", "A2108"] },
       pool: { "61-s2": ["B4004", "B5526", "B4921", "B5229", "A3729", "B5504", "A2021", "B5925", "-A3933", "A2629", "-B5501", "-B5407"], "61-s4": ["A1816", "A2010", "A2109", "-A2107", "-A2005"] },
       trucks: { "61-t0": ["C4807", "A4827", "B5925", "D3714"], "61-t1": ["E3613", "E1829"], "61-t3": ["Tripoli", "A1816", "A2010"] } },
-    "62": { land: { "62-0": ["C4807", "C4707", "C4808"], "62-36": ["C4606", "C4706"], "62-41": ["B4432", "C4303", "C4102"], "62-42": ["C3618", "C3922"], "62-43": ["C4321"] },
+    "62": { land: { "62-0": ["C4807", "C4707", "C4708"], "62-36": ["C4606", "C4706"], "62-41": ["B4432", "C4303", "C4102"], "62-42": ["C3618", "C3922"], "62-43": ["C4321"] },
       pool: { "62-s5": ["C3532", "C3419", "C3721", "D3705", "-D3710", "-C3829"], "62-s14": ["B4933", "B4432", "B5526", "-B4004", "-B4425"] },
       trucks: { "62-t0": ["C4131", "D3714", "C3029", "E3613"], "62-t2": ["A4827", "B5925", "B4921"], "62-t3": ["Tripoli"], "62-t4": ["A2703"], "62-t5": ["B5925"] } },
-    "63": { land: { "63-14": ["E2403"], "63-15": ["E2403"], "63-16": ["E3002"], "63-17": ["E3002", "E3003", "E3103"], "63-24": ["D3133"], "63-33": ["D3133"], "63-41": ["D3328", "D3714", "D3320"], "63-42": ["D3714", "D3320", "C4807", "C4321", "D3328"] },
-      pool: { "63-s0": ["E3003", "E2903", "E2703"], "63-s1": ["E3002", "E2805", "E2403", "E3007", "E3613", "-E3010", "-E2810", "-E3214"], "63-s3": ["D3320", "D3133", "D3032", "-D3517", "-D3411"], "63-s4": ["C4021", "B5526", "B5504", "A2629", "-C4326"] },
+    "63": { land: { "63-14": ["E2403"], "63-15": ["E2403"], "63-16": ["E3002"], "63-17": ["E3002", "E3003", "E3102"], "63-24": ["D3133"], "63-33": ["D3133"], "63-41": ["D3328", "D3714", "D3320"], "63-42": ["D3714", "D3320", "C4807", "C4321", "D3328"] },
+      pool: { "63-s0": ["E3003", "E2903", "E2703"], "63-s1": ["E3002", "E2805", "E2403", "E3007", "E3613", "-E3010", "-E2810", "-E3214", "-E2908", "-E2707"], "63-s3": ["D3320", "D3133", "D3032", "-D3517", "-D3411"], "63-s4": ["C4021", "B5526", "B5504", "A2629", "-C4326"] },
       trucks: { "63-t0": ["E3613", "E3002", "E2403", "E1829"], "63-t2": ["D3714", "C4807", "C4321", "A4827"] } } };
+  /* A player may have placed part of it, so only what is left is handed out. */
+  const some = (n) => Object.values(n).some((x) => x > 0), free = (s, x) => E.poolRest(G(s), x), left = (s, x) => E.supplyRest(G(s), x), shams = (s, x) => E.dummiesLeft(G(s), x);
+  /** Part i of so many equal parts. */
+  const slice = (n, keys, i, all) => Object.fromEntries(keys.map((k) => [k, Math.floor(n[k] / all) + (i < n[k] % all ? 1 : 0)]));
+  /** Places for the dumps of a line: those planned, without the ones the player has filled, and no more real ones than the scenario has. */
+  function spots(s, x, list) {
+    const b = (G(s).setup || {}).dumps || {}, c = E.dumpCounters(G(s), x), had = c.ids.flatMap((k) => b[k] || []), used = new Set(had.map((d) => d.hex)), field = new Set(E.fieldList(G(s))); list = list.filter((h) => (h[0] !== "-" ? !E.strangeStock(G(s), h) : !field.has(h.slice(1)) && !E.strangeStock(G(s), h.slice(1)))); if (!had.length) return list;
+    const room = Math.max(0, (c.real || 99) - new Set(had.filter((d) => !d.dummy).map((d) => d.hex)).size), real = list.filter((h) => h[0] !== "-" && !used.has(h)).slice(0, room), mine = [...new Set((b[x.id] || []).filter((d) => !d.dummy).map((d) => d.hex))];
+    return [...(real.length ? real : mine), ...list.filter((h) => h[0] === "-" && !used.has(h.slice(1))).slice(0, shams(s, x))];
+  }
   /** Set-up groups 61 to 63: the same steps as below, with the places from the table above. */
-  function later(s) {
+  function* later(s) {
     const S0 = E.setupOf(G(s)), id0 = S0.id, plan = PLAN[id0];
-    for (const r of E.setupLeft(G(s)).land) act(s, "set-up units", (g) => {
+    yield; for (const r of E.setupLeft(G(s)).land) act(s, "set-up units", (g) => {
       const row = E.setupRows(g, S0.land).find((x) => x.id === r.id), now = new Set(Object.values(g.units).map((u) => u.ref)), pick = row.pick ? row.pick.from.filter((k) => !now.has(k)).slice(0, row.pick.n) : [];
-      const spots = E.needsHost(row) ? E.setupHosts(g).map((u) => u.id) : plan.land[r.id] || (row.hexes.length ? row.hexes : ["A4827"]);
-      const heads = row.units.filter((u) => row.units.some((x) => x[1] === u[0])).map((u) => u[0]), split = spots.length > 1 && !E.needsHost(row) ? heads.filter((k) => /Div|div/.test(k)) : [], full = { ...row, units: [...row.units, ...pick.map((k) => [k, null]), ...(row.maybe ? [[row.maybe, null]] : [])] };
-      const at = Object.fromEntries(E.setupParts(full, split).map((p, i) => [p.key, spots[i % spots.length]])); return E.placeRow(g, r.id, { at, pick, maybe: true, split }); });
+      const where = E.needsHost(row) ? E.setupHosts(g).map((u) => u.id) : plan.land[r.id] || (row.hexes.length ? row.hexes : ["A4827"]);
+      const heads = row.units.filter((u) => row.units.some((x) => x[1] === u[0])).map((u) => u[0]), split = where.length > 1 && !E.needsHost(row) ? heads.filter((k) => /Div|div/.test(k)) : [], full = { ...row, units: [...row.units, ...pick.map((k) => [k, null]), ...(row.maybe ? [[row.maybe, null]] : [])] };
+      const at = Object.fromEntries(E.setupParts(full, split).map((p, i) => [p.key, where[i % where.length]])); return E.placeRow(g, r.id, { at, pick, maybe: true, split }); });
     { const near = { "61cw": ["C4807", "D3714", "E3613"], "61ax": ["A2010"], "62cw": ["C1014", "E3613", "D3714"], "62ax": ["A4827", "B5925", "C4807"], "63cw": ["E3212", "E3613", "E1829"], "63ax": ["D3714", "C4807", "C4321", "B5925"] }[id0 + s] || [], all = [];
       for (const c of near) for (let r = [c], seen = new Set(r), k = 0; k < 5; k++) { all.push(...r); r = [...new Set(r.flatMap((h) => E.map.near(h)))].filter((h) => !seen.has(h)); r.forEach((h) => seen.add(h)); }
-      for (const x of E.sitesLeft(G(s))) { let left = x.left; for (const h of [...new Set(all)]) { if (!left) break; const boat = x.box === "boat"; if (boat ? !E.map.coastal(h) : !P.near(h).length || !E.map.land(h)) continue; if (id0 === "63" && s === "cw" && !(h[0] === "E" && P.dist(h, "D3133") > 6)) continue; const a = E.placeSite(G(s), { type: x.type, hex: h }); if (!a.blocked && a.legal) { act(s, "set-up site", () => a); left--; } } if (left) P.note("due", "set-up sites", `${x.type}: ${left} left`); }
-      for (const x of E.setupRows(G(s), S0.supply)) if (x.kind === "per_facility") { const l = E.fixedDumps(G(s), x); if (l.length) act(s, "set-up dumps", (g) => E.placeDumps(g, x.id, l)); } }
+      for (const x of E.sitesLeft(G(s))) { yield; let left = x.left; for (const h of [...new Set(all)]) { if (!left) break; const boat = x.box === "boat"; if (boat ? !E.map.coastal(h) : !P.near(h).length || !E.map.land(h)) continue; if (id0 === "63" && s === "cw" && !(h[0] === "E" && P.dist(h, "D3133") > 6)) continue; const a = E.placeSite(G(s), { type: x.type, hex: h }); if (!a.blocked && a.legal) { act(s, "set-up site", () => a); left--; } } if (left) P.note("due", "set-up sites", `${x.type}: ${left} left`); }
+      for (const x of E.setupRows(G(s), S0.supply)) if (x.kind === "per_facility") { const all1 = E.fixedDumps(G(s), x), mine = (d) => E.strangeStock(G(s), d.hex), l = all1.filter((d) => !mine(d)), typed = all1.filter(mine); if (typed.length) { act(s, "supplies entered by hand", (g) => E.placeDumps(g, x.id, typed, { have: true })); if (P.solo) P.left(`These hexes already held supplies you entered, so nothing was added there: ${typed.map((d) => d.hex).join(", ")}. The scenario gives each ${E.stockText(x.n)}.`); } if (l.length) act(s, "set-up dumps", (g) => E.placeDumps(g, x.id, l)); } }
     const fields = E.fieldList(G(s)).filter((h) => !(id0 === "62" && h === "C4807"));
     for (const x of E.setupRows(G(s), S0.trucks)) {
-      if (x.use === "line") { const it = Object.values(G(s).units).filter((u) => u.nat === "Italian" && E.isCombat(u) && u.cls !== "tank"); it.forEach((u, i) => { const n = Object.fromEntries(TRUCKS.map((k) => [k, Math.floor(x.n[k] / it.length) + (i < x.n[k] % it.length ? 1 : 0)])); if (TRUCKS.some((k) => n[k])) act(s, "set-up trucks", (g) => E.handOut(g, { id: x.id, to: u.id, trucks: n })); }); continue; }
-      const places = x.use === "air" ? fields.slice(0, 4) : plan.trucks[x.id] || x.hexes, all = Math.max(places.length, Math.ceil((x.n.light + x.n.medium + x.n.heavy) / 40)); if (!places.length) { P.note("due", "set-up trucks", `no place for ${x.id}`); continue; }
-      for (let i = 0; i < all; i++) act(s, "set-up trucks", (g) => E.handOut(g, { id: x.id, to: places[i % places.length], trucks: Object.fromEntries(TRUCKS.map((k) => [k, Math.floor(x.n[k] / all) + (i < x.n[k] % all ? 1 : 0)])) }));
+      if (x.use === "line") { const it = Object.values(G(s).units).filter((u) => u.nat === "Italian" && E.isCombat(u) && u.cls !== "tank"), rest = free(s, x), shares = it.map((_, i) => slice(rest, TRUCKS, i, it.length)); it.forEach((u, i) => { const n = shares[i]; if (some(n)) act(s, "set-up trucks", (g) => E.handOut(g, { id: x.id, to: u.id, trucks: n })); }); continue; }
+      const rest = free(s, x), places = x.use === "air" ? fields.slice(0, 4) : plan.trucks[x.id] || x.hexes, all = Math.max(places.length, Math.ceil((rest.light + rest.medium + rest.heavy) / 40)); if (!some(rest)) continue; if (!places.length) { P.note("due", "set-up trucks", `no place for ${x.id}`); continue; }
+      yield; for (let i = 0; i < all; i++) if (some(slice(rest, TRUCKS, i, all))) act(s, "set-up trucks", (g) => E.handOut(g, { id: x.id, to: places[i % places.length], trucks: slice(rest, TRUCKS, i, all) }));
     }
-    for (const x of E.setupLeft(G(s)).supply.filter((y) => y.kind !== "per_facility")) { const l = x.kind === "air_pool" ? fields.slice(0, 5) : plan.pool[x.id]; if (!l) { P.note("due", "set-up dumps", `no plan for ${x.id} ${x.kind}`); continue; } const real = l.filter((h) => h[0] !== "-");
-      act(s, "set-up dumps", (g) => E.placeDumps(g, x.id, [...real.map((hex, i) => ({ hex, ...Object.fromEntries(SUPPLIES.map((k) => [k, Math.floor(x.n[k] / real.length) + (i < x.n[k] % real.length ? 1 : 0)])) })), ...l.filter((h) => h[0] === "-").map((h) => ({ hex: h.slice(1), dummy: true }))])); }
+    for (const x of E.setupLeft(G(s)).supply.filter((y) => y.kind !== "per_facility")) { const plans = x.kind === "air_pool" ? fields.slice(0, 5) : plan.pool[x.id], l = plans && spots(s, x, plans), rest = left(s, x); if (!l) { P.note("due", "set-up dumps", `no plan for ${x.id} ${x.kind}`); continue; } const real = l.filter((h) => h[0] !== "-");
+      act(s, "set-up dumps", (g) => E.placeDumps(g, x.id, [...(some(rest) ? real : []).map((hex, i) => ({ hex, ...slice(rest, SUPPLIES, i, real.length) })), ...l.filter((h) => h[0] === "-").map((h) => ({ hex: h.slice(1), dummy: true }))])); }
   }
-  M.setup = (s) => {
-    const cw = s === "cw"; act(s, "set-up", (g) => E.setAll(g)); if (E.blankUnits(G(s)).length) act(s, "missing ratings", (g) => E.standIn(g));
-    if (E.setupOf(G(s)).id !== "60") later(s); else {
+  function* placing(s) {
+    const cw = s === "cw"; act(s, "set-up", (g) => E.setAll(g), { quiet: !!P.solo }); if (E.blankUnits(G(s)).length) act(s, "missing ratings", (g) => E.standIn(g));
+    if (E.setupOf(G(s)).id !== "60") yield* later(s); else {
     const spot = (r) => (r.hexes.length ? (r.hexes.includes("E1829") ? "E1829" : r.hexes[0]) : r.maps === "AB" ? "A4827" : r.maps === "ABC" ? "C4807" : "E3613");
-    for (const r of E.setupLeft(G(s)).land) if (r.units.length || r.pick) act(s, "set-up units", (g) => { const row = E.setupRows(g, REF.setup["60"].land).find((x) => x.id === r.id); return E.placeRow(g, r.id, { at: Object.fromEntries(E.setupParts(row).map((p) => [p.key, spot(r)])), pick: r.pick ? r.pick.from.slice(0, r.pick.n) : [] }); });
+    for (const r of E.setupLeft(G(s)).land) if (r.units.length || r.pick) act(s, "set-up units", (g) => { const row = E.setupRows(g, REF.setup["60"].land).find((x) => x.id === r.id); return E.placeRow(g, r.id, { at: Object.fromEntries(E.setupParts(row).map((p) => [p.key, spot(r)])), pick: r.pick ? r.pick.from.filter((k) => !Object.values(g.units).some((u) => u.ref === k)).slice(0, r.pick.n) : [] }); });
     const fields = E.fieldList(G(s)), hand = (id, to, trucks) => act(s, "set-up trucks", (g) => E.handOut(g, { id, to, trucks }));
-    const spread = (id, places, n) => { const x = REF.setup["60"].trucks.find((y) => y.id === id); for (let i = 0; i < n; i++) { const t = Object.fromEntries(TRUCKS.map((k) => [k, Math.floor(x.n[k] / n) + (i < x.n[k] % n ? 1 : 0)])); hand(id, places[i % places.length], t); } };
+    const spread = (id, places, n) => { const rest = free(s, REF.setup["60"].trucks.find((y) => y.id === id)); for (let i = 0; i < n; i++) { const t = slice(rest, TRUCKS, i, n); if (some(t)) hand(id, places[i % places.length], t); } };
     if (cw) { spread("60-t3", ["E1829"], 2); spread("60-t4", ["E3613"], 1); spread("60-t5", ["D3714"], 3); spread("60-t6", fields.slice(0, 3), Math.min(3, fields.length)); }
     else { spread("60-t0", ["Tripoli"], 5); spread("60-t1", ["C4807", "C4321", "A4827"], 6); spread("60-t2", fields.slice(0, 3), Math.min(3, fields.length)); }
-    const put = (id, list) => act(s, "set-up dumps", (g) => E.placeDumps(g, id, list)), full = (id, hex) => ({ hex, ...REF.setup["60"].supply.find((x) => x.id === id).n }), dummy = (hex) => ({ hex, dummy: true });
-    const pool = (id) => { const x = REF.setup["60"].supply.find((y) => y.id === id), f = fields.slice(0, 5); put(id, f.map((hex, i) => ({ hex, ...Object.fromEntries(SUPPLIES.map((k) => [k, Math.floor(x.n[k] / f.length) + (i < x.n[k] % f.length ? 1 : 0)])) }))); };
+    const line = (id) => REF.setup["60"].supply.find((x) => x.id === id), taken = (h) => Object.values((G(s).setup || {}).dumps || {}).some((l) => l.some((d) => d.hex === h)), dummy = (hex) => ({ hex, dummy: true });
+    const full = (id, hex) => { const had = (((G(s).setup || {}).dumps || {})[id] || []).find((d) => !d.dummy); return { hex: had ? had.hex : hex, ...left(s, line(id)) }; }, put = (id, list) => { const l = list.filter((d) => (d.dummy ? !taken(d.hex) : some(left(s, line(id))))), n = shams(s, line(id)), go = [...l.filter((d) => !d.dummy), ...l.filter((d) => d.dummy).slice(0, n)]; if (go.length) act(s, "set-up dumps", (g) => E.placeDumps(g, id, go)); };
+    const pool = (id) => { const rest = left(s, line(id)), clean = fields.filter((h) => !E.strangeStock(G(s), h)), f = (clean.length ? clean : fields).slice(0, 5); put(id, f.map((hex, i) => ({ hex, ...slice(rest, SUPPLIES, i, f.length) }))); };
     if (cw) { put("60-s12", [full("60-s12", "D3705"), dummy("D3710")]); pool("60-s13"); } else { put("60-s6", [full("60-s6", "C4310")]); put("60-s7", [full("60-s7", "C4316")]); put("60-s8", [dummy("C4312"), dummy("C4314")]); pool("60-s9"); }
     }
     /* Trucks start full (59.45): units take water, ammunition and fuel, convoys mostly water and stores. Men who ride are not left walking. */
-    { const g = G(s), own = Object.values(g.units).filter((u) => E.truckTotal(u) > 0 && SUPPLIES.every((k) => !u.cargo[k])), rides = (u) => E.formation(g, [E.topOf(g, u).id]).members.some(E.rides), conv = own.filter((u) => u.cls === "convoy"), rest = own.filter((u) => u.cls !== "convoy" && !rides(u));
-      conv.forEach((u, i) => act(s, "set-up loads", (x) => E.loadTrucks(x, [u.id], i % 3 === 2 ? { light: "fuel", medium: "water", heavy: "ammo" } : { light: "fuel", medium: i % 3 ? "stores" : "water", heavy: i % 3 ? "water" : "stores" }))); for (const u of rest) { const lone = E.membersOf(G(s), E.topOf(G(s), u).id).length < 4, odd = rest.indexOf(u) % 2, a = E.loadTrucks(G(s), [u.id], lone ? { light: u.trucks.medium ? "stores" : "water", medium: "water", heavy: "ammo" } : { light: odd ? "water" : "stores", medium: odd ? "ammo" : "water", heavy: "stores" }); if (!a.issues.some((i) => i.level === "cost")) act(s, "set-up loads", () => a); }
-      for (const t of Object.values(G(s).units).filter((u) => !u.parent && u.cls !== "convoy")) { const list = E.membersOf(G(s), t.id), has = (k) => sum(list, (u) => u.cargo[k]); if (has("water") >= 60) continue;      // riders: one truck size carries water, even if some men must walk
-        const empty = list.filter((u) => E.truckTotal(u) > 0 && SUPPLIES.every((k) => !u.cargo[k])).sort((a, b) => E.truckTotal(b) - E.truckTotal(a)); for (const u of empty.slice(0, 2)) act(s, "set-up loads", (x) => E.loadTrucks(x, [u.id], u.trucks.light && u.trucks.medium ? { light: "water", medium: has("stores") >= 20 ? "" : "stores" } : { light: "water", medium: "water", heavy: "water" })); } }
-    act(s, "record the railroad", (g) => E.setLine(g, { at: 0, text: RAIL.join(" ") })); if (!cw) act(s, "who holds the railroad", (g) => E.setHolder(g, { all: true, foe: true }));
+    { const g = G(s), used = (u) => P.solo && (u.stage.own > 0 || u.stage.enemy > 0 || u.stage.moved || u.stage.moveCp > 0 || u.stage.cargoCap != null || g.log.some((e) => [e.title, ...e.lines].some((l) => l.startsWith(`${u.name} unloads`) || l.startsWith(`${u.name} loads`)))), spare = (u) => E.truckTotal(u) > 0 && SUPPLIES.every((k) => !u.cargo[k]) && !used(u), own = Object.values(g.units).filter(spare), rides = (u) => E.formation(g, [E.topOf(g, u).id]).members.some(E.rides), conv = own.filter((u) => u.cls === "convoy"), rest = own.filter((u) => u.cls !== "convoy" && !rides(u));
+      for (const [i, u] of conv.entries()) { act(s, "set-up loads", (x) => E.loadTrucks(x, [u.id], i % 3 === 2 ? { light: "fuel", medium: "water", heavy: "ammo" } : { light: "fuel", medium: i % 3 ? "stores" : "water", heavy: i % 3 ? "water" : "stores" })); yield; } for (const u of rest) { yield; const lone = E.membersOf(G(s), E.topOf(G(s), u).id).length < 4, odd = rest.indexOf(u) % 2, a = E.loadTrucks(G(s), [u.id], lone ? { light: u.trucks.medium ? "stores" : "water", medium: "water", heavy: "ammo" } : { light: odd ? "water" : "stores", medium: odd ? "ammo" : "water", heavy: "stores" }); if (!a.issues.some((i) => i.level === "cost")) act(s, "set-up loads", () => a); }
+      for (const t of Object.values(G(s).units).filter((u) => !u.parent && u.cls !== "convoy")) { yield; const list = E.membersOf(G(s), t.id), has = (k) => sum(list, (u) => u.cargo[k]); if (has("water") >= 60) continue;      // riders: one truck size carries water, even if some men must walk
+        const empty = list.filter(spare).sort((a, b) => E.truckTotal(b) - E.truckTotal(a)); for (const u of empty.slice(0, 2)) act(s, "set-up loads", (x) => E.loadTrucks(x, [u.id], u.trucks.light && u.trucks.medium ? { light: "water", medium: has("stores") >= 20 ? "" : "stores" } : { light: "water", medium: "water", heavy: "water" })); } }
+    if (!P.solo || !E.railRecorded(G(s))) act(s, "record the railroad", (g) => E.setLine(g, { at: 0, text: RAIL.join(" ") })); if (!cw && (!P.solo || !E.railBook(G(s)).foe.length)) act(s, "who holds the railroad", (g) => E.setHolder(g, { all: true, foe: true }));
     P[s] = E.setGuide(P[s], { air: true, sea: true });
     if (E.setupLeft(G(s)).land.length) P.note("due", "set-up", `Not placed: ${E.setupLeft(G(s)).land.map((r) => r.id).join(", ")}`);
-  };
+  }
+  M.setup = (s) => { P.run(placing(s)); };
 
   /* ---------- stores, weather, water ---------- */
   M.both = ["weather"];
@@ -162,6 +174,6 @@
     if (((g.supply || {}).closed || {})[E.monthOf(g.gt)] === E.stageKey(g)) return; const cap = E.capacity(g, end) || {}, has = (k) => E.have(g, end, k), k = ["ammo", "fuel", "stores"].map((x) => [x, has(x) / { ammo: 1500, fuel: 8000, stores: 3000 }[x]]).sort((a, b) => a[1] - b[1])[0];
     if (k[1] >= 0.95) return; const most = { ammo: 375, fuel: 12000, stores: 1500 }[k[0]], n = Math.floor(Math.min(most, (cap[k[0]] || 1e9) - has(k[0]))); if (n > 0) act(s, "supplies by rail", (x) => E.railMove(x, { from: HOME.cw, to: end, s: k[0], n, dir: "west" }));
   };
-  Object.assign(M, { wells, share, feed, merge, unload, loadFor, reserve, wants });
+  Object.assign(M, { placing, wells, share, feed, merge, unload, loadFor, reserve, wants });
   P.base = M; P.modules.push(M);
 })(window.P);

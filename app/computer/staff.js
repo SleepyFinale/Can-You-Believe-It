@@ -79,7 +79,7 @@
     act("cw", "choose who withdraws", (n) => E.setPicks(n, x.key, [...ids]));
   }
   const isRR = (u) => /RR Construction/.test(u.name);
-  const setHold = () => { const r = ref(); if (P.solo) r.rr = idsOf(Object.values(G("cw") ? G("cw").units : {}).filter(isRR)); r.recall = r.recall || []; P.ref.recall = r.recall; const mine = new Set(r.held || []), now = [...new Set([...Object.values(P.ref.teach || {}).map((id) => `cw${id}`), ...r.crews, ...(r.still || []), ...(r.rr || []).map((id) => `cw${id}`), ...r.recall.filter((id) => G("cw").units[id] && [...CAIRO, ...ALEX].includes(hexOf(G("cw"), G("cw").units[id]))).map((id) => `cw${id}`)])]; P.ref.hold = [...new Set([...(P.ref.hold || []).filter((x) => !mine.has(x)), ...now])]; r.held = now; };
+  const setHold = () => { const r = ref(); if (P.solo) r.rr = idsOf(Object.values(G("cw") ? G("cw").units : {}).filter(isRR)); r.recall = r.recall || []; P.ref.recall = r.recall; const teach = P.solo ? Object.values(G(P.solo).units).filter((u) => u.stage.teach).map((u) => `${P.solo}${E.topOf(G(P.solo), u).id}`) : [], mine = new Set(r.held || []), now = [...new Set([...teach, ...Object.values(P.ref.teach || {}).map((id) => `cw${id}`), ...r.crews, ...(r.still || []), ...(r.rr || []).map((id) => `cw${id}`), ...r.recall.filter((id) => G("cw").units[id] && [...CAIRO, ...ALEX].includes(hexOf(G("cw"), G("cw").units[id]))).map((id) => `cw${id}`)])]; P.ref.hold = [...new Set([...(P.ref.hold || []).filter((x) => !mine.has(x)), ...now])]; r.held = now; };
   function withdraw(last) {
     const list = E.withdrawals(G("cw"), 9); ref().recall = []; if (!last) carts(list);
     for (const x of list) {
@@ -146,9 +146,19 @@
       const u = G("cw").units[t[k]]; if (P.solo) { if (hexOf(G("cw"), u) !== at) delete t[k]; continue; } if (hexOf(G("cw"), u) !== at && u.parent) detach("cw", u.id); if (hexOf(G("cw"), G("cw").units[t[k]]) !== at) P.march("cw", "instructors go to Cairo", [t[k]], at, { quiet: true, breakOff: P.zoc("cw").zoc.has(hexOf(G("cw"), u)) ? "contact" : "none" });
     }
   }
+  /** Units that wait in a training area without an instructor are sent the nearest battalion that can teach them (17.35). */
+  function* tutors(s) {
+    if (s !== "cw") return; const t = (P.ref.teach = P.ref.teach || {}), z = P.zoc(s).zoc, wait = new Map(); for (const u of E.replaceDue(G(s)).alone) { const h = hexOf(G(s), u); if (validHex(h) && [...CAIRO, ...ALEX].includes(h) && !z.has(h)) wait.set(h, [...(wait.get(h) || []), u]); }
+    for (const k of Object.keys(t)) if (/^at /.test(k) && !wait.has(k.slice(3))) delete t[k];
+    for (const [h, list] of wait) {
+      const tank = list.every((u) => u.cls === "tank" || u.groups.some((x) => x.w && x.toe > 0 && REF.weapons[x.w].cat === "tank")), key = `at ${h}`, fit = (u) => u && u.cls === (tank ? "tank" : "infantry") && !u.rp && !u.hq && E.isCombat(u) && !E.needsTraining(u) && u.max && E.toeOf(u) >= Math.ceil(u.max / 3) && (u.code ? !E.codeOf(u).company : !/Coy|Company/i.test(u.name)) && !u.flags.working && !u.stage.teach && !(P.ref.recall || []).includes(u.id);
+      if (!fit(G(s).units[t[key]])) { const near = Object.values(G(s).units).filter((u) => fit(u) && !spent(u) && !Object.values(t).includes(u.id) && validHex(hexOf(G(s), u)) && !z.has(hexOf(G(s), u)) && P.dist(hexOf(G(s), u), h) <= 40 && !(P.ref.hold || []).includes(`${s}${E.topOf(G(s), u).id}`)).sort((a, b) => P.dist(hexOf(G(s), a), h) - P.dist(hexOf(G(s), b), h))[0]; if (!near) continue; t[key] = near.id; }
+      const u = G(s).units[t[key]]; if (hexOf(G(s), u) === h) continue; if (u.parent && !act(s, "an instructor is released", (n) => E.detach(n, { id: u.id }), { quiet: true })) { delete t[key]; continue; } yield* P.marching(s, "an instructor goes to a training area", [u.id], h, { shy: true, quiet: true }); yield;
+    }
+  }
   function train(s) {
     if (s === "cw") teachers();
-    const g = G(s), idle = E.replaceDue(g).idle, rp = idle.filter((u) => u.rp), men = idle.filter((u) => !u.rp && isTop(g, u)).sort((a, b) => (b.school || 0) - (a.school || 0)).slice(0, 8);
+    const g = G(s), idle = E.replaceDue(g).idle, rp = idle.filter((u) => u.rp), learn = new Set(idsOf(idle)), all = idle.filter((u) => !u.rp && (isTop(g, u) || (P.solo && learn.has(E.topOf(g, u).id)))).sort((a, b) => (b.school || 0) - (a.school || 0)), men = P.solo ? all : all.slice(0, 8);      // a headquarters in training holds its battalions back, so they train with it
     if (rp.length) act(s, "train points", (n) => E.train(n, idsOf(rp.slice(0, 80)))); if (men.length) act(s, "train units", (n) => E.train(n, idsOf(men)));
     if (rp[0] && once(`${s} stop`)) { act(s, "stop training", (n) => E.stopTraining(n, [rp[0].id])); check("training", !G(s).units[rp[0].id].stage.train, "Training did not stop"); act(s, "train points", (n) => E.train(n, [rp[0].id])); }
     if (!P.solo && g.gt % 10 === 5 && g.ops === 1) { const u = Object.values(G(s).units).find((x) => x.rp && x.groups.some((y) => y.toe >= 6)); if (u) { const i = u.groups.findIndex((y) => y.toe >= 6), all = E.toeOf(u), had = Object.keys(G(s).units).length; if (act(s, "split points", (n) => E.splitPoints(n, { from: u.id, group: i, n: 3 }))) check("split points", Object.keys(G(s).units).length === had + 1 && E.toeOf(G(s).units[u.id]) === all - 3, "Points were lost in the split"); } }
@@ -197,6 +207,7 @@
   function build(s) {
     const g = G(s), jobs = E.works(g).jobs, now = E.stageKey(g), z = P.zoc(s), r = ref();
     for (const j of jobs.filter((x) => x.at !== now)) { const crew = j.crew.filter((id) => G(s).units[id]); act(s, "resume work", (n) => E.resumeWork(n, j.n, crew, z.zoc.has(j.hex)), { quiet: true }) || P.solo || (whyNot("resume work", E.resumeWork(G(s), j.n, crew, z.zoc.has(j.hex))), P.count("work given up") , act(s, "give up work", (n) => E.stopWork(n, j.n, true))); }
+    if (P.solo && P.construct) P.construct(z);
     if (!P.solo && E.works(G(s)).jobs.length < 4 && ["normal", "hot"].includes(g.weather.kind)) {
       const camps = [...P.camps(s)].filter(([, l]) => l.some((u) => u.cls === "engineer" || (u.eng && u.hq) || /Construction|Pioneer|Engineer/.test(u.name) || E.isCombat(u))).sort((a, b) => a[0].localeCompare(b[0])), did = (k) => P.stats[`start ${k}`] || 0; let k = 0;
       for (const kind of WANT.filter((x) => (s === "cw" || x !== "rail")).sort((a, b) => did(a) - did(b))) { if (k >= 1) break; for (const [hex, list] of camps) { if (site(s, kind, hex) && begin(s, kind, hex, list, z)) { k++; break; } } }
@@ -254,7 +265,7 @@
   }
   function rommelMoves() {
     const g = G("ax"); if (!E.rommelDue(g) || E.guideOf(g).awayAt === g.gt) return; const him = P.solo ? Object.values(g.units).find((u) => u.stage.rommel && !g.units[u.parent]) : ref().withHim && g.units[ref().withHim]; ref().withHim = ""; const list = german(g), front = (P.ref.front || {}).ax || "C4807", to = him && him.stage.rommel ? hexOf(g, him) : list.length ? hexOf(g, list.sort((a, b) => P.dist(hexOf(g, a), front) - P.dist(hexOf(g, b), front))[0]) : "", from = E.rommelHex(g);
-    if (!from && P.solo) return; if (!from) { act("ax", "Rommel arrives", (n) => E.moveRommel(n, { hex: to || "A2802", cp: 0 })); return; } if (!to || to === from) return; const way = P.way(from, to), cp = sum(way, (x) => (x[1] ? 0.5 : 2)), k = way.length; let i = k; if (cp > 60) { let left = 60; i = 0; for (const x of way) { left -= x[1] ? 0.5 : 2; if (left < 0) break; i++; } }
+    if (!from) { act("ax", "Rommel arrives", (n) => E.moveRommel(n, { hex: to || "A2802", cp: 0 })); return; } if (!to || to === from) return; const way = P.way(from, to), cp = sum(way, (x) => (x[1] ? 0.5 : 2)), k = way.length; let i = k; if (cp > 60) { let left = 60; i = 0; for (const x of way) { left -= x[1] ? 0.5 : 2; if (left < 0) break; i++; } }
     if (i) act("ax", "Rommel moves", (n) => E.moveRommel(n, { hex: way[i - 1][0], cp: Math.ceil(sum(way.slice(0, i), (x) => (x[1] ? 0.5 : 2))) }));
   }
   /** Fuel for the stages after the first has to go along on trucks. Loading takes the stage, so they leave in the next one (8.88). */
@@ -355,6 +366,6 @@
     if (G(s).gt % 20 === 1 && G(s).ops === 1) { P.safe("turn guide", () => { for (const x of left) P[s] = E.tick(G(s), x.key || x.id, true); const rest = E.steps(G(s)).filter((x) => !x.done); check("turn guide", !rest.length, `${rest.length} steps stay open after ticking all: ${rest.slice(0, 3).map((x) => x.id).join(", ")}`); P[s] = E.again(G(s), s); P.count("turn guide ticked"); }, s); }
   };
   /* The parts pilot.js uses for one player's own book. */
-  Object.assign(M, { rommelDue: () => E.rommelDue(G("ax")), events, comeBack, arrive, withdraw, setHold, orders, buy, receive, train, build, join, upgrade, attachLoose, rommelStage, rommelMoves, leaveTripoli, railway, carts, cartsMove, forward, prisoners, ref });
+  Object.assign(M, { tutors, rommelDue: () => E.rommelDue(G("ax")), events, comeBack, arrive, withdraw, setHold, orders, buy, receive, train, build, join, upgrade, attachLoose, rommelStage, rommelMoves, leaveTripoli, railway, begin, site, carts, cartsMove, forward, prisoners, ref });
   P.staff = M; P.modules.push(M);
 })(window.P);

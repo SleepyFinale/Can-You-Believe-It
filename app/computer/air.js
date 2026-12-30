@@ -9,6 +9,8 @@
   const CAIRO = REF.places.find((p) => p.name === "Cairo").hexes, ALEX = REF.places.find((p) => p.name === "Alexandria").hexes, HOME = { cw: [...ALEX, ...CAIRO], ax: ["Tripolitania", "Tripoli", "Gabes", "Tunis"] }, OFF = ["Ismailia", "Fayid", "Abu Seier", "Deversoir", "Kabrit"];
   const FRONT = { cw: ["C4507", "D3714", "E3512"], ax: ["D3714", "C4507", "A4829"] }, SEA = ["Sicily", "Crete", "Italy"], LONG = ["de|He. 111", "de|Ju. 88D", "de|Fw. 200 C"], CAPS = ["capO", "capD", "scramble"], check = (what, ok, text, more) => { P.count("air cross-checks"); if (!ok) P.note("check", what, text, more); return ok; };
   const roleOf = (t) => { const p = plane(t); return p.pilot ? "fighter" : ["cw|Bombay Mk. I", "cw|Valentia", "cw|A-28 Hudson", "de|Ju. 52/3m"].includes(t) ? "transport" : "bomber"; }, spies = (t) => /Lysander|Potez|Maryland|Tiger|Ro 37|Ca 309|Ca 311|Hs. 126|Anson/.test(t);
+  /** One die. For a player at a real board the pilot collects these and asks for them (see rolled() in pilot.js). */
+  const six = (label) => (P.solo ? P.ask(label) : d6());
   const free = (g, k) => !!A.off[k] || E.endless(g, k), away = (l) => l.out || l.hurt || l.wait;
 
   /* ---------- set-up (59.3, 60.3) ---------- */
@@ -18,17 +20,23 @@
   }
   const sizeFor = (g, nat, base) => E.squadSize(g, { nat, base }).all;
   M.setup = (s) => {
-    const g = G(s), rows = E.openForce(g, E.setupOf(g).id).rows.map((x) => ({ ...x })), crews = E.openForce(g, E.setupOf(g).id).crews, list = [];
+    const g = G(s), rows = E.openForce(g, E.setupOf(g).id).rows.map((x) => ({ ...x, n: x.n - x.placed, fit: Math.min(x.fit, x.n - x.placed) })), men = new Set(E.air(g).pilots.map((p) => p.nat)), crews = E.openForce(g, E.setupOf(g).id).crews.filter((c) => !men.has(c.nat)), list = [];      // the player may have placed some
+    /* A line may name its base (61.3, 63.3). */
+    if (P.solo) for (const r of rows) { const w = r.where || "", hex = /\(([A-E]\d{4})\)/.exec(w), off = /^(.*) \(off-map\)$/.exec(w); r.spots = hex ? [hex[1]] : off ? [off[1]] : /^Amiriya/.test(w) ? E.fieldList(g).filter((k) => P.dist(k, "E3212") <= 2).sort((a, b) => (E.airField(g, b, false) || { level: 0 }).level - (E.airField(g, a, false) || { level: 0 }).level) : w === "Crete" ? ["Crete"] : null; if (r.spots) r.to = w; }
+    /* German long-range bombers belong around the Mediterranean (43.1): three quarters in the north, and from June 1941 half on Crete. */
+    if (P.solo) { const all = rows.filter((r) => LONG.includes(r.t) && !r.spots), late = g.gt >= 35, want = late ? [["Crete", 0.65], ["Sicily", 0.25]] : [["Sicily", 0.8]]; for (const r of all) for (const [to, part] of want) { const n = Math.min(r.n, Math.ceil(part * r.all || part * (r.all = r.n) - 1e-9)); if (n < 1 || (to === "Crete" && /Fw/.test(r.t))) continue; const fit = Math.min(r.fit, n); r.n -= n; r.fit -= fit; rows.push({ ...r, n, fit, to }); } for (let i = rows.length; i--;) if (!rows[i].n) rows.splice(i, 1); }
     for (const r of rows.sort((a, b) => b.n - a.n)) {
-      const nat = plane(r.t).nat, role = roleOf(r.t), boat = !!plane(r.t).boat, malta = r.where === "Malta", most = nat === "cw" && !boat ? 12 : sizeFor(g, nat, "C4807");
-      for (let n = r.n, fit = r.fit; n > 0;) { const part = Math.min(n, most), ok = Math.min(fit, part), q = list.find((x) => x.role === role && x.boat === boat && x.malta === malta && x.nat === nat && !boat && part < most && x.n + part <= most) || list[list.push({ role, boat, malta, nat, n: 0, rows: [] }) - 1]; q.n += part; q.rows.push({ t: r.t, n: part, fit: ok }); n -= part; fit -= ok; }
+      const nat = plane(r.t).nat, role = roleOf(r.t), boat = !!plane(r.t).boat, malta = r.where === "Malta", most = !P.solo && nat === "cw" && !boat ? 12 : sizeFor(g, nat, (r.spots || [r.to])[0] || (nat === "cw" ? "E3613" : "C4807"));
+      for (let n = r.n, fit = r.fit; n > 0;) { const part = Math.min(n, most), ok = Math.min(fit, part), q = list.find((x) => x.role === role && x.boat === boat && x.malta === malta && x.nat === nat && x.to === r.to && !boat && part < most && x.n + part <= most) || list[list.push({ role, boat, malta, nat, to: r.to, spots: r.spots, n: 0, rows: [] }) - 1]; q.n += part; q.rows.push({ t: r.t, n: part, fit: ok, as: r.as || "" }); n -= part; fit -= ok; }
     }
     const left = {}, room = (k, boat) => { const id = `${k}${boat}`; if (left[id] == null) left[id] = (E.airField(G(s), k, boat) || { level: 0 }).level; return left[id]-- > 0; }, has = (q, re) => q.rows.some((r) => re.test(r.t));
+    /* More bases than the usual ones: large fields behind the front first, then those off the map. */
+    const more = !P.solo ? [] : s === "cw" ? [...E.fieldList(g).filter((k) => k[0] !== "C" && (E.airField(g, k, false) || {}).level >= 3).sort((a, b) => P.dist(a, "D3714") - P.dist(b, "D3714")), ...OFF, "Abu Seier", "Fayid"] : ["Tripolitania", "Sicily", "Italy"], wide = (q) => (q.spots && q.spots.some((k) => A.off[k] || E.airField(g, k, false)) ? [] : q.malta && !q.boat ? ["Luqa", "Hal Far", "Safi"] : q.malta || (q.boat && s === "cw") ? [] : more.filter((k) => E.airField(g, k, q.boat) || SEA.includes(k)));
     for (const q of list) {
-      const want = q.malta ? [has(q, /Swordfish/) ? "Hal Far" : "Luqa", "Takali"] : q.boat ? (s === "cw" ? ["Port Said"] : ["B5331"]) : s === "cw" ? (has(q, /Hurricane|Lysander|Blenheim Mk. IV/) ? ["D3714", "E3613"] : ["E3613", "E3714"]) : has(q, /C.R. 42|Ba 65|Ro 37/) ? ["C4507", "A4829", "Tripolitania"] : ["Tripolitania"];
-      const base = want.find((k) => room(k, q.boat)); if (!base) { P.note("due", "set-up air", `No base for ${q.rows.map((r) => r.t).join(", ")}`); continue; }
-      const id = newSquad(s, { nat: q.nat, role: q.role, base, boat: q.boat, sgsu: kindOf(base) !== "malta", start: true }); if (!id) continue;
-      for (const r of q.rows) act(s, "planes at the start", (x) => { const w = wish(E.air(x).sq[id], r.t); return E.addPlanes(x, { sq: id, t: r.t, n: r.n, fit: r.fit, mode: "start", row: w.row, load: q.role === "bomber" ? w.load : "", as: "" }); });
+      const want = q.spots ? q.spots : q.to ? [q.to, "Sicily", "Tripolitania"] : q.malta && q.boat ? ["Kalafrana"] : q.malta ? [has(q, /Swordfish/) ? "Hal Far" : "Luqa", "Takali"] : q.boat ? (s === "cw" ? ["Port Said"] : ["B5331"]) : s === "cw" ? (has(q, /Hurricane|Lysander|Blenheim Mk. IV/) ? ["D3714", "E3613"] : ["E3613", "E3714"]) : has(q, /C.R. 42|Ba 65|Ro 37/) ? ["C4507", "A4829", "Tripolitania"] : ["Tripolitania"];
+      const base = [...want, ...wide(q)].find((k) => room(k, q.boat)); if (base && q.spots && !q.spots.includes(base)) P.left(`${q.to} has no airfield in the book, so ${q.rows.map((r) => `${r.n} ${plane(r.t).name}`).join(", ")} start at ${E.airPlace(base)}. Move them if you add the field.`); if (!base) { P.note("due", "set-up air", `No base for ${q.rows.map((r) => r.t).join(", ")}`); continue; }
+      const id = newSquad(s, { nat: q.nat, role: q.role, base, boat: q.boat, sgsu: kindOf(base) !== "malta" && !(P.solo && kindOf(base) === "sea"), start: true }); if (!id) continue;
+      for (const r of q.rows) act(s, "planes at the start", (x) => { const w = wish(E.air(x).sq[id], r.t); return E.addPlanes(x, { sq: id, t: r.t, n: r.n, fit: r.fit, mode: "start", row: w.row, load: q.role === "bomber" ? w.load : "", as: r.as }); });
     }
     for (const r of E.openForce(G(s), E.setupOf(G(s)).id).rows) check("set-up air", r.placed === r.n, `${r.t}: ${r.placed} of ${r.n} placed`);
     for (const c of crews) for (const [r, n] of Object.entries(c.pilots)) if (n) act(s, "pilots at the start", (x) => E.addPilots(x, { n, r: +r, nat: c.nat })); post(s);
@@ -48,6 +56,7 @@
     const south = E.seaBombers(G(s)), crowd = G(s).gt >= 35 && south && south.crete < south.all / 2; if (g.ops === 1 && crowd) { const q = E.squads(G(s)).filter((x) => x.base === "Sicily" && x.lots.some((l) => LONG.includes(l.t)) && !((x.flew || {}).gt === g.gt && x.flew.s)).sort((a, b) => count(b.lots) - count(a.lots))[0]; if (q && E.dutyOf(G(s), q) !== "t") act(s, "duty for the Game-Turn", (x) => E.setDuty(x, q.id, "t")); }
     if (g.ops === 1) for (const q of E.squads(G(s))) if ((kindOf(q.base) === "malta" || (q.base === "Sicily" && !crowd)) && count(q.lots) && !E.dutyOf(G(s), q)) act(s, "duty for the Game-Turn", (x) => E.setDuty(x, q.id, "s"));
   };
+  /** The parts of upkeep without dice or the enemy's book, for pilot-air.js. */
   const dust = (s) => { const l = E.dusty(G(s)); if (!l.length) return; for (const x of l) check("sandstorm", x.hit === Math.ceil(x.n / 5 - 1e-9), `${x.hit} of ${x.n}`); act(s, "sandstorm over the fields", (g) => E.sandstorm(g)); };
   /** A field with the enemy in it and none of ours is his (36.15). */
   function fields(s) {
@@ -55,14 +64,14 @@
     if (G(s).ops === 1 && !P.modules.some((m) => m.name === "staff")) for (const h of new Set(E.squads(G(s)).map((q) => q.base))) { const w = validHex(h) && E.worksAt(G(s), h).air; if (w && w.level < E.AIR_SIZE[w.type]) act(s, "a field is mended by hand", (g) => E.setWork(g, h, "air", { ...w, level: w.level + 1 })); }
     const o = foe(s), held = P.fighters(o), ours = P.fighters(s); for (const [h, w] of Object.entries(E.works(G(s)).hexes)) for (const k of ["air", "boat"]) if (w[k] && held.has(h) && !ours.has(h) && !CAIRO.includes(h)) {
       const was = { ...w[k] }; for (const q of E.squads(G(s)).filter((x) => x.base === h && x.sgsu)) { const got = q.lots.filter((l) => l.at === h && !l.out); act(s, "an SGSU is lost", (g) => E.loseSquad(g, q.id)); for (const l of got) ref().fix.push({ s: o, t: l.t, n: l.n, gt: G(s).gt + 1 }); }
-      if (E.landedAt(G(s), h).length) act(s, "supplies flown in are lost", (g) => E.dropLanded(g, h)); act(s, "the enemy takes a field", (g) => E.setWork(g, h, k, null)); if (!E.worksAt(G(o), h)[k]) act(o, "we take a field", (g) => E.setWork(g, h, k, was));
+      if (E.landedAt(G(s), h).length) act(s, "supplies flown in are lost", (g) => E.dropLanded(g, h)); act(s, "the enemy takes a field", (g) => E.setWork(g, h, k, null)); if (!P.solo && !E.worksAt(G(o), h)[k]) act(o, "we take a field", (g) => E.setWork(g, h, k, was));
     }
     for (const x of ref().fix.filter((y) => y.s === s && y.gt <= G(s).gt)) { ref().fix.splice(ref().fix.indexOf(x), 1); const q = E.squads(G(s)).find((y) => y.nat !== "de" && y.role === roleOf(x.t) && !y.dead && y.lots.length && E.squadBoat(y) === !!plane(x.t).boat && E.squadSize(G(s), y).all - count(y.lots) >= 1); if (q) act(s, "captured planes", (g) => E.addPlanes(g, { sq: q.id, t: x.t, n: Math.min(x.n, E.squadSize(g, q).all - count(q.lots)), fit: 0, mode: "hand", row: 0 })); }
   }
   /** The enemy stands next to a base: the planes try to get away (37.3), and the SGSU goes with the next convoy phase. */
   function danger(s) {
     const z = P.zoc(s).zoc; for (const h of new Set(E.squads(G(s)).flatMap((q) => q.lots.filter((l) => validHex(l.at) && l.fuel && !away(l)).map((l) => l.at)))) if (z.has(h) && !city(G(s), h) && !storm(G(s), h)) {
-      const to = refuge(s, h, new Set(E.squads(G(s)).filter((q) => q.lots.some((l) => l.at === h)).map((q) => q.id)).size); if (!to) continue; act(s, "emergency flight", (g) => { const list = E.escape(g, { from: h, to, saved: {} }).list, saved = {}; for (const x of list) saved[x.key] = E.airDist(h, to).n > 2 * plane(x.l.t).rows[x.l.row || 0].range || !!plane(x.l.t).boat ? 0 : P.dice(x.l.n).filter((d) => d <= x.odds).length; return E.escape(g, { from: h, to, saved }); });
+      const to = refuge(s, h, new Set(E.squads(G(s)).filter((q) => q.lots.some((l) => l.at === h)).map((q) => q.id)).size); if (!to) continue; act(s, "emergency flight", (g) => { const list = E.escape(g, { from: h, to, saved: {} }).list, saved = {}; for (const x of list) saved[x.key] = E.airDist(h, to).n > 2 * plane(x.l.t).rows[x.l.row || 0].range || !!plane(x.l.t).boat ? 0 : (P.solo ? Array.from({ length: x.l.n }, () => six(`${x.s.name}, ${plane(x.l.t).name}, flees ${E.airPlace(h)}: one die for each plane, ${x.odds} or less gets away`)) : P.dice(x.l.n)).filter((d) => d <= x.odds).length; return E.escape(g, { from: h, to, saved }); });
     }
   }
   const landing = (g, k, ids, boat) => { const f = E.airField(g, k, !!boat); if (!f || !f.level) return false; return new Set([...E.squads(g).filter((q) => (q.sgsu && q.base === k && E.squadBoat(q) === !!boat) || q.lots.some((l) => l.at === k && !!plane(l.t).boat === !!boat)).map((q) => q.id), ...ids]).size <= f.level; };
@@ -85,7 +94,7 @@
   }
   /** Rated pilots: the monthly rolls, Marseille, and a squadron for each (40.1, 34.83). */
   function men(s) {
-    if (G(s).ops === 1) for (const nat of E.pilotsDue(G(s))) { const n = E.air(G(s)).pilots.length, dice = d6() + d6(), a = act(s, "roll for pilots", (g) => E.pilotRoll(g, { nat, dice })); if (a) check("pilots", E.air(G(s)).pilots.length - n === sum(A.pilots[nat][dice], (x) => x), `rolled ${dice}`); }
+    if (G(s).ops === 1) for (const nat of E.pilotsDue(G(s))) { const n = E.air(G(s)).pilots.length, who = `New ${{ cw: "Commonwealth", it: "Italian", de: "German" }[nat]} pilots: two dice`, dice = six(who) + six(who), a = act(s, "roll for pilots", (g) => E.pilotRoll(g, { nat, dice })); if (a) check("pilots", E.air(G(s)).pilots.length - n === sum(A.pilots[nat][dice], (x) => x), `rolled ${dice}`); }
     if (E.marseille(G(s))) act(s, "Marseille arrives", (g) => E.addPilots(g, { name: "Marseille" })); post(s);
   }
   function post(s) {
@@ -113,14 +122,15 @@
 
   /** Rarely needed forms: a mistake in the books put right and back again, and a field off the map that changes. */
   function corrections(s) {
-    const g = G(s); if (g.ops !== 2 || g.gt % 20 !== 10) return; const q = E.squads(g).find((x) => x.lots.some((l) => l.n > 2 && !away(l))); if (!q) return; const i = q.lots.findIndex((l) => l.n > 2 && !away(l)), n = q.lots[i].n;
+    const g = G(s); if (P.solo || g.ops !== 2 || g.gt % 20 !== 10) return; const q = E.squads(g).find((x) => x.lots.some((l) => l.n > 2 && !away(l))); if (!q) return; const i = q.lots.findIndex((l) => l.n > 2 && !away(l)), n = q.lots[i].n;
     if (act(s, "correct a line of planes", (x) => E.fixLot(x, q.id, i, { n: n - 1 }))) { check("correct a line of planes", count(E.air(G(s)).sq[q.id].lots) === count(q.lots) - 1, "the number is not what was entered"); act(s, "correct a line of planes", (x) => E.fixLot(x, q.id, i, { n })); }
     const k = Object.keys(A.off).find((x) => A.off[x].side === s && A.off[x].max > 1 && kindOf(x) === "off" && E.airField(g, x, A.off[x].type !== "airfield").level === A.off[x].max); if (k) { const m = A.off[k].max; if (act(s, "a field off the map is damaged", (x) => E.setOff(x, k, m - 1))) { check("a field off the map is damaged", E.airField(G(s), k, A.off[k].type !== "airfield").level === m - 1, k); act(s, "a field off the map is mended", (x) => E.setOff(x, k, m)); } }
   }
 
   /* ---------- truck convoy phase: the SGSUs drive, and trucks bring what the forward field needs ---------- */
   const forward = (s) => { const g = G(s), z = P.zoc(s), held = P.fighters(foe(s)); return FRONT[s].find((h) => { const f = E.airField(g, h, false); return f && f.level > 1 && !held.has(h) && !z.zoc.has(h) && ["fuel", "water"].every((k) => E.have(g, h, k) >= 6); }); };
-  M.trucks = (s) => {
+  M.trucks = (s) => P.run(driving(s));
+  function* driving(s) {
     const g = G(s); if (!g.air) return; const z = P.zoc(s).zoc, to = forward(s); let n = 0;
     for (const q of E.squads(g)) {
       if (!q.sgsu || q.dead || q.flags.working || n >= 2 || E.squadBoat(q)) continue; const danger = validHex(q.base) && z.has(q.base) && !city(g, q.base), lost = validHex(q.base) && !E.airField(g, q.base, false), idle = validHex(q.base) && !E.endless(g, q.base) && q.base !== to && !E.paidUp(g, q); let goal = null;
@@ -128,18 +138,18 @@
       const enter = "A2802", start = validHex(q.base) ? q.base : enter, end = validHex(goal) ? goal : enter, way = P.way(start, end), left = q.cpa - 1 - (validHex(q.base) && validHex(goal) ? 0 : 8); let cp = 0, at = null; for (const [h, road] of way) { const c = road ? 0.5 : 2; if (cp + c > left) break; cp += c; if (z.has(h)) break; at = h; } if (!way.length) at = end;
       if (at === end && !validHex(goal)) at = goal; if (!at || at === q.base) continue; n++; act(s, "an SGSU drives", (x) => E.moveSquad(x, { id: q.id, to: at, cp: Math.max(1, Math.ceil(cp + (validHex(q.base) && validHex(goal) ? 0 : 8))) }));
     }
-    haul(s, to);
-  };
+    yield* haul(s, to);
+  }
   const room = (s, k) => { const g = G(s), f = E.airField(g, k, false); if (!f || !f.level) return false; return E.squads(g).filter((q) => q.sgsu && q.base === k && !E.squadBoat(q)).length < f.sgsus && landing(g, k, ["?"]); };
   const WANT = { ammo: 80, fuel: 400, stores: 60, water: 60 };
-  function haul(s, to) {
+  function* haul(s, to) {
     const g = G(s), at = FRONT[s].find((h) => E.airField(g, h, false) && E.squads(g).some((q) => q.base === h && q.sgsu)); if (!at || P.zoc(s).zoc.has(at)) return; const lack = Object.fromEntries(SUPPLIES.map((k) => [k, Math.max(0, WANT[k] - E.have(g, at, k))])); if (!SUPPLIES.some((k) => lack[k] >= WANT[k] / 2)) return;
     for (const c of P.haulers(s)) {
       const id = c.id, u = () => G(s).units[id], here = () => P.hexOf(G(s), u()), used = () => u().stage.own + u().stage.enemy; if (used() || SUPPLIES.some((k) => u().cargo[k] > 0)) continue;
       const src = Object.keys(G(s).stocks).concat(s === "cw" ? ["E3613"] : []).filter((h) => h !== at && (E.placeAt(G(s), h).dump === "real" || E.endless(G(s), h)) && P.dist(h, at) <= 24 && P.dist(h, here()) <= 24 && SUPPLIES.some((k) => lack[k] >= 20 && E.have(G(s), h, k) >= 3 * Math.min(lack[k], 60))).sort((a, b) => P.dist(a, at) + P.dist(a, here()) - P.dist(b, at) - P.dist(b, here()))[0]; if (!src) return;
-      if (here() !== src) { P.march(s, "air supplies: convoy drives", [id], src, { convoy: true, cp: 14, quiet: true }); if (!u() || here() !== src) continue; }
+      if (here() !== src) { yield* P.marching(s, "air supplies: convoy drives", [id], src, { convoy: true, cp: 14, quiet: true }); if (!u() || here() !== src) continue; }
       const spare = { ...u().trucks }, amounts = E.noStock(); for (const k of ["water", "stores", "ammo", "fuel"]) { let need = Math.floor(Math.min(lack[k], E.have(G(s), src, k) / 3)); for (const t of TRUCKS) while (spare[t] >= 1 && need > 0) { const x = Math.min(need, REF.trucks[t].cap[k]); amounts[k] += x; need -= x; spare[t]--; } amounts[k] = Math.floor(amounts[k]); } if (!SUPPLIES.some((k) => amounts[k] > 0)) return;
-      if (!act(s, "air supplies: convoy loads", (x) => E.transfer(x, { id, hex: src, dir: "load", amounts }))) return; P.march(s, "air supplies: convoy drives", [id], at, { convoy: true, quiet: true, cp: Math.max(0, (E.workCpa(G(s), id) || 0) - used() - 2) }); if (!u() || here() !== at) { (P.ref.route = P.ref.route || {})[`${s}${id}`] = at; return; }
+      if (!act(s, "air supplies: convoy loads", (x) => E.transfer(x, { id, hex: src, dir: "load", amounts }))) return; yield* P.marching(s, "air supplies: convoy drives", [id], at, { convoy: true, quiet: true, cp: Math.max(0, (E.workCpa(G(s), id) || 0) - used() - 2) }); if (!u() || here() !== at) { (P.ref.route = P.ref.route || {})[`${s}${id}`] = at; return; }
       const cap = E.capacity(G(s), at), down = Object.fromEntries(SUPPLIES.map((k) => [k, Math.max(0, Math.min(u().cargo[k] || 0, cap ? cap[k] - (Number((G(s).stocks[at] || {})[k]) || 0) - E.landedOf(G(s), at, k) : 1e9))])); if (SUPPLIES.some((k) => down[k] > 0)) act(s, "air supplies: convoy unloads", (x) => E.transfer(x, { id, hex: at, dir: "unload", amounts: down })); return;
     }
   }
@@ -291,7 +301,7 @@
     const g = G(s), to = forward(s), k = E.stageKey(g), home = s === "cw" ? "E3613" : "Tripoli", turn = 3 * g.gt + g.ops;
     if (to && to !== home && E.have(g, to, "fuel") < 300) { const id = send(s, "lift", to, { n: 12, min: 1, pool: (x) => keep(x) && (free(G(s), x.l.at) || x.l.at === home) }); if (id) return [id]; }
     if (turn % 11 === 3) { const near = [...P.fighters(s).keys()].filter((h) => !city(g, h) && !P.zoc(s).zoc.has(h) && P.at(h) >= 0 && !E.airField(g, h, false)).slice(0, 4), h = near.find((x) => E.airReach(g, "drop", x).some((y) => !y.why.length)); if (h) { const id = send(s, "drop", h, { n: 6 }); if (id) return [id]; } }
-    if (turn % 13 === 5) for (const h of [to, ...HOME[s]].filter(Boolean)) { const q = E.squads(g).find((x) => x.role === "transport" && x.base !== h && x.lots.some((l) => l.fuel && l.fit && l.at === x.base)); if (q && landing(g, h, [q.id]) && validHex(h) && send(s, "stay", h, { n: 3, pool: (x) => x.s === q })) { for (const x of E.haulers(G(s)).filter((y) => y.what === "stay" && !y.done.length)) cargo(s, x, { men: turn % 2 }); break; } } void k; return [];
+    let at = 0; if (turn % 13 === 5) for (const h of (P.solo ? [to] : [to, ...HOME[s]]).filter(Boolean)) { const q = E.squads(g).find((x) => x.role === "transport" && x.base !== h && x.lots.some((l) => l.fuel && l.fit && l.at === x.base)); if (q && landing(g, h, [q.id]) && validHex(h) && (at = send(s, "stay", h, { n: 3, pool: (x) => x.s === q }))) { if (P.solo) return [at]; for (const x of E.haulers(G(s)).filter((y) => y.what === "stay" && !y.done.length)) cargo(s, x, { men: turn % 2 }); break; } } void k; return [];
   }
 
   /* ---------- a stage in the air ---------- */
@@ -334,7 +344,7 @@
   };
   /** Planes that went down: who comes back, and repairs (45.6). */
   function after(s) {
-    const shot = E.air(G(s)).shot || []; if (shot.length) { const bail = Object.fromEntries(shot.map((x) => [x.id, d6()])), n = count(E.squads(G(s)).flatMap((q) => q.lots)), men0 = E.air(G(s)).pilots.length, sq = E.air(G(s)).sq; if (act(s, "who comes back", (g) => E.bailOut(g, { ...E.newWar(), bail }))) { check("who comes back", count(E.squads(G(s)).flatMap((q) => q.lots)) - n === shot.filter((x) => sq[x.sq] && (bail[x.id] === 1 || (x.ground && bail[x.id] === 2))).length, "wrong number of planes"); check("who comes back", E.air(G(s)).pilots.length - men0 === shot.filter((x) => x.man && bail[x.id] <= 2).length, "wrong number of pilots"); } }
+    const shot = E.air(G(s)).shot || []; if (shot.length) { const bail = Object.fromEntries(shot.map((x) => [x.id, six(`${plane(x.t).name}${x.man ? ` of ${E.pilotName(x.man)}` : ""} went down`)])), n = count(E.squads(G(s)).flatMap((q) => q.lots)), men0 = E.air(G(s)).pilots.length, sq = E.air(G(s)).sq; if (act(s, "who comes back", (g) => E.bailOut(g, { ...E.newWar(), bail }))) { check("who comes back", count(E.squads(G(s)).flatMap((q) => q.lots)) - n === shot.filter((x) => sq[x.sq] && (bail[x.id] === 1 || (x.ground && bail[x.id] === 2))).length, "wrong number of planes"); check("who comes back", E.air(G(s)).pilots.length - men0 === shot.filter((x) => x.man && bail[x.id] <= 2).length, "wrong number of pilots"); } }
     for (const at of new Set(E.limping(G(s)).map((x) => x.l.at))) { const g = G(s), n = sum(E.limping(g).filter((x) => x.l.at === at), (x) => x.l.n); if (validHex(at) && Math.min(E.have(g, at, "fuel"), E.have(g, at, "stores")) < 1) { P.count("no supplies for repairs"); continue; } const was = validHex(at) && !E.endless(g, at) ? E.have(g, at, "fuel") : null, a = act(s, "repair planes", (x) => E.mendPlanes(x, at)); if (a && was != null) check("repair planes", Math.abs(was - a.n - E.have(G(s), at, "fuel")) < 1e-6 && a.n <= n, `${a.n} planes cost ${was - E.have(G(s), at, "fuel")} fuel`); }
   }
   /** Half of the German long-range bombers go to Crete in June 1941 (43.1). */
@@ -365,15 +375,15 @@
   const miners = (s) => { const g = G(s), q = ref().mine && E.air(g).sq[ref().mine]; if (ref().mine && q && (g.gt % 12 >= 3 && s === "cw" || s === "ax" && (g.gt % 12 < 6 || g.gt % 12 > 8))) ref().mine = null; if ((s === "cw" ? g.gt % 12 >= 3 : g.gt % 12 < 6 || g.gt % 12 > 8) || g.ops !== 1 || (q && count(q.lots) >= 6)) return; const x = E.squads(g).find((y) => y.role === "bomber" && keep({ l: { at: y.base } }) && !y.dead && sum(y.lots.filter((l) => l.at === y.base && !l.load && !away(l) && !spies(l.t) && plane(l.t).rows.some((z) => z.bomb >= 6) && !plane(l.t).boat), (l) => l.n) >= 6); if (x) ref().mine = x.id; };
   const PCT = [1, 0.8, 0.7, 0.6, 0.5, 0.4, 0.4, 1 / 3, 1 / 3];
   function ready(s) {
-    if (E.air(G(s)).begun === E.stageKey(G(s))) return; miners(s); const bases = [...new Set(E.squads(G(s)).filter((q) => !q.dead).map((q) => q.base))]; let few = 6;
+    if (E.air(G(s)).begun === E.stageKey(G(s))) return; if (!P.solo) miners(s); const bases = [...new Set(E.squads(G(s)).filter((q) => !q.dead).map((q) => q.base))]; let few = 6;
     for (const base of bases) {
       const list = E.baseWork(G(s), base).filter((x) => E.phaseOf(G(s), x.q) === "t" || G(s).ops === 3); if (!list.length) continue; const pays = !free(G(s), base), f = E.airField(G(s), base, E.squadBoat(list[0].q)); if (!f || !f.level) continue; let slots = f.kind === "malta" ? 99 : f.level; const rows = [];
       let purse = pays ? { fuel: E.have(G(s), base, "fuel") - 12, ammo: E.have(G(s), base, "ammo") - 10, stores: E.have(G(s), base, "stores") - 6 } : { fuel: 1e9, ammo: 1e9, stores: 1e9 };
       for (const x of list.sort((a, b) => (b.q.role === "fighter" ? 1 : 0) - (a.q.role === "fighter" ? 1 : 0))) {
         const g = G(s), q = E.air(g).sq[x.q.id]; if (slots < 1 || !q || (!q.sgsu && !E.bareOk(g, base)) || (!E.paidUp(g, q) && x.fit)) continue; const jobs = {}, odd = q.lots.some((l) => { const w = wish(q, l.t); return l.at === base && !l.out && ((w.row !== (l.row || 0) && !l.fuel) || (w.load && w.load !== "bomb" && !l.load) || (!w.load && q.role === "bomber" && !l.load && plane(l.t).rows[w.row].bomb) || (w.load && q.role === "fighter" && !l.load)); });
-        if (!odd || few < 1) { if (pays && Object.keys(purse).some((k) => x.cost[k] > purse[k])) continue; for (const k of Object.keys(purse)) purse[k] -= x.cost[k]; slots--; rows.push({ sq: q.id, die: x.fit ? d6() : "" }); continue; }
+        if (!odd || few < 1) { if (pays && Object.keys(purse).some((k) => x.cost[k] > purse[k])) continue; for (const k of Object.keys(purse)) purse[k] -= x.cost[k]; slots--; rows.push({ sq: q.id, die: x.fit ? six(`${q.name} at ${E.airPlace(base)}`) : "" }); continue; }
         const key = E.phaseOf(g, q) === "s" ? `${g.gt}s` : `${E.stageKey(g)}t`; q.lots.forEach((l, i) => { if (l.at !== base || away(l)) return; const w = wish(q, l.t), row = l.fuel || l.load ? l.row || 0 : w.row, r = plane(l.t).rows[row], load = !l.load && w.load && r[w.load === "torp" ? "torp" : "bomb"]; jobs[i] = { row, fuel: l.fuel ? 0 : l.n, fit: l.fit || l.tried === key ? 0 : l.n, load: w.load || "bomb", loads: load ? l.n : 0 }; });
-        const one = P.rand() < 0.15, o = { sq: q.id, by: q.id, jobs, gun: true, die: d6(), one, good: "" }, a = E.readyPlanes(g, o); if (!a.r.fuel && !a.r.fit && !a.r.load && !a.r.armed) continue; if (pays && Object.keys(purse).some((k) => a.r.cost[k] > purse[k])) continue; if (one && a.r.fit) o.good = Array.from({ length: a.r.fit }, () => d6() + d6()).filter((d) => d <= a.r.want).length; few--; slots--; fuelUp(s, base, o, pays); for (const k of Object.keys(purse)) purse[k] -= a.r.cost[k];
+        const one = P.rand() < 0.15 && !P.solo, o = { sq: q.id, by: q.id, jobs, gun: true, die: P.solo ? 1 : d6(), one, good: "" }, a = E.readyPlanes(g, o); if (!a.r.fuel && !a.r.fit && !a.r.load && !a.r.armed) continue; if (pays && Object.keys(purse).some((k) => a.r.cost[k] > purse[k])) continue; if (one && a.r.fit) o.good = Array.from({ length: a.r.fit }, () => d6() + d6()).filter((d) => d <= a.r.want).length; if (P.solo) o.die = a.r.fit ? six(`${q.name} at ${E.airPlace(base)}`) : ""; few--; slots--; fuelUp(s, base, o, pays); for (const k of Object.keys(purse)) purse[k] -= a.r.cost[k];
       }
       if (rows.length) act(s, "ready a base", (g) => E.readyBase(g, { base, rows }));
     }
@@ -386,5 +396,7 @@
     if (pays) for (const k of Object.keys(was)) check("ready, supplies", Math.abs(was[k] - a.r.cost[k] - E.have(G(s), base, k)) < 1e-6, `${a.r.cost[k]} ${k} due, ${was[k] - E.have(G(s), base, k)} taken`); check("ready, fuel", a.r.cost.fuel === sum(Object.entries(o.jobs), ([i, j]) => (q.lots[i].fuel ? 0 : j.fuel * plane(q.lots[i].t).rows[j.row].fuel)), `${a.r.cost.fuel} fuel`);
     if (a.r.fit && !o.one) { const by2 = new Map(); Object.entries(o.jobs).forEach(([i, j]) => { if (j.fit) by2.set(plane(q.lots[i].t).nat, (by2.get(plane(q.lots[i].t).nat) || 0) + j.fit); }); const hand = sum([...by2], ([nat, n]) => Math.ceil(n * PCT[Math.min(8, o.die - 1 + ({ de: 1, it: 2 }[nat] || 0) + (by.id === q.id ? 0 : 1))] - 1e-6)); check("ready, refit", hand === a.r.got, `${a.r.got} of ${a.r.fit} refitted, by hand ${hand}`, `die ${o.die}`); }
   }
+  /* The parts pilot-air.js uses for one player's own book. */
+  P.flyers = Object.assign({}, M, { driving, targets, after, ready, six, plane, kindOf, count, away, storm, city, wish, dust, arrive, post, leave, tidy, forward, transports, cargo, send, flight, aloft, home, move, refuge, keep, free, spies, roleOf, landing, HOME, FRONT, OFF, SEA });
   P.modules.push(M);
 })(window.P);

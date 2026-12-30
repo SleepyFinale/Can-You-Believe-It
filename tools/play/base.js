@@ -7,8 +7,41 @@
   const byHand = (s, title, change) => P.safe(title, () => { P[s] = E.commit(P[s], title, ["Entered by hand"], change); P.count("entered by hand"); }, s); P.byHand = byHand;
 
   /* ---------- set-up ---------- */
+  /* Where the choices of the later set-ups go. Hexes with a minus are dummy dumps. */
+  const PLAN = {
+    "61": { land: { "61-4": ["A4830", "B5501", "A4827"], "61-7": ["E3613", "E3714"], "61-8": ["D3714"], "61-9": ["E1829", "E1830", "E1930"], "61-10": ["A1816", "A1716", "A1815"], "61-11": ["A1815", "A1715", "A1716"], "61-12": ["A2010", "A2109", "A2703", "A2108"] },
+      pool: { "61-s2": ["B4004", "B5526", "B4921", "B5229", "A3729", "B5504", "A2021", "B5925", "-A3933", "A2629", "-B5501", "-B5407"], "61-s4": ["A1816", "A2010", "A2109", "-A2107", "-A2005"] },
+      trucks: { "61-t0": ["C4807", "A4827", "B5925", "D3714"], "61-t1": ["E3613", "E1829"], "61-t3": ["Tripoli", "A1816", "A2010"] } },
+    "62": { land: { "62-0": ["C4807", "C4707", "C4808"], "62-36": ["C4606", "C4706"], "62-41": ["B4432", "C4303", "C4102"], "62-42": ["C3618", "C3922"], "62-43": ["C4321"] },
+      pool: { "62-s5": ["C3532", "C3419", "C3721", "D3705", "-D3710", "-C3829"], "62-s14": ["B4933", "B4432", "B5526", "-B4004", "-B4425"] },
+      trucks: { "62-t0": ["C4131", "D3714", "C3029", "E3613"], "62-t2": ["A4827", "B5925", "B4921"], "62-t3": ["Tripoli"], "62-t4": ["A2703"], "62-t5": ["B5925"] } },
+    "63": { land: { "63-14": ["E2403"], "63-15": ["E2403"], "63-16": ["E3002"], "63-17": ["E3002", "E3003", "E3103"], "63-24": ["D3133"], "63-33": ["D3133"], "63-41": ["D3328", "D3714", "D3320"], "63-42": ["D3714", "D3320", "C4807", "C4321", "D3328"] },
+      pool: { "63-s0": ["E3003", "E2903", "E2703"], "63-s1": ["E3002", "E2805", "E2403", "E3007", "E3613", "-E3010", "-E2810", "-E3214"], "63-s3": ["D3320", "D3133", "D3032", "-D3517", "-D3411"], "63-s4": ["C4021", "B5526", "B5504", "A2629", "-C4326"] },
+      trucks: { "63-t0": ["E3613", "E3002", "E2403", "E1829"], "63-t2": ["D3714", "C4807", "C4321", "A4827"] } } };
+  /** Set-up groups 61 to 63: the same steps as below, with the places from the table above. */
+  function later(s) {
+    const S0 = E.setupOf(G(s)), id0 = S0.id, plan = PLAN[id0];
+    for (const r of E.setupLeft(G(s)).land) act(s, "set-up units", (g) => {
+      const row = E.setupRows(g, S0.land).find((x) => x.id === r.id), now = new Set(Object.values(g.units).map((u) => u.ref)), pick = row.pick ? row.pick.from.filter((k) => !now.has(k)).slice(0, row.pick.n) : [];
+      const spots = E.needsHost(row) ? E.setupHosts(g).map((u) => u.id) : plan.land[r.id] || (row.hexes.length ? row.hexes : ["A4827"]);
+      const heads = row.units.filter((u) => row.units.some((x) => x[1] === u[0])).map((u) => u[0]), split = spots.length > 1 && !E.needsHost(row) ? heads.filter((k) => /Div|div/.test(k)) : [], full = { ...row, units: [...row.units, ...pick.map((k) => [k, null]), ...(row.maybe ? [[row.maybe, null]] : [])] };
+      const at = Object.fromEntries(E.setupParts(full, split).map((p, i) => [p.key, spots[i % spots.length]])); return E.placeRow(g, r.id, { at, pick, maybe: true, split }); });
+    { const near = { "61cw": ["C4807", "D3714", "E3613"], "61ax": ["A2010"], "62cw": ["C1014", "E3613", "D3714"], "62ax": ["A4827", "B5925", "C4807"], "63cw": ["E3212", "E3613", "E1829"], "63ax": ["D3714", "C4807", "C4321", "B5925"] }[id0 + s] || [], all = [];
+      for (const c of near) for (let r = [c], seen = new Set(r), k = 0; k < 5; k++) { all.push(...r); r = [...new Set(r.flatMap((h) => E.map.near(h)))].filter((h) => !seen.has(h)); r.forEach((h) => seen.add(h)); }
+      for (const x of E.sitesLeft(G(s))) { let left = x.left; for (const h of [...new Set(all)]) { if (!left) break; const boat = x.box === "boat"; if (boat ? !E.map.coastal(h) : !P.near(h).length || !E.map.land(h)) continue; if (id0 === "63" && s === "cw" && !(h[0] === "E" && P.dist(h, "D3133") > 6)) continue; const a = E.placeSite(G(s), { type: x.type, hex: h }); if (!a.blocked && a.legal) { act(s, "set-up site", () => a); left--; } } if (left) P.note("due", "set-up sites", `${x.type}: ${left} left`); }
+      for (const x of E.setupRows(G(s), S0.supply)) if (x.kind === "per_facility") { const l = E.fixedDumps(G(s), x); if (l.length) act(s, "set-up dumps", (g) => E.placeDumps(g, x.id, l)); } }
+    const fields = E.fieldList(G(s)).filter((h) => !(id0 === "62" && h === "C4807"));
+    for (const x of E.setupRows(G(s), S0.trucks)) {
+      if (x.use === "line") { const it = Object.values(G(s).units).filter((u) => u.nat === "Italian" && E.isCombat(u) && u.cls !== "tank"); it.forEach((u, i) => { const n = Object.fromEntries(TRUCKS.map((k) => [k, Math.floor(x.n[k] / it.length) + (i < x.n[k] % it.length ? 1 : 0)])); if (TRUCKS.some((k) => n[k])) act(s, "set-up trucks", (g) => E.handOut(g, { id: x.id, to: u.id, trucks: n })); }); continue; }
+      const places = x.use === "air" ? fields.slice(0, 4) : plan.trucks[x.id] || x.hexes, all = Math.max(places.length, Math.ceil((x.n.light + x.n.medium + x.n.heavy) / 40)); if (!places.length) { P.note("due", "set-up trucks", `no place for ${x.id}`); continue; }
+      for (let i = 0; i < all; i++) act(s, "set-up trucks", (g) => E.handOut(g, { id: x.id, to: places[i % places.length], trucks: Object.fromEntries(TRUCKS.map((k) => [k, Math.floor(x.n[k] / all) + (i < x.n[k] % all ? 1 : 0)])) }));
+    }
+    for (const x of E.setupLeft(G(s)).supply.filter((y) => y.kind !== "per_facility")) { const l = x.kind === "air_pool" ? fields.slice(0, 5) : plan.pool[x.id]; if (!l) { P.note("due", "set-up dumps", `no plan for ${x.id} ${x.kind}`); continue; } const real = l.filter((h) => h[0] !== "-");
+      act(s, "set-up dumps", (g) => E.placeDumps(g, x.id, [...real.map((hex, i) => ({ hex, ...Object.fromEntries(SUPPLIES.map((k) => [k, Math.floor(x.n[k] / real.length) + (i < x.n[k] % real.length ? 1 : 0)])) })), ...l.filter((h) => h[0] === "-").map((h) => ({ hex: h.slice(1), dummy: true }))])); }
+  }
   M.setup = (s) => {
     const cw = s === "cw"; act(s, "set-up", (g) => E.setAll(g)); if (E.blankUnits(G(s)).length) act(s, "missing ratings", (g) => E.standIn(g));
+    if (E.setupOf(G(s)).id !== "60") later(s); else {
     const spot = (r) => (r.hexes.length ? (r.hexes.includes("E1829") ? "E1829" : r.hexes[0]) : r.maps === "AB" ? "A4827" : r.maps === "ABC" ? "C4807" : "E3613");
     for (const r of E.setupLeft(G(s)).land) if (r.units.length || r.pick) act(s, "set-up units", (g) => { const row = E.setupRows(g, REF.setup["60"].land).find((x) => x.id === r.id); return E.placeRow(g, r.id, { at: Object.fromEntries(E.setupParts(row).map((p) => [p.key, spot(r)])), pick: r.pick ? r.pick.from.slice(0, r.pick.n) : [] }); });
     const fields = E.fieldList(G(s)), hand = (id, to, trucks) => act(s, "set-up trucks", (g) => E.handOut(g, { id, to, trucks }));
@@ -18,6 +51,7 @@
     const put = (id, list) => act(s, "set-up dumps", (g) => E.placeDumps(g, id, list)), full = (id, hex) => ({ hex, ...REF.setup["60"].supply.find((x) => x.id === id).n }), dummy = (hex) => ({ hex, dummy: true });
     const pool = (id) => { const x = REF.setup["60"].supply.find((y) => y.id === id), f = fields.slice(0, 5); put(id, f.map((hex, i) => ({ hex, ...Object.fromEntries(SUPPLIES.map((k) => [k, Math.floor(x.n[k] / f.length) + (i < x.n[k] % f.length ? 1 : 0)])) }))); };
     if (cw) { put("60-s12", [full("60-s12", "D3705"), dummy("D3710")]); pool("60-s13"); } else { put("60-s6", [full("60-s6", "C4310")]); put("60-s7", [full("60-s7", "C4316")]); put("60-s8", [dummy("C4312"), dummy("C4314")]); pool("60-s9"); }
+    }
     /* Trucks start full (59.45): units take water, ammunition and fuel, convoys mostly water and stores. Men who ride are not left walking. */
     { const g = G(s), own = Object.values(g.units).filter((u) => E.truckTotal(u) > 0 && SUPPLIES.every((k) => !u.cargo[k])), rides = (u) => E.formation(g, [E.topOf(g, u).id]).members.some(E.rides), conv = own.filter((u) => u.cls === "convoy"), rest = own.filter((u) => u.cls !== "convoy" && !rides(u));
       conv.forEach((u, i) => act(s, "set-up loads", (x) => E.loadTrucks(x, [u.id], i % 3 === 2 ? { light: "fuel", medium: "water", heavy: "ammo" } : { light: "fuel", medium: i % 3 ? "stores" : "water", heavy: i % 3 ? "water" : "stores" }))); for (const u of rest) { const lone = E.membersOf(G(s), E.topOf(G(s), u).id).length < 4, odd = rest.indexOf(u) % 2, a = E.loadTrucks(G(s), [u.id], lone ? { light: u.trucks.medium ? "stores" : "water", medium: "water", heavy: "ammo" } : { light: odd ? "water" : "stores", medium: odd ? "ammo" : "water", heavy: "stores" }); if (!a.issues.some((i) => i.level === "cost")) act(s, "set-up loads", () => a); }
@@ -74,9 +108,9 @@
   const far = {}, reach = (h) => P.at(h) >= 0 || (far[h] = far[h] == null ? Math.min(...P.road.map((x) => P.dist(h, x))) : far[h]) <= 9;
   /** What each forward hex lacks for the next Game-Turn: { hex: {ammo, fuel, stores, water} }. */
   function wants(s) {
-    const g = G(s), out = [], front = P.ref.front ? P.at(P.ref.front) : -1, f = E.forecast(g);
+    const g = G(s), out = [], place = (P.ref.front || {})[s], front = place ? P.at(place) : -1, f = E.forecast(g);
     for (const r of f) {
-      if (!r.units || E.endless(g, r.hex) || !reach(r.hex)) continue; const near = (front >= 0 && P.dist(r.hex, P.ref.front) < 14) || r.hex === "A2802", cap = E.capacity(g, r.hex) || { ammo: 1e6, fuel: 1e6, stores: 1e6, water: 1e6 }, k = near ? 3 : 2;
+      if (!r.units || E.endless(g, r.hex) || !reach(r.hex)) continue; const near = (front >= 0 && P.dist(r.hex, place) < 14) || r.hex === "A2802", cap = E.capacity(g, r.hex) || { ammo: 1e6, fuel: 1e6, stores: 1e6, water: 1e6 }, k = near ? 3 : 2;
       const goal = { stores: r.stores.have === Infinity ? 0 : k * r.stores.need, water: r.water.have === Infinity ? 0 : 3 * r.water.all, fuel: (near ? 3 : 0.5) * r.fuel.full, ammo: near ? 60 * Math.min(12, r.units) : 60 }, have = { stores: r.stores.have, water: r.water.have, fuel: r.fuel.have, ammo: r.ammo }, lack = {};
       { const idle = (P.camps(s).get(r.hex) || []).filter((u) => u.cls === "convoy" && u.fuel + u.cargo.fuel < 8 * E.truckTotal(u)); goal.fuel += 12 * sum(idle, E.truckTotal); goal.water += 4 * sum(idle, E.truckTotal); } for (const x of SUPPLIES) { const held = Number((g.stocks[r.hex] || {})[x]) || 0; lack[x] = Math.max(0, Math.min(Math.ceil(goal[x] - have[x]), cap[x] - held)); }
       if (SUPPLIES.some((x) => lack[x] > 20)) out.push({ hex: r.hex, lack, near, short: Math.max(...["stores", "water", "fuel"].map((x) => (goal[x] ? lack[x] / goal[x] : 0))) + (near ? 1 : 0) });

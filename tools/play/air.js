@@ -18,7 +18,7 @@
   }
   const sizeFor = (g, nat, base) => E.squadSize(g, { nat, base }).all;
   M.setup = (s) => {
-    const g = G(s), rows = E.openForce(g, "60").rows.map((x) => ({ ...x })), crews = E.openForce(g, "60").crews, list = [];
+    const g = G(s), rows = E.openForce(g, E.setupOf(g).id).rows.map((x) => ({ ...x })), crews = E.openForce(g, E.setupOf(g).id).crews, list = [];
     for (const r of rows.sort((a, b) => b.n - a.n)) {
       const nat = plane(r.t).nat, role = roleOf(r.t), boat = !!plane(r.t).boat, malta = r.where === "Malta", most = nat === "cw" && !boat ? 12 : sizeFor(g, nat, "C4807");
       for (let n = r.n, fit = r.fit; n > 0;) { const part = Math.min(n, most), ok = Math.min(fit, part), q = list.find((x) => x.role === role && x.boat === boat && x.malta === malta && x.nat === nat && !boat && part < most && x.n + part <= most) || list[list.push({ role, boat, malta, nat, n: 0, rows: [] }) - 1]; q.n += part; q.rows.push({ t: r.t, n: part, fit: ok }); n -= part; fit -= ok; }
@@ -30,7 +30,7 @@
       const id = newSquad(s, { nat: q.nat, role: q.role, base, boat: q.boat, sgsu: kindOf(base) !== "malta", start: true }); if (!id) continue;
       for (const r of q.rows) act(s, "planes at the start", (x) => { const w = wish(E.air(x).sq[id], r.t); return E.addPlanes(x, { sq: id, t: r.t, n: r.n, fit: r.fit, mode: "start", row: w.row, load: q.role === "bomber" ? w.load : "", as: "" }); });
     }
-    for (const r of E.openForce(G(s), "60").rows) check("set-up air", r.placed === r.n, `${r.t}: ${r.placed} of ${r.n} placed`);
+    for (const r of E.openForce(G(s), E.setupOf(G(s)).id).rows) check("set-up air", r.placed === r.n, `${r.t}: ${r.placed} of ${r.n} placed`);
     for (const c of crews) for (const [r, n] of Object.entries(c.pilots)) if (n) act(s, "pilots at the start", (x) => E.addPilots(x, { n, r: +r, nat: c.nat })); post(s);
   };
   /** Which line of the chart a plane is readied on, and what it carries. */
@@ -168,7 +168,7 @@
     if (what === "recon") return stacks.filter((x) => !town(x)); if (what === "bUnits") return stacks.filter((x) => !town(x) || lv(x) <= 1); if (["sInf", "sTanks"].includes(what)) return stacks.filter((x) => !town(x) && E.hitTargets(h, what, x).length); if (what === "bFlak") return stacks.filter((x) => E.ourGuns(h, x).some((y) => !y.only) && !(town(x) && lv(x) >= 3));
     if (what === "bTrucks" || what === "sTrucks") return [...P.camps(o).keys()].filter((x) => (town(x) ? what[0] === "b" && !lv(x) : true) && E.hitTargets(h, what, x).some(E.isConvoy)); if (what === "bDump" || what === "sDump") return Object.keys(h.stocks).concat(Object.keys(h.places || {}).filter((x) => h.places[x].dump === "dummy")).filter((x) => validHex(x) && !E.endless(h, x) && !(town(x) && (what[0] === "s" || lv(x) >= 3)) && (E.placeAt(h, x).dump === "dummy" || (E.isDump(h, x) && SUPPLIES.some((k) => (h.stocks[x] || {})[k] > 20))));
     if (what === "bField" || what === "sPlanes") return [...new Set(E.squads(h).flatMap((q) => q.lots.filter((l) => !l.out && !plane(l.t).boat).map((l) => l.at)))].filter((x) => (validHex(x) ? E.airField(h, x, false) && !(town(x) && what[0] === "s") : what === "bField" && s === "cw" && kindOf(x) === "box"));
-    if (what === "bFort") return stacks.filter((x) => E.fortAt(h, x).level > 0 && (!night || town(x)) && (E.air(g).bombed || {})[x] !== E.stageKey(g)); if (what === "bRoad") { const i = P.at(P.ref.front || "C4021"), d = s === "cw" ? -1 : 1; return i < 0 ? [] : [4, 7, 10].map((n) => P.road[i + d * n]).filter((x) => x && !P.fighters(s).has(x) && E.worksAt(h, x).road !== "cut" && !E.airField(h, x, false)); }
+    if (what === "bFort") return stacks.filter((x) => E.fortAt(h, x).level > 0 && (!night || town(x)) && (E.air(g).bombed || {})[x] !== E.stageKey(g)); if (what === "bRoad") { const i = P.at((P.ref.front || {})[s] || "C4021"), d = s === "cw" ? -1 : 1; return i < 0 ? [] : [4, 7, 10].map((n) => P.road[i + d * n]).filter((x) => x && !P.fighters(s).has(x) && E.worksAt(h, x).road !== "cut" && !E.airField(h, x, false)); }
     if (what === "bPort" || what === "bMine") return [...portHex(h, o).map((p) => p.hex), ...(what === "bPort" && s === "cw" ? ["Tripoli", ...(night ? [] : ["Tunis"])] : [])]; if (what === "sPort") return portHex(h, o).map((p) => p.hex).filter((x) => !town(x)); if (what === "bShips") return s === "ax" ? [...new Set(ALEX.concat("Valetta").filter((x) => E.fleetAt(h, x).length))] : [];
     if (what === "sPipe") return Object.entries(h.places || {}).filter(([, p]) => p.pipe === "pipe").map(([x]) => x); return [];
   }
@@ -299,7 +299,7 @@
   /** One raid with its cover, or null when nothing can fly it. */
   function raid(s, name, used) {
     const g = G(s), what = REAL[name] || name, night = /^n[A-Z]/.test(name) || (name === "malta" && g.gt % 2 === 0), pool = name === "malta" ? (x) => kindOf(x.l.at) === "malta" && !x.s.lots.some((l) => l.usedGt === g.gt) : keep, line = name === "rail" ? "rail" : "road"; let list = name === "malta" ? ["Tripoli"] : name === "off" ? OFF.filter((k) => E.planesAt(G("cw"), k)) : name === "rail" ? (g.gt % 3 ? [] : P.RAIL.slice(2, 5)) : targets(s, what, night);
-    list = list.filter((h) => !used.has(h) && !storm(g, h) && !(what === "recon" && storm(G(foe(s)), h))); const front = P.ref.front || (s === "cw" ? "C4321" : "D3714"), near = (h) => (validHex(h) ? P.dist(h, front) : 60); list = list.sort((a, b) => near(a) - near(b)).slice(0, 6); for (let i = list.length; i > 1; i--) { const j = Math.floor(P.rand() * i); [list[i - 1], list[j]] = [list[j], list[i - 1]]; }
+    list = list.filter((h) => !used.has(h) && !storm(g, h) && !(what === "recon" && storm(G(foe(s)), h))); const front = (P.ref.front || {})[s] || (s === "cw" ? "C4321" : "D3714"), near = (h) => (validHex(h) ? P.dist(h, front) : 60); list = list.sort((a, b) => near(a) - near(b)).slice(0, 6); for (let i = list.length; i > 1; i--) { const j = Math.floor(P.rand() * i); [list[i - 1], list[j]] = [list[j], list[i - 1]]; }
     for (const to of list.slice(0, 4)) {
       const n = what === "recon" ? 1 + Math.floor(P.rand() * 8) : what === "bMine" ? 12 : 6 + 3 * Math.floor(P.rand() * 5), id = send(s, what, to, { n, min: what === "bMine" ? 6 : 1, night, coast: true, pool }); if (!id) continue; used.add(to); const pkg = { s, to, night, what, line, main: id, ids: [id], guns: [] };
       if (what === "bPort" && !night && validHex(to) && !city(g, to)) { const x = send(s, "sPort", to, { n: 4 }); if (x) { pkg.ids.push(x); pkg.guns.push(x); } } if (what !== "recon" && !night && P.rand() < 0.35) { const x = send(s, "flak", to, { n: 6, min: 3 }); if (x) pkg.ids.push(x); } if (P.rand() < 0.65) { const x = send(s, "capD", to, { n: 3 + Math.floor(P.rand() * 5), night }); if (x) pkg.ids.push(x); } return pkg;

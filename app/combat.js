@@ -416,5 +416,5 @@
   /** A new Combat Segment: pins end and the CP of the fighting start again (11.25, 12.44). */
   function newSegment(n) { for (const u of Object.values(n.units)) { delete u.stage.seg; delete u.stage.pin; delete u.stage.segBy; delete u.stage.shot; } }
 
-  Object.assign(E, { oneFire, newFight, ratingsOf, ours, theirs, beyond, foeList, classOf, barrage, barrageLabel, armor, assault, reach, removed, recordFight, newSegment, columnOdds, moraleOdds, sizeOf, shellOf, rommelIn, assaultColumns: C.assault, unitsIn });
+  Object.assign(E, { oneFire, ammoRate, newFight, ratingsOf, ours, theirs, beyond, foeList, classOf, barrage, barrageLabel, armor, assault, reach, removed, recordFight, newSegment, columnOdds, moraleOdds, sizeOf, shellOf, rommelIn, assaultColumns: C.assault, unitsIn });
 })(typeof window !== "undefined" ? window : globalThis);

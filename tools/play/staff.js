@@ -252,7 +252,7 @@
     const was = E.workCpa(g, ids[0]); if (act("ax", "Rommel stays with units", (n) => E.rommelWith(n, ids)) && was != null) { ref().withHim = ids[0]; const now = E.workCpa(G("ax"), ids[0]); check("Rommel", now === was + 5, `CPA ${was} becomes ${now} with Rommel (31.0: +5)`); }
   }
   function rommelMoves() {
-    const g = G("ax"); if (!E.rommelDue(g) || E.guideOf(g).awayAt === g.gt) return; const him = ref().withHim && g.units[ref().withHim]; ref().withHim = ""; const list = german(g), front = P.ref.front || "C4807", to = him && him.stage.rommel ? hexOf(g, him) : list.length ? hexOf(g, list.sort((a, b) => P.dist(hexOf(g, a), front) - P.dist(hexOf(g, b), front))[0]) : "", from = E.rommelHex(g);
+    const g = G("ax"); if (!E.rommelDue(g) || E.guideOf(g).awayAt === g.gt) return; const him = ref().withHim && g.units[ref().withHim]; ref().withHim = ""; const list = german(g), front = (P.ref.front || {}).ax || "C4807", to = him && him.stage.rommel ? hexOf(g, him) : list.length ? hexOf(g, list.sort((a, b) => P.dist(hexOf(g, a), front) - P.dist(hexOf(g, b), front))[0]) : "", from = E.rommelHex(g);
     if (!from) { act("ax", "Rommel arrives", (n) => E.moveRommel(n, { hex: to || "A2802", cp: 0 })); return; } if (!to || to === from) return; const way = P.way(from, to), cp = sum(way, (x) => (x[1] ? 0.5 : 2)), k = way.length; let i = k; if (cp > 60) { let left = 60; i = 0; for (const x of way) { left -= x[1] ? 0.5 : 2; if (left < 0) break; i++; } }
     if (i) act("ax", "Rommel moves", (n) => E.moveRommel(n, { hex: way[i - 1][0], cp: Math.ceil(sum(way.slice(0, i), (x) => (x[1] ? 0.5 : 2))) }));
   }
@@ -275,7 +275,7 @@
   /* ---------- towing and repair ---------- */
   function squads(s) {
     const g = G(s), due = s === "cw" ? g.gt * 10 + g.ops >= 292 : g.gt * 10 + g.ops >= 243, have = Object.values(g.units).filter((u) => u.cls === "squad").length; if (!due || have >= (s === "cw" ? 3 : 1)) return; const name = s === "ax" ? "Mobile Tank Repair Squad" : ["A", "B", "C"].map((x) => `Tank Delivery Squadron ${x}`).find((x) => !byName(s, x));
-    act(s, "tank delivery squadron", (n) => E.addSquad(n, { name, hex: s === "cw" ? "E1830" : [...P.fighters(s).keys()].sort((a, b) => P.dist(a, P.ref.front || "C4807") - P.dist(b, P.ref.front || "C4807"))[0] || "A4827" }));
+    act(s, "tank delivery squadron", (n) => E.addSquad(n, { name, hex: s === "cw" ? "E1830" : [...P.fighters(s).keys()].sort((a, b) => P.dist(a, (P.ref.front || {})[s] || "C4807") - P.dist(b, (P.ref.front || {})[s] || "C4807"))[0] || "A4827" }));
   }
   M.repair = (s) => {
     const z = P.zoc(s); squads(s); let k = 0; const held = P.camps(s), inZoc = (h) => z.zoc.has(h) && !(held.get(h) || []).some((u) => E.isCombat(u)), key = E.stageKey(G(s));

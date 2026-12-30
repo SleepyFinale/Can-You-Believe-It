@@ -23,7 +23,7 @@
 
   /* ---------- doing things ---------- */
   /** Run something that must not throw. */
-  P.safe = (what, fn, side = P.now) => { const was = P.now; P.now = side; try { return fn(); } catch (e) { P.note("throw", what, e.message, String(e.stack || "").split("\n").slice(1, 5).join(" < ")); return undefined; } finally { P.now = was; } };
+  P.safe = (what, fn, side = P.now) => { const was = P.now; P.now = side; try { return fn(); } catch (e) { P.note("throw", what, e.message, String(e.stack || "").split("\n").slice(1, 9).join(" < ")); return undefined; } finally { P.now = was; } };
   /** What stands in the way of an action, without doing it. */
   P.why = (a, levels = ["stop", "illegal"]) => a.issues.filter((i) => levels.includes(i.level)).map((i) => i.text);
   /** Play an action for one side. `make(game)` returns it. Refused or illegal actions are written down, not played.
@@ -51,7 +51,7 @@
     if (bad(u.fuel)) no(`fuel = ${u.fuel}`); else if (u.fuel > E.tankCapacity(u, g.rulings) + 1e-6) no("more fuel than the tanks hold");
     for (const x of u.groups) if (bad(x.toe)) no(`TOE = ${x.toe}`); if (!Number.isFinite(u.coh)) no(`cohesion = ${u.coh}`);
     if (u.parent && !g.units[u.parent]) no("attached to a unit that is gone"); if (u.hex && !validHex(normHex(u.hex))) no(`hex = ${u.hex}`);
-    if (E.truckLoad(u.cargo, u.trucks) > 1 + 1e-6 && E.SUPPLIES.some((s) => u.cargo[s] > 0)) no("carries more than its trucks can hold");
+    if (E.truckTotal(u) && E.loadOf({ ...u, cargo: { ...u.cargo, ammo: Math.max(0, (u.cargo.ammo || 0) - E.oneFire(u)) } }, undefined) > 1 + 1e-6 && E.SUPPLIES.some((s) => u.cargo[s] > 0)) no("carries more than its trucks can hold");
     if (u.max > 0 && E.ownStrength(u) > Math.max(u.max, E.sum(((REF.units[u.ref] || {}).groups || []), (x) => x.toe)) + 1e-6) no("over its maximum strength");
   }
   P.check = (side, what) => {
@@ -93,6 +93,10 @@
   P.fighters = (side) => { const g = P[side], m = new Map(); for (const u of Object.values(g.units)) if (E.isCombat(u) && !u.rp && E.toeOf(u) > 0) { const h = top(g, u); if (validHex(h)) m.set(h, [...(m.get(h) || []), u]); } return m; };
   /** Hexes the enemy controls: next to his combat units. */
   P.zoc = (side) => { const out = new Set(), foe = P.fighters(other(side)); for (const h of foe.keys()) for (const x of P.near(h)) out.add(x); return { hold: new Set(foe.keys()), zoc: out, game: P[side] }; };
+  /** The same by the rules (10.1): only a hex that does exert a Zone of Control, and only where it reaches. Kept until the enemy's game changes. */
+  const zones = new WeakMap();
+  P.zoneOf = (side, h) => { const g = P[side]; if (!zones.has(g)) zones.set(g, new Map()); const m = zones.get(g); if (!m.has(h)) m.set(h, MAP.zone(g, h)); return m.get(h); };
+  P.trueZoc = (side) => { const foe = other(side), hold = new Set(P.fighters(foe).keys()), zoc = new Set(); for (const h of hold) for (const x of P.zoneOf(foe, h).into) zoc.add(x); return { hold, zoc, game: P[side] }; };
   const city = (h) => E.placeAt(P.cw, h).kind === "city";
   const steps = (list, z) => MAP.joined(list.map(([hex, , was]) => ({ ...MAP.stepOn((z && z.game) || P.cw, was, hex), zoc: z ? z.zoc.has(hex) : false })));
   P.steps = steps;
@@ -110,9 +114,10 @@
   };
 
   /* ---------- running ---------- */
-  P.start = (seed) => {
-    P.reseed(seed); P.found = {}; P.stats = {}; P.diary = []; P.ref = {};
-    for (const s of SIDES) { const g = E.newGame({ id: `play-${s}`, name: `Playthrough ${s}`, side: s, gt: 1, ops: 1 }); g.scenario = "campaign"; P[s] = g; }
+  P.start = (seed, scenario = "campaign") => {
+    const first = REF.scenarios.find((x) => x.id === scenario);
+    P.reseed(seed); P.found = {}; P.stats = {}; P.diary = []; P.ref = {}; P.ref.wins = first.group === "62" ? "cw" : first.group === "60" ? undefined : "ax";
+    for (const s of SIDES) { const g = E.newGame({ id: `play-${s}`, name: `Playthrough ${s}`, side: s, gt: first.gt, ops: first.ops }); g.scenario = scenario; P[s] = g; }
     for (const m of P.modules) if (m.setup) for (const s of SIDES) P.safe(`set-up ${m.name}`, () => m.setup(s), s);
   };
   /** One Operations Stage for both players, in the order of the rules. Modules hook in by phase. */

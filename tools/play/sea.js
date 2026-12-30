@@ -12,9 +12,9 @@
 
   /* ---------- before play ---------- */
   M.setup = (s) => {
-    if (s === "ax") { for (const gt of [1, 2]) plan(gt, true); act(s, "place a coastal ship", (g) => E.placeShip(g, "A", "Tripoli")); return; }
+    if (s === "ax") { { const g0 = G("ax"); for (const gt of g0.ops === 3 ? [g0.gt + 1, g0.gt + 2] : [g0.gt, g0.gt + 1]) plan(gt, true); } act(s, "place a coastal ship", (g) => E.placeShip(g, "A", "Tripoli")); return; }
     act(s, "Malta at the start", (g) => E.setMalta(g, { lv: { Luqa: 2, Takali: 1, "Hal Far": 1, Kalafrana: 1, Safi: 0, Valetta: 0 }, aa: { Luqa: 9, Takali: 4, "Hal Far": 4 } }));
-    act(s, "the fleet at the start", (g) => E.setFleet(g, "60", { ...E.openFleet(g, "60"), Dido: "Valetta", Lance: "Valetta", Jervis: "Valetta" }));
+    act(s, "the fleet at the start", (g) => { const id = E.setupOf(g).id; return E.setFleet(g, id, { ...E.openFleet(g, id), ...(id === "63" ? {} : { Dido: "Valetta", Lance: "Valetta", Jervis: "Valetta" }) }); });
   };
 
   /* ---------- ports ---------- */

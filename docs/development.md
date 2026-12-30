@@ -76,6 +76,42 @@ python tools/play/run_play.py --to 12 --seed 1
 
 The players are simple. They exercise the rules; they do not play well.
 
+## The computer player
+
+`tools/play/strong.js` is a player that tries to win. `simple` is the player described above. Let them play each other:
+
+```console
+python tools/play/arena.py --cw strong --ax simple --scenario graziani --seeds 1-4
+```
+
+| Option | Meaning |
+| --- | --- |
+| `--cw`, `--ax` | `strong` or `simple`. Settings can follow: `strong:{"risk":0.5}` |
+| `--scenario NAME` | `graziani`, `italian-campaign`, `race-for-tobruk`, `crusader`, `last-chance`, `long-retreat`, `campaign` or `desert-fox-campaign` |
+| `--seeds 1-4` | One game for each number. The same number gives the same dice and the same game. |
+| `--to N` | Stop after this Game-Turn |
+| `--threads N` | Games at the same time. Each needs a processor core. |
+| `--diary` | Print what happened and what the strong player planned |
+| `--out FILE` | Add each result to this file as a line of JSON |
+
+The margin is the Commonwealth's Victory Points less the Axis's. A place whose garrison fails the supply test counts for a quarter, so that a game cut short still says something.
+
+Unused Replacement Points and voluntary withdrawals are left out of the margin. In the campaigns a game also ends at once when a side meets its automatic victory (64.71, 64.72), and the margin then gets 1000 more. That check is simpler than the rule: a dump within reach by road is taken to be in supply, and Axis units still in Tripoli do not count.
+
+A whole campaign took 50 to 75 minutes with 15 games at the same time.
+
+In each Operations Stage the strong player:
+
+1. Estimates each enemy stack from the counters on the map and their printed strength. It is told the types of unit in a hex after assaulting it, and a Zone of Control when it enters or stands next to one. It must not read anything else from the other side's game (`P[other]`).
+2. Chooses an objective by its worth, its distance and the odds near it, and leaves garrisons. In the campaigns the Axis also wants Alexandria and Cairo.
+3. Works out the expected result of possible assaults with the app's own combat tables, and picks the best ones.
+4. Moves everybody else towards the objective, weighing distance against danger and thirst, and surrounds it when the odds are good.
+5. Sends convoys to whoever is worth most and lacks most, and lays dumps behind the advance.
+
+It does not look ahead by playing the game forward, and it leaves the air, the sea, repairs and patrols to the simple player's routines.
+
+The numbers it weighs things by are in `DEF` at the top of the file. `python tools/play/tune.py` looks for better ones by self-play and takes hours. Measure a change on seeds that were not used to find it, from both seats.
+
 ## Data
 
 After changing anything in `data/`, build the reference file again:

@@ -124,9 +124,9 @@
   P.PHASES = ["turn", "weather", "organize", "sea", "air", "land", "trucks", "rail", "repair", "patrol", "close"];
   P.stage = () => {
     for (const ph of P.PHASES) for (const m of P.modules) if (m[ph]) {
-      if (m.both && m.both.includes(ph)) P.safe(`${m.name} ${ph}`, () => m[ph](), "cw"); else for (const s of P.order()) P.safe(`${m.name} ${ph}`, () => m[ph](s, other(s)), s);
+      if (m.both && m.both.includes(ph)) P.safe(`${m.name} ${ph}`, () => m[ph](), "cw"); else for (const s of P.order()) P.safe(`${m.name} ${ph}`, () => { const b = (P.brains || {})[s], own = b && b[`${m.name}.${ph}`]; if (own) own.call(b, () => m[ph](s, other(s))); else m[ph](s, other(s)); }, s);
     }
-    for (const s of SIDES) { P.leftover(s); if (P[s].ops === 3) P.audit(s); if (P[s].gt === 111 && P[s].ops === 3) { P.ref.over = true; continue; } P.safe("end of stage", () => { P[s] = E.trimLog(E.endStage(P[s]), 1); const l = P[s].log; if (l.length > 400) P[s].log = l.slice(-200); }, s); }
+    for (const s of SIDES) { if (!P.fast) { P.leftover(s); if (P[s].ops === 3) P.audit(s); } if (P[s].gt === 111 && P[s].ops === 3) { P.ref.over = true; continue; } P.safe("end of stage", () => { P[s] = E.trimLog(E.endStage(P[s]), 1); const l = P[s].log; if (l.length > 400) P[s].log = l.slice(-200); }, s); }
     if (P.cw.gt !== P.ax.gt || P.cw.ops !== P.ax.ops) P.note("check", "clock", "the two games are in different stages");
   };
   P.order = () => (P.ref.first === "ax" ? ["ax", "cw"] : ["cw", "ax"]);

@@ -8,7 +8,7 @@
   const STAY = /garrison|coastal|\bCD\b|territorial|oasis|gaf\b|carabin|static|depot|\bAA\b|anti-air/i, spent = (u) => u.stage.own + u.stage.enemy, isTop = (g, u) => !u.parent || !g.units[u.parent];
   const idx = (h) => { if (P.at(h) >= 0) return P.at(h); let best = 0, d = 1e9; P.road.forEach((x, i) => { const n = P.dist(h, x); if (n < d) { d = n; best = i; } }); return best; };
   const tops = (s, h) => { const g = G(s); return Object.values(g.units).filter((u) => isTop(g, u) && normHex(u.hex) === h && u.cls !== "convoy" && u.cls !== "squad"); };
-  const sp = (g, u) => E.spOf(g, u);
+  const sp = (g, u) => E.spOf(g, u), brain = (s) => (P.brains || {})[s];
 
   /** A formation too large for the road is split into its brigades; the pages charge 1 CP each. */
   M.split = (s, u) => {
@@ -74,7 +74,7 @@
     const terrain = E.map.groundAt(T), f = E.fortAt(G(o), T), pairs = from.map((h) => E.map.crossing(h, T));
     return { terrain, fort: terrain === "major_city" && !f.city ? 2 : f.level || 0, sides: [...new Set(pairs.flatMap((x) => x.sides))], road: pairs.some((x) => x.road || x.track), mines: E.worksAt(G(o), T).mine === "real" };
   }
-  let field = null;                                                  // the ground of the fight now being played
+  M.ground = ground; let field = null;                                                  // the ground of the fight now being played
   const base = (kind, role, dir, hexes) => ({ ...E.newFight(), ...(field ? { terrain: field.terrain, fort: field.fort, ...(kind === "barrage" ? {} : { sides: field.sides, road: field.road, mines: field.mines }) } : {}), kind, role, dir, hexes: Object.fromEntries(hexes.map((h) => [h, true])), after: "contact" });
   /** Vehicles may not assault into a salt marsh or up an escarpment (15.34). */
   const climbs = (x) => !field || x.u.mob === "camel" || (x.u.mob === "foot" && !x.rides) || !(field.terrain === "salt_marsh" || field.sides.includes("up_escarpment"));
@@ -88,21 +88,24 @@
   const record = (s, what, f) => act(s, what, (g) => E.recordFight(g, f));
   const ammo = (g, h) => E.have(g, h, "ammo") + sum(E.unitsIn(g, h), (u) => Number(u.cargo.ammo) || 0);
   /** Cut what is used down to what the ammunition allows. */
-  function afford(g, kind, list) { const left = new Map(), out = []; for (const x of list) { if (!left.has(x.hex)) left.set(x.hex, ammo(g, x.hex)); const rate = E.ammoRate(kind, x.key, `${x.u.name} ${x.g.w ? REF.weapons[x.g.w].name : ""}`), fixed = kind === "barrage" ? ((REF.units[x.u.ref] || {}).land || {})[x.g.w] : 0, n = Math.min(Math.floor(fixed ? Math.min(fixed, x.g.toe) : x.g.toe), Math.floor(left.get(x.hex) / rate)); if (n > 0) { left.set(x.hex, left.get(x.hex) - n * rate); out.push({ ...x, used: n }); } } return out; }
+  function afford(g, kind, list, keep) { const left = new Map(), out = []; for (const x of list) { if (!left.has(x.hex)) left.set(x.hex, Math.max(0, ammo(g, x.hex) - ((keep && keep.get(x.hex)) || 0))); const rate = E.ammoRate(kind, x.key, `${x.u.name} ${x.g.w ? REF.weapons[x.g.w].name : ""}`), fixed = kind === "barrage" ? ((REF.units[x.u.ref] || {}).land || {})[x.g.w] : 0, n = Math.min(Math.floor(fixed ? Math.min(fixed, x.g.toe) : x.g.toe), Math.floor(left.get(x.hex) / rate)); if (n > 0) { left.set(x.hex, left.get(x.hex) - n * rate); out.push({ ...x, used: n }); } } return out; }
 
-  function shell(s, from, T) {
-    const o = other(s), f = base("barrage", "att", "out", from), list = afford(G(s), "barrage", rows(G(s), f).filter((x) => x.u.stage.aim !== "ship" && !E.airPinned(G(s), x.u, "own") && spent(x.u) + 5 <= (E.workCpa(G(s), E.topOf(G(s), x.u).id) || 0) * 1.5)); if (!list.length) return;
+  /** Ammunition each hex must keep back so that the troops of a planned assault can still fire in it. */
+  const kept = (s, from, T, may) => { const m = new Map(); for (const x of rows(G(s), base("assault", "att", "out", from))) if (may(x) && climbs(x) && ["infantry", "engineer", "tank", "recce"].includes(x.cat)) m.set(x.hex, (m.get(x.hex) || 0) + Math.floor(x.g.toe) * E.ammoRate("assault", x.key, `${x.u.name} ${x.g.w ? REF.weapons[x.g.w].name : ""}`)); return m; };
+
+  function shell(s, from, T, may = () => true, keep) {
+    const o = other(s), f = base("barrage", "att", "out", from), list = afford(G(s), "barrage", rows(G(s), f).filter((x) => may(x) && x.u.stage.aim !== "ship" && !E.airPinned(G(s), x.u, "own") && spent(x.u) + 5 <= (E.workCpa(G(s), E.topOf(G(s), x.u).id) || 0) * 1.5), keep); if (!list.length) return;
     const byHex = new Set(list.map((x) => x.hex)), italian = list.some((x) => x.u.nat === "Italian"), use = italian && byHex.size > 1 ? list.filter((x) => x.hex === list[0].hex) : list;
-    const victims = E.unitsIn(G(o), T).filter((u) => E.toeOf(u) > 0 && !u.rp); if (!victims.length) return; const v = P.pick(victims), cls = E.classOf(G(o), v.id), roll = P.d66(), truckRoll = P.d66();
+    const victims = E.unitsIn(G(o), T).filter((u) => E.toeOf(u) > 0 && !u.rp); if (!victims.length) return; const v = (brain(s) && brain(s).victim ? brain(s).victim(victims.map((u) => ({ id: u.id, cls: E.classOf(G(o), u.id) })), use, T) : null) || P.pick(victims), cls = E.classOf(G(o), v.id), roll = P.d66(), truckRoll = P.d66();
     Object.assign(f, { use: useOf(use), hexes: Object.fromEntries([...new Set(use.map((x) => x.hex))].map((h) => [h, true])), target: cls, at: T, roll, truckRoll }); const a = record(s, "barrage", f); if (!a) return;
     const d = { ...base("barrage", "def", "in", [T]), extra: E.beyond(G(s), f), foe: foeOf(use), unit: v.id, roll, truckRoll }, rd = E.barrage(G(o), d); same("barrage", a.r.result, rd.result, `${cls} raw ${a.r.raw} / ${rd.raw}`);
     if (rd.result) d.lose = lose(G(o), d, rd.result.toe, "toe"); record(o, "barrage suffered", d);
   }
-  function tanks(s, from, T) {
+  function tanks(s, from, T, may = () => true, keep) {
     const o = other(s), has = (g, hx) => E.unitsIn(g, hx).some((u) => u.groups.some((x) => x.toe > 0 && ((E.ratingsOf(x.w || u.code || "", g.gt, g.rulings, false) || {}).prot != null)));
     /* Fire is barred only across the hexsides that bar it (14.34): the other hexes still fight. */
-    const whole = field, open = field ? from.filter((h) => { field = ground(o, [h], T); try { return !E.armor(G(s), base("armor", "att", "out", [h])).barred.length; } finally { field = whole; } }) : from; if (!open.length) return; if (field && open.length < from.length) { field = ground(o, open, T); try { return tanks(s, open, T); } finally { field = whole; } }
-    const go = (who, role, hexes, foe) => { const f = base("armor", role, "out", hexes); if (E.armor(G(who), f).barred.length) return null; const l = rows(G(who), f).filter((x) => x.cat !== "infantry" && !(role === "att" && ["tank", "recce"].includes(x.cat) && !(x.u.fuel > 0) && !E.have(G(who), x.hex, "fuel"))); if (!l.length) return null; const list = afford(G(who), "armor", l); if (!list.length) return null; f.use = useOf(list); f.roll = P.d66(); return { f, list, foe }; };
+    const whole = field, open = field ? from.filter((h) => { field = ground(o, [h], T); try { return !E.armor(G(s), base("armor", "att", "out", [h])).barred.length; } finally { field = whole; } }) : from; if (!open.length) return; if (field && open.length < from.length) { field = ground(o, open, T); try { return tanks(s, open, T, may, keep); } finally { field = whole; } }
+    const go = (who, role, hexes, foe) => { const f = base("armor", role, "out", hexes); if (E.armor(G(who), f).barred.length) return null; const l = rows(G(who), f).filter((x) => x.cat !== "infantry" && (who === s ? may(x) : !brain(o) || !brain(o).fires || brain(o).fires(x, T)) && !(role === "att" && ["tank", "recce"].includes(x.cat) && !(x.u.fuel > 0) && !E.have(G(who), x.hex, "fuel"))); if (!l.length) return null; const list = afford(G(who), "armor", l, who === s ? keep : null); if (!list.length) return null; f.use = useOf(list); f.roll = P.d66(); return { f, list, foe }; };
     const A = has(G(o), T) ? go(s, "att", from, T) : null, D = from.some((h) => has(G(s), h)) ? go(o, "def", [T], from) : null;
     for (const [me, x] of [[s, A], [o, D]]) if (x) {                                                // both fire at once: work both out first
       const you = other(me); x.r = E.armor(G(me), x.f); x.d = { ...base("armor", me === s ? "def" : "att", "in", me === s ? [T] : from.filter((h) => has(G(s), h))), extra: E.beyond(G(me), x.f), foe: foeOf(x.list), roll: x.f.roll }; const rd = E.armor(G(you), x.d); same("anti-armor fire", x.r.result, rd.result, `raw ${x.r.raw} / ${rd.raw}: ${x.list.map((y) => `${y.u.name} ${y.key} ${y.used}x${y.rate}`).join(", ")}`); x.d.lose = lose(G(you), x.d, rd.result || 0, "armor");
@@ -111,10 +114,10 @@
   }
   const odds = (s, from, T) => { const o = other(s), a = base("assault", "att", "out", from), d = base("assault", "def", "out", [T]); return [sum(rows(G(s), a), (x) => x.g.toe * x.rate), sum(rows(G(o), d), (x) => x.g.toe * x.rate)]; };
 
-  function assault(s, from, T) {
+  function assault(s, from, T, may = () => true) {
     /* Vehicles cannot attack up an escarpment (15.34). When some come another way, the hexes below it stay out of the assault. */
-    if (field && from.length > 1) { const flat = from.filter((h) => !ground(other(s), [h], T).sides.includes("up_escarpment")); if (flat.length && flat.length < from.length) { const whole = field; field = ground(other(s), flat, T); const motor = rows(G(s), base("assault", "att", "out", flat)).some((x) => !(x.u.mob === "foot" && !x.rides) && x.u.mob !== "camel"); if (motor) from = flat; else field = whole; } }
-    const o = other(s), f = base("assault", "att", "out", from), all = rows(G(s), f).filter((x) => { const c = E.workCpa(G(s), E.topOf(G(s), x.u).id) || 0; return climbs(x) && spent(x.u) + 5 <= c * 1.5 && !x.u.flags.noWater && x.u.stage.flown !== "lift" && (x.u.flags.release === "none" || !(x.u.stage.assaults > 0 || (x.u.flags.release === "II" && x.u.stage.probes))) && !x.u.stage.reserve && !E.airPinned(G(s), x.u, "own") && !x.u.rp && !(x.u.stage.assaults > 0); });
+    if (field && from.length > 1) { const flat = from.filter((h) => !ground(other(s), [h], T).sides.includes("up_escarpment")); if (flat.length && flat.length < from.length) { const whole = field; field = ground(other(s), flat, T); const motor = rows(G(s), base("assault", "att", "out", flat)).some((x) => may(x) && !(x.u.mob === "foot" && !x.rides) && x.u.mob !== "camel"); if (motor) from = flat; else field = whole; } }
+    const o = other(s), f = base("assault", "att", "out", from), all = rows(G(s), f).filter((x) => { const c = E.workCpa(G(s), E.topOf(G(s), x.u).id) || 0; return may(x) && climbs(x) && spent(x.u) + 5 <= c * 1.5 && !x.u.flags.noWater && x.u.stage.flown !== "lift" && (x.u.flags.release === "none" || !(x.u.stage.assaults > 0 || (x.u.flags.release === "II" && x.u.stage.probes))) && !x.u.stage.reserve && !E.airPinned(G(s), x.u, "own") && !x.u.rp && (!!brain(s) || !(x.u.stage.assaults > 0)); });
     const dry = (x) => (x.cat === "tank" || x.cat === "recce" || x.rides) && !(x.u.fuel > 0) && !E.have(G(s), x.hex, "fuel"), fresh = all.filter((x) => !shot(x) && !dry(x)), list = afford(G(s), "assault", fresh); if (!list.length) { P.count(`assault not possible: ${!all.length ? "nobody may" : !fresh.length ? "all have fired or are dry" : "no ammunition"}`); return null; }
     const dd = base("assault", "def", "out", [T]), dl = rows(G(o), dd).filter((x) => !shot(x)), dlist = afford(G(o), "assault", dl), held = E.unitsIn(G(o), T).filter((u) => E.toeOf(u) > 0);
     if (held.length && !ammo(G(o), T)) { P.say(`${T}: no ammunition, ${held.length} units surrender`); yieldTo(o, T, "no ammunition"); return "gone"; }
@@ -132,8 +135,8 @@
     if (ra.final === rd.final) { same("assault, attacker's result", part(ra.A), part(rd.A), `column ${ra.final}`); same("assault, defender's result", part(ra.D), part(rd.D), `column ${ra.final}`); }
     if (rd.yieldA || ra.yieldD) { P.say(`${T}: the defender surrenders`); yieldTo(o, T, "morale"); return "gone"; } if (ra.yieldA) { P.say(`${T}: the attackers surrender`); const hs = Object.keys(f.hexes).filter((h) => f.hexes[h]); for (const h of hs) yieldTo(s, h, "morale"); return null; } if (ra.final == null || rd.final == null) { P.count("assault not possible: no column"); P.say(`${T}: no column, ${[...(ra.notes || []), ...(ra.barred || []), ...(rd.barred || [])].join(" ")} raw ${ra.me && ra.me.raw}:${ra.them && ra.them.raw} noDef ${f.noDef} pinned ${f.pinnedAll}`); return null; }
     if (rd.D.retreat) {                                                                     // 15.82: every hex refused costs 10% more
-      const most = rd.D.retreat, can = Math.min(most, room(o, T, most));
-      if (can < most) { f.stay = dd.stay = most - can; ra = E.assault(G(s), f); rd = E.assault(G(o), dd); rd.D.retreat = ra.D.retreat = can; P.count("retreat refused"); }
+      const most = rd.D.retreat, stand = field && field.terrain === "major_city" && brain(o) && brain(o).stand ? brain(o).stand(T, most) : false, can = stand ? 0 : Math.min(most, room(o, T, most));
+      if (stand) { rd.D.retreat = ra.D.retreat = 0; P.count("retreat refused in a city"); } else if (can < most) { f.stay = dd.stay = most - can; ra = E.assault(G(s), f); rd = E.assault(G(o), dd); rd.D.retreat = ra.D.retreat = can; P.count("retreat refused"); }
     }
     const A = ra.A, D = rd.D; f.lose = lose(G(s), f, A.lost, "raw", A.guns); dd.lose = lose(G(o), dd, D.lost, "raw", D.guns); f.after = A.engaged ? "engaged" : "contact"; dd.after = A.engaged ? "engaged" : "contact"; f.won = false;
     const men = (g, x) => sum(E.ours(g, x).filter((y) => y.lost && ["infantry", "engineer"].includes(y.cat)), (y) => y.lost), jail = (who, r, x, h) => { const n = r.captured ? Math.min(men(G(who), x), Math.ceil(r.prisoners || 0)) : 0; return n > 0 ? { gotMen: n, gotHex: h } : {}; };
@@ -163,14 +166,27 @@
   }
   /** Before the assault a defender who should be giving ground goes back of his own will. */
   function slipAway(o, s, T) {
+    if (brain(o)) { for (const u of tops(o, T)) { if (u.stage.pin) continue; const p = legalOut(o, u, T, 3) || legalOut(o, u, T, 2); if (p) P.move(o, "retreat before assault", { ...p, breakOff: u.stage.contact === "engaged" ? "engaged" : "contact" }, { quiet: true }); } return !P.fighters(o).has(T); }
     const back = o === "cw" ? 1 : -1, i = idx(T); for (const u of tops(o, T)) { if (STAY.test(u.name) || u.stage.pin) continue; for (const k of [5, 3]) { const to = P.road[i + back * k]; if (to && P.march(o, "retreat before assault", [u.id], to, { half: "enemy", quiet: true, shy: true, breakOff: u.stage.contact === "engaged" ? "engaged" : "contact" })) break; } } return !tops(o, T).some((u) => sum(E.membersOf(G(o), u.id), (x) => E.toeOf(x)) > 0);
   }
+  /** Does the defender go back before the assault? The simple player tosses a coin when he is the weaker. */
+  const wants = (o, s, from, T, weaker) => (brain(o) && brain(o).slips ? brain(o).slips(T, from) : weaker && P.rand() < 0.5);
+  /** One fight for T by another player's plan: what fires, what assaults. Returns "gone" when the hex is empty. */
+  M.fight = (s, from, T, o = {}) => {
+    const d = other(s); field = ground(d, from, T);
+    try {
+      const [mine, his] = odds(s, from, T); if (wants(d, s, from, T, his > 0 && mine > 1.5 * his) && slipAway(d, s, T)) { P.count("defender slipped away"); return "gone"; }
+      const keep = o.storms && o.assault !== false ? kept(s, from, T, o.storms) : null; if (o.shell !== false) shell(s, from, T, o.guns, keep); if (o.tanks !== false) tanks(s, from, T, o.shoots, keep); if (!P.fighters(d).has(T)) return "gone"; return o.assault === false ? null : assault(s, from, T, o.storms);
+    } finally { field = null; }
+  };
+  /** Both sides may fight again in the same stage: a new Combat Segment (8.2, 11.25). */
+  M.segment = () => { for (const s of P.SIDES) P[s] = E.commit(P[s], "New Combat Segment", [], (n) => E.newSegment(n)); };
   function fights(s) {
     const o = other(s), pushing = M.attacker() === s, mine = P.fighters(s), done = new Set(); let n = 0;
     for (const T of [...P.fighters(o).keys()].sort((a, b) => (s === "cw" ? idx(b) - idx(a) : idx(a) - idx(b)))) {
       if (n >= 6) break; const from = P.near(T).filter((h) => mine.has(h) && !done.has(h)); if (!from.length) continue; const [a, d] = odds(s, from, T); if (!pushing && a < 2.5 * d) continue; if (a < 1.1 * d && P.rand() > 0.15) { P.count("attack given up: too weak"); continue; } n++;
       field = ground(o, from, T);
-      if (d > 0 && a > 1.5 * d && P.rand() < 0.5 && slipAway(o, s, T)) { P.count("defender slipped away"); follow(s, from, T); continue; }
+      if (wants(o, s, from, T, d > 0 && a > 1.5 * d) && slipAway(o, s, T)) { P.count("defender slipped away"); follow(s, from, T); continue; }
       shell(s, from, T); tanks(s, from, T); if (P.fighters(o).has(T)) { if (assault(s, from, T) === "gone") follow(s, from, T); } else follow(s, from, T); from.forEach((h) => done.add(h));
     }
     field = null;
@@ -192,7 +208,8 @@
       if (P.rand() < 0.3) shell(s, [H], T); if (P.rand() < 0.3) shell(o, [T], H); tanks(s, [H], T); if (P.fighters(o).has(T) && P.fighters(s).has(H)) assault(s, [H], T);
     } finally { const got = P.stats; [P.cw, P.ax] = keep; P.ref = JSON.parse(keep[2]); P.diary = keep[3]; P.stats = keep[4]; for (const [k, v] of Object.entries(got)) if (/assault|defence|barrage|fire|surrender|retreat|losses/.test(k) && !/air cross/.test(k)) P.count(`practice: ${k}`, v); }
   }
-  M.close = (s) => { if (s === "cw" && G(s).ops === 3) for (let i = 0; i < 3; i++) P.safe("practice battle", drill, s); };
+  M.close = (s) => { if (!P.fast && s === "cw" && G(s).ops === 3) for (let i = 0; i < 3; i++) P.safe("practice battle", drill, s); };
   M.land = (s) => { demolish(other(s)); moves(s); takeOver(s); fights(s); takeOver(s); };
+  Object.assign(M, { follow, takeOver, recalled, demolish, retreat, tops });
   M.attackerNow = M.attacker; P.land = M; P.modules.push(M);
 })(window.P);

@@ -211,7 +211,7 @@
     if (kind === "alight") return !w.boat && coast; if (kind === "basin") return coast && (!w.boat || w.boat.type !== "basin"); return !!w.boat && w.boat.type === "basin" && w.boat.level < 3;
   }
   function begin(s, kind, hex, list, z) {
-    const g = G(s), crew = E.workers(g, hex, kind).filter((u) => !u.flags.working && !(g.units[u.id] && spent(u)) && !u.stage.moved && g.units[u.id]).slice(0, 7); if (!crew.length) return false; void list;
+    const g = G(s), busy = ((P.brains || {})[s] || {}).busy, crew = E.workers(g, hex, kind).filter((u) => !u.flags.working && !(busy && busy(u)) && !(g.units[u.id] && spent(u)) && !u.stage.moved && g.units[u.id]).slice(0, 7); if (!crew.length) return false; void list;
     const more = kind === "railfix" ? P.near(hex).filter((h) => E.worksAt(g, h).rail === "cut").slice(0, 1) : [], own = kind === "railfix" ? E.worksAt(g, hex).rail === "cut" : true, o = { kind, hex, own, more, coast: E.map.coastal(hex), terrain: E.map.groundAt(hex), zoc: z.zoc.has(hex) }; let last = null;
     for (const ids of [...crew.map((u) => [u.id]), ...crew.flatMap((u, i) => crew.slice(i + 1).map((v) => [u.id, v.id]))]) { const a = E.startWork(g, { ...o, ids }); if (okay(a) && !a.issues.some((i) => i.level === "cost" && /not count/.test(i.text))) { const cost = a.cost || {}, had = Object.fromEntries(SUPPLIES.map((k) => [k, total(g, hex, k)])); if (!act(s, `start ${kind}`, () => a)) return false; for (const k of SUPPLIES) if (cost[k] && Number.isFinite(had[k])) check("construction", Math.abs(had[k] - total(G(s), hex, k) - cost[k]) < 1e-6, `${kind}: ${cost[k]} ${k} due, ${had[k]} to ${total(G(s), hex, k)}`); return true; } last = a; }
     whyNot(`start ${kind}`, last); return false;

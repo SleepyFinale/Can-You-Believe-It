@@ -162,5 +162,6 @@
     if (((g.supply || {}).closed || {})[E.monthOf(g.gt)] === E.stageKey(g)) return; const cap = E.capacity(g, end) || {}, has = (k) => E.have(g, end, k), k = ["ammo", "fuel", "stores"].map((x) => [x, has(x) / { ammo: 1500, fuel: 8000, stores: 3000 }[x]]).sort((a, b) => a[1] - b[1])[0];
     if (k[1] >= 0.95) return; const most = { ammo: 375, fuel: 12000, stores: 1500 }[k[0]], n = Math.floor(Math.min(most, (cap[k[0]] || 1e9) - has(k[0]))); if (n > 0) act(s, "supplies by rail", (x) => E.railMove(x, { from: HOME.cw, to: end, s: k[0], n, dir: "west" }));
   };
-  P.modules.push(M);
+  Object.assign(M, { wells, share, feed, merge, unload, loadFor, reserve, wants });
+  P.base = M; P.modules.push(M);
 })(window.P);

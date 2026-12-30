@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Arena</title><pre id="out">Running</pre>
+<script>
+/* Hands the games of a list to worker threads and posts each result as it comes in. */
+(async () => {
+  const post = (to, body) => fetch(to, { method: "POST", body }), { jobs, threads } = await (await fetch("/jobs")).json(); let next = 0, left = jobs.length;
+  if (!left) return post("/done", "");
+  const start = () => {
+    const w = new Worker("arena-worker.js"), give = () => { if (next < jobs.length) w.postMessage(jobs[next++]); else w.terminate(); };
+    w.onerror = (e) => { post("/log", `WORKER ${e.message} ${e.filename}:${e.lineno}`); if (!--left) post("/done", ""); };
+    w.onmessage = async (m) => { if (m.data.say) return post("/log", m.data.say); await post("/result", JSON.stringify(m.data)); if (!--left) await post("/done", ""); give(); };
+    give();
+  };
+  for (let i = 0; i < Math.min(threads, jobs.length); i++) start();
+})();
+</script>

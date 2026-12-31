@@ -2224,6 +2224,29 @@ const key = Object.keys(E.REF.units).find((k) => { const u = E.REF.units[k]; ret
       const clean = (t) => { if (/undefined|NaN|\[object/.test(t)) throw new Error(t.match(/.{40}(undefined|NaN|\[object).{40}/s)[0]); return t; }; is(/Play our turn/.test(clean(page.tab())), true); const r = pilot(g, (q) => /^We attack/.test(q.title)); g = r.g; const t = clean(page.tab()); is([/To do on the board/.test(t), /Move /.test(t), /The enemy's counters/.test(t)], [true, true, true]);
     }));
   }
+  {
+    const XZ = "/Td6WFoAAATm1rRGAgAhARwAAAAQz1jM4AlDAq1dADEZSSpCqrEFGdCQhTVCtQSn8DGoo0DuElJxIc5R0BGkA9lDhrv8aE5vPbkVPAggkYX4WcZ+aS1PubY42g1u7QLGISMFROzc86WZVnIz3VvOCc1IAeRhBypFbIxiuc6Kv3+WdqXrrI8gWKZ15BeYzshVImAofiFEhTjBhRf6lVlbX3kttt9/BLcpLGUboAhg4XOLVIK4l2Do8moEgRXglMliSDAGsJssuBUeGCLFfiTSa3OmbaLJEkVjR31UsJQPx+1osmhjWzgbkuEySObWBg+YLwprCHzNpisgv14rVAmsQFnvWCIo0HJK4hsvimD90QCB0+WghRGG0aw+wt+baLuwfe9mzrAznyReK26PZO2c/mDSRp47AIC3B7HxzGM38skYEbI3IfrMWQ7UbOChwzJlg34rTKD6NdJyuq1vbVOHg7DQdKDQt9kiU7PwCSnRsqMMxW2ywhsw3haLg+A8M+YVi9qubwgbQgvfySzBwx9R7RR4ekUZqr5+KYdY2GfGtjpb0kE1INLomIy1ZAF19kvwBgp2eKMTS4kquuCvWtOwIA2TRDVHjaKwJzp071Lq9jOK/UV9gjgPyZaqdd+cMlNuRDvUkietuaIWQrB2M/Qv8CCjwjm8CGOQdkc8lK1a+Ti8eORM75EInshMmSFxSDaFTmqt1ndCtVNry8dR51dd2K6b6JaPHRK7isWRNdMtvjn9LanW7Tv/6cYe2zI/S8B84ixnJrJBGQxvD0oGJz6xs4aHdjsM327gimcZR344vp0ftgU+F4Dwm2vqXDbObTjxLeqXYUzqjGULds9+NGleyJFPiDVwSWG6xBJ/TDg837vbGw/4CsSFb/NXRgSKgVLkhI5Op6oYbgUfSRHQwIUV1SAOMSoh+VUMruHzmMH50ht7l5VD2zGhxSFwQgUAAAAA/IWv0wE90E4AAckFxBIAAJ4a39uxxGf7AgAAAAAEWVo=";
+    const bytes = Uint8Array.from(atob(XZ), (c) => c.charCodeAt(0)), text = new TextDecoder().decode(E.unxz(bytes)), V = window.CNA_VASSAL.counters, ref = (label) => V[label];
+    test("VASSAL saves: the packed and the older form give the same counters", () => {
+      const want = [["GE 33 - 15 (ACAV)", "Main Map", 6872, 1661], ["BR 22 Gds - none", "Main Map", 6872, 3850], ["IT 27 -27 Bre (ENG)", "IT 27th Brescia DIvision", 71, 40]], list = (b) => E.readCommands(b).map((c) => [c.label, c.map, c.x, c.y]);
+      is(list(bytes), want); is(text.endsWith("end_save"), true); const key = 0xa7, old = "!VCSKa7" + [...new TextEncoder().encode(text)].map((c) => (c ^ key).toString(16).padStart(2, "0")).join(""); is(list(new TextEncoder().encode(old)), want);
+      const cut = bytes.slice(0, 300); let said = ""; try { E.readCommands(cut); } catch (e) { said = e.message; } is(said !== "", true, "a file cut short is refused");
+    });
+    test("VASSAL saves: pixels to hexes on every map, and places beside it", () => { is([[2306, 1003], [2349, 1076], [3331, 1588], [6786, 3850], [9606, 1807], [13616, 3119]].map((p) => E.hexAt(...p)), ["A4927", "A4827", "B4106", "C1013", "D3813", "E2027"].map(E.map.onSheet)); is([E.hexAt(10614, 635), E.hexAt(300, 300)], ["", ""]); });
+    test("VASSAL saves: every unit has a counter, of its own nation", () => { const U = E.REF.units, had = new Set(Object.values(V)); is(Object.keys(U).filter((k) => !had.has(k)), []); is(Object.values(V).filter((k) => !U[k]), []); const N = { BR: "British", IN: "Indian", AU: "Australian", NZ: "New Zealand", SA: "South African", IT: "Italian", GE: "German" }; is(Object.entries(V).filter(([l, k]) => N[l.slice(0, 2)] && N[l.slice(0, 2)] !== U[k].nat), []); is(U[ref("IT 27 -27 Bre (SPA)")].name, "27th Anti-tank Coy"); });
+    const save = (...l) => ({ pieces: l.map(([label, hex]) => ({ label, board: true, hex })) }), A = "BR 22 Gds - none", B = "BR 7 - none", HQ = "SA 1 SA - 1 SA", AT = "SA 1 SA - 1 SA (SPA)", put = (id, label, over) => unit(id, ref(label), over);
+    test("VASSAL saves: what differs from the book, and nothing about the enemy", () => {
+      const g = game(put("a", A, { hex: "C3015" }), put("h", HQ, { hex: "C3427" }), put("t", AT, { hex: "C3427", parent: "h" })), r = (...l) => E.compareSave(g, save(...l));
+      let x = r([A, "C3015"], [HQ, "C3427"], [AT, "C3427"], ["GE 33 - 15 (ACAV)", "C3015"], ["GE Voss - none", "C3015"], ["AL Airfield", "C4807"]); is([x.same, x.moves.length, x.apart.length, x.off.length, x.extra.length, x.unknown.length], [2, 0, 0, 0, 0, 0]);
+      x = r([A, "C3016"], [HQ, "C3427"], [AT, "C3428"]); is(x.moves.map((m) => [m.id, m.from, m.to, m.sure]), [["a", "C3015", "C3016", true]]); is(x.apart.map((m) => [m.id, m.at, m.to]), [["t", "C3427", "C3428"]]);
+      x = r([A, ""], [AT, "C3428"]); is(x.off.map((m) => m.id), ["a"]); is(x.moves.map((m) => [m.id, m.to, m.by]), [["h", "C3428", "units"]]); is(x.apart, []);
+      x = r([A, "C3015"], [A, "C3016"]); is(x.moves.map((m) => [m.to, /Two counters/.test(m.why)]), [["", true]]);
+    });
+    test("VASSAL saves: chosen hexes go into the book with one entry, and Undo takes them back", () => {
+      const g = game(put("a", A, { hex: "C3015" }), put("h", HQ, { hex: "C3427" }), put("t", AT, { hex: "C3427", parent: "h" })), s = save([A, "C3016"], [HQ, "C3428"], [AT, "C3428"]), n = E.enact(g, E.takeHexes(g, s, ["h"]));
+      is(["a", "h", "t"].map((k) => n.units[k].hex), ["C3015", "C3428", "C3428"]); is([n.units.h.stage.own, n.log.length], [0, 1]); is(E.compareSave(n, s).moves.map((m) => m.id), ["a"]); const u = E.undo(n); is(["a", "h", "t"].map((k) => u.units[k].hex), ["C3015", "C3427", "C3427"]); is(E.takeHexes(g, s, []).blocked, true);
+    });
+  }
   const bad = results.filter((r) => !r[0]);
   document.getElementById("sum").textContent = `${results.length - bad.length} of ${results.length} tests passed`;
   document.title = bad.length ? "FAILED" : "PASSED";

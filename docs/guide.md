@@ -214,6 +214,27 @@ game by name.
 against the board, supplies by hex, the sequence of play, and what needs
 attention. Choose the maps you want. Your browser can save the sheets as a PDF.
 
+### VASSAL
+
+If you play with the VASSAL module, version 2.1, the app can compare your book
+with the map there.
+
+1. In VASSAL choose **File**, **Save Game**. A log will not do.
+
+2. On the **VASSAL** page press **Choose a save** and pick that file.
+
+3. The table lists our units that stand in another hex than in the book. Leave
+   out what is wrong, then press **Update**. Attached units go with their
+   headquarters. **Undo** takes it all back.
+
+This only corrects hexes. It spends no Capability Points, fuel or water, so
+record a move under **Plan a move** if you want it counted. Strengths, supplies
+and markers are not read, and the enemy's counters are left out.
+
+Below the table are lists to look at: attached units that stand away from their
+headquarters, units in the book but not on the map in VASSAL, units on the map
+but not in the book, and counters the app does not know.
+
 ### Fight
 
 **Barrage**, **Anti-armor fire** and **Close Assault**, for the attacker or the

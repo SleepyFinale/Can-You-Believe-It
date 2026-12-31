@@ -9,6 +9,7 @@ package manager or build step: edit a file and reload the page.
 | --- | --- |
 | `app/` | The app. `index.html` starts it. |
 | `app/reference.js`, `app/mapdata.js` | Generated from `data/`. Do not edit by hand. |
+| `app/vassaldata.js` | Generated from the VASSAL module. Do not edit by hand. |
 | `data/` | Charts, scenarios, units and the map as JSON, one folder for each part of the rules |
 | `docs/rules/` | Working notes on each part of the rules, and the original design in `00-overview.md` |
 | `docs/house-rule-check.json` | The comparison behind 60 of the 63 house rule defaults. The defaults themselves are in `RULINGS` and `BASIS` in `app/engine.js`. |
@@ -139,6 +140,8 @@ python tools/build_reference.py
 It stops if two copies of a table disagree, or if a unit points at something missing.
 
 `python tools/build_map.py` rebuilds the map file from `data/15-map`. With `--from PATH`, it first imports a fresh copy of the map from the [CNA Living Rules](https://github.com/memoriesadrift/cna) project.
+
+`python tools/build_vassal.py PATH/TO/MODULE.vmod` rebuilds `app/vassaldata.js`: which counter of the VASSAL module is which unit, and the outlines of maps A to E. Run it with `-v` for a new version of the module, or after changing a unit, and read the pairs it was unsure of. The pixel measures of the hexes are at `WEST` in `app/vassal.js`.
 
 Values that the printed charts leave out, and where each came from, are in
 `data/16-rulings/gaps.json`.

@@ -13,7 +13,7 @@
   const PATHS = [["none", "Off road"], ["road", "Road"], ["track", "Track"], ["rail", "Railroad"]];
   const SIDE = { cw: "Commonwealth", ax: "Axis" };
   const WEATHER = [["normal", "Normal"], ["hot", "Hot"], ["sandstorm", "Sandstorm"], ["rainstorm", "Rainstorm"]];
-  const TABS = [["setup", "Set-up"], ["turn", "This turn"], ["pilot", "Computer"], ["plan", "Plan a move"], ["map", "Map"], ["forces", "Forces"], ["fight", "Fight"], ["supply", "Supplies"], ["repair", "Repair"], ["replace", "Replacements"], ["sea", "Ports"], ["works", "Construction"], ["patrol", "Patrols"], ["air", "Air"], ["campaign", "Campaign"], ["log", "Log"], ["charts", "Charts"], ["rules", "House rules"]];
+  const TABS = [["setup", "Set-up"], ["turn", "This turn"], ["pilot", "Computer"], ["plan", "Plan a move"], ["map", "Map"], ["forces", "Forces"], ["vassal", "VASSAL"], ["fight", "Fight"], ["supply", "Supplies"], ["repair", "Repair"], ["replace", "Replacements"], ["sea", "Ports"], ["works", "Construction"], ["patrol", "Patrols"], ["air", "Air"], ["campaign", "Campaign"], ["log", "Log"], ["charts", "Charts"], ["rules", "House rules"]];
 
   let games = [], game = null, tab = "plan", plan = E.newPlan([]), rolls = {}, optionA = null, picked = null, saveError = false, conflict = false, table = false, lastRoute = null, lastStart = "", logq = "";
   const openUnit = (id) => { picked = id; tab = "forces"; table = false; render(); };
@@ -94,7 +94,7 @@
       <div class="grow"></div>
       <div class="row"><button data-act="undo" ${game.log.length && game.log[game.log.length - 1].undo ? `title="${esc(game.log[game.log.length - 1].title)}"` : "disabled"}>Undo</button><button data-act="end">End Operations Stage</button><button data-act="home">All games</button></div></header>
       <nav>${TABS.filter(([k]) => k !== "setup" || setting).map(([k, t]) => `<button data-act="tab" data-id="${k}"${tab === k ? ' aria-current="page"' : ""}>${t}${k === "supply" && E.dueNow(game).length ? ` (${E.dueNow(game).length} due)` : ""}</button>`).join("")}</nav>
-      <main>${{ setup: setupUI.tab, turn: turnUI.tab, pilot: pilotUI.tab, fight: fightUI.tab, plan: planTab, map: mapUI.tab, forces: forcesTab, supply: supplyTab, repair: repairUI.tab, replace: replaceUI.tab, sea: portUI.tab, works: buildUI.tab, patrol: patrolUI.tab, air: airUI.tab, campaign: campaignUI.tab, log: logTab, charts: chartsUI.tab, rules: rulesTab }[tab]()}</main>`;
+      <main>${{ setup: setupUI.tab, turn: turnUI.tab, pilot: pilotUI.tab, fight: fightUI.tab, plan: planTab, map: mapUI.tab, forces: forcesTab, vassal: vassalUI.tab, supply: supplyTab, repair: repairUI.tab, replace: replaceUI.tab, sea: portUI.tab, works: buildUI.tab, patrol: patrolUI.tab, air: airUI.tab, campaign: campaignUI.tab, log: logTab, charts: chartsUI.tab, rules: rulesTab }[tab]()}</main>`;
   }
 
   /* ---------- unit lists ---------- */
@@ -299,7 +299,7 @@
   /* Keep something that is not part of the log, such as a tick on the turn list. */
   const quiet = (g) => { g.rev = (game.rev || 0) + 1; game = g; save(); later(); };
   const shared = { esc, opts, cite, check, place, toast, edit, setGame, quiet, later: () => later(), render: () => render(), game: () => game, isOpen: (k) => (openSet.has(k) ? " open" : ""), openUnit };
-  const fightUI = CNAFightUI(shared), pilotUI = CNAPilotUI(shared), turnUI = CNATurnUI(shared), repairUI = CNARepairUI(shared), replaceUI = CNAReplaceUI(shared), portUI = CNAPortUI(shared), buildUI = CNABuildUI(shared), setupUI = CNASetupUI(shared), patrolUI = CNAPatrolUI(shared), airUI = CNAAirUI(shared), campaignUI = CNACampaignUI({ ...shared, addUnits: (keys) => addDialog(keys) }), armyUI = CNAArmyUI({ ...shared, showArmy: () => { tab = "forces"; table = true; } });
+  const fightUI = CNAFightUI(shared), pilotUI = CNAPilotUI(shared), vassalUI = CNAVassalUI(shared), turnUI = CNATurnUI(shared), repairUI = CNARepairUI(shared), replaceUI = CNAReplaceUI(shared), portUI = CNAPortUI(shared), buildUI = CNABuildUI(shared), setupUI = CNASetupUI(shared), patrolUI = CNAPatrolUI(shared), airUI = CNAAirUI(shared), campaignUI = CNACampaignUI({ ...shared, addUnits: (keys) => addDialog(keys) }), armyUI = CNAArmyUI({ ...shared, showArmy: () => { tab = "forces"; table = true; } });
   const mapUI = CNAMapUI({ ...shared, cap, moving: () => plan.ids.map((id) => game.units[id]).filter(Boolean), take: (ids) => { plan.ids = ids; rolls = {}; }, planTo: (hex) => { trip.to = hex; tab = "plan"; findWay(); } });
   const chartsUI = CNAChartsUI(shared), sheetUI = CNASheetUI({ ...shared, dialog: (x) => dialog(x), closeDialog: () => closeDialog() });
   /* The way there, taken from the map. */
@@ -505,13 +505,13 @@
     };
     i.click();
   }
-  const moveTree = (n, id, hex) => { for (const m of E.membersOf(n, id)) { const u = n.units[m.id]; u.hex = hex; u.stage.contact = "none"; if (hex) { delete u.trip; delete u.camp; } } };
+  const moveTree = E.standAt;
   /** Do what the engine allows and say why when it does not. */
   let forced = "";                                                          // an attachment over the limits, asked for once
   function army(a) { const bad = a.issues.find((i) => i.level === "stop") || a.issues.find((i) => i.level === "illegal"); if (bad) { toast(bad.text); return false; } setGame(E.enact(game, a)); return true; }
 
   const ACT = {
-    ...supplyUI.act, ...fightUI.act, ...turnUI.act, ...pilotUI.act, ...repairUI.act, ...replaceUI.act, ...portUI.act, ...buildUI.act, ...setupUI.act, ...patrolUI.act, ...airUI.act, ...campaignUI.act, ...armyUI.act, ...mapUI.act, ...chartsUI.act, ...sheetUI.act, seen: () => { const hexes = [...new Set(E.recon(game).seen.map((x) => E.map.onSheet(x.hex)))], had = trip.avoid.split(/[,;]+/).map((x) => x.trim()).filter(Boolean); trip.avoid = [...new Set([...had, ...hexes])].join(", "); render(); }, way: findWay, settle: () => { const l = unsettled(); edit(`House rules settled: ${l.map((r) => r.title).join("; ")}`, (n) => { for (const r of l) n.rulings[r.key] = r.options[0][0]; }); }, go, "army-table": (x) => { table = x === "1"; render(); },
+    ...supplyUI.act, ...fightUI.act, ...turnUI.act, ...pilotUI.act, ...vassalUI.act, ...repairUI.act, ...replaceUI.act, ...portUI.act, ...buildUI.act, ...setupUI.act, ...patrolUI.act, ...airUI.act, ...campaignUI.act, ...armyUI.act, ...mapUI.act, ...chartsUI.act, ...sheetUI.act, seen: () => { const hexes = [...new Set(E.recon(game).seen.map((x) => E.map.onSheet(x.hex)))], had = trip.avoid.split(/[,;]+/).map((x) => x.trim()).filter(Boolean); trip.avoid = [...new Set([...had, ...hexes])].join(", "); render(); }, way: findWay, settle: () => { const l = unsettled(); edit(`House rules settled: ${l.map((r) => r.title).join("; ")}`, (n) => { for (const r of l) n.rulings[r.key] = r.options[0][0]; }); }, go, "army-table": (x) => { table = x === "1"; render(); },
     new: newDialog, import: importFile, add: (id) => addDialog(id ? E.arriving(game, id) : null), weather: weatherDialog,
     open: async (id) => { const mine = games.find((g) => g.id === id); if (!saveError) await reload(); openGame(games.find((g) => g.id === id) || mine); },
     export: async (id) => { const mine = games.find((g) => g.id === id); if (!saveError) await reload(); download(games.find((g) => g.id === id) || mine); },
@@ -593,7 +593,7 @@
     else if (readPlan(el)) { if (d.field === "hex") fillStep(+d.step); later(); }                            // after focus has moved on
     else if (d.logq != null) { logq = el.value; later(); }
     else if (d.rule) edit(`House rule: ${E.RULINGS.find((r) => r.key === d.rule).title}`, (n) => { n.rulings[d.rule] = el.value; });
-    else if (supplyUI.change(el) || fightUI.change(el) || turnUI.change(el) || pilotUI.change(el) || repairUI.change(el) || replaceUI.change(el) || portUI.change(el) || buildUI.change(el) || setupUI.change(el) || patrolUI.change(el) || airUI.change(el) || campaignUI.change(el) || armyUI.change(el) || mapUI.change(el)) { /* done */ }
+    else if (supplyUI.change(el) || fightUI.change(el) || turnUI.change(el) || pilotUI.change(el) || vassalUI.change(el) || repairUI.change(el) || replaceUI.change(el) || portUI.change(el) || buildUI.change(el) || setupUI.change(el) || patrolUI.change(el) || airUI.change(el) || campaignUI.change(el) || armyUI.change(el) || mapUI.change(el)) { /* done */ }
     else if (d.stock) { const v = numeric(el); edit(`${cap(d.s)} at ${d.stock}: ${f((game.stocks[d.stock] || {})[d.s] || 0)} to ${f(v)}`, (n) => { n.stocks[d.stock] = n.stocks[d.stock] || { ammo: 0, fuel: 0, stores: 0, water: 0 }; n.stocks[d.stock][d.s] = v; }); }
     else if (d.u) editUnit(el);
   });

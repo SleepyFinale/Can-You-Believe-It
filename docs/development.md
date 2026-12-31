@@ -38,7 +38,7 @@ Things to remember:
 - All rules files share one object, so check that a new function name is not
   already taken.
 
-- A new script goes in both `app/index.html` and `app/tests.html`.
+- A new script goes in both `app/load.js` and `app/tests.html`.
 
 - A new field on the game goes in `FIELDS` in `engine.js`, or Undo will not
   cover it. It also needs a check in `checkGame` in `ui.js`, because imported

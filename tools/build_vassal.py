@@ -1,4 +1,5 @@
-"""Build app/vassaldata.js from the VASSAL module: which counter is which unit, and where the map sections lie on the board.
+"""Build app/vassaldata.js from the VASSAL module: which counter is which unit, its place on the organization charts, and
+where the map sections and the boxes off the map lie on the board.
 
     python tools/build_vassal.py PATH/CNAv2.1.0.vmod [-v]
 
@@ -110,9 +111,19 @@ def main():
              for z in board.iter("VASSAL.build.module.map.boardPicker.board.mapgrid.Zone") if re.fullmatch("Map [A-E]", z.get("name"))}
     if sorted(zones) != list("ABCDE"):
         sys.exit(f"Map sections found: {sorted(zones)}")
-    out = {"module": root.get("name"), "version": root.get("version"), "zones": zones, "counters": dict(sorted(pairs.items()))}
+    boxes = {z.get("name"): [int(n) for n in re.findall(r"-?\d+", z.get("path"))]
+             for z in board.iter("VASSAL.build.module.map.boardPicker.board.mapgrid.Zone") if re.match("(Tunis|Gabes|Tripoli)", z.get("name"))}
+    maps, homes = [], {}
+    for m in root.iter():
+        if m.tag.endswith("WidgetMap"):
+            for s in m.iter("VASSAL.build.module.map.SetupStack"):
+                for p in s.iter("VASSAL.build.widget.PieceSlot"):
+                    if m.get("mapName") not in maps:
+                        maps.append(m.get("mapName"))
+                    homes[p.get("entryName")] = [maps.index(m.get("mapName")), int(s.get("x")), int(s.get("y"))]
+    out = {"module": root.get("name"), "version": root.get("version"), "zones": zones, "boxes": boxes, "maps": maps, "homes": homes, "counters": dict(sorted(pairs.items()))}
     (ROOT / "app" / "vassaldata.js").write_text(
-        "/* Built by tools/build_vassal.py from the VASSAL module. Do not edit. Labels of counters with the unit each is, and the outlines of maps A to E in pixels. */\n"
+        "/* Built by tools/build_vassal.py from the VASSAL module. Do not edit. Labels of counters with the unit each is, the outlines of maps A to E and of the boxes in pixels, and the place of every counter on the charts: [map, x, y]. */\n"
         "window.CNA_VASSAL = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8", newline="\n")
     if "-v" in sys.argv:
         for d in doubt:

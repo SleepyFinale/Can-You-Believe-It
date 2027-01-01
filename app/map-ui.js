@@ -76,7 +76,7 @@ window.CNAMapUI = function (h) {
       ${[w.fort ? `Fortification Level ${w.fort}` : "", w.mine ? `${w.mine === "enemy" ? "enemy" : "own"} minefield` : "", w.air ? "air facility" : "", w.boat ? "flying boat facility" : "", w.hit ? "repair facility" : "", w.road ? `road ${w.road}` : "", w.rail ? `railroad ${w.rail}` : ""].filter(Boolean).map((k) => `<p class="small">${esc(cap(k))}.</p>`).join("")}
       ${E.recon(g).seen.filter((q) => m.onSheet(q.hex) === x).map((q) => `<p class="small"><b>Enemy seen here:</b> ${esc(q.name)}</p>`).join("")}
       ${s.from && s.from !== x ? `<p><b>${f(m.apart(s.from, x))} hexes</b> from ${s.from}${m.placeName(s.from) ? `, ${esc(m.placeName(s.from))}` : ""}, in a straight line.</p>` : ""}
-      <div class="row"><button data-act="m-from" data-k="mfrom">Measure from here</button>${m.land(x) ? `<button class="main" data-act="m-go" data-k="mgo">Move here</button>` : ""}${us.length ? `<button data-act="m-take" data-k="mtake">Plan with these units</button>` : ""}</div>
+      <div class="row"><button data-act="m-from" data-k="mfrom">Measure from here</button>${m.land(x) ? `<button class="main" data-act="m-go" data-k="mgo">Move here</button>` : ""}${us.length ? `<button data-act="m-take" data-k="mtake">Plan with these units</button>` : ""}${h.inVassal ? h.inVassal(x) : ""}</div>
       ${m.land(x) ? `<p class="soft small">${h.moving().length ? `Move here plans a move for ${esc(E.names(h.moving().map((u) => ({ u }))))}.` : "Choose units first, under Plan a move or here on the map."}</p>` : ""}
       ${rows ? `<h3>Going out of this hex</h3><table><tr><th>To</th><th>Hex</th><th>Terrain</th><th>Crossing</th></tr>${rows}</table>` : ""}`;
   }

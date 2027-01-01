@@ -29,11 +29,17 @@ window.CNAPilotUI = function (h) {
   const mine = (g) => g.log.filter((e) => e.gt === g.gt && e.ops === g.ops && e.title.startsWith(TITLE));
   /** Entries at the end of the log that can be taken back together. */
   function tail(g) { let n = 0; for (let i = g.log.length - 1; i >= 0; i--, n++) { const e = g.log[i]; if (!e.undo || !e.title.startsWith(TITLE) || e.gt !== g.gt || e.ops !== g.ops) break; } return n; }
+  const lineId = (e, i) => `${e.gt}/${e.ops}|board|${e.at}.${e.n}.${i}`;
+  /** Lines that VASSAL has carried out: [entry, number, is more left to do]. One with more to do stays in the list, as moved. Those of an entry that is gone by now are left alone. */
+  function tickLines(lines) {
+    const g = game(); if (!g) return; const has = new Set(mine(g).map((e) => lineId(e, 0))), ids = lines.filter(([e]) => has.has(lineId(e, 0))).map(([e, i, more]) => lineId(e, i) + (more ? ".moved" : "")); if (!ids.length) return;
+    if (!ours()) return h.quiet(ids.reduce((x, id) => E.tick(x, id, true), g)); h.quiet(PI.tickOff(ids));
+  }
   function orders(g) {
     const list = mine(g), todo = [], notes = [], rest = [], ticked = E.guideOf(g).done;
-    for (const e of list) e.lines.forEach((l, i) => { const id = `${g.gt}/${g.ops}|board|${e.at}.${e.n}.${i}`, m = /^For you: (.*)$/.exec(l); if (m) notes.push(m[1]); else if (BOARD.test(l) && !BOOKED.test(l)) todo.push({ id, text: l.replace(/ Breakdown, [^:]*: [^=]*= 0 broken down\.?/g, "").trim(), done: ticked.includes(id), step: e.title.slice(TITLE.length) }); else rest.push(l); });
+    for (const e of list) e.lines.forEach((l, i) => { const id = lineId(e, i), m = /^For you: (.*)$/.exec(l); if (m) notes.push(m[1]); else if (BOARD.test(l) && !BOOKED.test(l)) todo.push({ id, text: l.replace(/ Breakdown, [^:]*: [^=]*= 0 broken down\.?/g, "").trim().replace(/^Move /, ticked.includes(`${id}.moved`) ? "Moved in VASSAL, see to the rest: " : "Move "), done: ticked.includes(id), step: e.title.slice(TITLE.length) }); else rest.push(l); });
     const open = todo.filter((x) => !x.done), show = s.all ? todo : open; let was = "";
-    return `<section class="panel"><h2>To do on the board</h2><p class="soft small">Do these in VASSAL or on your map, from top to bottom, and tick them off.</p>${show.length ? show.map((x) => { const head = x.step === was ? "" : `<h3>${esc(x.step)}</h3>`; was = x.step; return `${head}<div class="ordered">${check(`data-ai-tick="${x.id}" data-k="ait${x.id}"`, x.done, esc(x.text))}</div>`; }).join("") : `<p class="empty">${todo.length ? "All done." : "Nothing yet."}</p>`}
+    return `<section class="panel"><h2>To do on the board</h2><p class="soft small">${h.linked && h.linked() ? "VASSAL follows by itself, and what it has done is ticked off here. The rest is for you: what to tell the enemy, ships, air facilities and vehicles lost." : "Do these in VASSAL or on your map, from top to bottom, and tick them off."}</p>${show.length ? show.map((x) => { const head = x.step === was ? "" : `<h3>${esc(x.step)}</h3>`; was = x.step; return `${head}<div class="ordered">${check(`data-ai-tick="${x.id}" data-k="ait${x.id}"`, x.done, esc(x.text))}</div>`; }).join("") : `<p class="empty">${todo.length ? "All done." : "Nothing yet."}</p>`}
       ${todo.length > open.length ? `<button class="link" data-act="ai-all" data-k="aiall">${s.all ? "Hide" : "Show"} the ${todo.length - open.length} done</button>` : ""}
       ${notes.length ? `<h3>Left to you</h3><ul class="small">${[...new Set(notes)].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       ${rest.length ? `<details data-keep="aibook"${h.isOpen("aibook")}><summary>Written in the book: ${rest.length}</summary><ul class="small">${rest.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}</section>`;
@@ -86,7 +92,7 @@ window.CNAPilotUI = function (h) {
 
   const seenEdit = (id, k, v) => { const g = game(), x = E.recon(g).seen.find((y) => y.id === +id); if (!x) return; if (k === "hex") { v = E.map.onSheet(E.normHex(v)); if (!E.validHex(v) || !E.map.land(v)) { toast("Enter a land hex, such as C4321."); return h.render(); } } else v = v === "" ? null : Math.max(0, Number(v) || 0); h.edit(`${x.name}: ${k === "hex" ? `seen at ${v}` : `about ${v == null ? "?" : f(v)} TOE`}`, (n) => { const y = n.recon.seen.find((z) => z.id === +id); y[k] = v; y.gt = n.gt; y.ops = n.ops; }); };
   return {
-    tab,
+    tab, ticked: tickLines,
     act: {
       "ai-play": (id) => begin(id === "go" ? { go: true } : {}), "ai-stop": () => { halt = true; }, "ai-reply": reply, "ai-leave": () => { stop(); PI.close(); h.render(); }, "ai-all": () => { s.all = !s.all; h.render(); }, "ai-sure": () => { s.sure = !s.sure; h.render(); },
       "ai-roll": () => { Object.assign(s.raw, PI.roll(run().q, s.raw)); s.wrong = {}; h.render(); },

@@ -330,9 +330,11 @@
   function answer(raw) { const q = run.q, c = check(q, raw); if (!c.ok) return c; run.q = null; run.tell = []; run.state = "busy"; run.v = q.take ? q.take(c.v) : c.v; return c; }
   /** The player ticked something off: the same game but for its ticks. */
   function touch(game) { run.base = game; P[run.s] = { ...G(), guide: game.guide, rev: game.rev }; }
+  /** Tick lines off while the computer may be in the middle of something. Returns the game to keep. */
+  function tickOff(ids) { const on = (g) => ids.reduce((x, id) => E.tick(x, id, true), g), same = G() === run.base; run.base = on(run.base); P[run.s] = same ? run.base : on(G()); return run.base; }
   /** What pilot-air.js, pilot-sea.js and pilot-land.js build on. They fill PARTS, one generator for each step. */
   function refresh() { const b = run.brain, x = P.enemy.standIn(G(), [...b.met]); P[other(run.s)] = x.game; Object.assign(b.know, x.know); }
   const keepSaid = (key, v) => { P[run.s] = { ...G(), pilot: { ...mem(G()), now: { ...today(G()), at: E.stageKey(G()), said: { ...today(G()).said, [key]: v } } } }; }, said = (key) => (today(G()).said || {})[key];
   const kit = { d66, d6, num, pick, hexAt, YES, many, once, rolled, tell, place, okTry, okay, spent, G, refresh, said, keepSaid, frozen, isTop, run: () => run };
-  P.pilot = { kit, parts: PARTS, open, touch, tick, answer, book, steps, check, roll, shown, mem, run: () => run, close: () => { run = null; P.solo = ""; } };
+  P.pilot = { kit, parts: PARTS, open, touch, tickOff, tick, answer, book, steps, check, roll, shown, mem, run: () => run, close: () => { run = null; P.solo = ""; } };
 })(window.P);

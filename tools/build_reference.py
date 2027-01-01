@@ -162,7 +162,7 @@ for r in rows(f"{CW}/4.45-oa-units.json"):
     sp = hq_sp(r["name"]) if r["headquarters"] else (1 if c["cls"] == "artillery" else 0 if c["company"] else 1)
     units[r["unit_key"]] = {
         "name": r["name"], "side": "cw", "nat": s["nationality"], "sheet": s["name"], "parent": r["parent_key"],
-        "code": code, "hq": r["headquarters"], "eng": bool(r["engineering_capability"]),
+        "code": code, "ctr": r["counter"], "hq": r["headquarters"], "eng": bool(r["engineering_capability"]),
         "morale": s["basic_morale"], "moraleUntrained": raw, "max": top, "sp": sp, "spDerived": True,
         # The sheet prints 3/20 for the 22nd Armored; the schedule brings it, with its trucks, at 51/2.
         "arr": [51, 2] if r["unit_key"].startswith("22nd-armored-brigade/") else "D" if r["deployed_at_start"] else arrival(r["arrival_gt"], r["arrival_ops"]),
@@ -192,7 +192,7 @@ for nat, label, f in (("de", "German", "german"), ("it", "Italian", "italian")):
                 up = headings[up]
             parent = f"{s['sheet']}|{up}" if up else None
             units[key] = {
-                "name": u["name"], "side": "ax", "nat": label, "sheet": s["sheet"], "parent": parent, "code": code,
+                "name": u["name"], "side": "ax", "nat": label, "sheet": s["sheet"], "parent": parent, "code": code, "ctr": u["counter"],
                 "hq": "HQ" in u["name"], "eng": bool(u["engineering_capability"]), "morale": u["basic_morale"],
                 "max": codes[code]["max"] if code else None, "sp": u["stacking_points"], "spDerived": False,
                 "arr": arrival(u["arrival"]), "groups": groups_for(nat, code, toe.get("strength"), armed),
@@ -217,7 +217,7 @@ for r in rows(f"{AX}/4.45-missing-italian-divisions.json"):
     units[key] = {
         "name": f"{r['name']}" if "Div" in r["name"] else f"{r['name']} ({r['division']})", "side": "ax",
         "nat": "Italian", "sheet": r["division"],
-        "parent": (f"{r['division']}|{bn[1]} Infantry Regt HQ" if (bn := re.fullmatch(r"[IVX]+/(\d+) Infantry Bn", r["name"])) else f"{r['division']}|{r['division']} Div HQ") if r["counter_parent"] else None, "code": None,
+        "parent": (f"{r['division']}|{bn[1]} Infantry Regt HQ" if (bn := re.fullmatch(r"[IVX]+/(\d+) Infantry Bn", r["name"])) else f"{r['division']}|{r['division']} Div HQ") if r["counter_parent"] else None, "code": None, "ctr": r["counter"],
         "hq": "HQ" in symbol, "eng": "engineer" in symbol.lower(), "morale": None, "max": None,
         "sp": r["stacking_points"], "spDerived": False,
         "arr": arrival(r["arrival"]), "groups": [], "gap": True,

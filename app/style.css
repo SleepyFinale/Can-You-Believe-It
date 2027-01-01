@@ -93,3 +93,4 @@ dialog { border: 1px solid var(--line); border-radius: 8px; background: var(--pa
   #sheet td.box { width: 1rem; padding: 0; } #sheet td.box:empty::before { content: ""; display: inline-block; width: .65rem; height: .65rem; border: 1px solid #000; }
   #sheet tr { break-inside: avoid; } #sheet tr.hex td { border-bottom: 1.5px solid #000; padding-top: .5rem; } #sheet tr.hex { break-after: avoid; }
 }
+.wrong { color: var(--bad); font-weight: 600; }

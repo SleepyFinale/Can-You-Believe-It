@@ -67,6 +67,7 @@ The [player's guide](docs/guide.md) explains every page.
 | Plan a move | Route finding, CP, fuel, water, breakdown odds, rule checks, comparing two plans |
 | Map | Terrain and hexsides, your units and supplies, how far units get, whether a hex exerts a Zone of Control |
 | Forces | Every unit, its strength, attachments and trucks; sheets to print |
+| VASSAL | Comparing your units with a saved game of the VASSAL module, and taking over their hexes; a live link that moves, places and removes the counters and markers in an open VASSAL game |
 | Fight | Barrage, Anti-armor fire and Close Assault, with odds and results |
 | Supplies | Dumps, weekly stores, water, trucks and convoys, railroad, prisoners, how long supplies last |
 | Repair, Replacements | Broken-down vehicles, towing, Replacement Points, training, production |

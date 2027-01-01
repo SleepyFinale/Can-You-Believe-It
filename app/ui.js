@@ -13,7 +13,7 @@
   const PATHS = [["none", "Off road"], ["road", "Road"], ["track", "Track"], ["rail", "Railroad"]];
   const SIDE = { cw: "Commonwealth", ax: "Axis" };
   const WEATHER = [["normal", "Normal"], ["hot", "Hot"], ["sandstorm", "Sandstorm"], ["rainstorm", "Rainstorm"]];
-  const TABS = [["setup", "Set-up"], ["turn", "This turn"], ["plan", "Plan a move"], ["map", "Map"], ["forces", "Forces"], ["fight", "Fight"], ["supply", "Supplies"], ["repair", "Repair"], ["replace", "Replacements"], ["sea", "Ports"], ["works", "Construction"], ["patrol", "Patrols"], ["air", "Air"], ["campaign", "Campaign"], ["log", "Log"], ["charts", "Charts"], ["rules", "House rules"]];
+  const TABS = [["setup", "Set-up"], ["turn", "This turn"], ["plan", "Plan a move"], ["map", "Map"], ["forces", "Forces"], ["vassal", "VASSAL"], ["fight", "Fight"], ["supply", "Supplies"], ["repair", "Repair"], ["replace", "Replacements"], ["sea", "Ports"], ["works", "Construction"], ["patrol", "Patrols"], ["air", "Air"], ["campaign", "Campaign"], ["log", "Log"], ["charts", "Charts"], ["rules", "House rules"]];
 
   let games = [], game = null, tab = "plan", plan = E.newPlan([]), rolls = {}, optionA = null, picked = null, saveError = false, conflict = false, table = false, lastRoute = null, lastStart = "", logq = "";
   const openUnit = (id) => { picked = id; tab = "forces"; table = false; render(); };
@@ -46,7 +46,7 @@
   }
   const note = () => { stored.clear(); for (const g of games) stored.set(g.id, g.rev || 0); };
   async function reload() { try { games = await CNAStore.list(); note(); } catch { /* keep the list in memory */ } }
-  function setGame(g) { g.rev = (game.rev || 0) + 1; game = g; rolls = {}; for (const p of [plan, optionA && optionA.plan]) if (p) p.ids = p.ids.filter((id) => g.units[id]); save(); later(); }
+  function setGame(g) { const was = game; g.rev = (game.rev || 0) + 1; game = g; vassalUI.changed(was, g); rolls = {}; for (const p of [plan, optionA && optionA.plan]) if (p) p.ids = p.ids.filter((id) => g.units[id]); save(); later(); }
   const edit = (title, change, lines = []) => setGame(E.commit(game, title, lines, change));
   function openGame(g) { g.rulings = { ...E.defaultRulings(), ...g.rulings }; E.airUpgrade(g); game = g; conflict = false; plan = E.newPlan([]); trip = { to: "", want: "cp", avoid: "" }; mapUI.drawn(null); rolls = {}; optionA = null; lastRoute = null; logq = ""; picked = null; tab = setupUI.open(g) ? "setup" : Object.keys(g.units).length ? "turn" : "forces"; render(); }
   const roll2 = () => 10 * (1 + Math.floor(Math.random() * 6)) + 1 + Math.floor(Math.random() * 6);
@@ -91,10 +91,10 @@
     return `<header class="top"><div><h1>${esc(game.name)}</h1><span class="soft small">${SIDE[game.side]}</span></div>
       <div class="date"><b>${esc(E.dateOf(game.gt))}</b><br><span class="soft small">Game-Turn ${esc(game.gt)}, Operations Stage ${esc(game.ops)}</span></div>
       <button data-act="weather" data-k="weather">Weather: ${esc(WEATHER.find((x) => x[0] === w.kind)[1])}${w.maps.length ? ` on ${w.maps.join(", ")}` : ""}${w.set ? "" : " (not rolled)"}</button>
-      <div class="grow"></div>
+      ${vassalUI.mark()}<div class="grow"></div>
       <div class="row"><button data-act="undo" ${game.log.length && game.log[game.log.length - 1].undo ? `title="${esc(game.log[game.log.length - 1].title)}"` : "disabled"}>Undo</button><button data-act="end">End Operations Stage</button><button data-act="home">All games</button></div></header>
       <nav>${TABS.filter(([k]) => k !== "setup" || setting).map(([k, t]) => `<button data-act="tab" data-id="${k}"${tab === k ? ' aria-current="page"' : ""}>${t}${k === "supply" && E.dueNow(game).length ? ` (${E.dueNow(game).length} due)` : ""}</button>`).join("")}</nav>
-      <main>${{ setup: setupUI.tab, turn: turnUI.tab, fight: fightUI.tab, plan: planTab, map: mapUI.tab, forces: forcesTab, supply: supplyTab, repair: repairUI.tab, replace: replaceUI.tab, sea: portUI.tab, works: buildUI.tab, patrol: patrolUI.tab, air: airUI.tab, campaign: campaignUI.tab, log: logTab, charts: chartsUI.tab, rules: rulesTab }[tab]()}</main>`;
+      <main>${{ setup: setupUI.tab, turn: turnUI.tab, fight: fightUI.tab, plan: planTab, map: mapUI.tab, forces: forcesTab, vassal: vassalUI.tab, supply: supplyTab, repair: repairUI.tab, replace: replaceUI.tab, sea: portUI.tab, works: buildUI.tab, patrol: patrolUI.tab, air: airUI.tab, campaign: campaignUI.tab, log: logTab, charts: chartsUI.tab, rules: rulesTab }[tab]()}</main>`;
   }
 
   /* ---------- unit lists ---------- */
@@ -225,7 +225,7 @@
   function unitPage(u) {
     const here = E.inPlace(game, u.id), p = here.find((x) => x.u.id === u.id).p, slow = lowest(here), ref = REF.units[u.ref], m = p.motorizing, hqs = Object.values(game.units).filter((h) => h.hq && h.id !== u.id && E.campOf(game, h) === E.campOf(game, u) && ["done", "need"].every((k) => (E.topOf(game, h).trip || {})[k] === (E.topOf(game, u).trip || {})[k]) && !E.membersOf(game, u.id).some((x) => x.id === h.id));
     const code = u.code ? REF.codes[u.code] : null, parent = u.parent && game.units[u.parent];
-    return `<div class="row"><h2 class="grow" style="margin:0">${esc(u.name)}</h2><button class="danger" data-act="remove-unit">Remove</button></div>
+    return `<div class="row"><h2 class="grow" style="margin:0">${esc(u.name)}</h2>${vassalUI.button(u.id)}<button class="danger" data-act="remove-unit">Remove</button></div>
       <p class="soft small">${esc(ref ? `${ref.nat}, ${ref.sheet}.` : "")} ${esc(code ? code.type : E.isConvoy(u) ? "Truck convoy" : u.rp ? "Replacement Points: see the Replacements tab" : u.cls === "squad" ? "Tank squadron" : "No printed unit code")}. ${E.needsTraining(u) ? `Needs training: ${f(E.stagesLeft(u))} more stages${u.rp ? "" : ` to reach Morale ${f(ref.morale)}`}. <button class="link" data-act="go" data-id="replace">Training</button>` : ""}</p>
       ${ref && ref.trainedCode && u.code !== ref.trainedCode ? `<ul class="issues"><li class="note"><b>Untrained</b>Counts as infantry and needs trucks to ride. <button data-act="train">Mark as trained</button></li></ul>` : ""}
       ${(REF.units[u.ref] || {}).filled ? `<p class="soft small">${esc(REF.units[u.ref].filled)}</p>` : ""}${u.gap ? `<ul class="issues"><li class="unknown"><b>Missing</b>The game's charts leave some of this unit's ratings blank. Enter what you decide to use.</li></ul>` : ""}
@@ -298,8 +298,8 @@
   const supplyTab = () => supplyUI.tab();
   /* Keep something that is not part of the log, such as a tick on the turn list. */
   const quiet = (g) => { g.rev = (game.rev || 0) + 1; game = g; save(); later(); };
-  const shared = { esc, opts, cite, check, place, toast, edit, setGame, quiet, later: () => later(), render: () => render(), game: () => game, isOpen: (k) => (openSet.has(k) ? " open" : ""), openUnit };
-  const fightUI = CNAFightUI(shared), turnUI = CNATurnUI(shared), repairUI = CNARepairUI(shared), replaceUI = CNAReplaceUI(shared), portUI = CNAPortUI(shared), buildUI = CNABuildUI(shared), setupUI = CNASetupUI(shared), patrolUI = CNAPatrolUI(shared), airUI = CNAAirUI(shared), campaignUI = CNACampaignUI({ ...shared, addUnits: (keys) => addDialog(keys) }), armyUI = CNAArmyUI({ ...shared, showArmy: () => { tab = "forces"; table = true; } });
+  const shared = { esc, opts, cite, check, place, toast, edit, setGame, quiet, later: () => later(), render: () => render(), game: () => game, isOpen: (k) => (openSet.has(k) ? " open" : ""), openUnit, inVassal: (hex) => vassalUI.button(hex, true), linked: () => vassalUI.linked() };
+  const fightUI = CNAFightUI(shared), vassalUI = CNAVassalUI(shared), turnUI = CNATurnUI(shared), repairUI = CNARepairUI(shared), replaceUI = CNAReplaceUI(shared), portUI = CNAPortUI(shared), buildUI = CNABuildUI(shared), setupUI = CNASetupUI(shared), patrolUI = CNAPatrolUI(shared), airUI = CNAAirUI(shared), campaignUI = CNACampaignUI({ ...shared, addUnits: (keys) => addDialog(keys) }), armyUI = CNAArmyUI({ ...shared, showArmy: () => { tab = "forces"; table = true; } });
   const mapUI = CNAMapUI({ ...shared, cap, moving: () => plan.ids.map((id) => game.units[id]).filter(Boolean), take: (ids) => { plan.ids = ids; rolls = {}; }, planTo: (hex) => { trip.to = hex; tab = "plan"; findWay(); } });
   const chartsUI = CNAChartsUI(shared), sheetUI = CNASheetUI({ ...shared, dialog: (x) => dialog(x), closeDialog: () => closeDialog() });
   /* The way there, taken from the map. */
@@ -502,13 +502,13 @@
     };
     i.click();
   }
-  const moveTree = (n, id, hex) => { for (const m of E.membersOf(n, id)) { const u = n.units[m.id]; u.hex = hex; u.stage.contact = "none"; if (hex) { delete u.trip; delete u.camp; } } };
+  const moveTree = E.standAt;
   /** Do what the engine allows and say why when it does not. */
   let forced = "";                                                          // an attachment over the limits, asked for once
   function army(a) { const bad = a.issues.find((i) => i.level === "stop") || a.issues.find((i) => i.level === "illegal"); if (bad) { toast(bad.text); return false; } setGame(E.enact(game, a)); return true; }
 
   const ACT = {
-    ...supplyUI.act, ...fightUI.act, ...turnUI.act, ...repairUI.act, ...replaceUI.act, ...portUI.act, ...buildUI.act, ...setupUI.act, ...patrolUI.act, ...airUI.act, ...campaignUI.act, ...armyUI.act, ...mapUI.act, ...chartsUI.act, ...sheetUI.act, seen: () => { const hexes = [...new Set(E.recon(game).seen.map((x) => E.map.onSheet(x.hex)))], had = trip.avoid.split(/[,;]+/).map((x) => x.trim()).filter(Boolean); trip.avoid = [...new Set([...had, ...hexes])].join(", "); render(); }, way: findWay, settle: () => { const l = unsettled(); edit(`House rules settled: ${l.map((r) => r.title).join("; ")}`, (n) => { for (const r of l) n.rulings[r.key] = r.options[0][0]; }); }, go, "army-table": (x) => { table = x === "1"; render(); },
+    ...supplyUI.act, ...fightUI.act, ...turnUI.act, ...vassalUI.act, ...repairUI.act, ...replaceUI.act, ...portUI.act, ...buildUI.act, ...setupUI.act, ...patrolUI.act, ...airUI.act, ...campaignUI.act, ...armyUI.act, ...mapUI.act, ...chartsUI.act, ...sheetUI.act, seen: () => { const hexes = [...new Set(E.recon(game).seen.map((x) => E.map.onSheet(x.hex)))], had = trip.avoid.split(/[,;]+/).map((x) => x.trim()).filter(Boolean); trip.avoid = [...new Set([...had, ...hexes])].join(", "); render(); }, way: findWay, settle: () => { const l = unsettled(); edit(`House rules settled: ${l.map((r) => r.title).join("; ")}`, (n) => { for (const r of l) n.rulings[r.key] = r.options[0][0]; }); }, go, "army-table": (x) => { table = x === "1"; render(); },
     new: newDialog, import: importFile, add: (id) => addDialog(id ? E.arriving(game, id) : null), weather: weatherDialog,
     open: async (id) => { const mine = games.find((g) => g.id === id); if (!saveError) await reload(); openGame(games.find((g) => g.id === id) || mine); },
     export: async (id) => { const mine = games.find((g) => g.id === id); if (!saveError) await reload(); download(games.find((g) => g.id === id) || mine); },
@@ -590,7 +590,7 @@
     else if (readPlan(el)) { if (d.field === "hex") fillStep(+d.step); later(); }                            // after focus has moved on
     else if (d.logq != null) { logq = el.value; later(); }
     else if (d.rule) edit(`House rule: ${E.RULINGS.find((r) => r.key === d.rule).title}`, (n) => { n.rulings[d.rule] = el.value; });
-    else if (supplyUI.change(el) || fightUI.change(el) || turnUI.change(el) || repairUI.change(el) || replaceUI.change(el) || portUI.change(el) || buildUI.change(el) || setupUI.change(el) || patrolUI.change(el) || airUI.change(el) || campaignUI.change(el) || armyUI.change(el) || mapUI.change(el)) { /* done */ }
+    else if (supplyUI.change(el) || fightUI.change(el) || turnUI.change(el) || vassalUI.change(el) || repairUI.change(el) || replaceUI.change(el) || portUI.change(el) || buildUI.change(el) || setupUI.change(el) || patrolUI.change(el) || airUI.change(el) || campaignUI.change(el) || armyUI.change(el) || mapUI.change(el)) { /* done */ }
     else if (d.stock) { const v = numeric(el); edit(`${cap(d.s)} at ${d.stock}: ${f((game.stocks[d.stock] || {})[d.s] || 0)} to ${f(v)}`, (n) => { n.stocks[d.stock] = n.stocks[d.stock] || { ammo: 0, fuel: 0, stores: 0, water: 0 }; n.stocks[d.stock][d.s] = v; }); }
     else if (d.u) editUnit(el);
   });

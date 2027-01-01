@@ -166,6 +166,71 @@ game by name.
 against the board, supplies by hex, the sequence of play, and what needs
 attention. Choose the maps you want. Your browser can save the sheets as a PDF.
 
+### VASSAL
+
+If you play with the VASSAL module, version 2.1, the app can compare your book
+with the map there.
+
+1. In VASSAL choose **File**, **Save Game**. A log will not do.
+
+2. On the **VASSAL** page press **Choose a save** and pick that file.
+
+3. The table lists our units that stand in another hex than in the book. Leave
+   out what is wrong, then press **Update**. Attached units go with their
+   headquarters. **Undo** takes it all back.
+
+**Live link.** The app can also move the counters in a VASSAL game open on the
+same computer, so that you need not look for them. Install the plugin once:
+
+1. Close VASSAL. Press the Windows key and R, enter `%APPDATA%\VASSAL`, and open
+   the folder `plugins` there. Make it if it is missing.
+
+2. Copy `vassal/CampaignStaffLink.vmdx` from this repository into it.
+
+3. Start VASSAL and open the module and your game. The chat says "Campaign Staff
+   can link to this window".
+
+4. Start the app as a local web page, not by opening the file. On the **VASSAL**
+   page press **Link this game to VASSAL**. The header then shows the state.
+
+5. Press **Place what is missing in VASSAL** once. It puts every unit, truck and
+   marker on the map that your book has there and VASSAL has not. What stands
+   somewhere already is left alone. Press **Compare with the open game** for that.
+
+When you get a newer version of the plugin, copy it over the old one while VASSAL
+is closed. The VASSAL page says when the one in use is too old.
+
+From then on VASSAL follows your book, and **Undo** takes the counters back too:
+
+- **Units** move with the units attached to them, if those stand on the map. One
+  that arrives, is set up or is detached is taken from its organization chart and
+  put on the map. One that is attached, leaves or is lost goes back to its chart.
+  Units in or between Tunis, Gabes, Tripoli and Tripolitania stand in those boxes.
+- **Trucks** and Replacement Points are markers with their name on them, such as
+  "Convoy 3". Do not change that text, for the app knows them by it. A truck
+  marker without a text in the right hex is used and named.
+- **Markers** for supply dumps, broken-down vehicles, destroyed tanks and Reserve
+  I and II stand where the book has any, one of a kind in a hex. A dummy dump
+  looks like a real one.
+- **Squadron Ground Support Units**, Tank Delivery Squadrons, the LRDG and Rommel
+  have their own counters.
+
+Each change is one step for VASSAL's own Undo, with lines in its chat. **Find in
+VASSAL**, on a unit's page and on the map, shows the place in VASSAL's window.
+
+Not passed on: ships, air facilities, minefields, works and combat markers, and
+how much a truck or a dump holds. Moves made in VASSAL do not come back by
+themselves. Press **Compare with the open game** to see what differs, then change
+the book or move the counters.
+
+Comparing only corrects hexes. It spends no Capability Points, fuel or water, so
+record a move under **Plan a move** if you want it counted. Strengths, supplies
+and markers are not read, and the enemy's counters are left out.
+
+Below the table are lists to look at: attached units that stand away from their
+headquarters, units in the book but not on the map in VASSAL, units on the map
+but not in the book, and counters the app does not know.
+
 ### Fight
 
 **Barrage**, **Anti-armor fire** and **Close Assault**, for the attacker or the

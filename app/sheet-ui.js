@@ -12,7 +12,7 @@ window.CNASheetUI = function (h) {
   function units(g) {
     const by = new Map(); for (const u of Object.values(g.units)) if (!u.parent) { const x = hexOf(g, u) || (u.trip ? `On the way to ${u.trip.to}` : u.camp || "Not placed"); by.set(x, [...(by.get(x) || []), u]); }
     const list = [...by].filter(([x]) => onMap(x)).sort(([a], [b]) => E.validHex(b) - E.validHex(a) || a.localeCompare(b));
-    return `<h2>Units by hex</h2>${list.length ? `<table><thead><tr><th></th><th>Unit</th><th>Strength</th><th class="n">CPA</th><th class="n">CP spent</th><th class="n">Cohesion</th><th class="n">Fuel</th><th>Trucks</th><th>Cargo</th></tr></thead>${list.map(([x, us]) => `<tbody><tr class="hex"><td colspan="9"><b>${esc(x)}</b> ${esc(place(x))} <span>${f(us.reduce((t, u) => t + E.spOf(g, u), 0))} SP</span></td></tr>${us.sort((a, b) => a.name.localeCompare(b.name)).map((u) => unitRow(g, u, 0)).join("")}</tbody>`).join("")}</table>` : "<p>None.</p>"}`;
+    return `<h2>Units by hex</h2>${list.length ? `<table><thead><tr><th></th><th>Unit</th><th>Strength</th><th class="n">CPA</th><th class="n">CP spent</th><th class="n">Cohesion</th><th class="n">Fuel</th><th>Trucks</th><th>Cargo</th></tr></thead>${list.map(([x, us]) => `<tbody><tr class="hex"><td colspan="9"><b>${esc(x)}</b> ${esc(place(x))} <span>${f(E.stackIn(g, x, us))} SP</span></td></tr>${us.sort((a, b) => a.name.localeCompare(b.name)).map((u) => unitRow(g, u, 0)).join("")}</tbody>`).join("")}</table>` : "<p>None.</p>"}`;
   }
   function stocks(g) {
     const list = Object.entries(g.stocks).filter(([x, s]) => onMap(x) && E.SUPPLIES.some((k) => s[k] > 0)).sort(([a], [b]) => a.localeCompare(b));

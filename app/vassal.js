@@ -114,7 +114,7 @@
 
   /* ---------- against the book ---------- */
   /** Labels of markers and facilities, as against units. */
-  const vassalMarker = (label) => /^.. (- |m[A-Z]|SGSU|TnkDel|LRDG|Air|Alight|off map|Boat)/.test(label);
+  const vassalMarker = (label) => /^.. (- |m[A-Z ]|SGSU|TnkDel|LRDG|Air|Alight|off map|Minefield|Boat)/.test(label);
   const NATION = { cw: ["BR", "IN", "AU", "NZ", "SA", "AL"], ax: ["IT", "GE"] };
   /** The battle group a counter is, if any: those have no printed unit. */
   const groupOf = (groups, label) => { const q = flat(label.slice(3).replace(/^KG /, "").replace(/ - .*$/, "")); return q && groups.find((u) => flat(u.name).endsWith(q)); };

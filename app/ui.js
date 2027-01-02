@@ -157,7 +157,7 @@
         <div class="chips">${SIDES.map(([id, t]) => check(`${d} data-side="${id}" data-k="s${i}${id}"`, s.sides.includes(id), esc(t))).join("")}</div>
         <div class="row"><label class="f">Minefield<select ${d} ${k("mine")}>${opts([["none", "None"], ["friendly", "Friendly"], ["enemy", "Enemy"]], s.mine)}</select></label>
           <label class="f">Friendly SP parked on road<input type="number" min="0" max="20" step="0.5" ${d} ${k("onRoad")} value="${esc(s.onRoad)}"></label>
-          ${check(`${d} ${k("zoc")}`, s.zoc, "Enemy Zone of Control")}${check(`${d} ${k("friend")}`, s.friend, "Friendly combat unit there")}</div></details></div>`;
+          ${check(`${d} ${k("zoc")}`, s.zoc, "Enemy Zone of Control")}${check(`${d} ${k("friend")}`, s.friend, "Friendly combat unit there")}${i === 0 && s.zoc ? check(`${d} ${k("cleared")}`, !!s.cleared, "Combat or a retreat has just emptied this hex") : ""}</div></details></div>`;
   }
   const stepCostText = (r) => (r ? `<b>${f(r.cp)} CP</b><br><span class="soft small">${r.n > 1 && r.cp !== r.each * r.n ? "" : r.n > 1 ? `${f(r.each)} each, ` : ""}${f(r.bp)} BP</span>${r.notes.length ? `<br><span class="soft small">${esc(r.notes.join(", "))}</span>` : ""}` : "");
 
@@ -525,7 +525,7 @@
     "plan-clear": () => { plan = E.newPlan(plan.ids); rolls = {}; render(); },
     "route-last": () => { Object.assign(plan, E.clone(lastRoute)); rolls = {}; render(); toast("Check enemy Zones of Control and mines again."); },
     "route-back": () => { const r = E.wayBack({ steps: plan.steps, startTerrain: plan.startTerrain, start: (lastRoute && JSON.stringify(lastRoute.steps) === JSON.stringify(plan.steps) ? lastStart : "") || (E.planMove(game, plan) || {}).start || "" }); plan.steps = r.steps; plan.startTerrain = r.startTerrain; rolls = {}; render(); toast(r.turned.length ? "Turned round. Slopes and escarpments now run the other way: check them." : "Turned round. Check enemy Zones of Control and mines again."); },
-    "route-save": () => { dialog(`<h2>Save this route</h2><label class="f">Name<input id="rn" autofocus placeholder="Matruh to Sidi Barrani by road"></label><div class="row end" style="margin-top:1rem"><button data-close>Cancel</button><button class="main" id="rok">Save</button></div>`); $("#rok").onclick = () => { const name = $("#rn").value.trim(); if (!name) return toast("Give the route a name."); closeDialog(); edit(`Saved route: ${name}`, (n) => { n.routes.push({ name, startTerrain: plan.startTerrain, steps: plan.steps.map((s) => ({ ...s, zoc: false, friend: false, onRoad: 0, open: false })) }); }); }; },
+    "route-save": () => { dialog(`<h2>Save this route</h2><label class="f">Name<input id="rn" autofocus placeholder="Matruh to Sidi Barrani by road"></label><div class="row end" style="margin-top:1rem"><button data-close>Cancel</button><button class="main" id="rok">Save</button></div>`); $("#rok").onclick = () => { const name = $("#rn").value.trim(); if (!name) return toast("Give the route a name."); closeDialog(); edit(`Saved route: ${name}`, (n) => { n.routes.push({ name, startTerrain: plan.startTerrain, steps: plan.steps.map((s) => ({ ...s, zoc: false, friend: false, cleared: false, onRoad: 0, open: false })) }); }); }; },
     "route-use": () => { const r = game.routes[+$("#route").value]; plan.steps = E.clone(r.steps); plan.startTerrain = r.startTerrain; rolls = {}; render(); },
     "route-del": () => { const i = +$("#route").value; edit(`Removed route: ${game.routes[i].name}`, (n) => { n.routes.splice(i, 1); }); },
     compare: () => { optionA = { plan: E.clone(plan) }; toast("Kept as option A. Now change the plan."); render(); },
@@ -535,7 +535,7 @@
     commit: () => {
       try {
         const next = E.commitMove(game, plan, rolls), entry = next.log[next.log.length - 1];
-        const was = E.planMove(game, plan); lastStart = (was && was.start) || ""; lastRoute = { startTerrain: plan.startTerrain, steps: plan.steps.map((s) => ({ ...s, zoc: false, friend: false, onRoad: 0, open: false })) };
+        const was = E.planMove(game, plan); lastStart = (was && was.start) || ""; lastRoute = { startTerrain: plan.startTerrain, steps: plan.steps.map((s) => ({ ...s, zoc: false, friend: false, cleared: false, onRoad: 0, open: false })) };
         plan = E.newPlan(plan.ids); rolls = {}; optionA = null; setGame(next);
         const lost = entry.lines.filter((l) => /^(Breakdown,|Left with)/.test(l)).map((l) => l.replace(/^Breakdown, /, "")).join(". "); toast(lost || `Moved. ${entry.title}`);
       } catch (e) { toast(e.message); }

@@ -387,13 +387,18 @@
   const GARRISON = { "Benghazi Garrison": "A4827", "The Tobruk Garrison": "C4807", "Bardia Garrison": "C4321", "Derna Garrison": "B5925", "Giariabub Oasis Complex Garrison": "C1014", "Selby Force / The Matruh Garrison": "D3714" }, MINOR = [["Sceferzen", "C3419"], ["Maddalenna", "C3019"], ["EGUG", "C1715"], ["Benina", "A4829"], ["Mechili", "B4921"], ["Soluch", "A4130"]];
   const garrisonOf = (u) => { const r = REF.units[u.ref]; return !r ? "" : r.sheet === "Minor Garrison Units" ? (MINOR.find(([k]) => r.name.includes(k)) || ["", ""])[1] : GARRISON[r.sheet] || ""; };
   const allOf = (u, f) => { const l = u.groups.filter((g) => g.toe > 0); return l.length > 0 && l.every((g) => g.w && f(REF.weapons[g.w])); };
-  /** Stacking Points these units take together in a hex. Free are a garrison in its own hex, sited "0+" guns, and anti-aircraft units: all in a Major City, three at an airfield, one at a landing strip (9.16, 46.17). */
-  function stackIn(game, hex, list) {
-    const E = root.CNA, at = normHex(hex), f = E.airField && game.air && validHex(at) ? E.airField(game, at, false) : null; let free = E.map && E.map.groundAt(at) === "major_city" ? Infinity : f ? (f.type === "airfield" ? 3 : f.type === "strip" ? 1 : 0) : 0;
-    return sum(list, (u) => { const n = spOf(game, u); if (!n || garrisonOf(u) === at) return 0; if (!u.hq && !u.rp && !truckTotal(u) && allOf(u, (w) => w.zeroPlus)) return 0; if (free > 0 && !u.hq && !u.rp && allOf(u, (w) => w.cat === "anti_air")) { free--; return 0; } return n; });
+  /** Which units stand free in a hex: a garrison in its own hex, sited "0+" guns, and anti-aircraft units: all in a Major City, three at an airfield, one at a landing strip (9.16, 46.17). Ask once for each unit. */
+  function freeIn(game, hex) {
+    const E = root.CNA, at = normHex(hex), f = E.airField && validHex(at) ? E.airField(game, at, false) : null; let room = E.map && E.map.groundAt(at) === "major_city" ? Infinity : f ? (f.type === "airfield" ? 3 : f.type === "strip" ? 1 : 0) : 0;
+    return (u) => { if (at && garrisonOf(u) === at) return true; if (u.hq || u.rp) return false; if (!truckTotal(u) && allOf(u, (w) => w.zeroPlus)) return true; if (room > 0 && allOf(u, (w) => w.cat === "anti_air")) { room--; return true; } return false; };
   }
-  /** Companies and batteries that stand alone: at most five in a hex outside a Major City (9.25). */
-  const loose = (game, hex, list) => (root.CNA.map && root.CNA.map.groundAt(normHex(hex)) === "major_city" ? 0 : list.filter((u) => !u.parent && !u.hq && !u.rp && !["convoy", "squad"].includes(u.cls) && u.sp === 0 && toeOf(u) > 0 && garrisonOf(u) !== normHex(hex)).length);
+  /** Stacking Points these units take together in a hex. The places for anti-aircraft units go to those that need one. */
+  const stackIn = (game, hex, list) => { const free = freeIn(game, hex); return sum(list, (u) => { const n = spOf(game, u); return n && !free(u) ? n : 0; }); };
+  /** Companies and batteries that stand alone: at most five in a hex outside a Major City (9.25). Those that stand free do not count; units with Stacking Points take the free places first. */
+  function loose(game, hex, list) {
+    if (root.CNA.map && root.CNA.map.groundAt(normHex(hex)) === "major_city") return 0; const free = freeIn(game, hex); for (const u of list) if (spOf(game, u)) free(u);
+    return list.filter((u) => !u.parent && !u.hq && !u.rp && !["convoy", "squad"].includes(u.cls) && u.sp === 0 && toeOf(u) > 0 && !free(u)).length;
+  }
 
   /** Is this unit an infantry-type unit now riding on trucks? */
   const rides = (m) => m.u.mob === "foot" && m.p.motorized;
@@ -709,7 +714,7 @@
   }
 
   /* ---------- the move planner ---------- */
-  const newStep = () => ({ hex: "", n: 1, terrain: "clear", path: "none", sides: [], mine: "none", zoc: false, friend: false, onRoad: 0 });
+  const newStep = () => ({ hex: "", n: 1, terrain: "clear", path: "none", sides: [], mine: "none", zoc: false, friend: false, cleared: false, onRoad: 0 });
   const newPlan = (ids) => ({ ids, half: "own", breakOff: "none", startTerrain: "clear", nearEnemy: false, steps: [newStep()], extraCp: 0, fuelOrder: "hex", water: true, override: "" });
 
   function planMove(game, plan) {
@@ -814,7 +819,7 @@
     const leadIds = new Set(lead.form.members.map((m) => m.u.id));
     const worst = units.filter((x) => leadIds.has(x.id)).reduce((a, b) => (b.dp > a.dp || (b.dp === a.dp && b.after > a.after) ? b : a));
     for (const x of parts) if (x.dp > 0) add("cost", `${parts.length > 1 ? `${x.name}: over its` : "Over the"} CPA of ${fmt(x.cpa)}, ${fmt(x.dp)} Disorganization ${x.dp === 1 ? "Point" : "Points"}.`, "6.21");
-    if (plan.half === "own" && plan.breakOff === "none" && active.length && form.members.some((m) => m.u.stage.contact === "engaged")) add("illegal", "An Engaged unit pays 4 CP to break off, also when no enemy Zone of Control is there any more.", "8.24, 8.63");
+    if (plan.half === "own" && ["none", "contact"].includes(plan.breakOff) && active.length && form.members.some((m) => m.u.stage.contact === "engaged")) add("illegal", "An Engaged unit pays 4 CP to break off, also when no enemy Zone of Control is there any more.", "8.24, 8.63");
     if (plan.half === "own" && plan.breakOff === "none" && active.length && form.members.some((m) => m.u.stage.contact === "contact")) add("note", "The last move ended in an enemy Zone of Control. If the enemy is still there, choose Contact: 2 CP to break off.", "8.24, 8.62");
     if (plan.half === "enemy" && plan.breakOff === "none" && active.length && form.members.some((m) => m.u.stage.contact === "contact")) add("note", "The last move ended in an enemy Zone of Control. A unit still in one may not React. It may Retreat Before Assault, and then pays 2 CP to break off.", "8.53c, 8.64");
     if (breakOff && !plan.nearEnemy) add("note", "If the enemy next to the start hex is larger than a battalion, tick the box for it: half of any breakdowns then stay in the start hex.", "21.41");
@@ -973,7 +978,7 @@
   }
   /** Our next Movement Segment starts: those just released may move in it, and Reserve II can no longer be released as Reserve I (18.13, 18.25). */
   /** Ammunition in a hex, on the ground or with a unit (50.12). */
-  const armedAt = (game, hex) => Number((game.stocks[hex] || {}).ammo) > 0 || Object.values(game.units).some((u) => u.cargo.ammo > 0 && u.cls !== "convoy" && normHex(topOf(game, u).hex) === hex);
+  const armedAt = (game, hex) => have(game, hex, "ammo") > 0 || Object.values(game.units).some((u) => u.cargo.ammo > 0 && u.cls !== "convoy" && normHex(topOf(game, u).hex) === hex);
   function segmentBegins(n) { for (const u of Object.values(n.units)) { if (u.stage.freed === "next") u.stage.freed = true; delete u.stage.wasI; } }
   /** What a marker needs to remember so the vehicles can be repaired: type and nationality. */
   function madeOf(u, truck, group) {

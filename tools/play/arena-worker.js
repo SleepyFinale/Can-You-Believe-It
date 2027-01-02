@@ -2,7 +2,7 @@
 self.window = self;
 const APP = ["reference", "engine", "supply", "repair", "replace", "port", "build", "rail", "patrol", "air", "combat", "campaign", "captives", "army", "organize", "turn", "airwar", "airhit", "malta", "fleet", "setup", "mapdata", "map", "raid"].map((n) => `/app/${n}.js`);
 const PLAY = ["core", "land", "base", "staff", "sea", "air", "raid", "computer", "strong"].map((n) => `/app/computer/${n}.js`);
-importScripts(...APP, ...PLAY);
+importScripts(...APP, ...PLAY, "/tools/play/referee.js");
 self.onmessage = async (m) => {
   const job = m.data; let out;
   try { out = await P.match(job, (text) => self.postMessage({ say: text })); } catch (e) { out = { error: `${e.message} ${String(e.stack).slice(0, 600)}` }; }

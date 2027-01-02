@@ -119,8 +119,9 @@
     for (const [level, text, cite] of E.raidsDue ? E.raidsDue(game) : []) add(level, text, cite, { view: "patrol" });
     for (const [level, text, cite, go] of E.captiveDue(game)) add(level, text, cite, { view: go });
     if (E.map) {
-      const stack = new Map(); for (const u of units) if (topOf(game, u).id === u.id && E.validHex(hexOf(u))) stack.set(hexOf(u), (stack.get(hexOf(u)) || 0) + E.spOf(game, u));
-      const over = [...stack].map(([h, n]) => [h, n, (REF.terrain[E.map.groundAt(h)] || {}).stack]).filter(([, n, most]) => most != null && n > most);
+      const stack = new Map(); for (const u of units) if (topOf(game, u).id === u.id && E.validHex(hexOf(u))) stack.set(hexOf(u), [...(stack.get(hexOf(u)) || []), u]);
+      const crowd = [...stack].filter(([h, l]) => E.looseIn(game, h, l) > 5); if (crowd.length) add("cost", `More than five companies and batteries that are attached to nothing at ${crowd.slice(0, 4).map(([h]) => h).join(", ")}. Only a stack the scenario itself placed there may stay.`, "9.25", { view: "map" });
+      const over = [...stack].map(([h, l]) => [h, E.stackIn(game, h, l), (REF.terrain[E.map.groundAt(h)] || {}).stack]).filter(([, n, most]) => most != null && n > most);
       if (over.length) add("cost", `Too many Stacking Points at ${over.slice(0, 4).map(([h, n, most]) => `${h} (${fmt(n)}, limit ${most})`).join(", ")}${over.length > 4 ? ` and ${over.length - 4} more` : ""}. Only a stack the scenario itself placed there may stay, and it may not grow.`, "9.31, 9.14", { view: "map" });
     }
     group(units.filter((u) => u.coh <= -26), "illegal", "Cohesion \u221226 or worse. Surrenders if an enemy combat unit moves adjacent, and may not spend CP by choice.", "6.26");

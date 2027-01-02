@@ -33,7 +33,7 @@
   /* ---------- moving and supplies (27.32 to 27.38) ---------- */
   const CAR = { cw: Object.keys(REF.units).find((k) => REF.units[k].side === "cw" && (REF.codes[REF.units[k].code] || {}).armored && REF.codes[REF.units[k].code].cls === "recce"), ax: Object.keys(REF.units).find((k) => REF.units[k].nat === "German" && (REF.codes[REF.units[k].code] || {}).armored && REF.codes[REF.units[k].code].cls === "recce") };
   /** The cheapest way on the map, at the costs of a Recce unit. */
-  function teamWay(game, from, to, avoid = []) {
+  function teamWay(game, from, to, avoid = E.recon ? E.recon(game).seen.map((x) => E.map.onSheet(normHex(x.hex))).filter((h) => h !== to) : []) {
     if (!E.map || !validHex(from) || !validHex(to) || !CAR[game.side]) return null; if (from === to) return { cp: 0, steps: [] }; const u = Object.assign(E.makeUnit(CAR[game.side], "raider"), { hex: from }), g = { ...game, units: { ...game.units, raider: u } };
     return E.map.way(g, { ids: ["raider"], from, to, want: "cp", avoid });
   }

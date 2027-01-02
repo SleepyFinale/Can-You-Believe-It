@@ -116,14 +116,22 @@ page when you click that hex.
 
 Lets the computer play your side for one Operations Stage. It works beside
 VASSAL or a real board. With the live link (see **VASSAL** below) its moves are
-made in VASSAL for you. Without it you make them from its list. It never sees the
-counters there.
+made in VASSAL for you, and it reads the enemy's counters from the board there.
+Without it you make the moves from its list and enter the enemy's counters.
 
-1. **Enter the enemy's counters** on the right. Paste lines such as `C4321
-   II/62`, lines from VASSAL's chat, or the text of its Inventory window. The app
-   finds the unit from the text on the counter, and asks when several fit. A
-   counter that a chat line moves off the map is taken off the list. A counter
-   you leave out does not exist for the computer.
+1. **The enemy's counters.** With the live link there is nothing to enter. The
+   computer reads the open VASSAL game when it starts, and again each time you
+   let it go on. It looks only at what you may see too: which of his counters and
+   supply dump markers stand in which hex. It does not look at his organization
+   charts or at what is written on his markers. **Read them from VASSAL now**
+   does it at once. If VASSAL cannot be read, the computer does not start until you
+   try again or tell it to go on with the list as it is.
+
+   Without the link, press **Read a saved VASSAL game**, or paste lines such as
+   `C4321 II/62`, lines from VASSAL's chat, or the text of its Inventory window.
+   The app finds the unit from the text on the counter, and asks when several
+   fit. A counter that a chat line moves off the map is taken off the list. A
+   counter you leave out does not exist for the computer.
 
 2. Press **Play our turn**. It does the stage step by step: strategic air
    missions, weather, Organization, air bases, ports, the fleet, air missions,
@@ -132,7 +140,9 @@ counters there.
    Units, planes and ships that arrive are placed as they come.
 
    If the scenario is not fully set up, it first places what is left: units,
-   trucks, supplies, sites and planes. What you placed yourself stays.
+   trucks, supplies, sites and planes. What you placed yourself stays. It puts
+   no more in a hex than may stand there. Only a stack the scenario itself puts in
+   one hex can be over the limit.
 
 3. **When dice are needed it stops.** Roll in VASSAL or on the table, type the
    result and press **Go on**. It never rolls by itself. If you prefer, **Roll
@@ -140,7 +150,8 @@ counters there.
    breakdown dice from then on.
 
 4. **Before air missions, and again before movement and combat, it waits.** If
-   the enemy goes first, let him finish, correct his hexes, then go on.
+   the enemy goes first, let him finish, then go on. Without the live link,
+   correct his hexes first.
 
 5. It asks what only the enemy knows, such as his fortifications, his Raw
    points, the planes he sends up, his Flak, where he attacks from the air,
@@ -273,7 +284,8 @@ VASSAL**, on a unit's page and on the map, shows the place in VASSAL's window.
 Not passed on: ships, air facilities, minefields, works and combat markers, and
 how much a truck or a dump holds. Moves made in VASSAL do not come back by
 themselves. Press **Compare with the open game** to see what differs, then change
-the book or move the counters.
+the book or move the counters. Only the computer player reads the enemy's counters
+(see **Computer** above).
 
 Comparing only corrects hexes. It spends no Capability Points, fuel or water, so
 record a move under **Plan a move** if you want it counted. Strengths, supplies

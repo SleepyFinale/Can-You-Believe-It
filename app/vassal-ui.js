@@ -85,6 +85,8 @@ window.CNAVassalUI = function (h) {
   }
   return {
     tab, load, changed,
+    /** Every counter of the open game now. Fails with a text to show. */
+    counters: async () => { try { return await live(); } catch (e) { throw new Error(why(e)); } },
     /** For the header, a unit's page and a hex of the map. Empty while this game is not linked. */
     linked: () => linked() && here(),
     mark: () => { if (L.state === "look" && !asked && linked() && here()) { asked = true; setTimeout(look); } return linked() && here() ? `<button data-act="tab" data-id="vassal" data-k="linkmark" data-linkmark>${esc(label())}</button>` : ""; },

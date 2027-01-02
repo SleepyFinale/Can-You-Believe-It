@@ -114,7 +114,7 @@
     }
   }
   function* organize(b) {
-    const s = run.s; if (s === "ax") STAFF.rommelStage(); STAFF.events(s); if (s === "cw") STAFF.comeBack(); yield; STAFF.arrive(s); if (s === "cw") STAFF.withdraw(false);
+    const s = run.s; if (s === "ax") { STAFF.rommelStage(); STAFF.outfit(); } STAFF.events(s); if (s === "cw") STAFF.comeBack(); yield; STAFF.arrive(s); if (s === "cw") STAFF.withdraw(false);
     for (const u of Object.values(G().units)) if (u.gap && !u.groups.length) P.left(`${u.name} has no printed strength. Enter it on the Forces page.`);
     P.raid.organize(s); yield* wells(); STRONG.equip(b); yield; STRONG.fill(b); yield; BASE.feed(s); if ((G().supply || {}).water !== E.stageKey(G())) act(s, "water", (g) => E.waterStage(g)); yield;
     STAFF.receive(s); STAFF.train(s); yield; STAFF.build(s); STAFF.setHold(); STAFF.join(s); yield; STAFF.upgrade(s); STAFF.attachLoose(s);
@@ -122,7 +122,7 @@
   /** Ports change hands with the troops in them, as far as we can see. */
   function* holders() { const mine = P.fighters(run.s), his = P.fighters(other(run.s)); for (const name of SEA.LAND) { const hexes = REF.sea.ports[name].hexes, us = hexes.some((h) => mine.has(h)), him = hexes.some((h) => his.has(h)), who = us && !him ? run.s : him && !us ? other(run.s) : ""; const was = E.portOf(G(), name).held; if (!who || was === who) continue; const take = () => act(run.s, "port changes hands", (g) => E.fixPort(g, name, "held", who)); if (who !== run.s || was !== other(run.s)) { take(); continue; }
       const p = E.portOf(G(), name), v = yield { title: `${name} is ours`, text: ["Ask the enemy in what state he left the port."], fields: [["bomb", "Levels lost to bombs"], ["block", "Levels blocked"], ["mines", "Mines"]].map(([k, t]) => num(k, t, { need: true, max: 20, value: String(p[k] || 0) })) }; take(); for (const k of ["bomb", "block", "mines"]) if (v[k] !== p[k]) act(run.s, "state of a port", (g) => E.fixPort(g, name, k, v[k])); } }
-  function* ports() { yield* holders(); yield* PARTS.harbor(); if (run.s === "cw") { SEA.coast(); return; } SEA.landConvoys(); yield; yield* SEA.boxes(); SEA.boxLoads(); }
+  function* ports() { yield* holders(); yield* PARTS.harbor(); if (run.s === "cw") { SEA.coast(); return; } SEA.landConvoys(); yield; SEA.boxLoads(); }
   const TOWNS = ["E1829", "E1830", "E1930", "E1931", "E1730", "E3613", "E3714"], limited = () => run.s === "cw" && ["race-for-tobruk", "desert-fox-campaign"].includes(G().scenario) && G().gt <= 30, frozen = () => limited() && G().gt === 26;
   /** 61.38: who may leave Cairo and Alexandria. One battalion in a stage, one tank battalion of the 7th Armored with 75% of its tanks and one other of its battalions. The rest stay. */
   function release() {
@@ -135,10 +135,10 @@
     P.ref.hold = [...new Set([...(P.ref.hold || []), ...Object.values(g().units).filter((u) => isTop(u) && u.cls !== "convoy" && town(u) && !free.includes(u.id) && !exempt(u)).map((u) => `cw${u.id}`)])];
   }
   const isTop = (u) => !u.parent || !G().units[u.parent];
-  function* move(b) { const s = run.s; STAFF.setHold(); release(); if (!limited()) { yield* STAFF.tutors(s); STAFF.setHold(); } yield* resume(b); yield* PARTS.fight(b); if (s === "cw") { if (!frozen()) yield* STAFF.railway(); } else { STAFF.leaveTripoli(); yield; STAFF.rommelMoves(); } }
+  function* move(b) { const s = run.s; STAFF.setHold(); release(); if (!frozen()) yield* SEA.sendCrew(s); if (!limited()) { yield* STAFF.tutors(s); STAFF.setHold(); yield* STAFF.spread(s, false); } yield* resume(b); yield* PARTS.fight(b); if (s === "cw") { if (!frozen()) yield* STAFF.railway(); } else { STAFF.leaveTripoli(); yield; STAFF.rommelMoves(); } }
   function* convoys(b) {
     const s = run.s; if (s === "cw") { STAFF.setHold(); release(); if (frozen()) P.ref.carts = Object.values(G().units).filter((u) => u.cls === "convoy" && TOWNS.includes(P.hexOf(G(), u))).map((u) => u.id); else STAFF.carts(E.withdrawals(G(), 9)); }
-    STRONG.think(b); yield; yield* b.haul(); yield* PARTS.rounds(); if (!frozen()) yield* P.flyers.driving(s); if (s === "cw" && !frozen()) yield* STAFF.cartsMove(); if (!frozen()) yield* STAFF.forward(s); if (s === "cw") { if (!frozen()) SEA.troops(); } else SEA.ships();
+    STAFF.prisoners(s); if (s === "ax") yield* SEA.boxes(); STRONG.think(b); yield; yield* b.haul(); yield* PARTS.rounds(); if (!frozen()) yield* P.flyers.driving(s); if (s === "cw" && !frozen()) yield* STAFF.cartsMove(); if (!frozen()) { yield* STAFF.forward(s); yield* STAFF.spread(s, true); } if (s === "cw") { if (!frozen()) SEA.troops(); } else SEA.ships();
   }
   function tow() {
     const s = run.s, z = P.zoc(s), key = E.stageKey(G()), held = P.camps(s), shops = [...new Set([...REF.places.flatMap((p) => p.hexes), ...Object.keys(G().places)])].filter((h) => E.facilityAt(G(), h) && !z.hold.has(h)); let k = 0;
@@ -151,9 +151,9 @@
   function* repair() {
     const s = run.s, z = P.zoc(s), held = P.camps(s), key = E.stageKey(G()), jobs = [], keep = P[s], total = (h, x) => E.have(G(), h, x) + sum((held.get(h) || []).filter((u) => u.cls !== "convoy"), (u) => Number(G().units[u.id].cargo[x]) || 0);
     for (const h of [...new Set(G().markers.map((m) => m.hex))].filter((x) => validHex(x) && !z.hold.has(x))) {
-      const shop = E.facilityAt(G(), h), where = shop || "field", zoc = z.zoc.has(h) && !(held.get(h) || []).some(E.isCombat); if ((!(held.get(h) || []).length && where === "field") || (zoc && where !== "major") || (where !== "major" && /storm/.test(E.weatherAt(G(), h)))) continue;
+      const shop = E.facilityAt(G(), h), where = shop || "field", zoc = z.zoc.has(h); if ((!(held.get(h) || []).length && where === "field") || (zoc && where !== "major") || (where !== "major" && /storm/.test(E.weatherAt(G(), h)))) continue;
       for (const x of E.repairGroups(G(), h)) {
-        const o = { hex: h, key: x.key, where, zoc }, p = E.repairPlan(G(), o); if (jobs.length >= 14 || !p || !p.free || (where === "field" && x.dead && !p.squads.length) || (!x.dead && ((G().mend || {}).at === key ? G().mend.keys : []).includes(`${h} ${x.key}`))) continue; const n = p.quick ? p.free : Math.min(p.free, ...["fuel", "stores"].map((y) => (p.each[y] ? Math.floor(total(h, y) / p.each[y]) : Infinity))); if (n < 1) continue;
+        const o = { hex: h, key: x.key, where, zoc }, p = E.repairPlan(G(), o); if (jobs.length >= 14 || !p || !p.free || (where === "field" && x.dead && !p.squads.length) || (!x.dead && ((G().mend || {}).at === key ? G().mend.keys : []).includes(`${h} ${x.key}`))) continue; const n = p.quick ? p.free : Math.min(p.free, ...["fuel", "stores"].map((y) => (p.each[y] ? Math.floor(total(h, y) / p.each[y]) : Infinity))); if (n < 1 || !STAFF.mendRoom(s, h, x, n)) continue;
         const a = P.safe("a look ahead", () => E.recordRepair(G(), { ...o, n, die: 1, dice: Array(n).fill(1), pick: "medium" })); if (okay(a)) { P[s] = E.enact(G(), a); jobs.push({ o, n, dead: !!x.dead, dice: x.dead ? n : 1, text: `${place(h)}: ${n} ${x.label || x.name || x.key.split("|").pop()}${x.dead ? ", destroyed" : ""}${x.dead && n > 1 ? `, ${n} dice` : ""}` }); }
       }
     }
@@ -163,7 +163,7 @@
   }
   function* rail() { if (run.s === "cw") BASE.rail("cw"); yield; tow(); yield* repair(); }
   function* close(b) {
-    const s = run.s; BASE.close(s); if (s === "cw") { STAFF.withdraw(true); for (const x of E.withdrawals(G(), 0)) P.left(`Due to leave this stage: ${x.text || x.key}. See the Campaign page.`); } STAFF.prisoners(s);
+    const s = run.s; BASE.close(s); if (s === "cw") { STAFF.withdraw(true); for (const x of E.withdrawals(G(), 0)) P.left(`Due to leave this stage: ${x.text || x.key}. See the Campaign page.`); } STAFF.matildas(s);
     for (const j of E.thirsty(G())) if (!act(s, "water for work", (g) => E.waterWork(g, j.n), { quiet: true })) act(s, "halt work, no water", (g) => E.stopWork(g, j.n));
     yield* PARTS.sweep(b); }
   /* ---------- fights ---------- */
@@ -179,7 +179,7 @@
   function foeLeaves(T, to, why) {
     const s = run.s, o = other(s), units = {}; for (const [id, u] of Object.entries(P[o].units)) { const at = P.hexOf(P[o], u) === T; if (!at) units[id] = u; else if (to) units[id] = { ...u, hex: to }; } P[o] = { ...P[o], units };
     P[s] = E.commit(G(), `The enemy ${why} ${T}${to ? ` for ${to}` : ""}`, [], (n) => { if (!n.recon) return; if (to) for (const x of n.recon.seen) { if (E.map.onSheet(normHex(x.hex)) === T) x.hex = to; } else n.recon.seen = n.recon.seen.filter((x) => E.map.onSheet(normHex(x.hex)) !== T); });
-    if (!to && why === "leaves") P.left(`Enter where the enemy's counters from ${place(T)} went.`); P.left(`If the enemy left a dump at ${place(T)}, enter what we captured on the Supplies page.`);
+    if (!to && why === "leaves") P.left(`The enemy's counters from ${place(T)} are off the list. Enter where they went. With the live link, move them in VASSAL and the computer finds them there.`); P.left(`If the enemy left a dump at ${place(T)}, enter what we captured on the Supplies page.`);
   }
   /** Losses the fight showed make the counters in our list weaker. */
   function foeLoses(b, T, pct) {
@@ -195,7 +195,7 @@
   function* resume(b) {
     const w = mem(G()).fight, s = run.s; if (!w) return; const drop = (why) => { P[s] = { ...G(), pilot: { ...mem(G()), fight: undefined } }; delete P[s].pilot.fight; if (w.at !== "start" && w.key === E.stageKey(G())) P.left(`The attack on ${w.T} was broken off after our barrage or anti-armor fire: ${why}.${w.v3 ? ` The dice typed for the assault were ${["myMoraleRoll", "foeMoraleRoll", "rollA", "rollD", "capDie"].map((k) => w.v3[k]).filter(Boolean).join(", ")}.` : ""} Finish it on the Fight page if you wish.`); };
     if (w.key !== E.stageKey(G())) return drop(""); STRONG.think(b); const from = w.from.filter((h) => P.near(h).includes(w.T) && w.ids.some((id) => G().units[id] && P.hexOf(G(), G().units[id]) === h)); if (!P.fighters(other(s)).has(w.T) || !b.foe.has(w.T)) return drop("the enemy is no longer entered there"); if (!from.length) return drop("our units are no longer next to it");
-    const mine = (x) => w.ids.includes(E.topOf(G(), x.u).id), end = yield* TABLE.fight(b, from, w.T, { ids: w.ids, heavy: w.tanks, guns: mine, storms: mine, shoots: (x) => mine(x) && (x.cat === "anti_tank" || (x.cat === "tank" && w.tanks)), back: w }); if (end === "gone") yield* TABLE.follow(s, from, w.T); TABLE.segment(s);
+    const mine = (x) => w.ids.includes(E.topOf(G(), x.u).id), end = yield* TABLE.fight(b, from, w.T, { ids: w.ids, heavy: w.tanks, guns: mine, storms: mine, shoots: (x) => !w.hold && mine(x) && (x.cat === "anti_tank" || (x.cat === "tank" && w.tanks)), hold: w.hold, assault: !w.hold, back: w }); if (end === "gone") P.emptied(s, w.T); TABLE.segment(s);
   }
   function* fight(b, from, T, o) {
     const s = run.s, foe = other(s), g = G, may = o.storms, seen = b.foe.get(T); let ground = LAND.ground(foe, from, T); const known = b.forts[T] != null, mined = () => (E.worksAt(g(), T).mine || "") === "enemy"; if (known) Object.assign(ground, { fort: b.forts[T], mines: mined() }); const set = (x) => { ground = x; LAND.setField(x); };
@@ -203,18 +203,18 @@
     try {
       set(ground); const keep = LAND.kept(s, from, T, may), w = o.back || {}, at = o.back ? PHASES.indexOf(w.at) : 0, told = [...(w.told || [])], gone = [pick("empty", "Is the hex empty now?", [["no", "No"], ["yes", "Yes"]]), hexAt("to", "Hex he goes to, if you know it", { when: (v) => v.empty === "yes" })];
       /** Keep in the book how far this fight has come, so that it goes on from there after a stop. */
-      const mark = (phase, more) => { P[s] = { ...g(), pilot: { ...mem(g()), fight: { key: E.stageKey(g()), at: phase, T, from: [...from], ids: o.ids, tanks: !!o.heavy, told: [...told], ...more } } }; };
+      const mark = (phase, more) => { P[s] = { ...g(), pilot: { ...mem(g()), fight: { key: E.stageKey(g()), at: phase, T, from: [...from], ids: o.ids, tanks: !!o.heavy, hold: !!o.hold, told: [...told], ...more } } }; };
       /* Barrage, his and ours, and what stands there. */
       let guns = LAND.afford(g(), "barrage", LAND.rows(g(), LAND.base("barrage", "att", "out", from)).filter((x) => o.guns(x) && x.u.stage.aim !== "ship" && !E.airPinned(g(), x.u, "own") && spent(x.u) + 5 <= most(x)), keep); if (guns.some((x) => x.u.nat === "Italian") && new Set(guns.map((x) => x.hex)).size > 1) guns = guns.filter((x) => x.hex === guns[0].hex);
       if (guns.length && !takes({ ...LAND.base("barrage", "att", "out", [...new Set(guns.map((x) => x.hex))]), use: LAND.useOf(guns), target: "infantry", at: T, roll: 33, truckRoll: 33 })) guns = [];
       const names = [...new Set([].concat(...(seen ? seen.units : []).map((id) => (P[foe].units[id] ? [P[foe].units[id].name] : []))))], cls = { tank: "armor", recce: "armor", artillery: "gun", anti_tank: "gun", anti_air: "gun" }, spots = (seen ? seen.rows : []).map((x) => cls[x.cat] || "infantry"), aim = ["infantry", "armor", "gun"].find((c) => spots.includes(c)) || "infantry", WORD = { infantry: "infantry", armor: "armor", gun: "guns" };
       const facts = [pick("fort", `Fortification level there${known ? ", as last told" : ""}`, [["0", "None"], ["1", "1"], ["2", "2"], ["3", "3"]], known ? { value: String(b.forts[T]) } : {}), pick("mines", "A minefield there?", YES, known || mined() ? { value: mined() ? "yes" : "no" } : {})], leave = [pick("leaves", "Does he retreat before the assault?", [["no", "He stands"], ["yes", "He leaves the hex"], ["none", "Nobody is left in the hex"]]), hexAt("to", "Hex he goes to, if you know it", { when: (v) => v.leaves === "yes" })];
-      mark("start"); const v1 = at > 0 ? null : yield { kind: "fight", title: `We attack ${place(T)}`, text: [`From ${from.map(place).join(" and ")} with ${troops.map((u) => `${u.name} ${fmt(E.toeOf(u))}`).join(", ")}.`, `The enemy there, as entered: ${names.join(", ") || "unknown"}. Ask him what you cannot see.`, ...(guns.length ? [`Our barrage: ${guns.map(gunName).join("; ")}, at ${WORD[aim]}.`] : [])],
+      mark("start"); const v1 = at > 0 ? null : yield { kind: "fight", title: o.hold ? `We hold off ${place(T)} with our guns` : `We attack ${place(T)}`, text: [...(o.hold ? ["Our troops stand in his Zone of Control there, so we must assault him or barrage him. We only barrage. [10.33]"] : []), `From ${from.map(place).join(" and ")} with ${troops.map((u) => `${u.name} ${fmt(E.toeOf(u))}`).join(", ")}.`, `The enemy there, as entered: ${names.join(", ") || "unknown"}. Ask him what you cannot see.`, ...(guns.length ? [`Our barrage: ${guns.map(gunName).join("; ")}, at ${WORD[aim]}.`] : [])],
         fields: [...facts, ...(guns.length ? [pick("aim", "What do our guns hit?", [["infantry", "Infantry"], ["armor", "Armor"], ["gun", "Guns"]], { value: aim }), d66("roll", "Our barrage, two dice"), d66("truckRoll", "Trucks with the target, two dice")] : []), num("raw", "Raw points of his barrage, if he fires"), pick("unit", "Which of our units does he hit?", troops.map((u) => [u.id, `${u.name}, ${P.hexOf(g(), u)}`]), { when: (v) => +v.raw > 0 }), d66("his", "His barrage, two dice", { when: (v) => +v.raw > 0 }), ...(guns.length ? [] : leave.map((f) => (f.k === "to" ? f : { ...f, when: (v) => !(+v.raw > 0) })))] };
       if (v1) { b.forts[T] = +v1.fort; set({ ...ground, fort: +v1.fort, mines: v1.mines === "yes" }); if (mined() !== (v1.mines === "yes")) P[s] = E.enact(g(), E.setWork(g(), T, "mine", v1.mines === "yes" ? "enemy" : "")); }
       if (v1 && guns.length) { const f = { ...LAND.base("barrage", "att", "out", [...new Set(guns.map((x) => x.hex))]), use: LAND.useOf(guns), target: v1.aim, at: T, roll: v1.roll, truckRoll: v1.truckRoll }, a = act(s, "barrage", (x) => E.recordFight(x, f)); if (a) { const r = a.r.result, t = a.r.trucks.result; keepSaid(`shelled ${T}`, "yes"); told.push(`our barrage on your ${WORD[v1.aim]} at ${T}: ${r.toe ? `${r.toe} TOE lost` : "no loss"}${r.pin ? ", pinned" : ""}${t && t.toe ? `. If it has trucks: ${t.toe} Truck Point${t.toe > 1 ? "s" : ""} lost` : ""}`); tell(told[0]); } else P.left(`I could not record the barrage on ${T}. Your roll was ${v1.roll}. Enter it on the Fight page.`); }
       if (v1 && v1.raw > 0) { const f = { ...LAND.base("barrage", "att", "in", [P.hexOf(g(), g().units[v1.unit])]), fort: 0, terrain: E.map.groundAt(P.hexOf(g(), g().units[v1.unit])), extra: v1.raw, unit: v1.unit, roll: v1.his }; f.fort = E.fortAt(g(), P.hexOf(g(), g().units[v1.unit])).level || 0; const r = E.barrage(g(), f).result; if (r) f.lose = LAND.lose(g(), f, r.toe, "toe"); suffer("the barrage", f); }
-      let v2 = v1 || {}; if (at < 2 && !v2.leaves) { mark("leave"); v2 = yield { kind: "fight", title: `Retreat before the assault at ${place(T)}`, text: ["He may leave now, before the assault. [13.0]"], tell: told, fields: leave }; }
+      if (o.hold) return null; let v2 = v1 || {}; if (at < 2 && !v2.leaves) { mark("leave"); v2 = yield { kind: "fight", title: `Retreat before the assault at ${place(T)}`, text: ["He may leave now, before the assault. [13.0]"], tell: told, fields: leave }; }
       if (v2.leaves === "yes") { foeLeaves(T, v2.to, "leaves"); return "gone"; } if (v2.leaves === "none") { foeLeaves(T, "", "is gone from"); return "gone"; }
 
       /* Anti-armor fire: both sides at once, so both are worked out before either loses anything. */
@@ -268,7 +268,7 @@
   }
   /** The table: what strong.js asks for while it moves and fights with one book. */
   const TABLE = {
-    *open(s) { if (s === "cw") yield* LAND.recalling(); }, segment(s) { PARTS.release(); P[s] = E.commit(P[s], "New Combat Segment", [], (n) => E.newSegment(n)); }, takeOver() {}, *follow(s, from, T) { yield* LAND.following(s, from, T); },
+    *open(s) { if (s === "cw") yield* LAND.recalling(); }, segment(s) { PARTS.release(); P[s] = E.commit(P[s], "New Combat Segment", [], (n) => E.newSegment(n)); }, takeOver() {},
     /** What a fight came to is saved at once: it cannot be rolled again. */
     *fight(b, from, T, o) { const end = yield* fight(b, from, T, o); const { fight: done, ...rest } = mem(G()); void done; P[run.s] = { ...G(), pilot: rest }; yield { kind: "save" }; return end; },
   };
@@ -285,7 +285,7 @@
   /** What the computer has to know again after a stop. It goes into the book at every stop, not only at the end of a step. */
   function memory(did) {
     const b = run.brain, m = mem(G()), sea = P.ref.sea || {}, g = G();
-    return { at: E.stageKey(g), did, goal: b.goal || "", route: { ...(b.route || {}) }, forts: { ...b.forts }, met: [...b.met].filter(Boolean), boxed: { ...(sea.boxed || m.boxed) }, shuttle: [...(sea.shuttle || m.shuttle)], tunis: sea.tunis || "", ships: Object.fromEntries(Object.entries(sea.ships || {}).filter(([, v]) => v)), teach: Object.fromEntries(Object.entries(P.ref.teach || {}).filter(([, id]) => typeof id === "string")), now: { at: E.stageKey(g), hold: [...(P.ref.hold || [])], free: run.free || null, said: { ...today(g).said } }, ...(m.fight ? { fight: m.fight } : {}) };
+    return { at: E.stageKey(g), did, goal: b.goal || "", route: { ...(b.route || {}) }, forts: { ...b.forts }, met: [...b.met].filter(Boolean), boxed: { ...(sea.boxed || m.boxed) }, shuttle: [...(sea.shuttle || m.shuttle)], tunis: sea.tunis || "", ships: Object.fromEntries(Object.entries(sea.ships || {}).filter(([, v]) => v)), fled: P.ref.fled || m.fled || {}, again: (P.ref.again || {})[run.s] || null, teach: Object.fromEntries(Object.entries(P.ref.teach || {}).filter(([, id]) => typeof id === "string")), now: { at: E.stageKey(g), hold: [...(P.ref.hold || [])], free: run.free || null, said: { ...today(g).said } }, ...(m.fight ? { fight: m.fight } : {}) };
   }
   function remember(k) {
     const step = STEPS.find((x) => x.k === k), { fight: over, ...rest } = memory([...new Set([...doneIn(G()), k])]); void over; P[run.s] = { ...G(), pilot: rest };
@@ -304,7 +304,7 @@
   function open(game, o = {}) {
     const s = game.side, m = mem(game), x = P.enemy.standIn(game, m.met); P.solo = s; P.fast = true; P.tell = false; P[s] = game; P[other(s)] = x.game; P.reseed(100 * game.gt + game.ops); Object.assign(P, { ref: {}, found: {}, stats: {}, diary: [] });
     P.scenario = P.ENDS[game.scenario] ? game.scenario : "campaign"; P.setPlayer(s, { name: "strong" }); const b = P.brains[s]; P.brains[other(s)] = null; Object.assign(b, { goal: m.goal, route: { ...m.route }, forts: { ...m.forts }, met: new Set(m.met), know: x.know, table: TABLE });
-    P.ref.teach = { ...m.teach }; P.ref.hold = [...today(game).hold]; P.ref.sea = { ships: E.clone(m.ships), boxed: { ...m.boxed }, shuttle: [...m.shuttle], tunis: m.tunis, raids: 0 }; if (s === "cw") { STAFF.ref().recall = E.withdrawals(game, 9).flatMap((y) => y.ids); P.ref.recall = STAFF.ref().recall; }
+    P.ref.teach = { ...m.teach }; P.ref.fled = E.clone(m.fled || {}); P.ref.again = m.again ? { [s]: E.clone(m.again) } : {}; P.ref.hold = [...today(game).hold]; P.ref.sea = { ships: E.clone(m.ships), boxed: { ...m.boxed }, shuttle: [...m.shuttle], tunis: m.tunis, raids: 0 }; if (s === "cw") { STAFF.ref().recall = E.withdrawals(game, 9).flatMap((y) => y.ids); P.ref.recall = STAFF.ref().recall; }
     run = { s, free: today(game).free, base: game, brain: b, go: !!o.go, auto: o.auto || {}, pool: o.pool || [], gen: null, v: undefined, q: null, step: "", left: new Set(game.log.filter((e) => e.gt === game.gt && e.ops === game.ops && e.title.startsWith("Computer: ")).flatMap((e) => e.lines).filter((l) => l.startsWith("For you: ")).map((l) => l.slice(9))), told: new Set(), notes: [], tell: [], via: new Map(), state: "busy" }; run.gen = play(); return run;
   }
   P.heard = (side, r, plan) => { if (!run || side !== run.s || !P.solo) return; run.via.set(P[side].log.length - 1, `Move ${r.tops.map((id) => P[side].units[id].name).join(", ")}: ${r.start} to ${r.endHex}${plan.steps.length > 1 ? ` by ${plan.steps.slice(0, -1).map((x) => normHex(x.hex)).filter(Boolean).join(", ")}` : ""} (${fmt(r.total)} CP)`); };

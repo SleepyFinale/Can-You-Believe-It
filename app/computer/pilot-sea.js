@@ -36,7 +36,7 @@
   /* ---------- harbors ---------- */
   /** Engineers clear mines and blocks, and block a harbor that will be lost (55.2). */
   parts.harbor = function* () {
-    const s = side(); if (!kit.frozen()) yield* SEA.sendCrew(s); yield;
+    const s = side(); yield;
     for (const name of SEA.LAND) {
       const p = E.portOf(G(), name), hex = S.ports[name].hexes; if (p.held !== s) continue; const crew = Object.values(G().units).filter((u) => E.canWork(u) && hex.includes(P.hexOf(G(), u)) && !u.flags.working && !kit.spent(u) && !u.stage.moved && E.toeOf(u) >= (u.hq ? 0 : 1)).map((u) => u.id); if (!crew.length) continue;
       const threat = P.zoc(s).zoc.has(hex[0]) && SEA.toeNear(other(s), hex[0], 2) > 2 * SEA.toeNear(s, hex[0], 1), what = p.mines ? "mines" : threat && S.ports[name].block && E.portNow(G(), name).level ? "block" : !threat && (p.block || p.ship) ? "unblock" : ""; if (!what) continue;

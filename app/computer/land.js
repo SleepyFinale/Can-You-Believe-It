@@ -83,7 +83,8 @@
   function lose(g, f, need, field, guns = 0) {
     f = { ...f, lose: {} }; const list = E.ours(g, f).filter((x) => (f.kind === "barrage" ? x.u.id === f.unit : true) && x.g.toe > 0); const worth = () => E.removed(g, f);
     const go = (l, done) => { for (const x of l) { while ((f.lose[x.id] || 0) < Math.floor(x.g.toe) && !done()) f.lose[x.id] = (f.lose[x.id] || 0) + 1; if (done()) return; } };
-    if (guns) go(list.filter((x) => ["artillery", "anti_tank"].includes(x.cat) && x.used > 0), () => worth().guns >= guns); go(list.filter((x) => (field === "armor" ? x.r && x.r.prot != null : field === "raw" ? x.used > 0 && x.rate > 0 : true)).sort((a, b) => (a.rate || 0) - (b.rate || 0)), () => worth()[field] >= need); return f.lose;
+    /* Guns that fired together were Forward and share the loss, though they do not assault (12.1, 15.84). One unit that fired alone was Back. */
+    const gun = (x) => x.cat === "artillery" && !(x.used > 0) && shot(x) > 0, ahead = f.kind === "assault" && new Set(list.filter(gun).map((x) => x.u.id)).size > 1; if (guns) go(list.filter((x) => (["artillery", "anti_tank"].includes(x.cat) && x.used > 0) || (ahead && gun(x))), () => worth().guns >= guns); go(list.filter((x) => (field === "armor" ? x.r && x.r.prot != null : field === "raw" ? x.used > 0 && x.rate > 0 : true)).sort((a, b) => (a.rate || 0) - (b.rate || 0)), () => worth()[field] >= need); return f.lose;
   }
   const same = (what, a, b, more) => { if (JSON.stringify(a) !== JSON.stringify(b)) P.note("check", what, `The two books differ: ${JSON.stringify(a)} against ${JSON.stringify(b)}`, more); };
   const record = (s, what, f) => act(s, what, (g) => E.recordFight(g, f));
@@ -192,7 +193,7 @@
     }
     field = null;
   }
-  /** Move one of the attackers into the empty hex. */
+  /** Move one of the attackers into the empty hex. Only the simple player does this at once; by 10.24 it waits for the next Movement Segment. */
   const follow = (s, from, T) => P.run(following(s, from, T));
   function* following(s, from, T) { if (P.zoc(s).hold.has(T)) return; for (const h of from) for (const u of tops(s, h)) if (sp(G(s), u) <= 5 && (E.workCpa(G(s), u.id) || 0) - spent(u) >= 2) { if (yield* P.marching(s, "move after combat", [u.id], T, { quiet: true, breakOff: "none" })) { if (!P.solo) takeOver(s); return; } } }
   /* ---------- practice battles ---------- */

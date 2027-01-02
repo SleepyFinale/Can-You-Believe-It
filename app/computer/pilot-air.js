@@ -19,6 +19,21 @@
 
   /* ---------- fights in the air ---------- */
   const war = (at, night, ids) => { const w = { ...E.newWar(), place: at, night, skip: {} }; for (const f of E.air(G()).out) if (!ids.includes(f.id)) w.skip[f.id] = true; return w; };
+  /** When he attacks, he says which of our fighters each of his goes for (45.23). */
+  function* hisPairs(key, name, w) {
+    const r = E.dogfight(G(), w); if (r.att !== "them" || r.pairs.length < 2 || r.defenders.length < 2) return; const ours = r.defenders, label = (p) => `${ours.indexOf(p) + 1}. ${p.name}${p.pilot ? `, rated ${p.pilot}` : ""}`, at = (x) => ours.findIndex((p) => p.id === x.to) + 1;
+    const v = yield* once(`${key} pairs`, { title: `Air combat over ${name}`, text: ["He has more fighters, so he attacks. Ask which of ours each of his goes for. Each of ours has to be attacked by one. [45.23]", `Ours: ${ours.map(label).join("; ")}.`], fields: [pick("how", "He attacks", [["even", "Spread evenly over ours"], ["own", "As he chooses"]], { value: "even" }), ...r.pairs.map((x, i) => num(`p${i}`, `His ${x.a.name}${x.a.pilot ? `, rated ${x.a.pilot}` : ""} number ${i + 1}: our number`, { min: 1, max: ours.length, need: true, value: String(at(x)), when: (y) => y.how === "own" }))] });
+    if (v.how !== "own") return; const was = w.pair; w.pair = Object.fromEntries(r.pairs.map((x, i) => [x.a.id, ours[v[`p${i}`] - 1].id])); if (E.dogfight(G(), w).issues.some((i) => i.level === "illegal" && i.cite === "45.23")) { w.pair = was; P.left(`Each of our fighters over ${name} has to be attacked, so his were spread evenly.`); }
+  }
+  /** Our Flak at his planes. Returns what is left of them. */
+  function* ourFlak(key, at, night, foe) {
+    const s = side(), w = { ...war(at, night, []), foe, guns: {}, gunsAt: {}, ud: {}, ub: {}, uhit: {}, uback: {} }, sheet = () => E.flakOnThem(G(), w); let b = sheet(); if (!b.groups.some((x) => x.need)) return foe;
+    if (validHex(at)) { const low = b.groups.filter((x) => x.need && x.sect === "e").length, n = b.groups.filter((x) => x.need).length, avail = E.have(G(), at, "ammo") + sum(E.unitsIn(G(), at), (u) => u.cargo.ammo || 0); let purse = Math.floor(avail / 3); for (const x of [...b.guns].sort((p, q) => (p.only ? 1 : 0) - (q.only ? 1 : 0) || q.aa - p.aa)) { const each = 2 * (x.only ? low : n), use = each ? Math.min(x.toe, Math.floor(purse / each)) : 0; purse -= use * each; w.guns[x.id] = x.toe - use; } b = sheet(); }
+    const need = b.groups.filter((x) => x.on && x.need); if (!need.length) return foe;
+    const v = yield* once(`${key} guns`, { title: `Our Flak over ${spot(at)}`, text: ["Two rolls of two dice, 11 to 66, for each group: first for planes shot down, then for planes turned back. [46.3]", ...need.map((x, i) => `${i + 1}. ${x.name}, ${some(x.planes.length, "plane")}`)], fields: [{ k: "rolls", label: `${2 * need.length} rolls, in this order`, type: "rolls", die: 66, n: 2 * need.length }] });
+    need.forEach((x, i) => { w.ud[x.key] = v.rolls[2 * i]; w.ub[x.key] = v.rolls[2 * i + 1]; }); for (const x of sheet().groups) if (x.on && x.need) { const l = x.planes.map((p) => p.id), draw = (n) => Array.from({ length: n }, () => l.splice(Math.floor(P.rand() * l.length), 1)[0]); w.uhit[x.key] = draw(x.down || 0); w.uback[x.key] = draw(x.turn || 0); }
+    const a = act(s, "our flak", (g) => E.flakOnThem(g, w)); if (!a) { P.left(`I could not record our Flak over ${spot(at)}: ${P.why(sheet())[0] || ""} Use the Air page.`); return foe; } tell(`our Flak over ${spot(at)}: ${news()}`); return a.foe.filter((f) => +f.n > 0);
+  }
   /** Our planes against his at one place (45). */
   function* dogfight(key, at, night, ids, foe) {
     const s = side(), w = { ...war(at, night, ids), foe }; if (!E.airRoster(G(), w).us.length || !foe.length) return; const name = spot(at), caps = () => E.airRoster(G(), w).us.filter((p) => p.cap).length, his = sum(foe.filter((x) => /^cap/.test(x.job)), (x) => x.n); if (!caps() && !his) return;
@@ -27,8 +42,11 @@
     let r = E.dogfight(G(), w); if (!r.must) {
       w.weStart = caps() > 0 && caps() * 1.2 >= his; if (!w.weStart) { const v = his ? yield* once(`${key} start`, { title: `Air combat over ${name}`, text: ["Nobody has to fight here. [45.14]"], fields: [pick("go", "Does he attack our planes?", YES)] }) : { go: "no" }; w.theyStart = v.go === "yes"; if (!w.theyStart) { if (act(s, "everyone goes home", (g) => E.turnBack(g, { ...w, free: true }), { quiet: true })) tell(`nobody fights over ${name}, so every mission there is called off`); return; } }
     }
+    yield* hisPairs(key, name, w); let asked = false;
     for (let round = 0; round < 40; round++) {
-      r = E.dogfight(G(), w); const open = r.steps.filter((x) => x.open), wave = open.length ? Math.min(...open.map((x) => x.wave)) : 0, list = open.filter((x) => x.wave === wave); if (!list.length) break;
+      r = E.dogfight(G(), w); const extra = asked || r.open1 ? null : r.chases.find((c) => c.side === "them" && !c.forced); if (extra) {
+        asked = true; const v = yield* once(`${key} second`, { title: `Air combat over ${name}`, text: ["He has fighters to spare. They may attack our other planes in a second round. [45.31]"], fields: [pick("go", "Do they?", YES, { value: "yes" })] }); if (v.go === "no") { w.hold = { ...(typeof w.hold === "object" ? w.hold : {}), them: true }; r = E.dogfight(G(), w); }
+      } const open = r.steps.filter((x) => x.open), wave = open.length ? Math.min(...open.map((x) => x.wave)) : 0, list = open.filter((x) => x.wave === wave); if (!list.length) break;
       const v = yield* once(`${key} air ${round}`, { title: `Air combat over ${name}`, text: [`${wave === 1 ? "First" : "Second"} round. Two dice, 11 to 66, for each shot. A shot at or by a plane that is already down is left out. [45.5]`, ...list.map((x, i) => `${i + 1}. ${x.a.side === "us" ? "Our" : "His"} ${x.a.name} at ${x.b.side === "us" ? "our" : "his"} ${x.b.name}`)], fields: [{ k: "rolls", label: kit.many(list.length), type: "rolls", die: 66, n: list.length }] });
       list.forEach((x, i) => { const y = E.dogfight(G(), w).steps.find((z) => z.id === x.id); if (y && y.open) w.roll[x.id] = v.rolls[i]; });
     }
@@ -65,7 +83,7 @@
     if (said(key) === "done") return; const main = flight(m.main), ids = m.ids.filter((id) => flight(id)); if (!main) { keepSaid(key, "done"); return; } const s = side(), at = main.to, night = !!main.night, hex = validHex(at), name = spot(at);
     if (up(m.main)) {
       const probe = E.flakOnUs(G(), { ...war(at, night, ids), aa: { heavy: 20, light: 20, ship: 0, other: 20 } }), guns = probe.groups.some((x) => x.need), fort = hex && ["bUnits", "bFort"].includes(main.what), met = (v) => v.meets === "yes";
-      const v = yield* once(`${key} foe`, { title: `Our planes over ${name}`, text: ["Show the enemy these planes, and ask for his answer. [40.2, 46.0]", ...ids.map((id) => mission(id))], tell: ids.map((id) => `${name}: ${mission(id)}`), fields: [...(main.what === "vRecon" ? [] : [pick("meets", "Does he meet them with planes?", YES, { value: "no" }), ...planes(ESCORT.slice().reverse(), met)]), ...(guns ? [num("heavy", "His heavy Flak Points", { value: "0" }), num("light", "His light Flak Points", { value: "0" }), num("ship", at === "Malta" || main.kind === "s" || (hex && E.map.coastal(at)) ? "Flak Points of his ships or convoy" : "Flak Points of ships", { value: "0" }), num("low", "His Flak Points that count only against low planes", { value: "0" })] : []), ...(fort ? [num("fort", "Fortification level there", { max: 3, value: String(E.fortAt(G(), at).level) })] : [])] });
+      const v = yield* once(`${key} foe`, { title: `Our planes over ${name}`, text: ["Show the enemy these planes, and ask for his answer. [40.2, 46.0]", ...(night ? ["By night each of his squadrons first has to find them: one die each, a 1 finds them, for night fighters 1 to 3. Enter only the planes that do. [41.46, 41.47]"] : []), ...ids.map((id) => mission(id))], tell: ids.map((id) => `${name}: ${mission(id)}`), fields: [...(main.what === "vRecon" ? [] : [pick("meets", "Does he meet them with planes?", YES, { value: "no" }), ...planes(ESCORT.slice().reverse(), met)]), ...(guns ? [num("heavy", "His heavy Flak Points", { value: "0" }), num("light", "His light Flak Points", { value: "0" }), num("ship", at === "Malta" || main.kind === "s" || (hex && E.map.coastal(at)) ? "Flak Points of his ships or convoy" : "Flak Points of ships", { value: "0" }), num("low", "His Flak Points that count only against low planes", { value: "0" })] : []), ...(fort ? [num("fort", "Fortification level there", { max: 3, value: String(E.fortAt(G(), at).level) })] : [])] });
       const foe = v.meets === "yes" ? rows(v) : []; if (foe.length && !(main.fought || []).length) yield* dogfight(key, at, night, ids, foe); const still = ids.filter((id) => flight(id) && flight(id).to === at && up(id));
       if (guns && still.length && !still.some((id) => flight(id).flak)) yield* flak(key, at, night, still, { heavy: v.heavy || 0, light: v.light || 0, ship: v.ship || 0, other: v.low || 0 });
       if (up(m.main) && !flight(m.main).hit) { if (main.what === "recon") yield* look(key, m.main); else if (E.isRaid(flight(m.main))) yield* hit(key, m.main, { ...m, fort: v.fort }); }
@@ -75,7 +93,7 @@
 
   /* ---------- what to fly ---------- */
   const bombs = (what, to, o) => F.send(side(), what, to, { quiet: true, ...o });
-  /** Up to three missions of a stage: troops in front of ours, a port he unloads in, and a look at what we may attack. */
+  /** Up to four missions of a stage: troops in front of ours, a port he unloads in, a dump, and a look at what we may attack. */
   function plan(b) {
     const s = side(), o = other(s), g = G(), foes = P.fighters(o), ours = [...P.fighters(s).keys()], out = [], near = (h) => Math.min(99, ...ours.map((x) => P.dist(x, h))), toe = (h) => sum(foes.get(h), (u) => E.toeOf(u)), stacks = [...foes.keys()].filter((h) => E.placeAt(g, h).kind !== "city" && near(h) <= 12);
     const add = (main, more = {}) => { out.push({ main, ids: [main], ...more }); return out[out.length - 1]; }, cover = (m, n = 4) => { const f = flight(m.main), id = F.send(s, "capD", f.to, { n, min: 2, quiet: true, night: !!f.night }); if (id && id !== true) m.ids.push(id); return m; };
@@ -83,20 +101,23 @@
     for (const h of aims) { const k = { infantry: 0, armor: 0, gun: 0 }; for (const u of foes.get(h)) { const c = E.classOf(P[o], u.id); if (c in k) k[c] += E.toeOf(u); } const cls = Object.keys(k).sort((x, y) => k[y] - k[x])[0], id = bombs("bUnits", h, { n: 24, min: 3 }); if (id) { cover(add(id, { cls }), 6); break; } }
     const ports = [...SEA.LAND.filter((n) => E.portOf(g, n).held === o && S.ports[n].hexes.length).map((n) => S.ports[n].hexes.find(validHex)), ...(s === "cw" ? ["Tripoli"] : [])].filter((h, i, l) => h && l.indexOf(h) === i).sort((x, y) => (validHex(x) ? near(x) : 60) - (validHex(y) ? near(y) : 60));
     for (const h of ports) { const night = s === "cw" ? bombs("bPort", h, { n: 18, min: 3, night: true, coast: true }) : null, id = night || bombs("bPort", h, { n: 18, min: 3, coast: true }); if (id) { const m = add(id); if (!night) cover(m, 6); break; } }
+    for (const h of F.targets(s, "bDump", false).filter((x) => near(x) <= 30).sort((x, y) => near(x) - near(y)).slice(0, 4)) { const id = bombs("bDump", h, { n: 18, min: 3 }); if (id) { cover(add(id), 4); break; } }
     const said1 = new Set(E.recon(g).seen.filter((x) => x.toe != null && x.gt === g.gt).map((x) => x.hex)); for (const h of aims.filter((x) => !said1.has(x) && !out.some((m) => flight(m.main).to === x))) { const id = bombs("recon", h, { n: 8 }); if (id) { add(id); break; } }
     if (!out.length) for (const h of aims) { const id = bombs("sInf", h, { n: 8, min: 3 }); if (id) { add(id); break; } }
     return out;
   }
   /** His missions against us: our fighters go up. The damage he does is entered on the Air page. */
   function* visitors() {
-    const s = side(), also = [...new Set(["bPort", "bField"].flatMap((what) => E.aims(other(s), what)))], v = yield* once("visitors", { title: "Does the enemy fly against us?", text: ["Ask where his planes attack in this stage. Our fighters will meet them. Leave the hexes empty if he flies nowhere. [40.2]"], fields: [hexAt("h0", "He attacks at", { also }), hexAt("h1", "And at", { also }), hexAt("h2", "And at", { also }), pick("night", "When", [["no", "By day"], ["yes", "By night"]], { value: "no" })] }), night = v.night === "yes", list = [...new Set([v.h0, v.h1, v.h2].filter(Boolean))]; if (!list.length) return;
+    const s = side(), also = [...new Set(["bPort", "bField"].flatMap((what) => E.aims(other(s), what)))], v = yield* once("visitors", { title: "Does the enemy fly against us?", text: ["Ask where his planes attack in this stage. Our fighters scramble to meet them. Leave the hexes empty if he flies nowhere. [40.3]"], fields: [hexAt("h0", "He attacks at", { also }), hexAt("h1", "And at", { also }), hexAt("h2", "And at", { also }), pick("night", "When", [["no", "By day"], ["yes", "By night"]], { value: "no" })] }), night = v.night === "yes", list = [...new Set([v.h0, v.h1, v.h2].filter(Boolean))]; if (!list.length) return;
     for (const [i, h] of list.entries()) {
-      const key = `guest ${i}`; if (said(key) === "done") continue; let id = said(`${key} id`); if (id == null) { id = F.send(s, "scramble", h, { n: 8, night, quiet: true }) || F.send(s, "capO", h, { n: 6, min: 3, night, quiet: true }) || 0; keepSaid(`${key} id`, id); }
+      const key = `guest ${i}`; if (said(key) === "done") continue; let id = said(`${key} id`); if (id == null) { id = F.send(s, "scramble", h, { n: 8, night, quiet: true }) || 0; keepSaid(`${key} id`, id); }
       if (id && flight(id)) {
         if (E.seekers(G()).length) yield* rolled(`Do our fighters reach ${spot(h)}?`, ["A scramble rolls to get there in time, and at night to find him. [40.34, 41.47]"], () => { const seek = {}; for (const x of E.seekers(G())) { if (x.take != null) seek[`${x.key}.take`] = P.ask(`${x.name}: ${x.take} or less`); if (x.find != null) seek[`${x.key}.find`] = P.ask(`${x.name} looks for him: ${x.find} or less`); } return act(s, "do the fighters get there", (g) => E.seek(g, { seek })); });
-        const w = yield* once(`${key} foe`, { title: `His planes over ${spot(h)}`, text: [`We meet them with ${force(id) || "nobody"}.`], tell: [`${mission(id)} over ${spot(h)}`], fields: planes(RAID, () => true) }); if (!(flight(id).fought || []).length) yield* dogfight(key, h, night, [id], rows(w));
       }
-      P.left(`He attacks ${spot(h)} from the air. Enter our Flak and the damage on the Air page.`); keepSaid(key, "done"); yield { kind: "save" };
+      const met = id && flight(id) && up(id), w = yield* once(`${key} foe`, { title: `His planes over ${spot(h)}`, text: [met ? `We meet them with ${force(id)}.` : "None of our fighters meets them."], tell: met ? [`${mission(id)} over ${spot(h)}`] : [], fields: planes(RAID, () => true) }); let foe = said(`${key} left`);
+      if (!foe) { foe = rows(w); if (met && !(flight(id).fought || []).length) yield* dogfight(key, h, night, [id], foe); keepSaid(`${key} left`, foe); yield { kind: "save" }; }
+      if (foe.length && said(`${key} shot`) == null) { foe = yield* ourFlak(key, h, night, foe); keepSaid(`${key} left`, foe); keepSaid(`${key} shot`, "done"); yield { kind: "save" }; } const hits = foe.filter((f) => ["bomb", "strafe"].includes(f.job));
+      if (hits.length) P.left(`He attacks ${spot(h)} with ${hits.map((f) => `${fmt(f.n)} ${E.planeOf(f.t).name}`).join(" and ")}. Enter the damage under The enemy attacks us on the Air page.`); else tell(`none of your planes that attack ${spot(h)} gets through`); keepSaid(key, "done"); yield { kind: "save" };
     }
   }
   /** Men and supplies for planes that landed or drop. */
@@ -138,6 +159,23 @@
     if (said("hunt") == null) { const l = S.lanes.find((x) => E.isFound(G(), `lane:${x.id}`)), c = l && SEA.crew(s, "vBomb", `lane:${l.id}`), f = c && SEA.fly(s, "vBomb", `lane:${l.id}`, c.take, "bomb a convoy"); keepSaid("hunt", f ? { main: f.id, ids: [f.id] } : { main: 0, ids: [] }); yield { kind: "save" }; }
     if (said("hunt").main) yield* play("hunted", said("hunt")); for (const id of [...said("lanes").map((x) => x.id), said("hunt").main]) back(id);
   }
+  /** The enemy looks for our convoys and bombs one (42.53, 41.6, 56.16). This comes before anything of theirs lands. */
+  function* hunters() {
+    const s = side(), gt = G().gt, sails = (l) => E.convoyInfo(G(), gt, l.id), open = S.lanes.filter((l) => l.gt <= gt); if (said("hunters") === "done" || !open.some((l) => sails(l).tons > 0)) return;
+    const v = yield* once("hunters", { title: "Does the enemy look for our convoys?", text: ["Ask him which lanes he searches, before the first stage of the Game-Turn. He rolls for each. Enter the lanes where he finds something if it is there. [42.53]"], fields: open.map((l) => pick(`l${l.id}`, `${l.from} to ${l.to}`, [["no", "Not searched, or the roll failed"], ["yes", "His roll succeeds"]], { value: "no" })) }), found = open.filter((l) => v[`l${l.id}`] === "yes");
+    for (const l of found) { const x = sails(l); tell(x.tons > 0 ? `${l.from} to ${l.to}: a convoy of size ${x.sizes[0]}` : `${l.from} to ${l.to}: no convoy`); }
+    for (const l of found.filter((x) => sails(x).tons > 0)) {
+      const key = `hunter ${l.id}`, name = `${l.from} to ${l.to}`, at = `lane:${l.id}`; if (said(key) === "done") continue;
+      const w = yield* once(`${key} foe`, { title: `Our convoy from ${name}`, text: ["He has found it. Ask whether he attacks it with planes. [41.6]"], fields: [pick("go", "Does he attack it?", YES, { value: "no" }), ...planes([["bomb", "bomb the ships"], ["flak", "suppress Flak"], ["capD", "escort (CAP)"]], (x) => x.go === "yes"), pick("torp", "Do most of his bombers carry torpedoes?", YES, { value: "no", when: (x) => x.go === "yes" })] });
+      if (w.go === "yes") {
+        const left = said(`${key} left`) || (yield* ourFlak(key, at, false, rows(w))), bombers = left.filter((f) => f.job === "bomb"); keepSaid(`${key} left`, left);
+        if (bombers.length) { const b = yield* once(`${key} bombs`, { title: `His bombers over our convoy`, text: [`${bombers.map((f) => `${fmt(f.n)} ${E.planeOf(f.t).name}`).join(", ")} get through. Ask for their Bomb Points${w.torp === "yes" ? ", before the addition for torpedoes" : ""}. [41.6]`], fields: [num("n", "Bomb Points", { need: true }), d66("roll", "His roll for the attack, 11 to 66", { when: (x) => +x.n > 0 })] });
+          if (b.n > 0) { const a = act(s, "convoy attacked", (g) => E.hitUs(g, { ...E.newRaid(), what: "vBomb", place: at, bomb: String(b.n), torp: w.torp === "yes", roll: b.roll })); if (a) tell(`your attack on the convoy from ${name}: ${news()}`); else P.left(`I could not record the attack on the convoy from ${name}. Enter it on the Air page before it lands.`); } }
+      }
+      keepSaid(key, "done"); yield { kind: "save" };
+    }
+    keepSaid("hunters", "done");
+  }
   /** The Axis raid on Malta (44.2). */
   function* malta() {
     const s = side(), g = G(), north = sum(E.squads(g).flatMap((q) => q.lots.filter((l) => ["Sicily", "Italy"].includes(l.at) && l.fuel && !F.away(l))), (l) => l.n), now = E.raidNow(g); if (!now && north < 6) return;
@@ -159,7 +197,7 @@
     P.left("He raids Malta. Enter our Flak and the damage on the Air page."); if (id) back(id); keepSaid("siege over", "done"); yield { kind: "save" };
   }
   parts.strategic = function* () {
-    const s = side(); if (s === "cw" && !(G().air || {}).malta) return; duty(); if (s === "cw") { yield* island(); yield* siege(); yield* convoys(); } else yield* malta();
+    const s = side(); if (s === "cw" && !(G().air || {}).malta) return; duty(); if (s === "cw") { yield* island(); yield* siege(); yield* convoys(); } else { yield* hunters(); yield* malta(); }
     yield* rolled("Planes that went down", ["A 1 brings the plane home damaged. The pilot is safe on 1 or 2. [45.6]"], () => F.after(s));
   };
 })(window.P);

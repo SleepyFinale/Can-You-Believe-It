@@ -33,14 +33,28 @@
     }
     return out;
   }
+  /** The enemy's counters on the map of a VASSAL game: { rows for enter(), strange: [{ label, hex }] with no printed unit, twice: names in two hexes, ours: our counters on the map }. Only what lies on the map sections counts, as anybody at the table can see it. His organization charts, and what is written on his markers, are left alone (3.62). */
+  function board(game, pieces) {
+    const V = window.CNA_VASSAL, NAME = { cw: ["BR", "IN", "AU", "NZ", "SA", "AL"], ax: ["IT", "GE"] }[P.other(game.side)], rows = new Map(), strange = [], twice = new Set(), dumps = new Set(); let mine = 0;
+    for (const p of pieces) {
+      if (!p.board || !validHex(p.hex) || !E.map.land(p.hex)) continue; const ref = V.counters[p.label], hex = E.map.onSheet(normHex(p.hex));
+      if (ref) { if (U[ref].side === game.side) { mine++; continue; } if (rows.has(ref) && rows.get(ref).hex !== hex) twice.add(U[ref].name); rows.set(ref, { hex, ref }); continue; }
+      if (!NAME.includes(p.label.slice(0, 2)) || p.label[2] !== " " || E.vassalMarker(p.label)) { if (/^(AL|IT|GE) mSupply Dump$/.test(p.label) && NAME.includes(p.label.slice(0, 2))) dumps.add(hex); continue; } const name = p.label.slice(3).trim(); strange.push({ label: name, hex }); rows.set(`${name}|${strange.length}`, { hex, name, type: /^GE/.test(p.label) ? "mech" : "infantry", mot: /^GE/.test(p.label) });
+    }
+    return { rows: [...rows.values()], strange, twice: [...twice], dumps: [...dumps].sort(), mine };
+  }
+  /** Take over what the board shows, as the whole list. */
+  function look(game, pieces) { const x = board(game, pieces), a = enter(game, x.rows, true, x.dumps); return { ...x, a: { ...a, title: `Computer: read the enemy's counters from VASSAL, ${x.rows.length}` } }; }
+  /** Whether the list says already what the board shows. */
+  const upToDate = (game, rows, dumps) => { if (dumps && String(dumps) !== String(E.recon(game).dumps || [])) return false; const seen = E.recon(game).seen, key = (hex, r, name) => `${E.map.onSheet(normHex(hex))} ${r || flat(name)}`, a = rows.map((x) => key(x.hex, x.ref, x.name)).sort(), b = seen.map((x) => key(x.hex, refOf(game, x), x.name)).sort(); return a.length === b.length && a.every((k, i) => k === b[i]) && seen.every((x) => x.gt === game.gt && x.ops === game.ops); };
   const longName = (k) => { const r = U[k], up = r.parent && U[r.parent]; return `${r.name}${up && !r.name.includes(up.name) ? `, ${up.name}` : ""}`; };
   const typeOf = (k) => { const u = E.makeUnit(k, "x"), foot = ["foot", "camel"].includes(u.mob); return { type: u.hq ? "hq" : u.cls === "infantry" && !foot ? "mech" : E.PATROL_TYPES.some((t) => t[0] === u.cls) ? u.cls : "other", mot: !foot }; };
-  /** Put counters on the enemy's list. Each: { hex, ref } or { hex, name, type }, with toe if it is known. `whole`: the list is complete, so everything else goes. */
-  function enter(game, rows, whole) {
+  /** Put counters on the enemy's list. Each: { hex, ref } or { hex, name, type }, with toe if it is known. `whole`: the list is complete, so everything else goes. `dumps`: hexes with a dump marker of his, real or dummy. */
+  function enter(game, rows, whole, dumps) {
     const [issues, add] = E.issueList(), list = rows.map((x) => ({ ...x, hex: E.map.onSheet(normHex(x.hex)) })); if (!list.length && !whole) add("stop", "There is no counter to enter.");
     for (const x of list.filter((y) => !y.gone)) { if (!validHex(x.hex) || !E.map.land(x.hex)) add("stop", `${x.name || "A counter"}: ${x.hex || "no hex"} is not a land hex.`); if (x.ref ? !U[x.ref] || U[x.ref].side === game.side : !String(x.name || "").trim()) add("stop", "A counter has no name."); }
     return E.action(game, whole ? `The enemy's counters: ${list.length}` : `Enemy counters entered: ${list.length}`, issues, (n, lines) => {
-      const r = (n.recon = E.recon(n)), old = r.seen; if (whole) r.seen = [];
+      const r = (n.recon = E.recon(n)), old = r.seen; if (whole) r.seen = []; if (dumps) r.dumps = dumps;
       for (const x of list) {
         const name = x.ref ? U[x.ref].name : String(x.name).trim().slice(0, 80), all = [...new Set([...old, ...r.seen])], alike = all.filter((y) => (x.ref ? refOf(n, y) === x.ref : !refOf(n, y) && flat(y.name) === flat(name) && (x.gone || y.type === (x.type || "infantry")))), at = alike.filter((y) => x.from && E.map.onSheet(normHex(y.hex)) === x.from), same = !x.ref && at.length ? at.slice(-1) : alike, was = x.ref || same.length === 1 ? same[same.length - 1] : null, blank = x.toe === "" || x.toe == null;      // strengths we know stay known
         if (was) r.seen = r.seen.filter((y) => !same.includes(y)); if (x.gone) { lines.push(`${x.ref ? longName(x.ref) : name}: ${was ? "taken off the list" : "was not on the list"}`); continue; }
@@ -69,6 +83,7 @@
       const ref = refOf(game, x), id = `e${x.id}`, u = ref ? E.makeUnit(ref, id) : plain(game, x, id); u.hex = E.map.onSheet(normHex(x.hex)); g.units[id] = u;
       if (ref && U[ref].hq) for (const k of P.strong.under(ref, refs)) if (!gone.has(k) && here(U[k], game)) { refs.add(k); const m = E.makeUnit(k, `${id}.${Object.keys(g.units).length}`); m.parent = id; m.hex = u.hex; g.units[m.id] = m; }
     }
+    for (const h of E.recon(game).dumps || []) if (validHex(h) && E.map.land(h)) g.stocks[h] = { ammo: 60, fuel: 100, stores: 60, water: 0 };      // what lies there is his secret, and it may be a dummy
     if (E.blankUnits(g).length) g = E.enact(g, E.standIn(g)); g.log = [];
     const know = {}, now = 3 * game.gt + game.ops;
     for (const x of rows) {
@@ -78,5 +93,5 @@
     }
     return { game: g, know };
   }
-  P.enemy = { read, match, enter, standIn, refOf, longName, typeOf };
+  P.enemy = { board, look, upToDate, read, match, enter, standIn, refOf, longName, typeOf };
 })(window.P);

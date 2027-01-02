@@ -243,7 +243,16 @@
     const g = game(crusaders()); g.weather = weather("sandstorm", ["C"]); const r = E.planMove(g, plan(["t"], [{ n: 4, terrain: "delta" }])); is(r.storm, false); is(r.groups[0].shift, 1);
   });
   test("8.63: an Engaged unit outside a Zone of Control may enter one", () => {
-    is(E.planMove(game(crusaders()), plan(["t"], [{ zoc: true }], { breakOff: "engagedFree" })).legal, true); has(E.planMove(game(crusaders()), plan(["t"], [{ zoc: true }], { breakOff: "engaged" })), "from one enemy Zone");
+    is(E.planMove(game(crusaders({ cargo: { ...E.noStock(), ammo: 50 } })), plan(["t"], [{ zoc: true }], { breakOff: "engagedFree" })).legal, true); has(E.planMove(game(crusaders()), plan(["t"], [{ zoc: true }], { breakOff: "engaged" })), "from one enemy Zone");
+  });
+  test("8.24, 8.63: an Engaged unit may not move on without paying to break off", () => {
+    const g = game(crusaders()); g.units.t.stage.contact = "engaged"; has(E.planMove(g, plan(["t"], [{}])), "pays 4 CP"); is(E.planMove(g, plan(["t"], [{}], { breakOff: "engagedFree" })).legal, true); is(E.planMove(g, plan(["t"], [{}], { half: "enemy" })).issues.some((i) => /pays 4 CP/.test(i.text)), false);
+  });
+  test("50.12: without ammunition no unit enters an enemy Zone of Control", () => {
+    const dry = game(crusaders()), wet = game(crusaders({ cargo: { ...E.noStock(), ammo: 50 } })); is(E.planMove(dry, plan(["t"], [{ zoc: true }])).issues.some((i) => i.level === "illegal" && /50\.12/.test(i.cite)), true); is(E.planMove(wet, plan(["t"], [{ zoc: true }])).legal, true);
+  });
+  test("8.15, 10.24: from one Zone of Control into a hex that combat has just emptied", () => {
+    const g = game(crusaders({ cargo: { ...E.noStock(), ammo: 50 } })); has(E.planMove(g, plan(["t"], [{ zoc: true }], { breakOff: "contact" })), "from one enemy Zone"); is(E.planMove(g, plan(["t"], [{ zoc: true, cleared: true }], { breakOff: "contact" })).legal, true);
   });
   test("49.16: dump fuel goes to the unit with empty tanks, whatever the order", () => {
     const g = game(crusaders({ fuel: 150 }), crusaders({ id: "s", fuel: 0 })); g.stocks.C1010.fuel = 30;
@@ -2180,6 +2189,8 @@ const key = Object.keys(E.REF.units).find((k) => { const u = E.REF.units[k]; ret
       }
       const faults = Object.values(PL.found).filter((x) => x.kind === "throw").map((x) => `${x.what}: ${x.text}`), left = [...PI.run().left]; return { g, asked, faults, left };
     }
+    /** Hexes with more Stacking Points than may stand there, or more than five companies. */
+    const crammed = (g) => [...new Set(Object.values(g.units).filter((u) => !u.parent && E.validHex(E.normHex(u.hex))).map((u) => E.normHex(u.hex)))].filter((h) => { const l = Object.values(g.units).filter((u) => !u.parent && E.normHex(u.hex) === h), most = (E.REF.terrain[E.map.groundAt(h)] || {}).stack; return (most != null && E.stackIn(g, h, l) > most) || E.looseIn(g, h, l) > 5; });
     const shut = (f) => () => { try { f(); } finally { PI.close(); } };
     test("The computer stops for dice and rolls none itself", shut(() => {
       const r = pilot(book2.g, (q) => q.title === "Weather"); is(r.asked, ["Does the enemy raid Malta?", "Weather"]); is([PI.tick(), r.g.weather.set, PI.answer({}).ok, PI.answer({ roll: "17" }).ok], ["ask", false, false, false]); is(PI.answer({ roll: "33" }).ok, true);
@@ -2189,9 +2200,19 @@ const key = Object.keys(E.REF.units).find((k) => { const u = E.REF.units[k]; ret
       const r = pilot(book2.g); is(r.faults, []); is(PI.steps(r.g).every((x) => x.done), true); is(r.asked.filter((x) => x === "gate").length, 2); is(r.asked.includes("Breakdown rolls"), true); is(r.g.log.length > book2.g.log.length + 4, true);
       let u = r.g; while (u.log.length > book2.g.log.length) u = E.undo(u); is(bare(u) === bare(book2.g), true, "Undo gives the same book"); is(r.g.log.some((e) => /undefined|NaN/.test(e.title + e.lines.join())), false); is(r.g.log.filter((e) => e.title.startsWith("Computer: ")).length, r.g.log.length - book2.g.log.length);
     }));
-    for (const [id, side] of [["campaign", "cw"], ["campaign", "ax"], ["crusader", "cw"], ["last-chance", "ax"]]) test(`The computer places the whole set-up: ${id}, ${side}`, shut(() => {
-      const sc = E.REF.scenarios.find((x) => x.id === id), g = E.newGame({ id: "t", side, name: "t", gt: sc.gt, ops: sc.ops }); g.scenario = id; const r = pilot(g, () => true), l = E.setupLeft(r.g); is(r.faults, []); is([l.land.length, l.trucks.length, l.supply.length, l.sites.length], [0, 0, 0, 0]); is(E.openForce(r.g, E.setupOf(r.g).id).rows.filter((x) => x.placed < x.n).map((x) => x.t), []); is(Object.keys(r.g.units).length > 20, true);
+    for (const [id, side] of [["graziani", "cw"], ["graziani", "ax"], ["campaign", "cw"], ["campaign", "ax"], ["crusader", "cw"], ["last-chance", "ax"]]) test(`The computer places the whole set-up: ${id}, ${side}`, shut(() => {
+      const sc = E.REF.scenarios.find((x) => x.id === id), g = E.newGame({ id: "t", side, name: "t", gt: sc.gt, ops: sc.ops }); g.scenario = id; const r = pilot(g, () => true), l = E.setupLeft(r.g); is(r.faults, []); is([l.land.length, l.trucks.length, l.supply.length, l.sites.length], [0, 0, 0, 0]); is(E.openForce(r.g, E.setupOf(r.g).id).rows.filter((x) => x.placed < x.n).map((x) => x.t), []); is(Object.keys(r.g.units).length > 20, true); is(crammed(r.g).filter((h) => !["C4507", "E2701"].includes(h)), [], "9.31: only what the scenario itself puts there may be too much");
     }));
+    test("The enemy's counters are read from the board: only which stand in which hex", () => {
+      const V = window.CNA_VASSAL, of = (side, n) => Object.entries(V.counters).filter(([, k]) => E.REF.units[k] && E.REF.units[k].side === side).slice(0, n).map(([label]) => label), [a, b, c] = of("ax", 3), own = of("cw", 1)[0], p = (label, hex, o = {}) => ({ id: label + hex, label, board: true, map: "Main Map", hex, at: hex, text: "24 TOE", ...o });
+      const r = FOE.board(book2.g, [p(a, "C4321"), p(b, "C4120"), p(b, "C4121"), p(c, "", { board: false, at: "" }), p(own, "D3714"), p("GE Odd Group", "C4020"), p("IT mSupply Dump", "C4220")]);
+      is(r.rows.map((x) => [x.hex, x.ref || x.name]).sort(), [["C4321", V.counters[a]], ["C4121", V.counters[b]], ["C4020", "Odd Group"]].sort()); is([r.twice.length, r.dumps, r.mine, r.rows.some((x) => x.toe != null)], [1, ["C4220"], 1, false]);
+      const g = E.enact(book2.g, FOE.look(book2.g, [p(a, "C4321")]).a); is(E.recon(g).seen.map((x) => x.hex), ["C4321"]); is([FOE.upToDate(g, r.rows, r.dumps), FOE.upToDate(g, [{ hex: "C4321", ref: V.counters[a] }], [])], [false, true]);
+    });
+    test("9.31, 9.33: the computer knows when a hex or a road is too full", () => {
+      const g = armed(game(unit("a", INF10), unit("b", INF10), unit("c", INF10))), keep = PL.cw; for (const u of Object.values(g.units)) u.hex = "C1010"; const l = Object.values(g.units), one = E.stackIn(g, "C1010", [l[0]]); is(E.stackIn(g, "C1010", l), 3 * one); const far = E.enact(g, E.action(g, "one goes", [], (n) => { n.units.c.hex = "C1012"; }));
+      const many = game(...Array.from({ length: 8 }, (x, i) => unit(`m${i}`, INF10, { hex: i < 7 ? "C1010" : "C1012" }))), cram = E.enact(many, E.action(many, "the last joins", [], (n) => { n.units.m7.hex = "C1010"; })), away = E.enact(many, E.action(many, "one goes", [], (n) => { n.units.m0.hex = "C1012"; })); is([PL.crams(g, far), PL.crams(many, cram), PL.crams(many, away)], [false, true, false]); is(PL.cw === keep, true);
+    });
     test("The computer keeps what the player placed, and places the rest", shut(() => {
       const g0 = E.newGame({ id: "t", side: "cw", name: "t", gt: 1, ops: 1 }); g0.scenario = "campaign"; let g = E.enact(g0, E.setAll(g0)); const x = E.setupRows(g, E.setupOf(g).trucks).find((y) => y.id === "60-t5"), all = E.poolRest(g, x), some = { light: 1, medium: 2, heavy: 0 }; g = E.enact(g, E.handOut(g, { id: "60-t5", to: "D3714", trucks: some })); const mine = Object.keys(g.units), r = pilot(g, () => true); is(r.faults, []); is(mine.filter((id) => !r.g.units[id]), []); is(E.poolRest(r.g, x), { light: 0, medium: 0, heavy: 0 }); is(all.medium > 2, true);
     }));
@@ -2220,7 +2241,7 @@ const key = Object.keys(E.REF.units).find((k) => { const u = E.REF.units[k]; ret
       is(E.recon(put(hops, "* II/62 moves C4122 -> Off Map *\n* KG Foo moves C4122 -> Eliminated *")).seen.map((x) => x.name), ["Blip"]);
     });
     test("The Computer page shows a question, orders and the enemy's counters", shut(() => {
-      let g = book2.g; const page = window.CNAPilotUI({ esc, opts: (l, v) => l.map(([k, t]) => `<option${k === v ? " selected" : ""}>${t}</option>`).join(""), cite: (x) => `[${x}]`, check: (a, on, t) => `<input ${a}>${t}`, place: () => "", toast: () => {}, edit: () => {}, setGame: (x) => { g = x; }, quiet: (x) => { g = x; }, later: () => {}, render: () => {}, game: () => g, isOpen: () => "" });
+      let g = book2.g; const page = window.CNAPilotUI({ esc, opts: (l, v) => l.map(([k, t]) => `<option${k === v ? " selected" : ""}>${t}</option>`).join(""), cite: (x) => `[${x}]`, check: (a, on, t) => `<input ${a}>${t}`, place: () => "", toast: () => {}, edit: () => {}, setGame: (x) => { g = x; }, quiet: (x) => { g = x; }, later: () => {}, render: () => {}, game: () => g, isOpen: () => "", linked: () => false });
       const clean = (t) => { if (/undefined|NaN|\[object/.test(t)) throw new Error(t.match(/.{40}(undefined|NaN|\[object).{40}/s)[0]); return t; }; is(/Play our turn/.test(clean(page.tab())), true); const r = pilot(g, (q) => /^We attack/.test(q.title)); g = r.g; const t = clean(page.tab()); is([/To do on the board/.test(t), /Move /.test(t), /The enemy's counters/.test(t)], [true, true, true]);
     }));
     test("VASSAL link: a whole stage played by the computer leaves the board as the book has it, and taking it back too", shut(() => {

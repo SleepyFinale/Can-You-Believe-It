@@ -28,11 +28,18 @@
   P.why = (a, levels = ["stop", "illegal"]) => a.issues.filter((i) => levels.includes(i.level)).map((i) => i.text);
   /** Play an action for one side. `make(game)` returns it. Refused or illegal actions are written down, not played.
    *  o.quiet: a try whose refusal is part of the search, so it is not written down. */
+  /** Would this leave more in a hex than may stand there, and more than stood there before (9.31, 9.25)? */
+  P.crams = (g, next) => {
+    const e = next.log[next.log.length - 1], hexes = new Set(); for (const [id, was] of Object.entries((e && e.undo && e.undo.units) || {})) for (const u of [was, next.units[id]]) if (u && validHex(normHex(u.hex))) hexes.add(normHex(u.hex));
+    const tops = (x, h) => Object.values(x.units).filter((u) => (!u.parent || !x.units[u.parent]) && normHex(u.hex) === h);
+    return [...hexes].some((h) => { const most = (REF.terrain[E.map.groundAt(h)] || {}).stack, a = tops(next, h), b = tops(g, h), n = E.stackIn(next, h, a), c = E.looseIn(next, h, a); return (most != null && n > most && n > E.stackIn(g, h, b)) || (c > 5 && c > E.looseIn(g, h, b)); });
+  };
+  const CROWDS = /attached|detached|points join|split points|stays behind/;
   P.act = (side, what, make, o = {}) => P.safe(what, () => {
     const g = P[side], a = make(g); if (!a) { P.note("throw", what, "returned nothing"); return null; }
     for (const i of a.issues) if (i.level === "unknown") P.note("unknown", what, i.text);
     if (a.blocked || !a.legal) { P.count(`refused ${what}`); if (!o.quiet) for (const i of a.issues) if (["stop", "illegal"].includes(i.level)) P.note(i.level, what, i.text, a.title); return null; }
-    P[side] = E.enact(g, a); P.count(what); P.check(side, what); return a;
+    const next = E.enact(g, a); if (CROWDS.test(what) && P.crams(g, next)) { P.count(`no room: ${what}`); return null; } P[side] = next; P.count(what); P.check(side, what); return a;
   }, side) || null;
   /* Work that may need dice or an answer is a generator: it yields a question and is given the answer, or yields nothing to let the page breathe. */
   /** Who answers when both sides are played here: the seeded dice. */
@@ -40,7 +47,21 @@
   P.run = (gen) => { let x = gen.next(); while (!x.done) x = gen.next(x.value ? P.answer(x.value) : undefined); return x.value; };
   /** A move through the planner. Asks for the breakdown dice it needs. */
   P.move = (...a) => P.safe(a[1], () => P.run(P.moving(...a)), a[0]) || null;
-  P.moving = function* (side, what, plan, o = {}) {
+  const parked = new WeakMap();
+  /** Hexes where the road is too full for these units: with them, more than 5 Stacking Points would stand on it (9.33). Convoys count apart, half a point for 5 Truck Points. Null for men on foot. */
+  P.crowded = (side, ids) => {
+    const g = P[side], cart = (u) => u.cls === "convoy", size = (u) => (cart(u) ? 0.5 * Math.ceil(E.truckTotal(u) / 5) : E.spOf(g, u) || 0); if (!E.formation(g, ids).anyMot) return null;
+    if (!parked.has(g)) { const m = [new Map(), new Map()]; for (const u of Object.values(g.units)) if (!u.parent || !g.units[u.parent]) { const h = normHex(u.hex), n = size(u), k = m[+cart(u)]; if (n && validHex(h)) k.set(h, (k.get(h) || 0) + n); } parked.set(g, m); }
+    const sp = E.sum(ids, (id) => size(g.units[id])); if (sp > 5) return { has: () => true }; const home = normHex(E.topOf(g, g.units[ids[0]]).hex), out = new Set(); for (const [h, n] of parked.get(g)[+cart(g.units[ids[0]])]) if (h !== home && n + sp > 5) out.add(h); return out;
+  };
+  /** What the rules ask of every move, put into the plan: an Engaged unit pays to break off (8.24), and breakdowns near a large enemy stay behind (21.41). */
+  P.proper = (side, plan) => {
+    const g = P[side], all = plan.ids.flatMap((id) => E.membersOf(g, id)), from = normHex(E.topOf(g, g.units[plan.ids[0]]).hex), p = { ...plan }; if (plan.half !== "own") return p;
+    if (all.some((u) => u.stage.contact === "engaged")) p.breakOff = plan.breakOff === "none" ? "engagedFree" : plan.breakOff === "contact" ? "engaged" : plan.breakOff;
+    if (validHex(from)) { const foe = P[other(side)]; for (const [h, l] of P.fighters(other(side))) if (E.map.apart(h, from) <= 2 && l.some((u) => E.spOf(foe, E.topOf(foe, u)) > 1)) { p.nearEnemy = true; break; } } return p;
+  };
+  P.moving = function* (side, what, plan0, o = {}) {
+    const plan = P.proper(side, plan0);
     const r = P.safe(what, () => planned(side, what, plan, o), side); if (!r) return null; const due = r.groups.filter((x) => x.due), rolls = due.length ? yield { kind: "breakdown", side, what, due, r } : {};
     return P.safe(what, () => { P[side] = E.commitMove(P[side], plan, rolls); if (P.heard) P.heard(side, r, plan); P.count(what); P.check(side, what); return r; }, side) || null;
   };
@@ -103,10 +124,15 @@
   P.zoc = (side) => { const out = new Set(), foe = P.fighters(other(side)); for (const h of foe.keys()) for (const x of P.near(h)) out.add(x); return { hold: new Set(foe.keys()), zoc: out, game: P[side] }; };
   /** The same by the rules (10.1): only a hex that does exert a Zone of Control, and only where it reaches. Kept until the enemy's game changes. */
   const zones = new WeakMap();
+  /** May a patrol of this unit get there: five hexes at most, not through his hexes or Zones of Control but for those of the hex it goes to (16.22)? */
+  P.scoutWay = (side, id, from, to) => {
+    const g = P[side], foe = other(side), his = [...P.fighters(foe).keys()], shut = new Set(his); for (const h of his) if (h !== to && MAP.apart(h, from) <= 7) for (const x of P.zoneOf(foe, h).into) shut.add(x); for (const x of P.zoneOf(foe, to).into) if (!his.includes(x)) shut.delete(x); shut.add(to);
+    const way = MAP.search(g, { ids: [id], from, avoid: [...shut], hops: 4 }); return P.near(to).some((h) => way.has(h));
+  };
   P.zoneOf = (side, h) => { const g = P[side]; if (!zones.has(g)) zones.set(g, new Map()); const m = zones.get(g); if (!m.has(h)) m.set(h, MAP.zone(g, h)); return m.get(h); };
   P.trueZoc = (side) => { const foe = other(side), hold = new Set(P.fighters(foe).keys()), zoc = new Set(); for (const h of hold) for (const x of P.zoneOf(foe, h).into) zoc.add(x); return { hold, zoc, game: P[side] }; };
   const city = (h) => E.placeAt(P.cw, h).kind === "city";
-  const steps = (list, z) => MAP.joined(list.map(([hex, , was]) => ({ ...MAP.stepOn((z && z.game) || P.cw, was, hex), zoc: z ? z.zoc.has(hex) : false })));
+  const steps = (list, z, full) => MAP.joined(list.map(([hex, , was]) => { const x = { ...MAP.stepOn((z && z.game) || P.cw, was, hex), zoc: z ? z.zoc.has(hex) : false }; return full && full.has(hex) && (x.path === "road" || x.path === "track") ? { ...x, path: "none" } : x; }));
   P.steps = steps;
   /** The farthest legal move of a stack along a way, stopping where the enemy controls. Returns the plan's result or null. */
   P.march = (...a) => P.run(P.marching(...a));
@@ -114,7 +140,7 @@
     const g = P[side], u = g.units[ids[0]]; if (!u) return null; const from = top(g, u); if (!validHex(from) || from === to) return null;
     const z = o.convoy ? { hold: new Set(), zoc: new Set() } : P.zoc(side), all = P.way(from, to), way = []; const bar = P.zoc(side);
     for (const s of all) { if (bar.hold.has(s[0])) break; if (o.convoy && bar.zoc.has(s[0])) break; if (o.shy && bar.zoc.has(s[0])) break; way.push(s); if (bar.zoc.has(s[0])) break; } if (!way.length) return null;
-    const plan = (k) => ({ ...E.newPlan(ids), half: o.half || "own", breakOff: o.breakOff || "none", steps: steps(way.slice(0, k), bar), water: o.water !== false });
+    const full = P.crowded(side, ids), plan = (k) => P.proper(side, { ...E.newPlan(ids), half: o.half || "own", breakOff: o.breakOff || "none", steps: steps(way.slice(0, k), bar, full), water: o.water !== false });
     const cap = o.cp == null ? Infinity : o.cp, ok = (k) => { const r = E.planMove(g, plan(k)); return !!r && r.legal && (o.over || !(r.units.some((x) => x.dp > 0))) && r.total <= cap; };
     const near = (k) => { const r = E.planMove(g, plan(k)); return !!r && !r.issues.some((i) => i.level === "illegal" && !/Stacking Points/.test(i.text)) && (o.over || !r.units.some((x) => x.dp > 0)) && r.total <= cap; };
     let lo = 0, hi = way.length; if (ok(hi)) lo = hi; else { while (lo < hi - 1) { const m = Math.ceil((lo + hi) / 2); if (near(m)) lo = m; else hi = m; } if (!lo && ok(1)) lo = 1; for (let k = 0; lo > 0 && k < 8 && !ok(lo); k++) lo--; if (lo > 0 && !ok(lo)) lo = 0; }
@@ -130,7 +156,7 @@
     for (const m of P.modules) if (m.setup) for (const s of SIDES) P.safe(`set-up ${m.name}`, () => m.setup(s), s);
   };
   /** One Operations Stage for both players, in the order of the rules. Modules hook in by phase. */
-  P.PHASES = ["turn", "weather", "organize", "sea", "air", "land", "trucks", "rail", "repair", "patrol", "close"];
+  P.PHASES = ["turn", "weather", "organize", "sea", "air", "move", "land", "trucks", "rail", "repair", "patrol", "close"];
   P.stage = () => {
     for (const ph of P.PHASES) for (const m of P.modules) if (m[ph]) {
       if (m.both && m.both.includes(ph)) P.safe(`${m.name} ${ph}`, () => m[ph](), "cw"); else for (const s of P.order()) P.safe(`${m.name} ${ph}`, () => { const b = (P.brains || {})[s], own = b && b[`${m.name}.${ph}`]; if (own) own.call(b, () => m[ph](s, other(s))); else m[ph](s, other(s)); }, s);

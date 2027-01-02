@@ -106,7 +106,7 @@
   const place = (h) => { const p = REF.places.find((x) => x.hexes.includes(h)); return p ? p.name : ""; };
   function unitTree(line) {
     const branch = (u) => { const kids = E.childrenOf(game, u.id); return `<li>${line(u)}${kids.length ? `<ul>${kids.map(branch).join("")}</ul>` : ""}</li>`; };
-    return byHex().map(([h, us]) => `<div class="hexhead"><span>${h ? esc(h) : "Not placed"} <span class="soft">${esc(place(h))}</span></span><span class="soft" title="Stacking Points">${f(us.reduce((t, u) => t + E.spOf(game, u), 0))} SP</span></div><ul class="units">${us.map(branch).join("")}</ul>`).join("");
+    return byHex().map(([h, us]) => `<div class="hexhead"><span>${h ? esc(h) : "Not placed"} <span class="soft">${esc(place(h))}</span></span><span class="soft" title="Stacking Points">${f(E.stackIn(game, h, us))} SP</span></div><ul class="units">${us.map(branch).join("")}</ul>`).join("");
   }
   const cohText = (u) => (u.coh ? `<span class="soft small num" title="Cohesion">C ${f(u.coh)}</span>` : "");
   const lowest = (ms) => ms.filter((m) => m.p.cpa != null).reduce((a, m) => (!a || m.p.cpa < a.p.cpa ? m : a), null);
@@ -298,7 +298,7 @@
   const supplyTab = () => supplyUI.tab();
   /* Keep something that is not part of the log, such as a tick on the turn list. */
   const quiet = (g) => { g.rev = (game.rev || 0) + 1; game = g; save(); later(); };
-  const shared = { esc, opts, cite, check, place, toast, edit, setGame, quiet, later: () => later(), render: () => render(), game: () => game, isOpen: (k) => (openSet.has(k) ? " open" : ""), openUnit, inVassal: (hex) => vassalUI.button(hex, true), linked: () => vassalUI.linked(), ticked: (l) => pilotUI.ticked(l) };
+  const shared = { esc, opts, cite, check, place, toast, edit, setGame, quiet, later: () => later(), render: () => render(), game: () => game, isOpen: (k) => (openSet.has(k) ? " open" : ""), openUnit, inVassal: (hex) => vassalUI.button(hex, true), linked: () => vassalUI.linked(), counters: () => vassalUI.counters(), ticked: (l) => pilotUI.ticked(l) };
   const fightUI = CNAFightUI(shared), pilotUI = CNAPilotUI(shared), vassalUI = CNAVassalUI(shared), turnUI = CNATurnUI(shared), repairUI = CNARepairUI(shared), replaceUI = CNAReplaceUI(shared), portUI = CNAPortUI(shared), buildUI = CNABuildUI(shared), setupUI = CNASetupUI(shared), patrolUI = CNAPatrolUI(shared), airUI = CNAAirUI(shared), campaignUI = CNACampaignUI({ ...shared, addUnits: (keys) => addDialog(keys) }), armyUI = CNAArmyUI({ ...shared, showArmy: () => { tab = "forces"; table = true; } });
   const mapUI = CNAMapUI({ ...shared, cap, moving: () => plan.ids.map((id) => game.units[id]).filter(Boolean), take: (ids) => { plan.ids = ids; rolls = {}; }, planTo: (hex) => { trip.to = hex; tab = "plan"; findWay(); } });
   const chartsUI = CNAChartsUI(shared), sheetUI = CNASheetUI({ ...shared, dialog: (x) => dialog(x), closeDialog: () => closeDialog() });

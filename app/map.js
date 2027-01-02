@@ -56,8 +56,8 @@
 
   /* ---------- the best way (8.1, 8.3) ---------- */
   /** Searches outward from a hex, as far as `to` if it is given, else to every hex within `limits` (CP for each of `ids`) and `hops` hexes. Returns hex -> { cp, cps, bp, n, from, step }: cps is the total of each formation, cp the highest.
-   * `stops`: a Set of hexes that end the move, such as an enemy Zone of Control (8.14); `held`: they start in one, so they may not go straight into another (8.15). */
-  function search(game, { ids, from, to, want = "cp", avoid = [], limits = [], hops = Infinity, stops = null, held = false }) {
+   * `stops`: a Set of hexes that end the move, such as an enemy Zone of Control (8.14); `held`: they start in one, so they may not go straight into another (8.15), but for `cleared` hexes, which combat has just emptied (10.24). `crowded`: hexes where too many units stand on the road (9.33). */
+  function search(game, { ids, from, to, want = "cp", avoid = [], limits = [], hops = Infinity, stops = null, held = false, cleared = null, crowded = null }) {
     const rulings = { ...E.defaultRulings(), ...game.rulings }, tops = ids.filter((id) => game.units[id]), forms = tops.map((id) => E.formation(game, [id])), closed = new Set(avoid.filter((h) => h !== from));
     const engineer = forms.some((f) => f.members.some((m) => m.u.cls === "engineer" || (m.u.eng && m.u.side === "cw"))), kept = new Map(), wx = new Map(), net = E.railNet(game).near;
     const west = tops.some((id) => game.units[id].side === "cw"), barred = (h) => h[0] === "A" && west && east(h) - (lies(h).r % 2 ? 0.5 : 0) < 8.5;                                     // 8.19
@@ -72,8 +72,9 @@
     while (heap.length) {
       const [, a] = pop(); if (done.has(a)) continue; done.add(a); if (to && a === to) break; const at = best.get(a), prev = groundAt(a); if (at.n >= hops || (stops && at.n && stops.has(a))) continue;
       for (const b of near(a)) {
-        if (done.has(b) || closed.has(b) || !land(b) || barred(b) || crossing(a, b).water || (held && !at.n && stops && stops.has(b))) continue;
+        if (done.has(b) || closed.has(b) || !land(b) || barred(b) || crossing(a, b).water || (held && !at.n && stops && stops.has(b) && !(cleared && cleared.has(b)))) continue;
         for (const path of pathsOf(game, a, b, net)) {
+          if (crowded && (path === "road" || path === "track") && crowded.has(b)) continue;
           const step = stepOn(game, a, b, path, net), c = cost(step, prev); if (!c) continue; const cps = c.cps.map((x, i) => (at.cps[i] || 0) + x); if (cps.some((x, i) => x > (limits[i] == null ? Infinity : limits[i]) + 1e-9)) continue;
           const add = want === "bp" ? c.bp + c.cp / 1e3 : want === "hexes" ? 1 + c.cp / 1e3 : c.cp + c.bp / 1e3, v = at.v + add, old = best.get(b); if (!old || v < old.v - 1e-9) { best.set(b, { v, cp: Math.max(...cps), cps, bp: at.bp + c.bp, n: at.n + 1, from: a, step }); push([v, b]); }
         }

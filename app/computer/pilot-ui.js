@@ -6,7 +6,7 @@ window.CNAPilotUI = function (h) {
   /** Lines of the log that ask for something to be done with the counters. */
   const BOARD = /^(Move |Tell the enemy:|Towed: |Ship \w+ (sails|loads)|Rommel )| attached to |detached|: supply dump at|^Arrived at| leaves (Tripoli|Tunis)| arrives? (at|in|by) |^Added \d+ units? at|It is on the map at |Now at [A-E]\d{4}: |withdrawn| delivered to |^By sea from .*(Stacking Point|\d CP)|^Surrendered at |Destroyed Tank Marker at |^(Set up|Trucks at the start|Supplies at the start|Reserve I:|Released from Reserve)|^Squadron .* at [A-E]\d{4}.*, SGSU|: [a-z ]+ at [A-E]\d{4}\. Used at once|^(LRDG|Sonderkommando).* (moves|stands)|^[^:]*(sail|return)s? .*(to|for) (Alexandria|[A-E]\d{4})/, BOOKED = /^(Ordered|Units for|Training|Production)/;
   const fresh = () => ({ raw: {}, wrong: {}, text: "", rows: null, whole: false, sure: false, all: false });
-  let s = { ...fresh(), auto: false }, last = "", timer = 0, halt = false, fault = "";
+  let s = { ...fresh(), auto: false }, last = "", timer = 0, wait = false, halt = false, fault = "";
   const run = () => PI.run(), ours = () => run() && run().base === game(), busy = () => ours() && run().state === "busy" && !!timer;
   const cited = (t) => { const m = /^(.*?)\s*\[([\d., -]+)\]$/.exec(t); return m ? `${esc(m[1])}${cite(m[2])}` : esc(t); };
   function sync(g) { if (key(g) === last) return; if (last) { stop(); PI.close(); } s = { ...fresh(), auto: s.auto }; last = key(g); fault = ""; }
@@ -14,6 +14,21 @@ window.CNAPilotUI = function (h) {
 
   /* ---------- running ---------- */
   function begin(o = {}) { stop(); halt = false; fault = ""; s.raw = {}; s.wrong = {}; s.sure = false; PI.open(game(), { auto: { breakdown: s.auto }, pool: ours() ? run().pool : [], ...o }); later(); h.render(); }
+  /* ---------- the enemy's counters from VASSAL ---------- */
+  /** Put what a VASSAL game shows on the list. Returns whether the list can be used. */
+  function take(pieces, from) {
+    const g = game(), x = FOE.look(g, pieces), had = E.recon(g).seen.length, bad = x.a.issues.find((i) => i.level === "stop"); if (bad) { s.unread = bad.text; return false; }
+    if (!x.rows.length && (had || !x.mine)) { s.unread = `${from} shows none of the enemy's counters on the map${x.mine ? "" : ", and none of ours"}. Is it the right game?`; return false; }
+    s.unread = ""; s.board = { n: x.rows.length, from, strange: x.strange, twice: x.twice }; s.rows = null; if (!FOE.upToDate(g, x.rows, x.dumps)) setGame(E.enact(g, x.a)); return true;
+  }
+  /** Look at the open game. While the link is on, every start of the computer begins with this. */
+  async function look() { const g = game(); let pieces; try { pieces = await h.counters(); } catch (e) { s.unread = e.message; return false; } return game() === g ? take(pieces, "The open game") : (s.unread = "The book changed meanwhile.", false); }
+  async function play(o) {
+    if (wait) return; if (h.linked() && !o.asis) { wait = true; h.render(); const ok = await look(); wait = false; if (!game()) return; if (!ok) { toast(`The enemy's counters were not read. ${s.unread}`); return h.render(); } } s.unread = ""; begin(o.go ? { go: true } : {});
+  }
+  function file() {
+    const i = document.createElement("input"); i.type = "file"; i.accept = ".vsav"; i.onchange = async () => { const g = game(), x = i.files[0]; if (!x) return; try { const save = await E.readSave(await x.arrayBuffer()); if (game() !== g) return; if (!take(save.pieces, x.name)) toast(s.unread); else if (save.other) toast("The save is from another version of the module, so check the hexes."); s.unread = ""; } catch (e) { toast(e.message); } h.render(); }; i.click();
+  }
   const later = () => { timer = setTimeout(slice); };
   function keep() { const g = PI.book(); if (g !== game()) setGame(g); }
   function slice() {
@@ -63,9 +78,15 @@ window.CNAPilotUI = function (h) {
     const seen = E.recon(g).seen, old = seen.filter((x) => x.gt !== g.gt || x.ops !== g.ops).length;
     const rows = seen.slice().sort((a, b) => a.hex.localeCompare(b.hex) || a.name.localeCompare(b.name)).map((x) => `<tr><td><input class="hex" maxlength="6" data-ai-seen="${x.id}.hex" data-k="aish${x.id}" aria-label="Hex of ${esc(x.name)}" value="${esc(x.hex)}"></td><td>${esc(x.name)} <span class="soft small">${esc(KIND[x.type] || "")}${x.gt !== g.gt || x.ops !== g.ops ? `, GT ${x.gt}/${x.ops}` : ""}</span></td><td class="n"><input type="number" min="0" data-ai-seen="${x.id}.toe" data-k="aist${x.id}" aria-label="TOE of ${esc(x.name)}" value="${x.toe == null ? "" : esc(x.toe)}"></td><td><button class="link" data-act="ai-gone" data-id="${x.id}" data-k="aig${x.id}" aria-label="Remove ${esc(x.name)}">Remove</button></td></tr>`).join("");
     const lock = busy() || (ours() && run().q);
-    return `<section class="panel"><h2>The enemy's counters</h2>${lock ? `<p><b>Answer or stop first to change these.</b></p>` : ""}<fieldset${lock ? " disabled" : ""}><p>The computer sees only what is entered here. A counter you leave out does not exist for it. Keep the hexes right, above all before Movement and combat.</p>
-      ${s.rows ? preview() : `<label class="f">Paste or type counters, one on a line<textarea rows="5" id="aibox" data-hold data-ai-text data-k="aitext" placeholder="C4321 II/62&#10;C4120 XX/7 Pz 24 TOE">${esc(s.text)}</textarea></label><p class="soft small">Each line has a hex and the text on the counter or its long name. Lines copied from VASSAL's chat or its Inventory window work too.</p><div class="row"><button class="main" data-act="ai-read" data-k="airead">Read the list</button></div>`}
+    return `<section class="panel"><h2>The enemy's counters</h2>${lock ? `<p><b>Answer or stop first to change these.</b></p>` : ""}<fieldset${lock ? " disabled" : ""}>${fromBoard()}
+      ${s.rows ? preview() : `<details data-keep="aitype"${h.isOpen("aitype")}><summary>Type or paste them instead</summary><label class="f">Paste or type counters, one on a line<textarea rows="5" id="aibox" data-hold data-ai-text data-k="aitext" placeholder="C4321 II/62&#10;C4120 XX/7 Pz 24 TOE">${esc(s.text)}</textarea></label><p class="soft small">Each line has a hex and the text on the counter or its long name. Lines copied from VASSAL's chat or its Inventory window work too.</p><div class="row"><button class="main" data-act="ai-read" data-k="airead">Read the list</button></div></details>`}
       ${seen.length ? `<h3>${seen.length} entered${old ? `, ${old} of them in an earlier stage` : ""}</h3><div class="scroll"><table><tr><th>Hex</th><th>Counter</th><th class="n">TOE, if known</th><th></th></tr>${rows}</table></div>` : `<p class="empty">No enemy counter is entered.</p>`}</fieldset></section>`;
+  }
+  /** Where the list comes from: the open VASSAL game, a saved one, or what is typed. */
+  function fromBoard() {
+    const on = h.linked(), b = s.board; return `<p>${on ? "The computer reads these from the open VASSAL game each time you let it play. It sees what you see: which of his counters and dumps stand in which hex. It does not look at his charts or at what is written on his markers." : "The computer sees only what is listed here. A counter that is missing does not exist for it. With the live link on the VASSAL page it reads them from the board by itself."}</p>
+      <div class="row">${on ? `<button class="main" data-act="ai-look" data-k="ailook"${wait ? " disabled" : ""}>${wait ? "Reading VASSAL" : "Read them from VASSAL now"}</button>` : ""}<button data-act="ai-file" data-k="aifile">Read a saved VASSAL game</button></div>
+      ${s.unread ? `<ul class="issues"><li class="cost"><b>Not read</b>${esc(s.unread)}</li></ul>` : ""}${b && (b.strange.length || b.twice.length) ? `<ul class="issues">${b.strange.length ? `<li class="note"><b>Not in the book</b>${esc(b.strange.slice(0, 8).map((x) => `${x.label} at ${x.hex}`).join(", "))}${b.strange.length > 8 ? " and more" : ""}: taken for infantry of common strength. Enter the TOE if you know it.</li>` : ""}${b.twice.length ? `<li class="cost"><b>In two hexes</b>${esc(b.twice.slice(0, 8).join(", "))}: only one of them counts.</li>` : ""}</ul>` : ""}`;
   }
   function preview() {
     const line = (x, i) => { const at = (k) => `data-ai-row="${i}.${k}" data-k="air${i}${k}"`; return `<tr><td>${x.gone ? "Off the map" : `<input class="hex" maxlength="6" ${at("hex")} aria-label="Hex" value="${esc(x.hex)}">`}</td><td>${x.refs.length === 1 ? esc(FOE.longName(x.refs[0])) : x.refs.length ? `<select ${at("ref")} aria-label="Which ${esc(x.name)}">${opts([["", `Which ${x.name}?`], ...x.refs.map((k) => [k, FOE.longName(k)])], x.ref)}</select>` : x.gone ? esc(x.name) : `${esc(x.name)} <select ${at("type")} aria-label="Type of ${esc(x.name)}">${opts([["", "Not known. What type?"], ...E.PATROL_TYPES], x.type)}</select>`}${x.why && !x.fixed ? ` <b class="wrong">${esc(x.why)}</b>` : x.own ? ` <b class="wrong">We have a counter with this text too. Is it his?</b>` : ""}</td><td>${check(at("skip"), x.skip, "Leave out")}</td></tr>`; };
@@ -76,6 +97,7 @@ window.CNAPilotUI = function (h) {
   const ready = (x) => { if (x.gone) return x.refs.length < 2 || !!x.ref; const at = E.map.onSheet(E.normHex(x.hex)); return E.validHex(at) && E.map.land(at) && !!(x.ref || (x.refs.length === 1 && x.refs[0]) || (!x.refs.length && x.type)); };
 
   /* ---------- the page ---------- */
+  const again = () => `<button class="main" data-act="ai-play" data-id="go" data-k="aigo"${wait ? " disabled" : ""}>${wait ? "Reading VASSAL" : "He is done. Go on"}</button>${s.unread ? ` <button data-act="ai-play" data-id="goasis" data-k="aigoasis">Go on with the list as it is</button>` : ""}`;
   function control(g) {
     const steps = PI.steps(g), left = steps.filter((x) => !x.done), next = left[0], n = tail(g), us = g.side, first = E.guideOf(g).first;
     const list = `<ol class="steps">${steps.map((x) => `<li class="${x === next ? "now" : x.done ? "done" : ""}"><span>${x.done ? "✓ " : ""}${esc(x.name)}</span></li>`).join("")}</ol>`;
@@ -83,8 +105,8 @@ window.CNAPilotUI = function (h) {
     const seen = E.recon(g).seen, old = seen.filter((x) => x.gt !== g.gt || x.ops !== g.ops).length, gate = next && next.gate, start = !steps.some((x) => x.done);
     const warn = !Object.keys(g.units).length && !E.settingUp(g) ? "There are no units in this game yet." : "", open = E.setupDue(g).length > 0, early = !warn && open && !start ? "The set-up is not finished. Go on, and the computer places what is left." : open ? "The computer first places what the scenario still lacks. Place anything you want elsewhere yourself before you start." : "";
     const body = !next ? `<p>The computer has done all it can in this stage. Finish what is left to you, let the enemy play, then end the Operations Stage.</p>`
-      : gate ? `<p>${next.k === "air" ? "Our planes fly next." : "Movement and combat come next."} ${first === "them" ? "The enemy goes first: let him finish his part. " : first === "us" ? "We go first. " : "If the enemy goes first, let him finish his part. "}Then check his counters: ${seen.length ? `${seen.length} entered${old ? `, <b>${old} not looked at this stage</b>` : ""}` : "<b>none is entered, so the computer would play as if nobody were there</b>"}.</p><button class="main" data-act="ai-play" data-id="go" data-k="aigo"${warn ? " disabled" : ""}>His counters are right. Go on</button>`
-        : `<p>The computer plays the ${us === "cw" ? "Commonwealth" : "Axis"} for this Operations Stage. It stops when you must roll dice or ask the enemy something, and never rolls unless you let it. Undo goes back one stop at a time.</p><button class="main" data-act="ai-play" data-k="aiplay"${warn ? " disabled" : ""}>${start ? "Play our turn" : "Go on with our turn"}</button>`;
+      : gate ? `<p>${next.k === "air" ? "Our planes fly next." : "Movement and combat come next."} ${first === "them" ? "The enemy goes first: let him finish his part. " : first === "us" ? "We go first. " : "If the enemy goes first, let him finish his part. "}${h.linked() ? `Then go on. The computer first reads his counters from VASSAL.</p>${again("go")}` : `Then check his counters: ${seen.length ? `${seen.length} entered${old ? `, <b>${old} not looked at this stage</b>` : ""}` : "<b>none is entered, so the computer would play as if nobody were there</b>"}.</p><button class="main" data-act="ai-play" data-id="go" data-k="aigo"${warn ? " disabled" : ""}>His counters are right. Go on</button>`}`
+        : `<p>The computer plays the ${us === "cw" ? "Commonwealth" : "Axis"} for this Operations Stage. It stops when you must roll dice or ask the enemy something, and never rolls unless you let it. Undo goes back one stop at a time.</p><button class="main" data-act="ai-play" data-k="aiplay"${warn ? " disabled" : ""}>${start ? "Play our turn" : "Go on with our turn"}</button>${s.unread && h.linked() ? ` <button data-act="ai-play" data-id="asis" data-k="aiasis">Go on with the list as it is</button>` : ""}`;
     return `<section class="panel"><h2>${start ? "Let the computer play" : !next ? "Our turn is played" : "Our turn"}</h2>${warn || early ? `<p><b>${warn || early}</b></p>` : ""}${fault ? `<ul class="issues"><li class="illegal"><b>Stopped</b>Something went wrong: ${esc(fault)}. What was done before is in the log.</li></ul>` : ""}${body}
       ${n ? `<div class="row" style="margin-top:.8rem">${s.sure ? `<span>Take back ${n} log entr${n === 1 ? "y" : "ies"}? This cannot be redone.</span><button class="danger" data-act="ai-undo" data-k="aiundo2">Take back</button><button data-act="ai-sure" data-k="aikeep">Keep</button>` : `<button class="danger" data-act="ai-sure" data-k="aiundo">Take back what the computer did this stage</button>`}</div>` : ""}${list}</section>`;
   }
@@ -94,7 +116,8 @@ window.CNAPilotUI = function (h) {
   return {
     tab, ticked: tickLines,
     act: {
-      "ai-play": (id) => begin(id === "go" ? { go: true } : {}), "ai-stop": () => { halt = true; }, "ai-reply": reply, "ai-leave": () => { stop(); PI.close(); h.render(); }, "ai-all": () => { s.all = !s.all; h.render(); }, "ai-sure": () => { s.sure = !s.sure; h.render(); },
+      "ai-play": (id) => play({ go: /^go/.test(id || ""), asis: /asis$/.test(id || "") }), "ai-file": file,
+      "ai-look": async () => { if (wait) return; wait = true; h.render(); const ok = await look(); wait = false; if (!game()) return; toast(ok ? `${s.board.n} of the enemy's counters read from VASSAL.` : s.unread); h.render(); }, "ai-stop": () => { halt = true; }, "ai-reply": reply, "ai-leave": () => { stop(); PI.close(); h.render(); }, "ai-all": () => { s.all = !s.all; h.render(); }, "ai-sure": () => { s.sure = !s.sure; h.render(); },
       "ai-roll": () => { Object.assign(s.raw, PI.roll(run().q, s.raw)); s.wrong = {}; h.render(); },
       "ai-undo": () => { stop(); PI.close(); let g = game(); for (let n = tail(g); n > 0; n--) g = E.undo(g); s.sure = false; setGame(g); },
       "ai-read": () => { s.rows = FOE.read(game(), s.text).map((x) => ({ ...x, ref: "", type: "" })); h.render(); }, "ai-back": () => { s.rows = null; h.render(); },

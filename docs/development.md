@@ -100,6 +100,8 @@ The margin is the Commonwealth's Victory Points less the Axis's. A place whose g
 
 Unused Replacement Points and voluntary withdrawals are left out of the margin. In the campaigns a game also ends at once when a side meets its automatic victory (64.71, 64.72), and the margin then gets 1000 more. That check is simpler than the rule: a dump within reach by road is taken to be in supply, and Axis units still in Tripoli do not count.
 
+`tools/play/referee.js` watches these games. At the end of every Movement Segment and of every stage it looks at both books for stacking over the limit (9.31, 9.25). New units and returning ones that arrive in a full hex have until then to move on. After every action it looks for hexes that an action made too full, units that move again without being near the enemy (8.23), and hexes with troops of both sides. What it finds is listed under `faults` in the `--out` file. It does not know how the players decide, so it also finds mistakes in them.
+
 A whole campaign took 50 to 75 minutes with 15 games at the same time.
 
 In each Operations Stage the strong player:

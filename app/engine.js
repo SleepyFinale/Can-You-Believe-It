@@ -383,6 +383,17 @@
   const isCombat = (u) => !u.rp && !["hq", "engineer", "convoy", "squad"].includes(u.cls);       // rp: Replacement Points not yet in a unit
   /** Stacking Points a counter takes: a bare HQ is 0 (3.33), and a shell counts as the next smaller size (9.26). */
   const spOf = (game, u) => (u.hq && !membersOf(game, u.id).some(isCombat) ? 0 : u.rp ? Math.ceil(toeOf(u) / 5) : (root.CNA.shellOf(game, u) || u).sp);
+  /* Where the units of a garrison sheet belong (9.16). */
+  const GARRISON = { "Benghazi Garrison": "A4827", "The Tobruk Garrison": "C4807", "Bardia Garrison": "C4321", "Derna Garrison": "B5925", "Giariabub Oasis Complex Garrison": "C1014", "Selby Force / The Matruh Garrison": "D3714" }, MINOR = [["Sceferzen", "C3419"], ["Maddalenna", "C3019"], ["EGUG", "C1715"], ["Benina", "A4829"], ["Mechili", "B4921"], ["Soluch", "A4130"]];
+  const garrisonOf = (u) => { const r = REF.units[u.ref]; return !r ? "" : r.sheet === "Minor Garrison Units" ? (MINOR.find(([k]) => r.name.includes(k)) || ["", ""])[1] : GARRISON[r.sheet] || ""; };
+  const allOf = (u, f) => { const l = u.groups.filter((g) => g.toe > 0); return l.length > 0 && l.every((g) => g.w && f(REF.weapons[g.w])); };
+  /** Stacking Points these units take together in a hex. Free are a garrison in its own hex, sited "0+" guns, and anti-aircraft units: all in a Major City, three at an airfield, one at a landing strip (9.16, 46.17). */
+  function stackIn(game, hex, list) {
+    const E = root.CNA, at = normHex(hex), f = E.airField && game.air && validHex(at) ? E.airField(game, at, false) : null; let free = E.map && E.map.groundAt(at) === "major_city" ? Infinity : f ? (f.type === "airfield" ? 3 : f.type === "strip" ? 1 : 0) : 0;
+    return sum(list, (u) => { const n = spOf(game, u); if (!n || garrisonOf(u) === at) return 0; if (!u.hq && !u.rp && !truckTotal(u) && allOf(u, (w) => w.zeroPlus)) return 0; if (free > 0 && !u.hq && !u.rp && allOf(u, (w) => w.cat === "anti_air")) { free--; return 0; } return n; });
+  }
+  /** Companies and batteries that stand alone: at most five in a hex outside a Major City (9.25). */
+  const loose = (game, hex, list) => (root.CNA.map && root.CNA.map.groundAt(normHex(hex)) === "major_city" ? 0 : list.filter((u) => !u.parent && !u.hq && !u.rp && !["convoy", "squad"].includes(u.cls) && u.sp === 0 && toeOf(u) > 0 && garrisonOf(u) !== normHex(hex)).length);
 
   /** Is this unit an infantry-type unit now riding on trucks? */
   const rides = (m) => m.u.mob === "foot" && m.p.motorized;
@@ -761,9 +772,10 @@
       if (step.zoc && !step.friend) {
         if (step.n > 1) add("illegal", `Step ${i + 1}: a unit must stop in the first hex of an enemy Zone of Control. Give that hex its own step.`, "8.14");
         else if (i < active.length - 1) add("illegal", `Step ${i + 1}: entering an enemy Zone of Control ends the move.`, "8.14");
-        if (i === 0 && (plan.breakOff === "contact" || plan.breakOff === "engaged")) add("illegal", "A unit may not move directly from one enemy Zone of Control into another, unless combat or a retreat has just emptied the hex.", "8.15, 10.24");
+        if (i === 0 && (plan.breakOff === "contact" || plan.breakOff === "engaged") && !step.cleared) add("illegal", "A unit may not move directly from one enemy Zone of Control into another, unless combat or a retreat has just emptied the hex.", "8.15, 10.24");
         if (plan.half === "own" && form.members.some((m) => m.u.flags.pinned)) add("illegal", "Units pinned by bombing may not enter an enemy Zone of Control by choice.", "41.91");
         if (form.members.some((m) => m.u.flags.halfRations)) add("illegal", "Units on half rations may not enter an enemy Zone of Control.", "51.23");
+        if (plan.half === "own" && form.members.some((m) => isCombat(m.u)) && !form.members.some((m) => m.u.cargo.ammo > 0) && !(validHex(hex) && armedAt(game, hex))) add("illegal", "Units without ammunition may not enter an enemy Zone of Control, unless a friendly unit with ammunition or a supply dump is in the hex.", "50.12");
         if (!form.members.some((m) => isCombat(m.u))) add("illegal", "Non-combat units may not enter an enemy Zone of Control on their own.", "10.29");
       }
       if ((step.path === "road" || step.path === "track") && form.anyMot) {
@@ -802,6 +814,7 @@
     const leadIds = new Set(lead.form.members.map((m) => m.u.id));
     const worst = units.filter((x) => leadIds.has(x.id)).reduce((a, b) => (b.dp > a.dp || (b.dp === a.dp && b.after > a.after) ? b : a));
     for (const x of parts) if (x.dp > 0) add("cost", `${parts.length > 1 ? `${x.name}: over its` : "Over the"} CPA of ${fmt(x.cpa)}, ${fmt(x.dp)} Disorganization ${x.dp === 1 ? "Point" : "Points"}.`, "6.21");
+    if (plan.half === "own" && plan.breakOff === "none" && active.length && form.members.some((m) => m.u.stage.contact === "engaged")) add("illegal", "An Engaged unit pays 4 CP to break off, also when no enemy Zone of Control is there any more.", "8.24, 8.63");
     if (plan.half === "own" && plan.breakOff === "none" && active.length && form.members.some((m) => m.u.stage.contact === "contact")) add("note", "The last move ended in an enemy Zone of Control. If the enemy is still there, choose Contact: 2 CP to break off.", "8.24, 8.62");
     if (plan.half === "enemy" && plan.breakOff === "none" && active.length && form.members.some((m) => m.u.stage.contact === "contact")) add("note", "The last move ended in an enemy Zone of Control. A unit still in one may not React. It may Retreat Before Assault, and then pays 2 CP to break off.", "8.53c, 8.64");
     if (breakOff && !plan.nearEnemy) add("note", "If the enemy next to the start hex is larger than a battalion, tick the box for it: half of any breakdowns then stay in the start hex.", "21.41");
@@ -894,9 +907,9 @@
     const groups = breakdownGroups(movers, { bp, bpLight }, { hot, storm: (u) => partOf.get(u.id).storm, gt: game.gt });
     // Stacking at the end
     if (validHex(endHex) && active.length) {
-      const limit = REF.terrain[active[active.length - 1].terrain].stack, moving = sum(tops, (id) => spOf(game, game.units[id]));
-      const there = sum(Object.values(game.units).filter((u) => !u.parent && normHex(u.hex) === endHex && !tops.includes(u.id)), (u) => spOf(game, u));
-      if (limit != null && moving > 0 && moving + there > limit) add("illegal", `${endHex} would hold ${fmt(moving + there)} Stacking Points; its limit is ${limit}.`, "9.31");
+      const limit = REF.terrain[active[active.length - 1].terrain].stack, stay = Object.values(game.units).filter((u) => !u.parent && normHex(u.hex) === endHex && !tops.includes(u.id)), go = tops.map((id) => game.units[id]), there = stackIn(game, endHex, stay), all = stackIn(game, endHex, [...stay, ...go]);
+      if (limit != null && all > there && all > limit) add("illegal", `${endHex} would hold ${fmt(all)} Stacking Points; its limit is ${limit}.`, "9.31");
+      const small = loose(game, endHex, [...stay, ...go]); if (small > 5 && small > loose(game, endHex, stay)) add("illegal", `${endHex} would hold ${small} companies and batteries that are attached to nothing; its limit is 5.`, "9.25");
     }
     const rank = { illegal: 0, unknown: 1, cost: 2, note: 3 };
     issues.sort((a, b) => rank[a.level] - rank[b.level]);
@@ -959,6 +972,8 @@
     return last < 0 || !game.log[last].undo ? game : { ...game, log: game.log.map((e, i) => (i <= last && e.undo ? { ...e, undo: null } : e)) };
   }
   /** Our next Movement Segment starts: those just released may move in it, and Reserve II can no longer be released as Reserve I (18.13, 18.25). */
+  /** Ammunition in a hex, on the ground or with a unit (50.12). */
+  const armedAt = (game, hex) => Number((game.stocks[hex] || {}).ammo) > 0 || Object.values(game.units).some((u) => u.cargo.ammo > 0 && u.cls !== "convoy" && normHex(topOf(game, u).hex) === hex);
   function segmentBegins(n) { for (const u of Object.values(n.units)) { if (u.stage.freed === "next") u.stage.freed = true; delete u.stage.wasI; } }
   /** What a marker needs to remember so the vehicles can be repaired: type and nationality. */
   function madeOf(u, truck, group) {
@@ -1120,6 +1135,6 @@
     return { format: 1, id: o.id, name: o.name, side: o.side, gt: o.gt, ops: o.ops || 1, weather: { kind: "normal", maps: [], set: false }, rulings: defaultRulings(), units: {}, stocks: {}, markers: [], routes: [], places: {}, supply: {}, fresh: {}, seq: 0, log: [] };
   }
 
-  root.CNA = { fuelShort, basisOf, samePlace, trimLog, airPinned, cohLoss, segmentBegins, madeOf, names, legsOf, ceilingFor, sum, ownToe, walks, codeOf, draw, placeAt, endless, railWater, piped, have, noStock, takeStock, stageKey, perFive, fuelFor, REF, RULINGS, TRUCKS, SUPPLIES, ROLLS, defaultRulings, makeUnit, profile, formation, inPlace, rides, membersOf, childrenOf, topOf, spOf, isCombat, stepCost, planMove, commitMove, commit, undo, spendCp, endStage, newGame, newStep, newPlan,
+  root.CNA = { stackIn, looseIn: loose, garrisonOf, fuelShort, basisOf, samePlace, trimLog, airPinned, cohLoss, segmentBegins, madeOf, names, legsOf, ceilingFor, sum, ownToe, walks, codeOf, draw, placeAt, endless, railWater, piped, have, noStock, takeStock, stageKey, perFive, fuelFor, REF, RULINGS, TRUCKS, SUPPLIES, ROLLS, defaultRulings, makeUnit, profile, formation, inPlace, rides, membersOf, childrenOf, topOf, spOf, isCombat, stepCost, planMove, commitMove, commit, undo, spendCp, endStage, newGame, newStep, newPlan,
     odds, columnFor, percentFor, lossFor, spreadLoss, breakdownGroups, tankCapacity, fuelRates, waterFor, motorizing, truckLoad, loadOf, parentRef, workCpa, barOf, ratingName, toeOf, dpFor, restsNeeded, seasonOf, dateOf, weatherAt, truckTotal, normHex, validHex, fmt, clone, emptyStage, emptyFlags };
 })(typeof window !== "undefined" ? window : globalThis);

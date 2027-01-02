@@ -11,9 +11,15 @@
   const probe = (s, what, make, g = G(s)) => P.safe(what, () => { const a = make(g); P.count(`probe ${what}`); for (const t of P.why(a)) P.note("illegal", `probe ${what}`, t); return a.blocked ? null : E.enact(g, a); }, s);
 
   /* ---------- before play ---------- */
+  /** The island as the scenario has it: levels and guns are ours to spread (60.46, 61.34, 62.36, 63.37). */
+  function island(g) {
+    const m = E.maltaStart(g), top = (k) => REF.air.off[k].max, order = ["Luqa", "Takali", "Hal Far", "Kalafrana", "Luqa", "Takali", "Hal Far", "Luqa", "Takali", "Safi", "Luqa", "Hal Far", "Safi", "Valetta"], lv = Object.fromEntries(E.MALTA.map((k) => [k, m.levels === "full" ? top(k) : 0])), aa = Object.fromEntries(E.MALTA.map((k) => [k, 0]));
+    if (m.levels !== "full") for (let n = m.levels, i = 0; n > 0 && i < 200; i++) { const k = order[i % order.length]; if (lv[k] < top(k)) { lv[k]++; n--; } } const f = E.MALTA.filter((k) => lv[k]).sort((a, b) => lv[b] - lv[a]).slice(0, 4), all = f.reduce((n, k) => n + lv[k], 0); let rest = m.aa; f.forEach((k, i) => { aa[k] = i === f.length - 1 ? rest : Math.floor(m.aa * lv[k] / all); rest -= aa[k]; });
+    return { lv, aa };
+  }
   M.setup = (s) => {
     if (s === "ax") { { const g0 = G("ax"); for (const gt of g0.ops === 3 ? [g0.gt + 1, g0.gt + 2] : [g0.gt, g0.gt + 1]) plan(gt, true); } act(s, "place a coastal ship", (g) => E.placeShip(g, "A", "Tripoli")); return; }
-    act(s, "Malta at the start", (g) => E.setMalta(g, { lv: { Luqa: 2, Takali: 1, "Hal Far": 1, Kalafrana: 1, Safi: 0, Valetta: 0 }, aa: { Luqa: 9, Takali: 4, "Hal Far": 4 } }));
+    act(s, "Malta at the start", (g) => E.setMalta(g, island(g)));
     act(s, "the fleet at the start", (g) => { const id = E.setupOf(g).id; return E.setFleet(g, id, { ...E.openFleet(g, id), ...(id === "63" ? {} : { Dido: "Valetta", Lance: "Valetta", Jervis: "Valetta" }) }); });
   };
 
@@ -321,6 +327,6 @@
   M.trucks = (s) => { if (s === "cw") troops(); else { P.safe("boxes off the map", () => P.run(boxes()), "ax"); ships(); } };
   M.close = (s) => { readyAll(s); if (s === "cw") keepShips(); };
   /* The parts pilot.js uses for one player's own book. */
-  Object.assign(M, { sendCrew, toeNear, plan, landConvoys: land, boxes, boxLoads, coast, troops, ships, LAND, hexIn, book, come, bases, crew, fly, atSea, scout, ground, SHORE }); P.sea = M;
+  Object.assign(M, { island, sendCrew, toeNear, plan, landConvoys: land, boxes, boxLoads, coast, troops, ships, LAND, hexIn, book, come, bases, crew, fly, atSea, scout, ground, SHORE }); P.sea = M;
   P.modules.push(M);
 })(window.P);

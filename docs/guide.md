@@ -133,11 +133,26 @@ Without it you make the moves from its list and enter the enemy's counters.
    fit. A counter that a chat line moves off the map is taken off the list. A
    counter you leave out does not exist for the computer.
 
-2. Press **Play our turn**. It does the stage step by step: strategic air
-   missions, weather, Organization, air bases, ports, the fleet, air missions,
-   movement and combat, truck convoys, the railroad and repair, and patrols. At
-   the end it looks once more for units without water or with too much aboard.
-   Units, planes and ships that arrive are placed as they come.
+2. Press **Play our turn**. The computer goes through the sequence of play in
+   its printed order, and the list on the page shows where it is:
+
+   - **Whole Game-Turn**, in the first stage only: initiative, strategic air
+     planning and Malta, the Axis convoy schedule, the convoy lanes, stores.
+   - **Both sides**: who goes first, weather, water, Reorganization,
+     construction, training, supply distribution, ports, arrivals, air bases,
+     the fleet, air missions.
+   - **Our part**: Reserve designation, movement and combat, truck convoys, the
+     railroad, towing, repair, patrols.
+   - **The enemy's part**, before ours or after it.
+   - **End of the stage**: a last look for units without water or with too much
+     aboard.
+
+   Above the button the page says which player is phasing, which is not, and
+   what the one who is not phasing may still do.
+
+   **Only the next step** plays one step of the list and stops, or earlier when
+   dice or an answer are needed. In movement and combat it also stops when the
+   movement is over, and after each round of combat.
 
    If the scenario is not fully set up, it first places what is left: units,
    trucks, supplies, sites and planes. What you placed yourself stays. It puts
@@ -149,9 +164,17 @@ Without it you make the moves from its list and enter the enemy's counters.
    the dice in the app** fills them in, and one tick lets the app roll all
    breakdown dice from then on.
 
-4. **Before air missions, and again before movement and combat, it waits.** If
-   the enemy goes first, let him finish, then go on. Without the live link,
-   correct his hexes first.
+4. **It waits for the enemy.** The computer asks for both initiative dice, or
+   takes those already entered on the **This turn** page. If we win, it takes the
+   first part of each stage and says so. If the enemy wins, ask him whether he
+   goes first. **This stage we go** on the This turn page changes the answer.
+
+   When the enemy's part comes, the computer stops until you press **He is done.
+   Go on**. If he goes first, nothing of our part is played before that. Record
+   what he does to us on the Fight and Air pages. When he attacks, **He attacks
+   one of our hexes** asks the computer whether our units there go back before
+   the assault. It also waits before air missions, so that his counters are
+   right. Without the live link, correct his hexes each time.
 
 5. It asks what only the enemy knows, such as his fortifications, his Raw
    points, the planes he sends up, his Flak, where he attacks from the air,
@@ -168,7 +191,8 @@ and **Take back what the computer did this stage** goes back to the start. You
 can stop, do something yourself and let it go on. A fight you stop halfway goes
 on from the same question.
 
-It leaves to you: the damage the enemy's planes do, landings of Layforce and the
+It leaves to you: Reaction to the enemy's moves, the fire of our troops when he
+attacks, the damage his planes do, landings of Layforce and the
 SAS, blowing up works, what you capture, units the scenario names without
 figures, and ending the stage. Whatever it could not do is under **Left to you**.
 It judges the enemy by printed strengths unless you enter his TOE, and takes his

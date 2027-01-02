@@ -1,7 +1,7 @@
 /* Reserves, patrols, desert raiders, new construction and a last look at what needs attention, for one player at a real board. */
 (function (P) {
   "use strict";
-  const E = window.CNA, { REF, SUPPLIES, sum, fmt, validHex } = E, act = P.act, other = P.other, { base: BASE, staff: STAFF, sea: SEA, raid: RAID } = P, { kit, parts } = P.pilot, { d6, num, pick, hexAt, YES, once, rolled, tell, place, G, said, keepSaid } = kit, side = () => kit.run().s;
+  const E = window.CNA, { REF, SUPPLIES, sum, fmt, validHex } = E, act = P.act, other = P.other, { base: BASE, staff: STAFF, sea: SEA, raid: RAID, land: LAND } = P, { kit, parts } = P.pilot, { d6, num, pick, hexAt, YES, once, rolled, tell, place, G, said, keepSaid } = kit, side = () => kit.run().s;
   const at = (u) => P.hexOf(G(), u), stormy = (h) => /storm/.test(E.weatherAt(G(), h)), tops = () => Object.values(G().units).filter(kit.isTop), here = (h) => E.unitsIn(G(), h), total = (h, k) => E.have(G(), h, k) + sum(here(h).filter((u) => u.cls !== "convoy"), (u) => +u.cargo[k] || 0);
 
   /* ---------- reserves (18) ---------- */
@@ -14,8 +14,21 @@
   }
   const waiting = () => Object.values(G().units).filter((u) => u.stage.reserve && !(u.parent && (G().units[u.parent] || { stage: {} }).stage.reserve));
   parts.release = function () { const s = side(), ids = waiting().map((u) => u.id); if (ids.length && act(s, "release reserves", (g) => E.releaseReserves(g, ids, false))) P.ref.hold = (P.ref.hold || []).filter((x) => !ids.includes(x.slice(2))); };
+  parts.reserve = hold;
   parts.fight = function* (b) {
-    yield* parts.salvo(); hold(); for (const u of waiting()) P.ref.hold = [...new Set([...(P.ref.hold || []), side() + u.id])]; yield* b.land(); if (!waiting().length) return; b.table.segment(side()); yield { kind: "save" }; yield* b.land();
+    for (const u of waiting()) P.ref.hold = [...new Set([...(P.ref.hold || []), side() + u.id])]; yield* b.land(); if (!waiting().length) return; b.table.segment(side()); yield* b.table.round(); yield* b.land();
+  };
+
+  /* ---------- the enemy's part ---------- */
+  /** He attacks one of our hexes. Before his assault our units may go back (13.0); the computer decides as in its own games. The fight itself goes on the Fight page. */
+  parts.defend = function* (b) {
+    const s = side(), o = other(s), mine = P.fighters(s), v = yield { title: "Which of our hexes does he attack?", text: ["After his barrage and before his assault, units that are not pinned may go back. The computer says whether they do. [13.0]"], fields: [hexAt("hex", "Our hex", { need: true }), pick("pin", "Did his barrage pin anyone there?", YES, { value: "no" })] };
+    const T = v.hex, from = P.near(T).filter((h) => P.fighters(o).has(h)); if (!mine.has(T)) { P.left(`The book has none of our combat units at ${place(T)}.`); return; } if (!from.length) P.left(`None of his counters next to ${place(T)} is entered, so the computer judged this attack without them.`);
+    P.strong.think(b); const stay = (why) => { tell(`our units at ${place(T)} stay${why}`); P.left(`Enter his attack on ${place(T)} on the Fight page: his barrage, his anti-armor fire and the assault.`); };
+    if (!from.length || !b.slips(T, from)) return stay(""); let went = 0, all = LAND.tops(s, T).filter((u) => !u.stage.pin);
+    if (v.pin === "yes") { if (!all.length || LAND.tops(s, T).length < 2) return stay(""); const w = yield { title: `Which units did he pin at ${place(T)}?`, text: ["Pinned units stay. The others may go back. [13.0]"], fields: all.map((u, i) => pick(`p${i}`, u.name, YES, { value: "no" })) }; all = all.filter((u, i) => w[`p${i}`] !== "yes"); }
+    for (const u of all) { const p = LAND.legalOut(s, u, T, 3) || LAND.legalOut(s, u, T, 2); if (p && (yield* P.moving(s, "retreat before assault", { ...p, breakOff: u.stage.contact === "engaged" ? "engaged" : "contact" }, { quiet: true }))) went++; }
+    if (!went) return stay(""); if (P.fighters(s).has(T)) return stay(", except those that go back"); tell(`our units leave ${place(T)} before the assault [13.0]`);
   };
 
   /* ---------- patrols (16) ---------- */

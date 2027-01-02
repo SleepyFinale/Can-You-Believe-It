@@ -69,7 +69,7 @@
     /* Once planes have flown, those that are missing were lost and not left out. */
     if (!E.air(G()).out.length && !G().log.some((e) => /^(Air combat|Flak over|Home from|Bomb |Offensive CAP|Defensive CAP|Scramble|Reconnaissance of)/.test(e.title) || e.lines.some((l) => /^(Air combat over|Flak over|Home from) /.test(l)))) P.flyers.setup(s);
     /* What was done before these were here has to be done again for them. Stores and movement are over. This stands before any question, so that a stop does not lose it. */
-    if (said("late") === "yes") { const again = doneIn(G()).filter((k) => !["organize", "bases", "ports", "convoys", "close"].includes(k)); if (again.length < doneIn(G()).length) { P[s] = { ...G(), pilot: { ...mem(G()), did: again } }; if (doneIn(G()).includes("week")) P.left("Stores were issued before these units were placed. To give them stores too, take back the stage and let the computer play it from the start."); } keepSaid("late", "done"); }
+    if (said("late") === "yes") { const again = doneIn(G()).filter((k) => !["organize", "water", "regroup", "build", "train", "supply", "ports", "arrive", "bases", "convoys", "close"].includes(k)); if (again.length < doneIn(G()).length) { P[s] = { ...G(), pilot: { ...mem(G()), did: again } }; if (doneIn(G()).includes("stores")) P.left("Stores were issued before these units were placed. To give them stores too, take back the stage and let the computer play it from the start."); } keepSaid("late", "done"); }
     yield; { const l = E.openForce(G(), E.setupOf(G()).id).rows.filter((r) => r.placed < r.n); if (l.length) P.left(`Planes without a base: ${l.map((r) => `${r.n - r.placed} ${E.planeOf(r.t).name}`).join(", ")}. Place them on the Air page.`); }
     if (s === "ax") {
       if (!(E.sea(G()).ships || {}).A && okTry((g) => E.placeShip(g, "A", "Tripoli"))) act(s, "place a coastal ship", (g) => E.placeShip(g, "A", "Tripoli"));
@@ -78,17 +78,50 @@
     }
     const l = E.setupLeft(G()); for (const r of l.land) P.left(`Place these units yourself: ${r.area || r.name || r.id}. See the Set-up page.`); for (const x of [...l.trucks, ...l.supply]) P.left(`Part of ${x.name || x.where} is not placed. See the Set-up page.`); for (const r of l.hand) P.left(`The scenario also has ${r.hand.map((x) => x.name || x).join(", ")}. Add them by hand on the Forces page.`);
   }
-  function* week() {
+  /* ---------- initiative (7.0) ---------- */
+  /** Who has the initiative before anyone rolls: the scenario says so for its first Game-Turn or two (60.6, 61.5, 62.7, 63.6, 64.4). */
+  function given(g) { const id = (E.setupOf(g) || {}).id, { gt } = g; if (id === "60") return gt === 1 ? "ax" : ""; if (id === "61") return gt <= 27 ? "ax" : ""; if (id === "62") return gt === 57 ? "cw" : ""; return id === "63" && gt === 102 ? "ax" : ""; }
+  /** Who has it this Game-Turn, as far as the book knows: as it was settled, for it holds all Game-Turn (7.12), or else by the dice on the This turn page. "" when nobody knows. */
+  function holder(g) { const d = E.guideOf(g), t = d.dice; if (d.heldAt === g.gt && d.held) return d.held; if (t.cw && t.ax) { const r = E.initiative(g.gt, d), c = r.cw + +t.cw, a = r.ax + +t.ax; if (c !== a) return c > a ? "cw" : "ax"; } return given(g); }
+  const WHO = { cw: "The Commonwealth", ax: "The Axis" }, guide = (x) => { P[run.s] = E.setGuide(G(), x); };
+  /** Is Rommel away, and who wins the roll for the whole Game-Turn (7.12, 7.14, 31.0)?
+   * Undo does not reach the guide. So it also says what this page asked itself (`rolled`, `asked`), and a step that has to be played again asks again. */
+  function* initiative() {
+    const s = run.s, gt = G().gt; if ((G().guide || {}).rolled === gt) guide({ rolled: 0, diceAt: 0, dice: {}, heldAt: 0, held: "" }); if ((G().guide || {}).called === gt && said("rommel") == null) guide({ called: 0, awayAt: 0 });
+    if (s === "ax" && E.rommelDue(G()) && E.guideOf(G()).awayAt !== gt) { const v = yield* once("rommel", { title: "Is Rommel called to Germany?", text: ["Roll two dice. On a 12 he is away this Game-Turn. [31.0]"], fields: [{ k: "two", label: "Sum of two dice", type: "2d6", need: true }] }); if (v.two === 12) { P[s] = E.setGuide(G(), { awayAt: gt, called: gt }); run.notes.push("Rommel is in Germany this Game-Turn"); tell("Rommel is in Germany this Game-Turn"); } }
+    if (given(G())) { guide({ heldAt: gt, held: given(G()) }); run.notes.push(`${WHO[given(G())]} has the initiative by the scenario`); return; }
+    if (s === "ax") guide({ rommel: !!E.rommelHex({ ...G(), guide: { ...G().guide, awayAt: 0 } }), german: Object.values(G().units).some((u) => u.nat === "German" && E.isCombat(u) && E.toeOf(u) > 0 && validHex(P.hexOf(G(), u))) });
+    else if (gt >= 20 && said("initiative facts") == null) {
+      const d = E.guideOf(G()), v = yield { title: "The Axis at the start of the Game-Turn", text: ["This sets his rating for the initiative. [7.14]"], fields: [pick("german", "Are German land combat units on the maps?", YES, { value: d.german || Object.values(P.ax.units).some((u) => u.nat === "German") ? "yes" : "no" }), pick("rommel", "Rommel", [["no", "Is not in the game yet, or is out of it"], ["yes", "Is on the maps"], ["away", "Rolled a 12: in Germany this Game-Turn"]], { value: d.away ? "away" : d.rommel ? "yes" : "no" })] };
+      guide({ german: v.german === "yes", rommel: v.rommel !== "no", awayAt: v.rommel === "away" ? gt : 0 }); keepSaid("initiative facts", "yes"); yield { kind: "save" };
+    }
+    for (let n = 0; n < 99 && !holder(G()); n++) {
+      const r = E.initiative(gt, E.guideOf(G())), v = yield { title: "Initiative", text: [...(n ? ["A tie. Both roll again."] : []), `Each side rolls one die for the whole Game-Turn and adds its rating: the Commonwealth ${r.cw}, the Axis ${r.ax}. The higher total has the initiative. [7.14]`], fields: [d6("cw", "Commonwealth die"), d6("ax", "Axis die")] };
+      guide({ diceAt: gt, rolled: gt, dice: { cw: v.cw, ax: v.ax } }); if (holder(G())) run.notes.push(`Initiative: Commonwealth ${r.cw + v.cw}, Axis ${r.ax + v.ax}`);
+    }
+    if (holder(G())) { guide({ heldAt: gt, held: holder(G()) }); run.notes.push(`${WHO[holder(G())]} has the initiative this Game-Turn`); }
+  }
+  /** Who plays first in this stage. The side with the initiative says so each time (7.11). We take the first part. */
+  function* declare() {
+    const s = run.s, who = holder(G()), put = (x) => guide({ firsts: { ...(G().guide || {}).firsts, [E.stageKey(G())]: x }, asked: E.stageKey(G()) }); if (E.guideOf(G()).first && (G().guide || {}).asked !== E.stageKey(G())) return;
+    if (who === s) { put("us"); tell("we have the initiative and go first in this stage [7.11]"); return; }
+    const v = yield { title: "Who goes first in this stage?", text: [who ? "The enemy has the initiative. Ask him whether he takes the first or the second part. [7.11]" : "The side with the initiative chooses. [7.11]"], fields: [pick("first", "First part", [["them", "The enemy"], ["us", "We"]])] }; put(v.first);
+  }
+  /** The plans the Axis makes two Game-Turns ahead, and his convoys of the next (III.A). */
+  function* plans() {
     const s = run.s, gt = G().gt;
-    if (s === "ax" && E.rommelDue(G()) && E.guideOf(G()).awayAt !== gt) { const v = yield* once("rommel", { title: "Is Rommel called to Germany?", text: ["Roll two dice. On a 12 he is away this Game-Turn. [31.0]"], fields: [{ k: "two", label: "Sum of two dice", type: "2d6", need: true }] }); if (v.two === 12) { P[s] = E.setGuide(G(), { awayAt: gt }); run.notes.push("Rommel is in Germany this Game-Turn"); } }
-    if ((G().supply || {}).week !== gt) { BASE.feed(s); act(s, "weekly stores", (g) => E.storesWeek(g)); }
-    if (s === "cw") {
-      if (E.monthStarts(gt)) { const from = E.nextMonth(gt), to = Math.min(111, E.nextMonth(from) - 1), all = []; for (let k = Math.max(7, from); k <= to; k++) if (okTry((g) => E.rollProduction(g, { gt: k, light: 1, medium: 1, heavy: 1, inf1: 1, inf2: 1 }))) all.push(k);
-        if (all.length) { const v = yield { title: "Production of next month", text: ["Five dice for each Game-Turn, in this order: light, medium and heavy trucks, then two for infantry. [20.73]", `Game-Turns ${all.join(", ")}.`], fields: [{ k: "rolls", label: `${5 * all.length} dice`, type: "rolls", die: 6, n: 5 * all.length }] }; all.forEach((k, i) => { const [light, medium, heavy, inf1, inf2] = v.rolls.slice(5 * i); if (act(s, "roll production", (g) => E.rollProduction(g, { gt: k, light, medium, heavy, inf1, inf2 }))) STAFF.buy(s, k, E.itemsOf(G()), 6); }); } }
-    } else {
+    {
       if (gt + 2 <= 111 && said("orders") !== "done") { STAFF.buy(s, gt + 2, E.itemsOf(G()), 7); keepSaid("orders", "done"); }
       if (E.bizertaDue(G())) { const v = yield { title: "Does Bizerta open?", text: ["Roll two dice, one after the other. It opens on a 12. [55.17]"], fields: [d6("a", "First die"), d6("b", "Second die")] }; act(s, "roll for Bizerta", (g) => E.rollBizerta(g, v.a, v.b)); }
       const next = gt + 1; if (next <= 111 && !E.sea(G()).convoys.some((c) => c.gt === next)) { let die = 0; if (!E.sea(G()).turns[next]) { if (okTry((g) => E.rollConvoy(g, { gt: next, die: 1, letter: REF.sea.levels[next] ? undefined : "C" }))) die = (yield { title: "Convoy tonnage", text: [`One die for the convoys of Game-Turn ${next}. [56.21]`], fields: [d6("die", "Die")] }).die; else P.left(`Choose the level and roll the tonnage of the convoys for Game-Turn ${next} on the Ports page.`); } if (die || E.sea(G()).turns[next]) SEA.plan(next, false, die); }
+    }
+  }
+  function* stores() { const s = run.s; if ((G().supply || {}).week !== G().gt) { BASE.feed(s); act(s, "weekly stores", (g) => E.storesWeek(g)); } yield; }
+  /** The Commonwealth plans its production of the next month in the first arrivals of each month (20.7). */
+  function* production() {
+    const s = run.s, gt = G().gt; if (s !== "cw" || G().ops !== 1) return; {
+      if (E.monthStarts(gt)) { const from = E.nextMonth(gt), to = Math.min(111, E.nextMonth(from) - 1), all = []; for (let k = Math.max(7, from); k <= to; k++) if (okTry((g) => E.rollProduction(g, { gt: k, light: 1, medium: 1, heavy: 1, inf1: 1, inf2: 1 }))) all.push(k);
+        if (all.length) { const v = yield { title: "Production of next month", text: ["Five dice for each Game-Turn, in this order: light, medium and heavy trucks, then two for infantry. [20.73]", `Game-Turns ${all.join(", ")}.`], fields: [{ k: "rolls", label: `${5 * all.length} dice`, type: "rolls", die: 6, n: 5 * all.length }] }; all.forEach((k, i) => { const [light, medium, heavy, inf1, inf2] = v.rolls.slice(5 * i); if (act(s, "roll production", (g) => E.rollProduction(g, { gt: k, light, medium, heavy, inf1, inf2 }))) STAFF.buy(s, k, E.itemsOf(G()), 6); }); } }
     }
   }
   function* weather() {
@@ -113,16 +146,24 @@
       if (!list.length) return;
     }
   }
-  function* organize(b) {
-    const s = run.s; if (s === "ax") { STAFF.rommelStage(); STAFF.outfit(); } STAFF.events(s); if (s === "cw") STAFF.comeBack(); yield; STAFF.arrive(s); if (s === "cw") STAFF.withdraw(false);
+  /* The segments of the Organization Phase in the order of the sequence of play, then what arrives (V.C, V.D).
+   * Units that leave get their trucks before anyone else does. */
+  function* water() { const s = run.s; yield* wells(); BASE.feed(s); if ((G().supply || {}).water !== E.stageKey(G())) act(s, "water", (g) => E.waterStage(g)); yield; }
+  function* regroup(b) {
+    const s = run.s; if (s === "ax") { STAFF.rommelStage(); STAFF.outfit(); } STAFF.events(s); if (s === "cw") STAFF.withdraw(false); P.raid.organize(s); STRONG.equip(b); yield; STAFF.setHold(); STAFF.join(s); yield; STAFF.upgrade(s); STAFF.attachLoose(s); }
+  function* build() { STAFF.build(run.s); STAFF.setHold(); yield; }
+  function* train() { STAFF.train(run.s); STAFF.setHold(); yield; }
+  function* supply(b) { STRONG.fill(b); yield; BASE.feed(run.s); }
+  /** What arrives comes after the work of the Organization Phase, so it joins in that from the next stage on. Points may train at once (20.43). */
+  function* arrivals() {
+    const s = run.s; yield* production(); if (s === "ax") { SEA.landConvoys(); yield; } else STAFF.comeBack(); yield; STAFF.arrive(s);
     for (const u of Object.values(G().units)) if (u.gap && !u.groups.length) P.left(`${u.name} has no printed strength. Enter it on the Forces page.`);
-    P.raid.organize(s); yield* wells(); STRONG.equip(b); yield; STRONG.fill(b); yield; BASE.feed(s); if ((G().supply || {}).water !== E.stageKey(G())) act(s, "water", (g) => E.waterStage(g)); yield;
-    STAFF.receive(s); STAFF.train(s); yield; STAFF.build(s); STAFF.setHold(); STAFF.join(s); yield; STAFF.upgrade(s); STAFF.attachLoose(s);
+    STAFF.receive(s); STAFF.train(s); STAFF.setHold(); yield; if (s === "ax") SEA.boxLoads();
   }
   /** Ports change hands with the troops in them, as far as we can see. */
   function* holders() { const mine = P.fighters(run.s), his = P.fighters(other(run.s)); for (const name of SEA.LAND) { const hexes = REF.sea.ports[name].hexes, us = hexes.some((h) => mine.has(h)), him = hexes.some((h) => his.has(h)), who = us && !him ? run.s : him && !us ? other(run.s) : ""; const was = E.portOf(G(), name).held; if (!who || was === who) continue; const take = () => act(run.s, "port changes hands", (g) => E.fixPort(g, name, "held", who)); if (who !== run.s || was !== other(run.s)) { take(); continue; }
       const p = E.portOf(G(), name), v = yield { title: `${name} is ours`, text: ["Ask the enemy in what state he left the port."], fields: [["bomb", "Levels lost to bombs"], ["block", "Levels blocked"], ["mines", "Mines"]].map(([k, t]) => num(k, t, { need: true, max: 20, value: String(p[k] || 0) })) }; take(); for (const k of ["bomb", "block", "mines"]) if (v[k] !== p[k]) act(run.s, "state of a port", (g) => E.fixPort(g, name, k, v[k])); } }
-  function* ports() { yield* holders(); yield* PARTS.harbor(); if (run.s === "cw") { SEA.coast(); return; } SEA.landConvoys(); yield; SEA.boxLoads(); }
+  function* ports() { yield* holders(); yield* PARTS.harbor(); if (run.s === "cw") SEA.coast(); }
   const TOWNS = ["E1829", "E1830", "E1930", "E1931", "E1730", "E3613", "E3714"], limited = () => run.s === "cw" && ["race-for-tobruk", "desert-fox-campaign"].includes(G().scenario) && G().gt <= 30, frozen = () => limited() && G().gt === 26;
   /** 61.38: who may leave Cairo and Alexandria. One battalion in a stage, one tank battalion of the 7th Armored with 75% of its tanks and one other of its battalions. The rest stay. */
   function release() {
@@ -135,7 +176,8 @@
     P.ref.hold = [...new Set([...(P.ref.hold || []), ...Object.values(g().units).filter((u) => isTop(u) && u.cls !== "convoy" && town(u) && !free.includes(u.id) && !exempt(u)).map((u) => `cw${u.id}`)])];
   }
   const isTop = (u) => !u.parent || !G().units[u.parent];
-  function* move(b) { const s = run.s; STAFF.setHold(); release(); if (!frozen()) yield* SEA.sendCrew(s); if (!limited()) { yield* STAFF.tutors(s); STAFF.setHold(); yield* STAFF.spread(s, false); } yield* resume(b); yield* PARTS.fight(b); if (s === "cw") { if (!frozen()) yield* STAFF.railway(); } else { STAFF.leaveTripoli(); yield; STAFF.rommelMoves(); } }
+  function* reserve() { STAFF.setHold(); release(); PARTS.reserve(); yield; }
+  function* move(b) { const s = run.s; STAFF.setHold(); release(); if (!TABLE.moved()) { if (!frozen()) yield* SEA.sendCrew(s); if (!limited()) { yield* STAFF.tutors(s); STAFF.setHold(); yield* STAFF.spread(s, false); } } yield* resume(b); yield* PARTS.fight(b); if (s === "cw") { if (!frozen()) yield* STAFF.railway(); } else { STAFF.leaveTripoli(); yield; STAFF.rommelMoves(); } }
   function* convoys(b) {
     const s = run.s; if (s === "cw") { STAFF.setHold(); release(); if (frozen()) P.ref.carts = Object.values(G().units).filter((u) => u.cls === "convoy" && TOWNS.includes(P.hexOf(G(), u))).map((u) => u.id); else STAFF.carts(E.withdrawals(G(), 9)); }
     STAFF.prisoners(s); if (s === "ax") yield* SEA.boxes(); STRONG.think(b); yield; yield* b.haul(); yield* PARTS.rounds(); if (!frozen()) yield* P.flyers.driving(s); if (s === "cw" && !frozen()) yield* STAFF.cartsMove(); if (!frozen()) { yield* STAFF.forward(s); yield* STAFF.spread(s, true); } if (s === "cw") { if (!frozen()) SEA.troops(); } else SEA.ships();
@@ -161,7 +203,8 @@
     const v = yield { title: "Repair", text: [`One die for each line, unless it says more. [22.25, 22.43]`, ...jobs.map((j, i) => `${i + 1}. ${j.text}`)], fields: [{ k: "rolls", label: many(all), type: "rolls", die: 6, n: all }] }; let at = 0;
     for (const j of jobs) { const dice = v.rolls.slice(at, (at += j.dice)); act(s, "repair", (g) => E.recordRepair(g, { ...j.o, n: j.n, die: dice[0], dice, pick: "medium" })); }
   }
-  function* rail() { if (run.s === "cw") BASE.rail("cw"); yield; tow(); yield* repair(); }
+  function* track() { BASE.rail("cw"); yield; }
+  function* towing() { tow(); yield; }
   function* close(b) {
     const s = run.s; BASE.close(s); if (s === "cw") { STAFF.withdraw(true); for (const x of E.withdrawals(G(), 0)) P.left(`Due to leave this stage: ${x.text || x.key}. See the Campaign page.`); } STAFF.matildas(s);
     for (const j of E.thirsty(G())) if (!act(s, "water for work", (g) => E.waterWork(g, j.n), { quiet: true })) act(s, "halt work, no water", (g) => E.stopWork(g, j.n));
@@ -196,7 +239,7 @@
   function* resume(b) {
     const w = mem(G()).fight, s = run.s; if (!w) return; const drop = (why) => { P[s] = { ...G(), pilot: { ...mem(G()), fight: undefined } }; delete P[s].pilot.fight; if (w.at !== "start" && w.key === E.stageKey(G())) P.left(`The attack on ${w.T} was broken off after our barrage or anti-armor fire: ${why}.${w.v3 ? ` The dice typed for the assault were ${["myMoraleRoll", "foeMoraleRoll", "rollA", "rollD", "capDie"].map((k) => w.v3[k]).filter(Boolean).join(", ")}.` : ""} Finish it on the Fight page if you wish.`); };
     if (w.key !== E.stageKey(G())) return drop(""); STRONG.think(b); const from = w.from.filter((h) => P.near(h).includes(w.T) && w.ids.some((id) => G().units[id] && P.hexOf(G(), G().units[id]) === h)); if (!(P.fighters(other(s)).has(w.T) || (b.clears && P.loners(other(s)).has(w.T))) || !b.foe.has(w.T)) return drop("the enemy is no longer entered there"); if (!from.length) return drop("our units are no longer next to it");
-    const mine = (x) => w.ids.includes(E.topOf(G(), x.u).id), end = yield* TABLE.fight(b, from, w.T, { ids: w.ids, heavy: w.tanks, guns: mine, storms: mine, shoots: (x) => !w.hold && mine(x) && (x.cat === "anti_tank" || (x.cat === "tank" && w.tanks)), hold: w.hold, assault: !w.hold, back: w }); if (end === "gone") P.emptied(s, w.T); TABLE.segment(s);
+    const mine = (x) => w.ids.includes(E.topOf(G(), x.u).id), end = yield* TABLE.fight(b, from, w.T, { ids: w.ids, heavy: w.tanks, guns: mine, storms: mine, shoots: (x) => !w.hold && mine(x) && (x.cat === "anti_tank" || (x.cat === "tank" && w.tanks)), hold: w.hold, assault: !w.hold, back: w }); if (end === "gone") P.emptied(s, w.T); if (!TABLE.moved()) TABLE.segment(s);
   }
   function* fight(b, from, T, o) {
     const s = run.s, foe = other(s), g = G, may = o.storms, seen = b.foe.get(T); let ground = LAND.ground(foe, from, T); const known = b.forts[T] != null, mined = () => (E.worksAt(g(), T).mine || "") === "enemy"; if (known) Object.assign(ground, { fort: b.forts[T], mines: mined() }); const set = (x) => { ground = x; LAND.setField(x); };
@@ -269,36 +312,58 @@
   }
   /** The table: what strong.js asks for while it moves and fights with one book. */
   const TABLE = {
-    *open(s) { if (s === "cw") yield* LAND.recalling(); }, segment(s) { PARTS.release(); P[s] = E.commit(P[s], "New Combat Segment", [], (n) => E.newSegment(n)); }, takeOver() {},
+    *open(s) { if (s === "cw") yield* LAND.recalling(); }, segment(s) { PARTS.release(); P[s] = E.commit(P[s], "New Combat Segment", [], (n) => E.newSegment(n)); if (said("half")) keepSaid("half", ""); if (said("fought")) keepSaid("fought", null); }, takeOver() {},
     /** What a fight came to is saved at once: it cannot be rolled again. */
-    *fight(b, from, T, o) { const end = yield* fight(b, from, T, o); const { fight: done, ...rest } = mem(G()); void done; P[run.s] = { ...G(), pilot: rest }; yield { kind: "save" }; return end; },
+    *fight(b, from, T, o) { const was = STRONG.struck(run.s), end = yield* fight(b, from, T, o); const { fight: done, ...rest } = mem(G()); void done; P[run.s] = { ...G(), pilot: rest }; keepSaid("fought", [...(said("fought") || []), { T, ids: o.ids || [], ok: !!o.hold || end === "gone" || STRONG.struck(run.s) > was }]); yield { kind: "save" }; return end; },
+    /** The Movement Segment is over and the Combat Segment begins. Ships fire now, with the other barrage (30.3). */
+    *combat(again) { if (!again) { keepSaid("half", "combat"); yield { kind: "save", end: "Movement" }; } run.step = "Combat"; yield* PARTS.salvo(); },
+    /** Was the run stopped after the Movement Segment and before the next one? Then nobody moves again first. */
+    moved: () => said("half") === "combat",
+    /** The enemy hexes dealt with in this Combat Segment, and by whom. They are not fought again after a stop. */
+    fought: () => said("fought") || [],
+    /** A round of movement and combat is over, and another comes. */
+    *round() { yield { kind: "save", end: "Combat" }; run.step = "Movement"; },
   };
 
   /* ---------- playing ---------- */
   const flies = (g) => E.squads(g).length > 0, PARTS = {}, part = (k) => function* (b) { yield* PARTS[k](b); };
+  const week = (g) => g.ops === 1, fresh = (g) => week(g) || (!!given(g) && E.settingUp(g));
+  /** The sequence of play from our chair. at: its number in the sequence of play. part: whose time it is. ticks: the lines of the checklist a step does. gate: the computer waits for the player before it. */
+  const WHOLE = "Whole Game-Turn", BOTH = "Both sides", OURS = "Our part", HIS = "The enemy's part", END = "End of the stage";
   const STEPS = [
-    { k: "setup", name: "Set-up", go: setup, when: (g) => E.settingUp(g) && !E.setupBook(g).did.includes("skip") }, { k: "strategic", name: "Convoy lanes and Malta", go: part("strategic"), when: (g) => g.ops === 1 && flies(g), ticks: /^(II\.|III\.B|VIII\.A)/ },
-    { k: "week", name: "Stores and orders of the week", go: week, when: (g) => g.ops === 1, ticks: /^(III\.A)$/ }, { k: "weather", name: "Weather", go: weather }, { k: "organize", name: "Organization", go: organize, ticks: /^(V\.C\.(2|3|4|5|6)|V\.D)/ }, { k: "bases", name: "Air bases", go: part("bases"), when: flies }, { k: "ports", name: "Ports and shipping", go: ports, ticks: /^V\.C\.7/ }, { k: "fleet", name: "The fleet", go: part("fleet"), when: (g) => g.side === "cw" || g.gt >= 36, ticks: /^V\.E/ }, { k: "air", name: "Air missions", go: part("air"), when: flies, gate: true, ticks: /^V\.F/ },
-    { k: "move", name: "Movement and combat", go: move, gate: true, ticks: /^V\.(G|H)/ }, { k: "convoys", name: "Truck convoys", go: convoys, ticks: /^V\.J/ }, { k: "rail", name: "Railroad, towing and repair", go: rail, ticks: /^V\.(K|L)/ }, { k: "patrol", name: "Patrols and raiders", go: part("patrol"), ticks: /^V\.M/ }, { k: "close", name: "Loose ends", go: close }];
-  const blank = () => ({ at: "", did: [], goal: "", route: {}, forts: {}, met: [], boxed: {}, shuttle: [], tunis: "", ships: {}, teach: {}, now: { at: "", hold: [], free: null } }), mem = (game) => ({ ...blank(), ...(game.pilot || {}) }), doneIn = (game) => (mem(game).at === E.stageKey(game) ? mem(game).did : []);
+    { k: "setup", name: "Set-up", part: "Before play", go: setup, when: (g) => E.settingUp(g) && !E.setupBook(g).did.includes("skip") },
+    { k: "initiative", at: "I", name: "Initiative", part: WHOLE, go: initiative, when: fresh, ticks: /^I$/ }, { k: "planning", at: "II", name: "Strategic air planning and Malta", part: WHOLE, go: part("planning"), when: (g) => week(g) && flies(g), ticks: /^II\./ },
+    { k: "orders", at: "III.A", name: "Naval convoy schedule", part: WHOLE, go: plans, when: (g) => week(g) && g.side === "ax", ticks: /^III\.A$/ }, { k: "lanes", at: "III.B", name: "Convoy lanes", part: WHOLE, go: part("lanes"), when: (g) => week(g) && flies(g), ticks: /^III\.B/ }, { k: "stores", at: "IV", name: "Stores", part: WHOLE, go: stores, when: week, ticks: /^(II\.|III\.|IV)/ },
+    { k: "first", at: "V.A", name: "Who goes first", part: BOTH, go: declare, ticks: /^V\.A$/ }, { k: "weather", at: "V.B", name: "Weather", part: BOTH, go: weather, ticks: /^V\.B$/ }, { k: "water", at: "V.C.1, 3", name: "Water and attrition", part: BOTH, go: water, ticks: /^V\.C\.(1|3)$/ }, { k: "regroup", at: "V.C.2", name: "Reorganization", part: BOTH, go: regroup, ticks: /^V\.C\.2$/ },
+    { k: "build", at: "V.C.4", name: "Construction", part: BOTH, go: build, ticks: /^V\.C\.4/ }, { k: "train", at: "V.C.5", name: "Training", part: BOTH, go: train, ticks: /^V\.C\.5/ }, { k: "supply", at: "V.C.6", name: "Supply distribution", part: BOTH, go: supply, ticks: /^V\.C\.6$/ }, { k: "ports", at: "V.C.7", name: "Ports and tactical shipping", part: BOTH, go: ports, ticks: /^V\.C\.7$/ },
+    { k: "arrive", at: "V.D", name: "Arrivals", part: BOTH, go: arrivals, ticks: /^V\.D$/ }, { k: "bases", at: "V.D", name: "Air bases and new planes", part: BOTH, go: part("bases"), when: flies }, { k: "fleet", at: "V.E", name: "The fleet", part: BOTH, go: part("fleet"), when: (g) => g.side === "cw" || g.gt >= 36, ticks: /^V\.E/ }, { k: "air", at: "V.F", name: "Air missions", part: BOTH, go: part("air"), when: flies, gate: true, ticks: /^V\.F/ },
+    { k: "reserve", at: "V.G", name: "Reserve designation", part: OURS, go: reserve, ticks: /^V\.G$/ }, { k: "move", at: "V.H", name: "Movement and combat", part: OURS, go: move, ticks: /^V\.H/ }, { k: "convoys", at: "V.J", name: "Truck convoys", part: OURS, go: convoys, ticks: /^V\.J$/ }, { k: "track", at: "V.K", name: "Railroad", part: OURS, go: track, when: (g) => g.side === "cw", ticks: /^V\.K$/ }, { k: "tow", at: "V.L.1", name: "Towing", part: OURS, go: towing, ticks: /^V\.L\.1$/ }, { k: "repair", at: "V.L.2", name: "Repair", part: OURS, go: repair, ticks: /^V\.L\.2$/ }, { k: "patrol", at: "V.M", name: "Patrols and raiders", part: OURS, go: part("patrol"), ticks: /^V\.M$/ },
+    { k: "his", at: "V.G to V.M", name: "The enemy moves and fights", part: HIS, go: function* () { yield; }, gate: true, theirs: true, ticks: /^V\.[GHJKLM]/ }, { k: "close", name: "Loose ends", part: END, go: close, ticks: /^VIII/ }];
+  /** The steps of this stage in the order in which they are played: the enemy's part comes before ours when he goes first (7.11). Until that is known, we take it that he does. */
+  function order(g) { const all = STEPS.filter((x) => !x.when || x.when(g)); if (E.guideOf(g).first === "us") return all; const his = all.find((x) => x.k === "his"), rest = all.filter((x) => x !== his), i = rest.findIndex((x) => x.k === "reserve"); return [...rest.slice(0, i), his, ...rest.slice(i)]; }
+  /** What one step of an earlier version of this page did. Such a game goes on where it was. */
+  const OLD = { strategic: ["planning", "lanes"], week: ["initiative", "orders", "stores"], organize: ["water", "regroup", "build", "train", "supply"], rail: ["track", "tow", "repair"] };
+  function doneIn(game) { const m = mem(game); if (m.at !== E.stageKey(game)) return []; const out = new Set(m.did.flatMap((k) => OLD[k] || [k])); if (m.did.includes("organize") && m.did.includes("ports")) out.add("arrive"); if (out.has("move")) { out.add("reserve"); if (E.guideOf(game).first !== "us") out.add("his"); } else if (!E.guideOf(game).first) out.delete("first"); return [...out]; }
+  const blank = () => ({ at: "", did: [], goal: "", route: {}, forts: {}, met: [], boxed: {}, shuttle: [], tunis: "", ships: {}, teach: {}, now: { at: "", hold: [], free: null } }), mem = (game) => ({ ...blank(), ...(game.pilot || {}) });
   /** The steps of this stage with what is done. */
-  const steps = (game) => STEPS.filter((x) => !x.when || x.when(game)).map((x) => ({ k: x.k, name: x.name, gate: !!x.gate, done: doneIn(game).includes(x.k) }));
+  const steps = (game) => { const did = doneIn(game); return order(game).map((x) => ({ k: x.k, at: x.at || "", name: x.name, part: x.part, gate: !!x.gate, done: did.includes(x.k) })); };
   /** What the computer has to know again after a stop. It goes into the book at every stop, not only at the end of a step. */
   function memory(did) {
     const b = run.brain, m = mem(G()), sea = P.ref.sea || {}, g = G();
     return { at: E.stageKey(g), did, goal: b.goal || "", route: { ...(b.route || {}) }, forts: { ...b.forts }, met: [...b.met].filter(Boolean), boxed: { ...(sea.boxed || m.boxed) }, shuttle: [...(sea.shuttle || m.shuttle)], tunis: sea.tunis || "", ships: Object.fromEntries(Object.entries(sea.ships || {}).filter(([, v]) => v)), fled: P.ref.fled || m.fled || {}, again: (P.ref.again || {})[run.s] || null, teach: Object.fromEntries(Object.entries(P.ref.teach || {}).filter(([, id]) => typeof id === "string")), now: { at: E.stageKey(g), hold: [...(P.ref.hold || [])], free: run.free || null, said: { ...today(g).said } }, ...(m.fight ? { fight: m.fight } : {}) };
   }
   function remember(k) {
-    const step = STEPS.find((x) => x.k === k), { fight: over, ...rest } = memory([...new Set([...doneIn(G()), k])]); void over; P[run.s] = { ...G(), pilot: rest };
-    if (step.ticks) for (const x of E.steps(G())) if (step.ticks.test(x.step) && !x.done && (!x.part || x.part === run.s)) P[run.s] = E.tick(G(), x.id, true);
+    const step = STEPS.find((x) => x.k === k), { fight: on, ...rest } = memory([...new Set([...doneIn(G()), k])]); P[run.s] = { ...G(), pilot: on && k !== "move" ? { ...rest, fight: on } : rest }; if (k === "move" && said("half")) { keepSaid("half", ""); keepSaid("fought", null); }
+    if (step.ticks) for (const x of E.steps(G())) if (step.ticks.test(x.step) && !x.done && (!x.part || (x.part === run.s) === !step.theirs)) P[run.s] = E.tick(G(), x.id, true);
   }
   const today = (game) => { const x = mem(game).now || {}; return x.at === E.stageKey(game) ? x : { hold: [], free: null }; };
   function* play() {
-    for (const step of STEPS) {
-      if ((step.when && !step.when(G())) || doneIn(G()).includes(step.k)) continue; if (step.gate && !run.go) { yield { kind: "gate" }; } run.go = false;
+    if (run.hit) { run.step = "The enemy attacks"; yield* PARTS.defend(run.brain); yield { kind: "save" }; }
+    for (let n = 0, step; n < 99; n++) {
+      step = order(G()).find((x) => !doneIn(G()).includes(x.k)); if (!step) return; if (step.gate && !run.go) { yield { kind: "gate" }; } run.go = false;
       run.step = step.name; yield; try { yield* step.go(run.brain); } catch (e) { P.note("throw", step.name, e.message, String(e.stack || "")); }
       for (const [key, x] of Object.entries(P.found)) if (x.kind === "throw" && !run.told.has(key)) { run.told.add(key); P.left(`Something went wrong in "${x.what}" (${x.text}). Check that part yourself.`); }
-      remember(step.k); yield { kind: "save" };
+      remember(step.k); yield { kind: "save", end: step.theirs ? "" : step.name };
     }
   }
   /** Start, or go on with, the turn of the player who owns this game. o.go: the enemy's counters are right and it is our part. */
@@ -306,7 +371,7 @@
     const s = game.side, m = mem(game), x = P.enemy.standIn(game, m.met); P.solo = s; P.fast = true; P.tell = false; P[s] = game; P[other(s)] = x.game; P.reseed(100 * game.gt + game.ops); Object.assign(P, { ref: {}, found: {}, stats: {}, diary: [] });
     P.scenario = P.ENDS[game.scenario] ? game.scenario : "campaign"; P.setPlayer(s, { name: "strong" }); const b = P.brains[s]; P.brains[other(s)] = null; Object.assign(b, { goal: m.goal, route: { ...m.route }, forts: { ...m.forts }, met: new Set(m.met), know: x.know, table: TABLE });
     P.ref.teach = { ...m.teach }; P.ref.fled = E.clone(m.fled || {}); P.ref.again = m.again ? { [s]: E.clone(m.again) } : {}; P.ref.hold = [...today(game).hold]; P.ref.sea = { ships: E.clone(m.ships), boxed: { ...m.boxed }, shuttle: [...m.shuttle], tunis: m.tunis, raids: 0 }; if (s === "cw") { STAFF.ref().recall = E.withdrawals(game, 9).flatMap((y) => y.ids); P.ref.recall = STAFF.ref().recall; }
-    run = { s, free: today(game).free, base: game, brain: b, go: !!o.go, auto: o.auto || {}, pool: o.pool || [], gen: null, v: undefined, q: null, step: "", left: new Set(game.log.filter((e) => e.gt === game.gt && e.ops === game.ops && e.title.startsWith("Computer: ")).flatMap((e) => e.lines).filter((l) => l.startsWith("For you: ")).map((l) => l.slice(9))), told: new Set(), notes: [], tell: [], via: new Map(), state: "busy" }; run.gen = play(); return run;
+    run = { s, free: today(game).free, base: game, brain: b, go: !!o.go, hit: !!o.hit, end: "", auto: o.auto || {}, pool: o.pool || [], gen: null, v: undefined, q: null, step: "", left: new Set(game.log.filter((e) => e.gt === game.gt && e.ops === game.ops && e.title.startsWith("Computer: ")).flatMap((e) => e.lines).filter((l) => l.startsWith("For you: ")).map((l) => l.slice(9))), told: new Set(), notes: [], tell: [], via: new Map(), state: "busy" }; run.gen = play(); return run;
   }
   P.heard = (side, r, plan) => { if (!run || side !== run.s || !P.solo) return; run.via.set(P[side].log.length - 1, `Move ${r.tops.map((id) => P[side].units[id].name).join(", ")}: ${r.start} to ${r.endHex}${plan.steps.length > 1 ? ` by ${plan.steps.slice(0, -1).map((x) => normHex(x.hex)).filter(Boolean).join(", ")}` : ""} (${fmt(r.total)} CP)`); };
   /** One log entry for all that was done since the last stop, so that Undo goes back from stop to stop. Returns the game to keep. */
@@ -316,11 +381,11 @@
     const all = E.commit(was, `Computer: ${run.step}`, lines, (n) => { for (const k of Object.keys(n)) if (k !== "log") delete n[k]; Object.assign(n, E.clone({ ...now, log: [] })); });
     P[s] = run.base = all; run.notes = []; run.via = new Map(); return all;
   }
-  /** Play on for about `ms` milliseconds. Returns "busy", "save" (keep book()), "ask" (run.q waits for answer()), "gate" or "done". */
+  /** Play on for about `ms` milliseconds. Returns "busy", "save" (keep book(); run.end names the step or segment that is over, if one is), "ask" (run.q waits for answer()), "gate" or "done". */
   function tick(ms = 40) {
     if (run.q) return "ask"; const until = performance.now() + ms;
     do {
-      const v = run.v; run.v = undefined; const x = run.gen.next(v), y = x.value; if (x.done) return (run.state = "done"); if (!y) continue; if (y.kind === "save") return "save"; if (y.kind === "gate") return (run.state = "gate");
+      const v = run.v; run.v = undefined; const x = run.gen.next(v), y = x.value; if (x.done) return (run.state = "done"); if (!y) continue; if (y.kind === "save") { run.end = y.end || ""; return "save"; } if (y.kind === "gate") return (run.state = "gate");
       const q = y.kind === "breakdown" ? breakdown(y) : y;
       if (q.kind === "breakdown" && (run.auto.breakdown || run.pool.length >= q.fields[0].n)) { const raw = run.pool.length >= q.fields[0].n ? { rolls: run.pool.join(" ") } : roll(q, {}); run.v = q.take(check(q, raw).v); continue; }
       run.q = q; return (run.state = "ask");
@@ -337,5 +402,5 @@
   function refresh() { const b = run.brain, x = P.enemy.standIn(G(), [...b.met]); P[other(run.s)] = x.game; Object.assign(b.know, x.know); }
   const keepSaid = (key, v) => { P[run.s] = { ...G(), pilot: { ...mem(G()), now: { ...today(G()), at: E.stageKey(G()), said: { ...today(G()).said, [key]: v } } } }; }, said = (key) => (today(G()).said || {})[key];
   const kit = { d66, d6, num, pick, hexAt, YES, many, once, rolled, tell, place, okTry, okay, spent, G, refresh, said, keepSaid, frozen, isTop, run: () => run };
-  P.pilot = { kit, parts: PARTS, open, touch, tickOff, tick, answer, book, steps, check, roll, shown, mem, run: () => run, close: () => { run = null; P.solo = ""; }, foeLoses };
+  P.pilot = { kit, parts: PARTS, open, touch, tickOff, tick, answer, book, steps, check, roll, shown, mem, run: () => run, close: () => { run = null; P.solo = ""; }, foeLoses, holder };
 })(window.P);

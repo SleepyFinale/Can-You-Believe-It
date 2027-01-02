@@ -218,6 +218,6 @@
   }
   M.close = (s) => { if (!P.fast && s === "cw" && G(s).ops === 3) for (let i = 0; i < 3; i++) P.safe("practice battle", drill, s); };
   M.land = (s) => { demolish(other(s)); moves(s); takeOver(s); fights(s); takeOver(s); };
-  Object.assign(M, { shown: null, follow, following, takeOver, recalled, recalling, demolish, retreat, tops, rows, afford, lose, useOf, kept, climbs, base, setField: (x) => { field = x; } });
+  Object.assign(M, { shown: null, legalOut, follow, following, takeOver, recalled, recalling, demolish, retreat, tops, rows, afford, lose, useOf, kept, climbs, base, setField: (x) => { field = x; } });
   M.attackerNow = M.attacker; P.land = M; P.modules.push(M);
 })(window.P);

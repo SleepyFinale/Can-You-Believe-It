@@ -2181,11 +2181,15 @@ const key = Object.keys(E.REF.units).find((k) => { const u = E.REF.units[k]; ret
     const PL = window.P, PI = PL.pilot, FOE = PL.enemy, counter = (side, f) => Object.keys(E.REF.units).find((k) => E.REF.units[k].side === side && f(E.REF.units[k]));
     const book2 = (() => { PL.start(3, "graziani"); const g = { cw: PL.cw, ax: PL.ax }; for (const s of ["cw", "ax"]) { g[s].log = []; g[s].rev = 1; } const rows = Object.values(g.ax.units).filter((u) => !u.parent && u.ref && E.validHex(E.normHex(u.hex)) && u.cls !== "convoy").map((u) => ({ hex: E.normHex(u.hex), ref: u.ref })); g.cw = E.enact(g.cw, FOE.enter(g.cw, rows, true)); return { g: g.cw, rows }; })();
     const byKey = (o) => JSON.stringify(o, (k, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v)), bare = (g) => { const n = { ...g }; delete n.guide; delete n.rev; return byKey(n); };
+    /** An answer to any question: what is suggested, else the first choice, no number, and dice of 3. */
+    const reply = (q) => {
+      const raw = Object.fromEntries(q.fields.filter((x) => x.value != null).map((x) => [x.k, x.value])); for (let k = 0; k < 3; k++) for (const x of q.fields) if (PI.shown(x, raw) && raw[x.k] == null) { if (x.type === "choice") raw[x.k] = x.options[0][0]; else if (x.type === "num") raw[x.k] = x.k === "raw" && /^Close/.test(q.title) ? "20" : "0"; } Object.assign(raw, PI.roll(q, raw, () => 3)); return raw;
+    };
     /** Play until the first question for which `at` holds, or to the end. Dice are always 3 or 33. */
     function pilot(g, at = () => false, o = {}, each = () => {}) {
       const asked = []; PI.open(g, o); for (let i = 0; i < 5000; i++) {
         const how = PI.tick(1000); if (how !== "busy") { const n = PI.book(); if (n !== g) each(n); g = n; } if (how === "gate") { asked.push("gate"); PI.open(g, { ...o, go: true }); } if (how === "done") break; if (how !== "ask") continue; const q = PI.run().q; asked.push(q.title); if (at(q)) break;
-        const raw = Object.fromEntries(q.fields.filter((x) => x.value != null).map((x) => [x.k, x.value])); for (let k = 0; k < 3; k++) for (const x of q.fields) if (PI.shown(x, raw) && raw[x.k] == null) { if (x.type === "choice") raw[x.k] = x.options[0][0]; else if (x.type === "num") raw[x.k] = x.k === "raw" && /^Close/.test(q.title) ? "20" : "0"; } Object.assign(raw, PI.roll(q, raw, () => 3)); const c = PI.answer(raw); if (!c.ok) throw new Error(`${q.title}: ${JSON.stringify(c.wrong)}`);
+        const raw = reply(q); const c = PI.answer(raw); if (!c.ok) throw new Error(`${q.title}: ${JSON.stringify(c.wrong)}`);
       }
       const faults = Object.values(PL.found).filter((x) => x.kind === "throw").map((x) => `${x.what}: ${x.text}`), left = [...PI.run().left]; return { g, asked, faults, left };
     }
@@ -2193,12 +2197,60 @@ const key = Object.keys(E.REF.units).find((k) => { const u = E.REF.units[k]; ret
     const crammed = (g) => [...new Set(Object.values(g.units).filter((u) => !u.parent && E.validHex(E.normHex(u.hex))).map((u) => E.normHex(u.hex)))].filter((h) => { const l = Object.values(g.units).filter((u) => !u.parent && E.normHex(u.hex) === h), most = (E.REF.terrain[E.map.groundAt(h)] || {}).stack; return (most != null && E.stackIn(g, h, l) > most) || E.looseIn(g, h, l) > 5; });
     const shut = (f) => () => { try { f(); } finally { PI.close(); } };
     test("The computer stops for dice and rolls none itself", shut(() => {
-      const r = pilot(book2.g, (q) => q.title === "Weather"); is(r.asked, ["Does the enemy raid Malta?", "Weather"]); is([PI.tick(), r.g.weather.set, PI.answer({}).ok, PI.answer({ roll: "17" }).ok], ["ask", false, false, false]); is(PI.answer({ roll: "33" }).ok, true);
+      const r = pilot(book2.g, (q) => q.title === "Weather"); is(r.asked, ["Does the enemy raid Malta?", "Who goes first in this stage?", "Weather"]); is([PI.tick(), r.g.weather.set, PI.answer({}).ok, PI.answer({ roll: "17" }).ok], ["ask", false, false, false]); is(PI.answer({ roll: "33" }).ok, true);
       let threw = ""; try { PL.d66(); } catch (e) { threw = e.message; } is(/player should roll/.test(threw), true); PI.close(); is(PL.d66() > 10, true);
     }));
     test("The computer plays a whole stage, asks about the enemy first, and Undo gives everything back", shut(() => {
       const r = pilot(book2.g); is(r.faults, []); is(PI.steps(r.g).every((x) => x.done), true); is(r.asked.filter((x) => x === "gate").length, 2); is(r.asked.includes("Breakdown rolls"), true); is(r.g.log.length > book2.g.log.length + 4, true);
       let u = r.g; while (u.log.length > book2.g.log.length) u = E.undo(u); is(bare(u) === bare(book2.g), true, "Undo gives the same book"); is(r.g.log.some((e) => /undefined|NaN/.test(e.title + e.lines.join())), false); is(r.g.log.filter((e) => e.title.startsWith("Computer: ")).length, r.g.log.length - book2.g.log.length);
+    }));
+    /** The same book in Game-Turn 2, with the steps given already done. */
+    const turn2 = (first = "", did = [], over = {}) => ({ ...book2.g, gt: 2, ops: 1, guide: { firsts: first ? { "2/1": first } : {} }, pilot: { ...PI.mem({}), at: "2/1", did }, ...over }), whole = ["initiative", "planning", "lanes", "stores"], both = ["first", "weather", "water", "regroup", "build", "train", "supply", "ports", "arrive", "bases", "fleet", "air"];
+    const answerWith = (raw) => { is(PI.answer(raw).ok, true); let how = "busy"; for (let i = 0; i < 4000 && (how === "busy" || how === "save"); i++) { how = PI.tick(1000); if (how !== "busy") PI.book(); } return how; }, upTo = () => { let how = "busy"; for (let i = 0; i < 4000 && (how === "busy" || how === "save"); i++) { how = PI.tick(1000); if (how !== "busy") PI.book(); } return how; };
+    test("48.0: the computer plays the steps in the printed order, and the enemy's part stands where the initiative puts it", () => {
+      const rank = (id) => E.REF.sequence.findIndex((x) => x.id.startsWith(id)), ks = (f) => PI.steps(turn2(f)).map((x) => x.k); for (const first of ["us", "them", ""]) { const l = PI.steps(turn2(first)).filter((x) => x.at && x.k !== "his").map((x) => rank(x.at.split(/[ ,]/)[0])); is(l.includes(-1), false); is(l, [...l].sort((a, b) => a - b), first); }
+      is([ks("them").indexOf("his") + 1 === ks("them").indexOf("reserve"), ks("us").indexOf("his") - 1 === ks("us").indexOf("patrol"), ks("").join() === ks("them").join()], [true, true, true]);
+    });
+    test("7.14: the computer asks for both initiative dice, a tie is rolled again, and the winner declares", shut(() => {
+      PI.open(turn2()); is([upTo(), PI.run().q.title], ["ask", "Initiative"]); is([answerWith({ cw: 1, ax: 3 }), PI.run().q.title, /tie/.test(PI.run().q.text[0])], ["ask", "Initiative", true]); answerWith({ cw: 5, ax: 1 }); let g = PI.book(); is([PI.holder(g), g.guide.held], ["cw", "cw"]); PI.close();
+      const at = (held) => { PI.open({ ...turn2("", whole), guide: { heldAt: 2, held, firsts: {} } }); upTo(); const q = PI.run().q.title, n = PI.book(); PI.close(); return [q, E.guideOf(n).first, n.log[n.log.length - 1].lines.some((l) => /Tell the enemy: we have the initiative and go first/.test(l))]; }; is(at("cw"), ["Weather", "us", true]); is(at("ax"), ["Who goes first in this stage?", "", false]);
+      is([PI.holder(book2.g), PI.holder(turn2())], ["ax", ""], "60.6: the Axis has it in Game-Turn 1");
+    }));
+    test("The computer plays nothing of our part before the enemy has had his, when he goes first", shut(() => {
+      const r = pilot(book2.g, () => false, {}, (g) => { if (!PI.steps(g).find((x) => x.k === "his").done) is(Object.values(g.units).filter((u) => u.stage.moved && u.cls !== "convoy").length, 0, "moved too early"); }); is(E.guideOf(r.g).first, "them"); is(r.faults, []);
+      const g0 = turn2("them", [...whole, ...both]); PI.open(g0); is([upTo(), PI.run().base === g0], ["gate", true]); PI.close(); PI.open(turn2("us", [...whole, ...both])); let how = "busy"; for (let i = 0; i < 900 && !(how === "save" && PI.run().end); i++) { how = PI.tick(1000); if (how !== "busy") PI.book(); } is([how, PI.run().end], ["save", "Reserve designation"]);
+    }));
+    test("7.12: the initiative stays as it was settled, and a step taken back by Undo asks its question again", shut(() => {
+      const g1 = { ...turn2("", whole), guide: { heldAt: 2, held: "ax", diceAt: 2, dice: { cw: 6, ax: 1 }, firsts: {} } }; is(PI.holder(g1), "ax"); is([1, 2, 3].map((ops) => PI.holder({ ...book2.g, scenario: book2.g.scenario, gt: 1, ops })), ["ax", "ax", "ax"]);
+      PI.open(g1); upTo(); is(PI.run().q.title, "Who goes first in this stage?"); answerWith({ first: "us" }); const g2 = PI.book(); PI.close(); is([E.guideOf(g2).first, PI.steps(g2).find((x) => x.k === "first").done], ["us", true]);
+      let u = g2; while (u.log.length > g1.log.length) u = E.undo(u); PI.open(u); upTo(); is(PI.run().q.title, "Who goes first in this stage?"); PI.close();
+      PI.open(turn2()); upTo(); answerWith({ cw: 6, ax: 1 }); let d = PI.book(); PI.close(); while (d.log.length > book2.g.log.length) d = E.undo(d); PI.open(d); upTo(); is(PI.run().q.title, "Initiative"); PI.close();
+    }));
+    test("7.14: dice the player entered stay after Undo", shut(() => {
+      const mine = { ...turn2(), guide: { firsts: {}, diceAt: 2, dice: { cw: 5, ax: 2 } } }; PI.open(mine); upTo(); let g = PI.book(); PI.close(); is(PI.holder(g), "cw"); while (g.log.length > mine.log.length) g = E.undo(g); PI.open(g); upTo(); is([PI.holder(PI.book()), PI.run().q.title === "Initiative"], ["cw", false]); PI.close();
+    }));
+    test("10.31: an enemy hex fought before a stop is not fought again in the same Combat Segment", shut(() => {
+      const fights = {}; let g = turn2("us", [...whole, ...both, "reserve"]), hexes = [], seg = 0; PI.open(g);
+      for (let i = 0; i < 9000; i++) {
+        const how = PI.tick(1000); if (how === "ask") { PI.answer(reply(PI.run().q)); continue; } if (how === "busy") continue; g = PI.book(); const end = PI.run().end; if (how !== "save" || (end && !["Movement", "Combat"].includes(end))) break; if (end === "Combat") seg++;
+        const l = ((g.pilot.now || {}).said || {}).fought || []; if (l.length > hexes.length) { const T = `${seg} ${l[l.length - 1].T}`; fights[T] = (fights[T] || 0) + (l[l.length - 1].ok ? 1 : 0); PI.close(); g = { ...g, rev: g.rev + 1 }; PI.open(g); } hexes = l;
+      }
+      is(Object.values(fights).filter((x) => x > 1), []); is(Object.values(PL.found).filter((x) => x.kind === "throw").length, 0);
+    }));
+    test("8.1: a run opened again between movement and combat does not move twice", shut(() => {
+      const where = (g) => JSON.stringify(Object.values(g.units).filter((u) => !u.parent && u.cls !== "convoy").map((u) => [u.id, E.normHex(u.hex)])), ends = []; let g = turn2("us", [...whole, ...both, "reserve"]), eve = ""; PI.open(g);
+      for (let i = 0; i < 9000; i++) {
+        const how = PI.tick(1000); if (how === "ask") { PI.answer(reply(PI.run().q)); continue; } if (how === "busy") continue; g = PI.book(); const end = PI.run().end; if (eve) { is(where(g) === eve, true, "moved again without a Combat Segment"); eve = ""; } if (how !== "save" || !["Movement", "Combat"].includes(end)) { if (how !== "save" || end) break; continue; }
+        ends.push(end); if (end === "Movement") { eve = where(g); is(Object.values(g.units).some((u) => u.stage.moved), true); } else is(Object.values(g.units).some((u) => u.stage.shot), false, "a new segment is in the book at the stop"); PI.close(); g = { ...g, rev: g.rev + 1 }; PI.open(g);
+      }
+      is(ends[0], "Movement"); is(ends.every((x, i) => x === (i % 2 ? "Combat" : "Movement")), true, ends.join()); is(Object.values(PL.found).filter((x) => x.kind === "throw").length, 0);
+    }));
+    test("A book from before the steps were split goes on where it was", () => {
+      const done = (did, first) => PI.steps(turn2(first, did)).filter((x) => x.done).map((x) => x.k); is(done(["strategic", "week", "weather", "organize", "bases", "ports"], ""), ["initiative", "planning", "lanes", "stores", "weather", "water", "regroup", "build", "train", "supply", "ports", "arrive", "bases"]); is(done(["move", "rail"], ""), ["his", "reserve", "move", "track", "tow", "repair"]); is(done(["move"], "us"), ["reserve", "move"]);
+    });
+    test("13.0: during the enemy's part the computer says whether our units stay or go back", shut(() => {
+      const g0 = turn2("them", [...whole, ...both]), mine = Object.values(g0.units).find((u) => !u.parent && u.cls === "infantry" && E.toeOf(u) > 3 && E.map.land(E.normHex(u.hex)) && /^C/.test(E.normHex(u.hex))), T = E.normHex(mine.hex), his = PL.near(T).find((h) => E.map.land(h)), k = counter("ax", (u) => u.ctr === "II/62");
+      const say = (toe, pin) => { const g = E.enact(g0, FOE.enter(g0, [{ hex: his, ref: k, toe }], true)); PI.open(g, { hit: true }); is([upTo(), PI.run().q.title], ["ask", "Which of our hexes does he attack?"]); const how = answerWith({ hex: T, pin }); const n = PI.book(), text = n.log[n.log.length - 1].lines.join("|"); PI.close(); return [how, /Tell the enemy: our units at .* stay/.test(text), /Fight page/.test(text), PI.steps(n).find((x) => x.k === "his").done]; }; is(say(1, "no"), ["gate", true, true, false]); is(say(1, "yes"), ["gate", true, true, false]);
     }));
     for (const [id, side] of [["graziani", "cw"], ["graziani", "ax"], ["campaign", "cw"], ["campaign", "ax"], ["crusader", "cw"], ["last-chance", "ax"]]) test(`The computer places the whole set-up: ${id}, ${side}`, shut(() => {
       const sc = E.REF.scenarios.find((x) => x.id === id), g = E.newGame({ id: "t", side, name: "t", gt: sc.gt, ops: sc.ops }); g.scenario = id; const r = pilot(g, () => true), l = E.setupLeft(r.g); is(r.faults, []); is([l.land.length, l.trucks.length, l.supply.length, l.sites.length], [0, 0, 0, 0]); is(E.openForce(r.g, E.setupOf(r.g).id).rows.filter((x) => x.placed < x.n).map((x) => x.t), []); is(Object.keys(r.g.units).length > 20, true); is(crammed(r.g).filter((h) => !["C4507", "E2701"].includes(h)), [], "9.31: only what the scenario itself puts there may be too much");
@@ -2262,7 +2314,7 @@ const key = Object.keys(E.REF.units).find((k) => { const u = E.REF.units[k]; ret
     });
     test("The Computer page shows a question, orders and the enemy's counters", shut(() => {
       let g = book2.g; const page = window.CNAPilotUI({ esc, opts: (l, v) => l.map(([k, t]) => `<option${k === v ? " selected" : ""}>${t}</option>`).join(""), cite: (x) => `[${x}]`, check: (a, on, t) => `<input ${a}>${t}`, place: () => "", toast: () => {}, edit: () => {}, setGame: (x) => { g = x; }, quiet: (x) => { g = x; }, later: () => {}, render: () => {}, game: () => g, isOpen: () => "", linked: () => false });
-      const clean = (t) => { if (/undefined|NaN|\[object/.test(t)) throw new Error(t.match(/.{40}(undefined|NaN|\[object).{40}/s)[0]); return t; }; is(/Play our turn/.test(clean(page.tab())), true); const r = pilot(g, (q) => /^We attack/.test(q.title)); g = r.g; const t = clean(page.tab()); is([/To do on the board/.test(t), /Move /.test(t), /The enemy's counters/.test(t)], [true, true, true]);
+      const clean = (t) => { if (/undefined|NaN|\[object/.test(t)) throw new Error(t.match(/.{40}(undefined|NaN|\[object).{40}/s)[0]); return t; }; is(/Play our turn/.test(clean(page.tab())), true); is(/Only the next step: Set-up/.test(page.tab()), true); g = turn2("", whole); is([/No phasing player/.test(clean(page.tab())), /step V\.A of the sequence of play/.test(page.tab())], [true, true]); g = turn2("them", [...whole, ...both]); const wait = clean(page.tab()); is([/It is the enemy's part now/.test(wait), /Phasing: the enemy<\/b> \(Axis\)/.test(wait), /Non-phasing: we/.test(wait), /He attacks one of our hexes/.test(wait)], [true, true, true, true]); g = turn2("us", [...whole, ...both]); is(/Phasing: we<\/b> \(Commonwealth\)/.test(clean(page.tab())), true); g = book2.g; const r = pilot(g, (q) => /^We attack/.test(q.title)); g = r.g; const t = clean(page.tab()); is([/To do on the board/.test(t), /Move /.test(t), /The enemy's counters/.test(t)], [true, true, true]);
     }));
     test("VASSAL link: a whole stage played by the computer leaves the board as the book has it, and taking it back too", shut(() => {
       const V = window.CNA_VASSAL, label = Object.fromEntries(Object.entries(V.counters).map(([l, k]) => [k, l])); let seq = 0, board = Object.values(book2.g.units).filter((u) => u.ref).map((u) => ({ id: `p${++seq}`, label: label[u.ref], board: false, map: "chart", hex: "", at: "", text: "" }));

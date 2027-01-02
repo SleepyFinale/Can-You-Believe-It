@@ -18,7 +18,7 @@ window.CNATurnUI = function (h) {
   function checklist(g) {
     const list = E.steps(g), guide = E.guideOf(g), done = list.filter((s) => s.done).length; let part = "";
     return `<h2>Sequence of play</h2><div class="row"><button class="main" data-act="go" data-id="pilot" data-k="gopilot">Let the computer play our turn</button></div><p class="soft small">${done} of ${list.length} done. Tick a step when you finish it. Steps this app records tick themselves.</p>
-      <div class="row">${check('data-guide="air" data-k="gair"', guide.air, "Air game")}${check('data-guide="sea" data-k="gsea"', guide.sea, "Ships and coastal shipping")}<label class="f">This stage we go<select data-guide="first" data-k="gfirst">${opts([["", "First"], ["them", "Second"]], guide.first === "them" ? "them" : "")}</select></label></div>
+      <div class="row">${check('data-guide="air" data-k="gair"', guide.air, "Air game")}${check('data-guide="sea" data-k="gsea"', guide.sea, "Ships and coastal shipping")}<label class="f">This stage we go<select data-guide="first" data-k="gfirst">${opts([["", "Not settled"], ["us", "First"], ["them", "Second"]], guide.first)}</select></label></div>
       <ol class="steps">${list.map((s) => {
         const title = s.part ? `${SIDE[s.part]} part` : s.scope === "game_turn" ? "Whole Game-Turn" : `Operations Stage ${g.ops}, both sides`, head = title !== part ? `<li class="part">${title}${s.part ? ` <button class="link" data-act="t-again" data-id="${s.part}">Another round of movement and combat</button>` : ""}</li>` : ""; part = title;
         return `${head}<li class="${s.now ? "now" : s.done ? "done" : ""}">${check(`data-step-done="${esc(s.id)}" data-k="t${esc(s.id)}"${s.auto ? " disabled" : ""}`, s.done, `<span>${esc(s.name)}</span>`)}${s.part && s.part !== g.side && !["V.H.3b", "V.H.3c", "V.H.3e", "V.H.3f"].includes(s.step) ? "" : `${s.step === "III.A" && g.side === "cw" ? "" : button(GO[s.step])}${g.side === "ax" ? ` ${button(SEA[s.step])}` : ""}`}${s.now && s.text ? `<br><span class="soft small">${esc(s.text)}</span>` : ""}</li>`; }).join("")}</ol>`;
@@ -65,7 +65,7 @@ window.CNATurnUI = function (h) {
       "t-note": () => { const a = E.addNote(game(), typed()); if (a.blocked) return h.toast(a.issues[0].text); for (const id of ["ntext", "ngt", "nhex"]) document.getElementById(id).value = ""; h.setGame(E.enact(game(), a)); },
       "t-noted": (id) => { const a = E.endNote(game(), id); if (!a.blocked) h.setGame(E.enact(game(), a)); },
       "t-dice": (k) => { const a = d6(), b = d6(), c = d6(); dice.unshift(k === "1" ? `${a}` : k === "2" ? `${a} + ${b} = ${a + b}` : k === "66" ? `${a}${b}` : `${a} + ${b} + ${c} = ${a + b + c}`); dice.length = Math.min(dice.length, 12); h.render(); },
-      "t-init": () => quiet(E.setGuide(game(), { diceAt: game().gt, dice: { cw: d6(), ax: d6() } })),
+      "t-init": () => quiet(E.setGuide(game(), { diceAt: game().gt, heldAt: 0, rolled: 0, dice: { cw: d6(), ax: d6() } })),
       "t-reserve": (name) => { try { const a = JOBS[name](), b = bad(a); if (b && b !== seen[name]) { h.render(); return h.toast(a.issues.find((i) => i.level === "illegal").text); } const next = E.enact(game(), a); hold = {}; free = {}; h.setGame(next); h.toast(a.title); } catch (e) { h.toast(e.message); } },
       "t-again": (part) => { const g = game(); if (part === g.side && (chosen(free).length || Object.values(g.units).some((u) => u.stage.reserve === "I" || u.stage.wasI || u.stage.freed))) { const next = E.enact(g, E.releaseReserves(g, chosen(free), true)), e = next.log[next.log.length - 1]; free = {}; h.setGame(next); if (e.lines.length) h.toast([/^Released/.test(e.title) ? e.title : "", ...e.lines.filter((l) => /^Now/.test(l))].filter(Boolean).join(". ")); } if (Object.values(g.units).some((u) => u.stage.seg || u.stage.pin || u.stage.segBy)) h.edit("New Combat Segment", (n) => E.newSegment(n), ["Pins end. Fighting costs CP again."]); quiet(E.again(game(), part)); },
       "t-unit": (id) => h.openUnit(id),
@@ -77,7 +77,7 @@ window.CNATurnUI = function (h) {
       if (d.stepDone) { quiet(E.tick(g, d.stepDone, el.checked)); return true; }
       if (!d.guide) return false;
       const v = el.type === "checkbox" ? el.checked : el.value, k = d.guide;
-      quiet(E.setGuide(g, k === "first" ? { firsts: { ...(g.guide || {}).firsts, [`${g.gt}/${g.ops}`]: v } } : k === "away" ? { awayAt: v ? g.gt : 0 } : k === "cw" || k === "ax" ? { diceAt: g.gt, dice: { ...E.guideOf(g).dice, [k]: +v || "" } } : { [k]: v })); return true;
+      quiet(E.setGuide(g, k === "first" ? { firsts: { ...(g.guide || {}).firsts, [`${g.gt}/${g.ops}`]: v }, asked: "" } : k === "away" ? { awayAt: v ? g.gt : 0, called: 0 } : k === "cw" || k === "ax" ? { diceAt: g.gt, heldAt: 0, rolled: 0, dice: { ...E.guideOf(g).dice, [k]: +v || "" } } : { [k]: v })); return true;
     },
   };
 };

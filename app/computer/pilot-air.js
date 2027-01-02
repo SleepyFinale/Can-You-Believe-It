@@ -38,7 +38,7 @@
   function* dogfight(key, at, night, ids, foe) {
     const s = side(), w = { ...war(at, night, ids), foe }; if (!E.airRoster(G(), w).us.length || !foe.length) return; const name = spot(at), caps = () => E.airRoster(G(), w).us.filter((p) => p.cap).length, his = sum(foe.filter((x) => /^cap/.test(x.job)), (x) => x.n); if (!caps() && !his) return;
     for (const x of E.flightsAt(G(), w).filter((y) => y.on && y.cap)) for (const y of x.crew) { const r = E.planeOf(y.l.t).rows; if (!y.l.jet && (r[y.l.row || 0] || {}).tanks && x.f.far && (x.f.far[y.l.at] || 99) <= r[E.cleanRow(y.l.t, y.l.row || 0)].range) w.jet[y.key] = Math.max(1, y.l.n - 1); }
-    const dice = E.guideOf(G()).dice || {}; if (!(dice.cw && dice.ax)) { const v = yield* once("initiative", { title: "Who has the initiative?", text: ["It decides who attacks first in the air when both have as many fighters. [45.16]"], fields: [pick("who", "Initiative this Game-Turn", [["us", "We have it"], ["them", "The enemy has it"]])] }); w.init = v.who; }
+    const who = P.pilot.holder(G()); if (who) w.init = who === s ? "us" : "them"; else { const v = yield* once("initiative", { title: "Who has the initiative?", text: ["It decides who attacks first in the air when both have as many fighters. [45.16]"], fields: [pick("who", "Initiative this Game-Turn", [["us", "We have it"], ["them", "The enemy has it"]])] }); w.init = v.who; }
     let r = E.dogfight(G(), w); if (!r.must) {
       w.weStart = caps() > 0 && caps() * 1.2 >= his; if (!w.weStart) { const v = his ? yield* once(`${key} start`, { title: `Air combat over ${name}`, text: ["Nobody has to fight here. [45.14]"], fields: [pick("go", "Does he attack our planes?", YES)] }) : { go: "no" }; w.theyStart = v.go === "yes"; if (!w.theyStart) { if (act(s, "everyone goes home", (g) => E.turnBack(g, { ...w, free: true }), { quiet: true })) tell(`nobody fights over ${name}, so every mission there is called off`); return; } }
     }
@@ -196,8 +196,10 @@
     if (id && flight(id)) { const w = yield* once("siege foe", { title: "His planes over Malta", text: [`We meet them with ${force(id)}.`], tell: [`Malta: ${mission(id)}`], fields: planes(RAID, () => true) }); if (!(flight(id).fought || []).length) yield* dogfight("siege", "Luqa", false, [id], rows(w)); }
     P.left("He raids Malta. Enter our Flak and the damage on the Air page."); if (id) back(id); keepSaid("siege over", "done"); yield { kind: "save" };
   }
-  parts.strategic = function* () {
-    const s = side(); if (s === "cw" && !(G().air || {}).malta) return; duty(); if (s === "cw") { yield* island(); yield* siege(); yield* convoys(); } else { yield* hunters(); yield* malta(); }
+  const noIsland = () => side() === "cw" && !(G().air || {}).malta;
+  parts.planning = function* () { if (noIsland()) return; duty(); if (side() === "cw") { yield* island(); yield* siege(); } else yield* malta(); };
+  parts.lanes = function* () {
+    const s = side(); if (noIsland()) return; yield* (s === "cw" ? convoys() : hunters());
     yield* rolled("Planes that went down", ["A 1 brings the plane home damaged. The pilot is safe on 1 or 2. [45.6]"], () => F.after(s));
   };
 })(window.P);

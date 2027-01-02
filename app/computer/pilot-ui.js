@@ -6,10 +6,10 @@ window.CNAPilotUI = function (h) {
   /** Lines of the log that ask for something to be done with the counters. */
   const BOARD = /^(Move |Tell the enemy:|Towed: |Ship \w+ (sails|loads)|Rommel )| attached to |detached|: supply dump at|^Arrived at| leaves (Tripoli|Tunis)| arrives? (at|in|by) |^Added \d+ units? at|It is on the map at |Now at [A-E]\d{4}: |withdrawn| delivered to |^By sea from .*(Stacking Point|\d CP)|^Surrendered at |Destroyed Tank Marker at |^(Set up|Trucks at the start|Supplies at the start|Reserve I:|Released from Reserve)|^Squadron .* at [A-E]\d{4}.*, SGSU|: [a-z ]+ at [A-E]\d{4}\. Used at once|^(LRDG|Sonderkommando).* (moves|stands)|^[^:]*(sail|return)s? .*(to|for) (Alexandria|[A-E]\d{4})/, BOOKED = /^(Ordered|Units for|Training|Production)/;
   const fresh = () => ({ raw: {}, wrong: {}, text: "", rows: null, whole: false, sure: false, all: false });
-  let s = { ...fresh(), auto: false }, last = "", timer = 0, wait = false, halt = false, fault = "";
+  let s = { ...fresh(), auto: false, one: false }, last = "", timer = 0, wait = false, halt = false, fault = "";
   const run = () => PI.run(), ours = () => run() && run().base === game(), busy = () => ours() && run().state === "busy" && !!timer;
   const cited = (t) => { const m = /^(.*?)\s*\[([\d., -]+)\]$/.exec(t); return m ? `${esc(m[1])}${cite(m[2])}` : esc(t); };
-  function sync(g) { if (key(g) === last) return; if (last) { stop(); PI.close(); } s = { ...fresh(), auto: s.auto }; last = key(g); fault = ""; }
+  function sync(g) { if (key(g) === last) return; if (last) { stop(); PI.close(); } s = { ...fresh(), auto: s.auto, one: false }; last = key(g); fault = ""; }
   const stop = () => { clearTimeout(timer); timer = 0; };
 
   /* ---------- running ---------- */
@@ -24,18 +24,21 @@ window.CNAPilotUI = function (h) {
   /** Look at the open game. While the link is on, every start of the computer begins with this. */
   async function look() { const g = game(); let pieces; try { pieces = await h.counters(); } catch (e) { s.unread = e.message; return false; } return game() === g ? take(pieces, "The open game") : (s.unread = "The book changed meanwhile.", false); }
   async function play(o) {
-    if (wait) return; if (h.linked() && !o.asis) { wait = true; h.render(); const ok = await look(); wait = false; if (!game()) return; if (!ok) { toast(`The enemy's counters were not read. ${s.unread}`); return h.render(); } } s.unread = ""; begin(o.go ? { go: true } : {});
+    if (wait) return; if (h.linked() && !o.asis) { wait = true; h.render(); const ok = await look(); wait = false; if (!game()) return; if (!ok) { s.want = o; toast(`The enemy's counters were not read. ${s.unread}`); return h.render(); } } s.unread = ""; s.want = null; s.one = !!o.one;
+    if (paused() && !o.hit && !o.go) { run().state = "busy"; halt = false; later(); return h.render(); } begin({ go: !!o.go, hit: !!o.hit });
   }
   function file() {
     const i = document.createElement("input"); i.type = "file"; i.accept = ".vsav"; i.onchange = async () => { const g = game(), x = i.files[0]; if (!x) return; try { const save = await E.readSave(await x.arrayBuffer()); if (game() !== g) return; if (!take(save.pieces, x.name)) toast(s.unread); else if (save.other) toast("The save is from another version of the module, so check the hexes."); s.unread = ""; } catch (e) { toast(e.message); } h.render(); }; i.click();
   }
+  /** Between two steps, or between movement and combat: the computer stopped because it was asked for one step only. */
+  const paused = () => !!ours() && run().state === "pause";
   const later = () => { timer = setTimeout(slice); };
   function keep() { const g = PI.book(); if (g !== game()) setGame(g); }
   function slice() {
     timer = 0; if (!game() || key(game()) !== last) return; if (!ours()) { PI.close(); toast("The book changed, so the computer stopped. What it had not saved yet is not done."); return h.render(); } if (!document.getElementById("ai-now")) halt = true; let how;      // halt: the player went to another page
     try { how = PI.tick(40); } catch (e) { fault = e.message; how = "stop"; }
     if (how === "busy" && !halt) { const el = document.getElementById("ai-now"); if (el) el.textContent = run().step; return later(); }
-    if (how === "save" && !halt) { keep(); return later(); }
+    if (how === "save" && !halt) { keep(); if (!s.one || !run().end) return later(); run().state = "pause"; return h.render(); }
     keep(); if (how === "ask") { s.raw = Object.fromEntries(run().q.fields.filter((x) => x.value != null).map((x) => [x.k, x.value])); s.wrong = {}; } if (halt || how === "stop") PI.close(); halt = false; h.render();
   }
   function reply() { const c = PI.answer(s.raw); s.wrong = c.wrong; if (!c.ok) { toast(Object.values(c.wrong)[0]); return h.render(); } s.raw = {}; later(); h.render(); }
@@ -97,17 +100,29 @@ window.CNAPilotUI = function (h) {
   const ready = (x) => { if (x.gone) return x.refs.length < 2 || !!x.ref; const at = E.map.onSheet(E.normHex(x.hex)); return E.validHex(at) && E.map.land(at) && !!(x.ref || (x.refs.length === 1 && x.refs[0]) || (!x.refs.length && x.type)); };
 
   /* ---------- the page ---------- */
-  const again = () => `<button class="main" data-act="ai-play" data-id="go" data-k="aigo"${wait ? " disabled" : ""}>${wait ? "Reading VASSAL" : "He is done. Go on"}</button>${s.unread ? ` <button data-act="ai-play" data-id="goasis" data-k="aigoasis">Go on with the list as it is</button>` : ""}`;
+  const single = (name, go, off) => `<button data-act="ai-play" data-id="${go ? "go-" : ""}one" data-k="aione"${off || wait ? " disabled" : ""}>Only the next step: ${esc(name)}</button>`;
+  /** Where we are in the sequence of play, and who is the phasing player. The phasing player moves and attacks; the other one answers (V.H). */
+  function where(g, x) {
+    const us = g.side === "cw" ? "Commonwealth" : "Axis", them = g.side === "cw" ? "Axis" : "Commonwealth", at = `<p><b>Game-Turn ${g.gt}, Operations Stage ${g.ops}</b>${x.at ? `, step ${x.at} of the sequence of play` : ""}: ${esc(x.part)}</p>`, line = (who, how) => `<li class="note"><b>${who}</b>${how}</li>`;
+    if (x.part === "Our part") return `${at}<ul class="issues">${line("Phasing: we", ` (${us}). We move, attack, drive the truck convoys, repair and patrol.`)}${line("Non-phasing: the enemy", ` (${them}). He may react to our moves, answers our barrage and anti-armor fire, and may go back before our assault.`)}</ul>`;
+    if (x.part === "The enemy's part") return `${at}<ul class="issues">${line("Phasing: the enemy", ` (${them}). He designates Reserves, moves and fights, drives his truck convoys, repairs and patrols.`)}${line("Non-phasing: we", ` (${us}). We may react to his moves, answer his barrage and anti-armor fire, and go back before his assault with units that are not pinned.`)}</ul>`;
+    return x.part === "Both sides" || x.part === "Whole Game-Turn" ? `${at}<ul class="issues">${line("No phasing player", ". Both sides do this before either has his part.")}</ul>` : at;
+  }
+  const again = (his) => `<button class="main" data-act="ai-play" data-id="go" data-k="aigo"${wait ? " disabled" : ""}>${wait ? "Reading VASSAL" : his ? "He is done. Go on" : "Go on"}</button>${s.unread ? ` <button data-act="ai-play" data-id="goasis" data-k="aigoasis">${s.want && s.want.hit ? "Ask with the list as it is" : "Go on with the list as it is"}</button>` : ""}`;
   function control(g) {
     const steps = PI.steps(g), left = steps.filter((x) => !x.done), next = left[0], n = tail(g), us = g.side, first = E.guideOf(g).first;
-    const list = `<ol class="steps">${steps.map((x) => `<li class="${x === next ? "now" : x.done ? "done" : ""}"><span>${x.done ? "✓ " : ""}${esc(x.name)}</span></li>`).join("")}</ol>`;
-    if (busy()) return `<section class="panel"><h2>The computer is playing</h2><p aria-live="polite">Now: <b id="ai-now">${esc(run().step)}</b></p><button data-act="ai-stop" data-k="aistop">Stop</button>${list}</section>`;
+    let head = ""; const list = `<ol class="steps">${steps.map((x) => `${x.part === head ? "" : `<li class="part">${esc((head = x.part))}</li>`}<li class="${x === next ? "now" : x.done ? "done" : ""}"><span>${x.done ? "✓ " : ""}${esc(x.name)}${x.at ? ` <span class="soft small">${x.at}</span>` : ""}</span></li>`).join("")}</ol>`;
+    if (busy()) return `<section class="panel"><h2>The computer is playing</h2><p aria-live="polite">Now: <b id="ai-now">${esc(run().step)}</b></p>${next ? where(g, next) : ""}<button data-act="ai-stop" data-k="aistop">Stop</button>${list}</section>`;
     const seen = E.recon(g).seen, old = seen.filter((x) => x.gt !== g.gt || x.ops !== g.ops).length, gate = next && next.gate, start = !steps.some((x) => x.done);
     const warn = !Object.keys(g.units).length && !E.settingUp(g) ? "There are no units in this game yet." : "", open = E.setupDue(g).length > 0, early = !warn && open && !start ? "The set-up is not finished. Go on, and the computer places what is left." : open ? "The computer first places what the scenario still lacks. Place anything you want elsewhere yourself before you start." : "";
-    const body = !next ? `<p>The computer has done all it can in this stage. Finish what is left to you, let the enemy play, then end the Operations Stage.</p>`
-      : gate ? `<p>${next.k === "air" ? "Our planes fly next." : "Movement and combat come next."} ${first === "them" ? "The enemy goes first: let him finish his part. " : first === "us" ? "We go first. " : "If the enemy goes first, let him finish his part. "}${h.linked() ? `Then go on. The computer first reads his counters from VASSAL.</p>${again("go")}` : `Then check his counters: ${seen.length ? `${seen.length} entered${old ? `, <b>${old} not looked at this stage</b>` : ""}` : "<b>none is entered, so the computer would play as if nobody were there</b>"}.</p><button class="main" data-act="ai-play" data-id="go" data-k="aigo"${warn ? " disabled" : ""}>His counters are right. Go on</button>`}`
-        : `<p>The computer plays the ${us === "cw" ? "Commonwealth" : "Axis"} for this Operations Stage. It stops when you must roll dice or ask the enemy something, and never rolls unless you let it. Undo goes back one stop at a time.</p><button class="main" data-act="ai-play" data-k="aiplay"${warn ? " disabled" : ""}>${start ? "Play our turn" : "Go on with our turn"}</button>${s.unread && h.linked() ? ` <button data-act="ai-play" data-id="asis" data-k="aiasis">Go on with the list as it is</button>` : ""}`;
-    return `<section class="panel"><h2>${start ? "Let the computer play" : !next ? "Our turn is played" : "Our turn"}</h2>${warn || early ? `<p><b>${warn || early}</b></p>` : ""}${fault ? `<ul class="issues"><li class="illegal"><b>Stopped</b>Something went wrong: ${esc(fault)}. What was done before is in the log.</li></ul>` : ""}${body}
+    const his = gate && next.k === "his", half = paused() && run().end === "Movement", name = half ? "Combat" : next ? next.name : "", after = his ? (left[1] || { name: "" }).name : name;
+    const counters = h.linked() ? "The computer first reads his counters from VASSAL." : `Check his counters first: ${seen.length ? `${seen.length} entered${old ? `, <b>${old} not looked at this stage</b>` : ""}` : "<b>none is entered, so the computer would play as if nobody were there</b>"}.`, off = warn ? " disabled" : "";
+    const go = h.linked() ? again(his) : `<button class="main" data-act="ai-play" data-id="go" data-k="aigo"${off}>${his ? "He is done, and his counters are right. Go on" : "His counters are right. Go on"}</button>`;
+    const body = !next ? `<p>${first === "us" ? "Our part and the enemy's are over." : "Our part is over, and the enemy has had his."} Finish what is left to you, then end the Operations Stage.</p>`
+      : his ? `<p><b>It is the enemy's part now.</b> ${first === "us" ? "We went first and our part is played." : "He goes first, and nothing of our part is played before he is done."} The computer waits while he moves, fights and brings up his trucks.</p><p>Record what he does to us on the Fight and Air pages. If he attacks, the computer can say whether our units go back before the assault.</p><p>When he is done, go on. ${counters}</p><div class="row">${go}<button data-act="ai-play" data-id="hit" data-k="aihit"${off || (wait ? " disabled" : "")}>He attacks one of our hexes</button>${after ? single(after, true, warn) : ""}</div>`
+        : gate ? `<p>The planes of both sides fly next, before anyone moves. ${counters}</p><div class="row">${go}${single(name, true, warn)}</div>`
+          : `<p>${start ? `The computer plays the ${us === "cw" ? "Commonwealth" : "Axis"} for this Operations Stage, in the order of the sequence of play. It stops when you must roll dice or ask the enemy something, and waits while the enemy has his part. It never rolls unless you let it. Undo goes back one stop at a time.` : `${half ? "Our movement is over. Do the moves on the board, then go on." : `Next: <b>${esc(name)}</b>.`}`}</p><div class="row"><button class="main" data-act="ai-play" data-k="aiplay"${off}>${start ? "Play our turn" : "Go on with our turn"}</button>${single(name, false, warn)}${s.unread && h.linked() ? ` <button data-act="ai-play" data-id="asis" data-k="aiasis">Go on with the list as it is</button>` : ""}</div><p class="soft small">The first button plays on until dice, an answer or the enemy is needed. The second also stops when that step is over.</p>`;
+    return `<section class="panel"><h2>${start ? "Let the computer play" : !next ? "Our turn is played" : "Our turn"}</h2>${warn || early ? `<p><b>${warn || early}</b></p>` : ""}${fault ? `<ul class="issues"><li class="illegal"><b>Stopped</b>Something went wrong: ${esc(fault)}. What was done before is in the log.</li></ul>` : ""}${next ? where(g, next) : ""}${body}
       ${n ? `<div class="row" style="margin-top:.8rem">${s.sure ? `<span>Take back ${n} log entr${n === 1 ? "y" : "ies"}? This cannot be redone.</span><button class="danger" data-act="ai-undo" data-k="aiundo2">Take back</button><button data-act="ai-sure" data-k="aikeep">Keep</button>` : `<button class="danger" data-act="ai-sure" data-k="aiundo">Take back what the computer did this stage</button>`}</div>` : ""}${list}</section>`;
   }
   function tab() { const g = game(); sync(g); const ask = ours() && run().q; return `<div class="cols two"><div class="stackcol">${ask ? question() : control(g)}${orders(g)}</div><div class="stackcol">${enemy(g)}</div></div>`; }
@@ -116,7 +131,7 @@ window.CNAPilotUI = function (h) {
   return {
     tab, ticked: tickLines,
     act: {
-      "ai-play": (id) => play({ go: /^go/.test(id || ""), asis: /asis$/.test(id || "") }), "ai-file": file,
+      "ai-play": (id) => play(/asis$/.test(id || "") && s.want ? { ...s.want, asis: true, hit: id !== "asis" && !!s.want.hit } : { go: /^go/.test(id || ""), asis: /asis$/.test(id || ""), one: /one$/.test(id || ""), hit: id === "hit" }), "ai-file": file,
       "ai-look": async () => { if (wait) return; wait = true; h.render(); const ok = await look(); wait = false; if (!game()) return; toast(ok ? `${s.board.n} of the enemy's counters read from VASSAL.` : s.unread); h.render(); }, "ai-stop": () => { halt = true; }, "ai-reply": reply, "ai-leave": () => { stop(); PI.close(); h.render(); }, "ai-all": () => { s.all = !s.all; h.render(); }, "ai-sure": () => { s.sure = !s.sure; h.render(); },
       "ai-roll": () => { Object.assign(s.raw, PI.roll(run().q, s.raw)); s.wrong = {}; h.render(); },
       "ai-undo": () => { stop(); PI.close(); let g = game(); for (let n = tail(g); n > 0; n--) g = E.undo(g); s.sure = false; setGame(g); },

@@ -14,8 +14,8 @@
     clear: 0, mass: 0, seen: 0, way: 0,          // see LONG
   };
   /* Only for the Commonwealth in the full campaign, where these were measured: assault lone engineers and headquarters that block the way; near the goal count on
-   * friends who have yet to move; judge a garrison by the Raw points it named in an assault; take a place he holds first when it is no more than this much of a detour. */
-  const LONG = { clear: 1, mass: 1, seen: 1, way: 1.3 };
+   * friends who have yet to move; judge a garrison by the Raw points it named in an assault; take a place he holds first when it is no more than this much of a detour. The last four make him bolder: his attacks cost far less than they kill, and there were too few of them. */
+  const LONG = { clear: 1, mass: 1, seen: 1, way: 1.3, risk: 0.4, dare: 0.5, least: 0.3, kill: 1.4 };
   const FOOT = { clear: 2, gravel: 2, salt_marsh: 3, heavy_vegetation: 3, rough: 3, mountain: 4, delta: 2, desert: 3, major_city: 1 }, MOT = { clear: 2, gravel: 2, salt_marsh: 2, heavy_vegetation: 3, rough: 4, mountain: 6, delta: 4, desert: 4, major_city: 0.5 };
   const SIDE = { ridge: [2, 4], up_slope: [2, 4], down_slope: [1, 2], wadi: [1, 4], minor_river: [3, 6], up_escarpment: [6, 90], down_escarpment: [4, 8], major_river: [90, 90] };
   const isTop = (g, u) => !u.parent || !g.units[u.parent], spent = (u) => u.stage.own + u.stage.enemy, hexOf = (g, u) => normHex(E.topOf(g, u).hex);
@@ -298,18 +298,18 @@
     }
   }
   function* land(b) {
-    const s = b.s, o = other(s), table = b.table || BOOKS; yield* table.open(s, o);
+    const s = b.s, o = other(s), table = b.table || BOOKS, moved = !!table.moved && table.moved(); if (!moved) yield* table.open(s, o);
     const refresh = () => { const was = new Map((b.army || []).map((x) => [x.id, x])); b.foe = sight(b); b.fear = new Map(); b.zoc = zones(b); b.army = army(b); b.owed = new Map(); b.open = new Set(((since(s) || {}).open || []).filter((h) => !b.foe.has(h))); return was; };
     b.failed = new Set(); b.army = []; refresh(); strategy(b); P.ref.front = { ...P.ref.front, [s]: b.front }; const job = (b.job = errands(b));
     for (let seg = 0; seg < 3; seg++) {
-      if (seg) { table.segment(s); refresh(); }
-      if (seg) yield* advance(b, job); const plan = yield* attacks(b, job); b.aims = new Set(plan.map((a) => a.T));
-      for (const a of plan) for (const p of a.parts) {
+      if (seg) { table.segment(s); if (table.round) yield* table.round(); refresh(); }
+      const on = !seg && moved; if (on) for (const x of b.army) x.moved = true; if (seg || (table.round && !on && b.open.size)) yield* advance(b, job); const plan = yield* attacks(b, job); b.aims = new Set(plan.map((a) => a.T));
+      if (!on) for (const a of plan) for (const p of a.parts) {
         p.x.busy = true; if (p.hex === p.x.hex) continue; const found = look(b, p.x, p.x.cpa + p.x.over - p.x.used - 5); if (!found.has(p.hex) || !(yield* walk(b, p.x, p.hex, found, "units move"))) { P.count("computer: attacker held up"); if (P.tell) P.say(`${s} held up: ${p.x.name} ${p.x.hex} to ${p.hex} for ${a.T}, ${found.has(p.hex) ? "refused " + ((legal(b, p.x, p.hex, found) || { issues: [] }).issues.find((i) => i.level === "illegal") || {}).text : "out of reach"}, ${p.x.used}/${p.x.cpa}`); }
       }
-      yield* march(b, job); settle(b); table.takeOver(s); let any = false; const done = new Set(), used = new Set();
+      if (!on) { yield* march(b, job); settle(b); } table.takeOver(s); if (table.combat) yield* table.combat(on); const past = on ? table.fought() : [], done = new Set(past.filter((x) => x.ok).map((x) => x.T)), used = new Set(past.filter((x) => x.ok).flatMap((x) => x.ids)); let any = past.length > 0;
       for (const a of plan) {
-        if (!P.fighters(o).has(a.T) && !(b.clears && P.loners(o).has(a.T))) continue; b.army = army(b); const here = a.parts.map((p) => b.army.find((x) => x.id === p.x.id)).filter((x) => x && P.near(x.hex).includes(a.T)); if (!here.length) continue; const w = weigh(b, here.map((x) => ({ x, hex: x.hex })), a.T); if (!w || w.v < b.set.least * 0.5) { P.count("computer: attack called off"); continue; }
+        if (done.has(a.T)) continue; if (!P.fighters(o).has(a.T) && !(b.clears && P.loners(o).has(a.T))) continue; b.army = army(b); const here = a.parts.map((p) => b.army.find((x) => x.id === p.x.id)).filter((x) => x && P.near(x.hex).includes(a.T)); if (!here.length) continue; const w = weigh(b, here.map((x) => ({ x, hex: x.hex })), a.T); if (!w || w.v < b.set.least * 0.5) { P.count("computer: attack called off"); continue; }
         const ids = new Set(here.map((x) => x.id)), mine = (x) => ids.has(E.topOf(P[s], x.u).id), foe = b.foe.get(a.T), armour = sum(foe.rows.filter((x) => x.r.prot != null), (x) => x.toe), from = [...new Set(here.map((x) => x.hex))]; any = true; P.count("computer: attacks"); const was = struck(s);
         const before = [sum(Object.values(P[s].units), E.toeOf), sum(Object.values(P[o].units), E.toeOf)], end = yield* table.fight(b, from, a.T, { guns: mine, shoots: (x) => mine(x) && (x.cat === "anti_tank" || (x.cat === "tank" && armour > 0.6 * foe.toe)), storms: mine, ids: [...ids], heavy: armour > 0.6 * foe.toe });
         if (P.tell) P.say(`${s} attack ${a.T} from ${from.join("+")} v ${w.v.toFixed(1)} col ${w.at}: ours -${(before[0] - sum(Object.values(P[s].units), E.toeOf)).toFixed(0)} his -${(before[1] - sum(Object.values(P[o].units), E.toeOf)).toFixed(0)} ${end || ""}`);
@@ -452,5 +452,5 @@
   };
   /** Work out the plan of a stage without moving anybody: the convoys need it when the army has already moved. */
   const think = (b) => { b.foe = sight(b); b.fear = new Map(); b.zoc = zones(b); b.army = army(b); strategy(b); P.ref.front = { ...P.ref.front, [b.s]: b.front }; b.job = errands(b); };
-  P.strong = { field, cost, sight, weigh, think, equip, fill, under, share, DEF };
+  P.strong = { field, cost, sight, weigh, think, equip, fill, under, share, struck, DEF };
 })(window.P);

@@ -34,7 +34,7 @@
     const tops = (x, h) => Object.values(x.units).filter((u) => (!u.parent || !x.units[u.parent]) && normHex(u.hex) === h);
     return [...hexes].some((h) => { const most = (REF.terrain[E.map.groundAt(h)] || {}).stack, a = tops(next, h), b = tops(g, h), n = E.stackIn(next, h, a), c = E.looseIn(next, h, a); return (most != null && n > most && n > E.stackIn(g, h, b)) || (c > 5 && c > E.looseIn(g, h, b)); });
   };
-  const CROWDS = /attached|detached|points join|split points|stays behind/;
+  const CROWDS = /attached|detached|points join|split points|stays behind|men by air/;
   P.act = (side, what, make, o = {}) => P.safe(what, () => {
     const g = P[side], a = make(g); if (!a) { P.note("throw", what, "returned nothing"); return null; }
     for (const i of a.issues) if (i.level === "unknown") P.note("unknown", what, i.text);

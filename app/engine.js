@@ -317,6 +317,19 @@
   /** A combat unit's own men carry ammunition to fire once (50.17), so that much takes no room in its trucks. */
   const packed = (u, cargo = u.cargo) => { const own = root.CNA.oneFire ? root.CNA.oneFire(u) : 0; return own && cargo.ammo > 0 ? { ...cargo, ammo: Math.max(0, cargo.ammo - own) } : cargo; };
   const loadOf = (u, cargo = u.cargo, trucks = u.trucks) => truckLoad(packed(u, cargo), trucks);
+  /** TOE points are gone: of the ammunition they carried themselves (50.17), what the others and the trucks cannot take goes with them. `was`: oneFire before the loss, `trucks`: those that were there then. */
+  function dropAmmo(u, was, lines, { trucks = u.trucks, words = "they carried is lost with them" } = {}) {
+    const fits = () => loadOf(u, u.cargo, trucks) <= 1 + 1e-9;
+    const ammo = Number(u.cargo.ammo) || 0, most = Math.min(ammo, was - root.CNA.oneFire(u)); if (!(most > 0) || fits()) return 0;
+    let gone = 0; while (gone < most && !fits()) { gone = Math.min(most, gone + 1); u.cargo.ammo = ammo - gone; }
+    lines.push(`${u.name}: ${fmt(gone)} ammunition ${words} (50.17)`); return gone;
+  }
+  /** Trucks are gone: an even part of every kind of cargo stays behind until the rest fits. Returns what stays. */
+  function dropCargo(u) {
+    const own = u.cargo.ammo - packed(u).ammo, load = loadOf(u), lost = {}; if (load <= 1 + 1e-9) return lost;
+    for (const s of SUPPLIES) { const spare = s === "ammo" ? own || 0 : 0, keep = spare + Math.floor(((u.cargo[s] || 0) - spare) / load + 1e-9); if (u.cargo[s] > keep) { lost[s] = u.cargo[s] - keep; u.cargo[s] = keep; } }
+    return lost;
+  }
   function motorizing(u) {
     const zero = sum(u.groups.filter((g) => g.w && REF.weapons[g.w].zeroPlus), (g) => g.toe);
     if (zero) {
@@ -1044,12 +1057,11 @@
         });
         if (stay && loss) lines.push(`${Math.ceil(loss / 2)} of the ${loss} ${g.label} broken down stay in ${r.start} (21.41)`);
       }
+      for (const x of r.units) dropAmmo(n.units[x.id], root.CNA.oneFire(game.units[x.id]), lines, { trucks: game.units[x.id].trucks });
       // 21.43: cargo the remaining trucks cannot hold stays with the broken-down ones.
       for (const [id, list] of broke) {
-        const u = n.units[id], own = u.cargo.ammo - packed(u).ammo, load = truckLoad(packed(u), u.trucks);
-        if (load <= 1 + 1e-9) continue;
-        const lost = {};
-        for (const s of SUPPLIES) { const spare = s === "ammo" ? own || 0 : 0, keep = spare + Math.floor(((u.cargo[s] || 0) - spare) / load + 1e-9); if (u.cargo[s] > keep) { lost[s] = u.cargo[s] - keep; u.cargo[s] = keep; } }
+        const u = n.units[id], lost = dropCargo(u);
+        if (!Object.keys(lost).length) continue;
         const weight = (x) => x.m.n * REF.trucks[x.truck].cap.fuel, all = sum(list, weight);
         list.forEach((x, i) => {
           x.m.cargo = {};
@@ -1141,5 +1153,5 @@
   }
 
   root.CNA = { stackIn, looseIn: loose, garrisonOf, fuelShort, basisOf, samePlace, trimLog, airPinned, cohLoss, segmentBegins, madeOf, names, legsOf, ceilingFor, sum, ownToe, walks, codeOf, draw, placeAt, endless, railWater, piped, have, noStock, takeStock, stageKey, perFive, fuelFor, REF, RULINGS, TRUCKS, SUPPLIES, ROLLS, defaultRulings, makeUnit, profile, formation, inPlace, rides, membersOf, childrenOf, topOf, spOf, isCombat, stepCost, planMove, commitMove, commit, undo, spendCp, endStage, newGame, newStep, newPlan,
-    odds, columnFor, percentFor, lossFor, spreadLoss, breakdownGroups, tankCapacity, fuelRates, waterFor, motorizing, truckLoad, loadOf, parentRef, workCpa, barOf, ratingName, toeOf, dpFor, restsNeeded, seasonOf, dateOf, weatherAt, truckTotal, normHex, validHex, fmt, clone, emptyStage, emptyFlags };
+    odds, columnFor, percentFor, lossFor, spreadLoss, breakdownGroups, tankCapacity, fuelRates, waterFor, motorizing, truckLoad, loadOf, dropAmmo, dropCargo, parentRef, workCpa, barOf, ratingName, toeOf, dpFor, restsNeeded, seasonOf, dateOf, weatherAt, truckTotal, normHex, validHex, fmt, clone, emptyStage, emptyFlags };
 })(typeof window !== "undefined" ? window : globalThis);

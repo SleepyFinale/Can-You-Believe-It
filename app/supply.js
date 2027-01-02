@@ -173,7 +173,7 @@
           if (r.got === "none") { u.coh -= 1; lines.push(`${r.name}: no stores, turn ${r.short} in a row. Cohesion ${fmt(r.coh)} to ${fmt(u.coh)}`); }
           if (r.got === "half") lines.push(`${r.name}: half-rations`);
           if (u.flags.noPasta) lines.push(`${r.name}: no Pasta Point`);
-          if (r.loss) { removeMen(u, r.loss); u.fuel = Math.min(u.fuel, Math.max(0, E.tankCapacity(u, rulings))); lines.push(`${r.name}: ${r.loss} TOE lost to hunger (${r.pct}% of ${fmt(r.men)})`); }
+          if (r.loss) { const was = E.oneFire(u); removeMen(u, r.loss); u.fuel = Math.min(u.fuel, Math.max(0, E.tankCapacity(u, rulings))); lines.push(`${r.name}: ${r.loss} TOE lost to hunger (${r.pct}% of ${fmt(r.men)})`); E.dropAmmo(u, was, lines); }
         }
       }
       evaporate(n, pct, rulings.evapTanks === "yes", lines);
@@ -242,9 +242,10 @@
           }
           if (r.ok) { u.stage.waterPaid = Math.max(0, (u.stage.waterPaid || 0) - r.credit); u.stage.men = true; u.dry = 0; u.flags.noWater = false; continue; }
           u.flags.noWater = true; u.dry = r.dry; u.stage.went = true;
-          const lose = !r.again && r.dry > 1 && E.ownToe(u) > 0;
+          const lose = !r.again && r.dry > 1 && E.ownToe(u) > 0, was = E.oneFire(u);
           if (lose) { removeMen(u, 1); u.fuel = Math.min(u.fuel, Math.max(0, E.tankCapacity(u, rulings))); }
           lines.push(`${r.name}: no water, stage ${r.dry} in a row${lose ? ". 1 TOE lost (52.53)" : ""}`);
+          if (lose) E.dropAmmo(u, was, lines);
         }
       }
       supplyOf(n).water = stageKey(n); supplyOf(n).prisoners = stageKey(n);

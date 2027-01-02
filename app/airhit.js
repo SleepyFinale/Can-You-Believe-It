@@ -140,18 +140,19 @@
     while (left > 1e-9) { const can = parts.filter((p) => p.auto < p.size), big = can.filter((p) => p.prot >= left - 1e-9).sort((a, b) => a.prot - b.prot)[0] || can.sort((a, b) => b.prot - a.prot)[0]; if (!big) break; big.auto++; left -= big.prot; }
     for (const p of parts) p.lost = own ? Math.min(p.size, whole(lose[p.id])) : p.auto; const got = sum(parts, (p) => p.lost * p.prot); return { parts, own, got, want, ok: got >= want - 1e-9 };
   }
-  /** Trucks are lost with what they carry, evenly over every kind of cargo (40.62, 41.32). */
+  /** Trucks are lost with what they carry, evenly over every kind of cargo (40.62, 41.32). What men and guns carry themselves stays (50.17). */
   function loseTrucks(n, parts, lines) {
     for (const id of new Set(parts.filter((p) => p.lost).map((p) => p.u.id))) {
       const u = n.units[id], room = (s) => sum(TRUCKS, (t) => (u.trucks[t] || 0) * REF.trucks[t].cap[s]), was = Object.fromEntries(SUPPLIES.map((s) => [s, room(s)])), gone = {}, mine = parts.filter((p) => p.u.id === id && p.lost); for (const p of mine) u.trucks[p.t] -= p.lost;
-      for (const s of SUPPLIES) { const c = Number(u.cargo[s]) || 0, x = c && was[s] ? Math.min(c, up(c * (1 - room(s) / was[s]))) : 0; if (x) { u.cargo[s] = c - x; gone[s] = x; } }
+      for (const s of SUPPLIES) { const all = Number(u.cargo[s]) || 0, c = s === "ammo" ? Math.max(0, all - E.oneFire(u)) : all, x = c && was[s] ? Math.min(c, up(c * (1 - room(s) / was[s]))) : 0; if (x) { u.cargo[s] = all - x; gone[s] = x; } }
+      for (const [s, x] of Object.entries(E.dropCargo(u))) gone[s] = (gone[s] || 0) + x;
       E.trimTrucks(n, u); lines.push(`${u.name}: ${mine.map((p) => `${fmt(p.lost)} ${p.t}`).join(", ")} Truck Point${sum(mine, (p) => p.lost) === 1 ? "" : "s"} lost${Object.keys(gone).length ? `, with ${E.SUPPLIES.filter((s) => gone[s]).map((s) => `${fmt(gone[s])} ${NAMES[s]}`).join(", ")}` : ""}`);
       if (E.isConvoy(u) && !E.truckTotal(u)) { delete n.units[id]; lines.push(`${u.name} is gone`); }
     }
   }
   /** The trucks that carried infantry are lost with it: light ones carry half a point, heavy ones two (40.61). */
   function loseRides(n, id, toe, lines) {
-    for (let u = n.units[id]; u && toe > 1e-9; u = n.units[u.parent]) { if (u.id !== id && !u.carry) continue; for (const t of TRUCKS) { const inf = REF.trucks[t].inf, x = toe > 1e-9 ? Math.min(Math.floor(u.trucks[t] || 0), up(toe / inf)) : 0; if (x > 0) { u.trucks[t] -= x; toe -= x * inf; lines.push(`${u.name}: ${fmt(x)} ${t} Truck Point${x > 1 ? "s" : ""} lost with them`); } } E.trimTrucks(n, u); }
+    for (let u = n.units[id]; u && toe > 1e-9; u = n.units[u.parent]) { if (u.id !== id && !u.carry) continue; for (const t of TRUCKS) { const inf = REF.trucks[t].inf, x = toe > 1e-9 ? Math.min(Math.floor(u.trucks[t] || 0), up(toe / inf)) : 0; if (x > 0) { u.trucks[t] -= x; toe -= x * inf; lines.push(`${u.name}: ${fmt(x)} ${t} Truck Point${x > 1 ? "s" : ""} lost with them`); } } E.trimTrucks(n, u); const gone = E.dropCargo(u); if (Object.keys(gone).length) lines.push(`${u.name}: ${E.SUPPLIES.filter((s) => gone[s]).map((s) => `${fmt(gone[s])} ${NAMES[s]}`).join(", ")} lost with the trucks`); }
   }
   /** Supplies flown in this stage: they wait for the next Organization Phase (42.35). */
   const landedAt = (g, hex) => (E.air(g).land || []).filter((x) => !hex || x.to === hex);

@@ -181,9 +181,10 @@
     P[s] = E.commit(G(), `The enemy ${why} ${T}${to ? ` for ${to}` : ""}`, [], (n) => { if (!n.recon) return; if (to) for (const x of n.recon.seen) { if (E.map.onSheet(normHex(x.hex)) === T) x.hex = to; } else n.recon.seen = n.recon.seen.filter((x) => E.map.onSheet(normHex(x.hex)) !== T); });
     if (!to && why === "leaves") P.left(`The enemy's counters from ${place(T)} are off the list. Enter where they went. With the live link, move them in VASSAL and the computer finds them there.`); P.left(`If the enemy left a dump at ${place(T)}, enter what we captured on the Supplies page.`);
   }
-  /** Losses the fight showed make the counters in our list weaker. */
-  function foeLoses(b, T, pct) {
-    if (!(pct > 0)) return; const s = run.s, foe = P[other(s)], left = new Map(), now = 3 * G().gt + G().ops; for (const u of Object.values(foe.units)) if (!u.parent && P.hexOf(foe, u) === T) { const row = b.foe.get(T), all = sum(E.membersOf(foe, u.id), E.toeOf), had = row && row.units.length === 1 ? row.toe : all; left.set(+u.id.slice(1), Math.max(1, Math.round(had * (1 - pct / 100)))); }
+  /** Losses the fight showed make the counters in our list weaker. named: the Raw points he told us in a Close Assault, 0 when nobody defended; they say how strong he was. They are set against his printed strength, so that a place once found weak can be found strong again. */
+  function foeLoses(b, T, pct, named = null) {
+    const s = run.s, told = b.set.seen && named > 0, seen = E.recon(G()).seen, full = (x) => (E.map.onSheet(normHex(x.hex)) === T && P.enemy.refOf(G(), x) ? { ...x, toe: null } : x);
+    const foe = told ? P.enemy.standIn({ ...G(), recon: { ...E.recon(G()), seen: seen.map(full) } }, [...b.met]).game : P[other(s)], share = b.set.seen && named != null ? STRONG.share(foe, T, named || null) : 1; if (!(pct > 0) && share === 1 && !told) return; const left = new Map(), now = 3 * G().gt + G().ops; for (const u of Object.values(foe.units)) if (!u.parent && P.hexOf(foe, u) === T) { const row = b.foe.get(T), all = sum(E.membersOf(foe, u.id), E.toeOf), had = told || share !== 1 ? all * share : row && row.units.length === 1 ? row.toe : all; left.set(+u.id.slice(1), Math.max(1, Math.round(had * (1 - pct / 100)))); }
     if (!left.size) return; P[s] = E.commit(G(), `The enemy at ${T} is weaker`, [], (n) => { for (const x of (n.recon || { seen: [] }).seen) if (left.has(x.id)) x.toe = left.get(x.id); });
     const x = P.enemy.standIn(G(), [...b.met]); P[other(s)] = x.game; b.know = x.know; void now;
   }
@@ -194,7 +195,7 @@
   /** The fight broken off by a stop, if it can still go on. */
   function* resume(b) {
     const w = mem(G()).fight, s = run.s; if (!w) return; const drop = (why) => { P[s] = { ...G(), pilot: { ...mem(G()), fight: undefined } }; delete P[s].pilot.fight; if (w.at !== "start" && w.key === E.stageKey(G())) P.left(`The attack on ${w.T} was broken off after our barrage or anti-armor fire: ${why}.${w.v3 ? ` The dice typed for the assault were ${["myMoraleRoll", "foeMoraleRoll", "rollA", "rollD", "capDie"].map((k) => w.v3[k]).filter(Boolean).join(", ")}.` : ""} Finish it on the Fight page if you wish.`); };
-    if (w.key !== E.stageKey(G())) return drop(""); STRONG.think(b); const from = w.from.filter((h) => P.near(h).includes(w.T) && w.ids.some((id) => G().units[id] && P.hexOf(G(), G().units[id]) === h)); if (!P.fighters(other(s)).has(w.T) || !b.foe.has(w.T)) return drop("the enemy is no longer entered there"); if (!from.length) return drop("our units are no longer next to it");
+    if (w.key !== E.stageKey(G())) return drop(""); STRONG.think(b); const from = w.from.filter((h) => P.near(h).includes(w.T) && w.ids.some((id) => G().units[id] && P.hexOf(G(), G().units[id]) === h)); if (!(P.fighters(other(s)).has(w.T) || (b.clears && P.loners(other(s)).has(w.T))) || !b.foe.has(w.T)) return drop("the enemy is no longer entered there"); if (!from.length) return drop("our units are no longer next to it");
     const mine = (x) => w.ids.includes(E.topOf(G(), x.u).id), end = yield* TABLE.fight(b, from, w.T, { ids: w.ids, heavy: w.tanks, guns: mine, storms: mine, shoots: (x) => !w.hold && mine(x) && (x.cat === "anti_tank" || (x.cat === "tank" && w.tanks)), hold: w.hold, assault: !w.hold, back: w }); if (end === "gone") P.emptied(s, w.T); TABLE.segment(s);
   }
   function* fight(b, from, T, o) {
@@ -245,7 +246,7 @@
       mark("result", { v3 }); const city = ground.terrain === "major_city"; if (v3.how === "none") { foeLeaves(T, "", "is gone from"); return "gone"; }
       if (v3.how === "back") {
         const words = `you committed nobody at ${T}: go back three hexes and take 3 Disorganization${city ? ". In a Major City you may stay" : ", and lose 10% of the Raw points for each hex you do not go"} [15.29, 15.82]`, v = yield { kind: "fight", title: `Does he leave ${place(T)}?`, text: ["He committed nobody to the assault, so he must go back."], tell: told.concat(words), fields: gone };
-        tell(words); if (v.empty !== "yes") return null; foeLeaves(T, v.to, "leaves"); return "gone";
+        tell(words); if (v.empty !== "yes") { foeLoses(b, T, 0, 0); return null; } foeLeaves(T, v.to, "leaves"); return "gone";
       }
       if (v3.how === "dry") { const words = `everything at ${T} surrenders for lack of ammunition [15.15]`; yield* prisoners(T, f.hexes ? Object.keys(f.hexes) : from, words); tell(words); gear(T); foeLeaves(T, "", "surrenders"); return "gone"; }
       const rows = [["tanks", rep("tank")], ["foot", rep("infantry")]].filter(([k, r]) => v3[k] > 0 && r).map(([k, r]) => ({ k: r, toe: v3[k] })), plainSum = E.theirs(g(), { ...f, foe: rows, extra: 0 }).raw;
@@ -263,7 +264,7 @@
       f.lose = LAND.lose(g(), f, r.A.lost, "raw", r.A.guns); const ourMen = r.A.captured ? Math.min(sum(E.ours(g(), f).filter((x) => x.lost && ["infantry", "engineer"].includes(x.cat)), (x) => x.lost), Math.ceil(r.A.prisoners || 0)) : 0; f.after = r.A.engaged && !empty ? "engaged" : "contact"; f.won = empty; let done = null; if (men) done = act(s, "assault", (x) => E.recordFight(x, { ...f, gotMen: men, gotHex: Object.keys(f.hexes)[0] }), { quiet: true }); if (!done) { done = act(s, "assault", (x) => E.recordFight(x, f)); if (done && men) P.left(`Enter ${men} prisoners taken at ${T} on the Campaign page.`); }
       if (!done) { P.left(`I could not record the assault on ${T}: ${P.why(E.recordFight(g(), f)).join(" ")} The rolls were: ${dice}. Use the Fight page.`); return null; }
       tell(`assault on ${T}: you lose ${fmt(r.D.lost)} Raw points (${fmt(r.D.pct)}%)${r.D.guns ? `, of them guns with ${fmt(r.D.guns)} Vulnerability` : ""}${r.D.captured ? `; ${fmt(r.D.prisoners || 0)} Raw points are captured` : ""}${back > 0 ? `; retreat ${back}` : ""}${ourMen ? `; you capture ${ourMen} TOE of our infantry and engineers` : r.A.captured ? "; some of our losses are captured" : ""}${r.A.engaged && !empty ? "; both sides are Engaged" : ""}`);
-      foeLoses(b, T, r.D.pct); if (empty) { foeLeaves(T, to, "leaves"); return "gone"; } return null;
+      foeLoses(b, T, r.D.pct, v3.how === "pinned" && !(v3.held > 0) ? null : (v3.raw || 0) + (v3.held || 0) + (v3.rest || 0)); if (empty) { foeLeaves(T, to, "leaves"); return "gone"; } return null;
     } finally { LAND.setField(null); }
   }
   /** The table: what strong.js asks for while it moves and fights with one book. */
@@ -336,5 +337,5 @@
   function refresh() { const b = run.brain, x = P.enemy.standIn(G(), [...b.met]); P[other(run.s)] = x.game; Object.assign(b.know, x.know); }
   const keepSaid = (key, v) => { P[run.s] = { ...G(), pilot: { ...mem(G()), now: { ...today(G()), at: E.stageKey(G()), said: { ...today(G()).said, [key]: v } } } }; }, said = (key) => (today(G()).said || {})[key];
   const kit = { d66, d6, num, pick, hexAt, YES, many, once, rolled, tell, place, okTry, okay, spent, G, refresh, said, keepSaid, frozen, isTop, run: () => run };
-  P.pilot = { kit, parts: PARTS, open, touch, tickOff, tick, answer, book, steps, check, roll, shown, mem, run: () => run, close: () => { run = null; P.solo = ""; } };
+  P.pilot = { kit, parts: PARTS, open, touch, tickOff, tick, answer, book, steps, check, roll, shown, mem, run: () => run, close: () => { run = null; P.solo = ""; }, foeLoses };
 })(window.P);

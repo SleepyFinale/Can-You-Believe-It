@@ -11,7 +11,11 @@
     far: 90,                                    // CP of road at which a goal is worth half
     prior: 0.8, know: 9,                        // share of his printed strength expected, and stages a sighting stays good
     carts: 120, base: 12, seize: 2.5, hold: 0.8, trust: 0.35, siege: 2, delta: 60, last: 3, over: 1, garrison: 0.35, dry: 1, patience: 1.25, back: 1, thirst: 0.92, duty: 1.5, urgent: 1, shed: 1, points: 1.5, between: 0, timely: 0.5, errand: 1,
+    clear: 0, mass: 0, seen: 0, way: 0,          // see LONG
   };
+  /* Only for the Commonwealth in the full campaign, where these were measured: assault lone engineers and headquarters that block the way; near the goal count on
+   * friends who have yet to move; judge a garrison by the Raw points it named in an assault; take a place he holds first when it is no more than this much of a detour. */
+  const LONG = { clear: 1, mass: 1, seen: 1, way: 1.3 };
   const FOOT = { clear: 2, gravel: 2, salt_marsh: 3, heavy_vegetation: 3, rough: 3, mountain: 4, delta: 2, desert: 3, major_city: 1 }, MOT = { clear: 2, gravel: 2, salt_marsh: 2, heavy_vegetation: 3, rough: 4, mountain: 6, delta: 4, desert: 4, major_city: 0.5 };
   const SIDE = { ridge: [2, 4], up_slope: [2, 4], down_slope: [1, 2], wadi: [1, 4], minor_river: [3, 6], up_escarpment: [6, 90], down_escarpment: [4, 8], major_river: [90, 90] };
   const isTop = (g, u) => !u.parent || !g.units[u.parent], spent = (u) => u.stage.own + u.stage.enemy, hexOf = (g, u) => normHex(E.topOf(g, u).hex);
@@ -49,7 +53,7 @@
       const x = at.get(h) || { hex: h, units: [], rows: [], sp: 0, morale: 0, top: 0 }; x.units.push(u.id); x.rows.push(...rows); const sp = p ? p.sp || 0 : 1; x.sp += sp; if (sp >= x.top) { x.top = sp; x.morale = p ? p.morale || 0 : 0; } at.set(h, x);
     }
     for (const x of at.values()) { x.toe = sum(x.rows, (y) => y.toe); x.def = sum(x.rows, (y) => y.toe * (y.r.def || 0)); x.off = sum(x.rows, (y) => y.toe * (y.r.off || 0)); x.power = powerOf(x.rows, x.morale); }
-    for (const [h, x] of at) if (x.toe < 0.5) at.delete(h);
+    for (const [h, x] of at) if (x.toe < 0.5) { if (b.set.seen) x.toe = 0.5; else at.delete(h); }
     return at;
   }
   /** Hexes he probably controls; next to our own units we are told the truth (8.14). */
@@ -60,6 +64,14 @@
   }
   /** A Close Assault shows both players what types of unit stood there (3.62), not how strong they are: that stays an estimate. */
   function learn(b, hexes) { const o = other(b.s), g = P[o], now = 3 * g.gt + g.ops; for (const h of hexes) for (const u of Object.values(g.units)) if (isTop(g, u) && normHex(u.hex) === h && u.cls !== "convoy") b.know[u.id] = { at: now, rows: E.membersOf(g, u.id).flatMap((m) => { const p = REF.units[m.ref]; return m.groups.filter((x) => x.toe > 0).map((x, i) => { const k = x.w || m.code, y = p && ((p.groups || []).find((q) => (q.w || p.code) === k) || (p.groups || [])[i]); return { k, toe: Math.max(1, Math.round((y ? y.toe : 3) * b.set.prior * 0.9)) }; }); }).filter((x) => x.k) }; }
+  /** How much of his supposed Raw points are really there, now that he has named them in a Close Assault: null when nobody defended. Far more than supposed means others stood there too, and tells nothing. */
+  const truth = (now, raw) => { const k = now > 0 ? (raw == null ? Math.min(now, 8) : raw) / now : 1; return k < 1.5 ? k : 1; };
+  function counted(b, T, raw) {
+    const g = P[other(b.s)], list = Object.values(g.units).filter((u) => isTop(g, u) && normHex(u.hex) === T && b.know[u.id]), k = truth(sum(list, (u) => sum(b.know[u.id].rows, (x) => x.toe * (rate(g, x.k).def || 0))), raw);
+    for (const u of list) b.know[u.id].rows = b.know[u.id].rows.map((x) => ({ ...x, toe: x.toe * k }));
+  }
+  /** The same for the counters in T that the player entered: what their strengths must be multiplied by. */
+  const share = (g, T, raw) => truth(sum(E.unitsIn(g, T), (u) => sum(u.groups, (x) => x.toe * (rate(g, x.w || u.code || "").def || 0))), raw);
 
   /* ---------- our own army ---------- */
   function army(b) {
@@ -119,6 +131,8 @@
     const aims = out.filter((x) => !empty(x)); b.goals = aims.length ? aims : out; b.danger = danger; const best = b.goals[0], worst = danger[0];
     b.mode = best && best.ratio >= 0.8 * set.bold && (!worst || best.u >= 0.12 * worst.u || MAP.apart(best.hex, worst.hex) < 12) ? "attack" : "defend";
     b.goal = b.mode === "attack" ? best.hex : worst ? worst.hex : best ? best.hex : (prizes.find((p) => p.mine) || prizes[0]).hex;
+    /* A place he holds on the way there comes first. */
+    if (set.way && b.mode === "attack") { const f = field([b.goal], true), g0 = b.goals.find((x) => x.hex === b.goal), on = b.goals.filter((x) => x.hex !== b.goal && x.kind === "take" && b.foe.has(x.hex) && x.dist < g0.dist && x.ratio >= set.bold && x.dist + cost(f, x.hex) <= set.way * g0.dist).sort((x, y) => x.dist - y.dist)[0]; if (on) b.goal = on.hex; }
     const f = field([b.goal], true), field0 = force.filter((x) => cost(f, x.hex) < 200), heavy = field0.sort((x, y) => y.power - x.power).slice(0, 8), mid = heavy.sort((x, y) => cost(f, x.hex) - cost(f, y.hex))[Math.floor(heavy.length / 3)]; b.front = roadNear(mid ? mid.hex : b.goal);
   }
   const roadNear = (h) => (P.at(h) >= 0 ? h : P.road.reduce((a, x) => (P.dist(x, h) < P.dist(a, h) ? x : a)));
@@ -205,7 +219,7 @@
     if (x.pays == null) { let end = null; for (const [h, y] of found) if (y.n && (!end || y.cp > end[1].cp)) end = [h, y]; const r = end && legal(b, x, end[0], found); x.pays = !r ? Infinity : r.water && r.water.short > 0 ? 0 : r.fuel && r.fuel.short > 0 ? r.fuel.reach || 0 : Infinity; x.parched = !!(r && r.water && r.water.short > 0); }
     if (x.pays < Infinity) for (const [h, y] of found) if (y.n && y.cp > x.pays + 1e-9) found.delete(h); return found; }
   const threat = (b, h) => { if (b.fear.has(h)) return b.fear.get(h); const l = []; for (const e of b.foe.values()) { const d = MAP.apart(e.hex, h); if (d <= 8) l.push(e.power * (e.quiet ? 0.3 : 1) * (d <= 2 ? 1 : 1 - (d - 2) / 7)); } const v = sum(l.sort((x, y) => y - x).slice(0, 5), (x) => x); b.fear.set(h, v); return v; };
-  const support = (b, h, me) => { let v = 0; for (const x of b.army) if (x !== me && x.toe > 0) { const d = MAP.apart(x.hex, h); if (x.moved || x.set) { if (d <= 3) v += x.power * (d <= 1 ? 1 : d === 2 ? 0.6 : 0.3); } else if (!x.fixed && d <= 0.6 * x.cpa) v += b.set.trust * x.power; } return v; };
+  const support = (b, h, me) => { let v = 0; for (const x of b.army) if (x !== me && x.toe > 0) { const d = MAP.apart(x.hex, h); if (x.moved || x.set) { if (d <= 3) v += x.power * (d <= 1 ? 1 : d === 2 ? 0.6 : 0.3); } else if (!x.fixed && d <= 0.6 * x.cpa) v += (b.press && MAP.apart(h, b.goal) <= 14 ? Math.max(b.set.trust, b.set.mass) : b.set.trust) * x.power; } return v; };
   /* ---------- what we owe for standing next to him (10.3) ---------- */
   /** Battalions in T that a Holding Off barrage must cover: not guns, of at least 1 Stacking Point. */
   const crowd = (b, T) => { const g = P[other(b.s)]; return Math.max(1, Object.values(g.units).filter((u) => E.isCombat(u) && !GUNS.includes(u.cls) && E.toeOf(u) > 0 && (u.sp || 0) >= 1 && hexOf(g, u) === T).length); };
@@ -224,6 +238,7 @@
   }
   function* march(b, job) {
     const s = b.s, g = () => P[s], room = (h) => (MAP.groundAt(h) === "mountain" ? 3 : MAP.groundAt(h) === "major_city" ? 8 : 5), full = new Map(), seat = (h, n) => full.set(h, (full.get(h) || 0) + n);
+    const sure = b.mode === "attack" && b.goals.find((x) => x.hex === b.goal); b.press = !!(sure && sure.ratio >= b.set.bold);
     springs(b); const mineNow = P.fighters(s), prizeAt = new Map(b.prizes.filter((p) => p.mine + p.his > 0 && !p.hexes.some((h) => mineNow.has(h) || b.foe.has(h))).flatMap((p) => p.hexes.map((h) => [h, p.mine + p.his]))); const go = b.army.filter((x) => { const j = job.get(x.id), stay = x.fixed || !ready(b, x) || (j && j.stay) || x.busy || x.cpa <= 0; if (stay) { x.set = true; seat(x.hex, x.sp); drink(b, x); } return !stay; }).sort((x, y) => y.power - x.power);
     const depots = Object.keys(g().stocks).filter((h) => E.isDump(g(), h) && !b.zoc.has(h) && E.have(g(), h, "ammo") > 40 && E.have(g(), h, "fuel") + E.have(g(), h, "stores") > 100); if (s === "cw") depots.push("E3613");
     /* An objective we outnumber is surrounded: whoever stands next to it at the start of a stage can assault with all his CP, and from more sides. */
@@ -245,7 +260,7 @@
   /** What else happens at the table while the strong player moves and fights, when both books are here. pilot.js has its own for one book. */
   const BOOKS = {
     *open(s, o) { LAND.demolish(o); if (s === "cw") yield* LAND.recalling(); }, segment: () => LAND.segment(), takeOver: (s) => LAND.takeOver(s),
-    *fight(b, from, T, o) { const fought = P.stats.assault || 0, end = LAND.fight(b.s, from, T, o); if ((P.stats.assault || 0) > fought) { learn(b, [T]); b.forts[T] = LAND.ground(other(b.s), from, T).fort; } yield; return end; },
+    *fight(b, from, T, o) { const fought = P.stats.assault || 0; LAND.shown = null; const end = LAND.fight(b.s, from, T, o); if ((P.stats.assault || 0) > fought || (b.set.seen && LAND.shown)) { learn(b, [T]); if (b.set.seen && LAND.shown) counted(b, T, LAND.shown.raw); b.forts[T] = LAND.ground(other(b.s), from, T).fort; } yield; return end; },
   };
   /** The attacks this unit has made so far this stage. */
   const struck = (s) => sum(Object.values(P[s].units), (u) => (u.stage.assaults || 0) + (u.stage.probes || 0));
@@ -294,7 +309,7 @@
       }
       yield* march(b, job); settle(b); table.takeOver(s); let any = false; const done = new Set(), used = new Set();
       for (const a of plan) {
-        if (!P.fighters(o).has(a.T)) continue; b.army = army(b); const here = a.parts.map((p) => b.army.find((x) => x.id === p.x.id)).filter((x) => x && P.near(x.hex).includes(a.T)); if (!here.length) continue; const w = weigh(b, here.map((x) => ({ x, hex: x.hex })), a.T); if (!w || w.v < b.set.least * 0.5) { P.count("computer: attack called off"); continue; }
+        if (!P.fighters(o).has(a.T) && !(b.clears && P.loners(o).has(a.T))) continue; b.army = army(b); const here = a.parts.map((p) => b.army.find((x) => x.id === p.x.id)).filter((x) => x && P.near(x.hex).includes(a.T)); if (!here.length) continue; const w = weigh(b, here.map((x) => ({ x, hex: x.hex })), a.T); if (!w || w.v < b.set.least * 0.5) { P.count("computer: attack called off"); continue; }
         const ids = new Set(here.map((x) => x.id)), mine = (x) => ids.has(E.topOf(P[s], x.u).id), foe = b.foe.get(a.T), armour = sum(foe.rows.filter((x) => x.r.prot != null), (x) => x.toe), from = [...new Set(here.map((x) => x.hex))]; any = true; P.count("computer: attacks"); const was = struck(s);
         const before = [sum(Object.values(P[s].units), E.toeOf), sum(Object.values(P[o].units), E.toeOf)], end = yield* table.fight(b, from, a.T, { guns: mine, shoots: (x) => mine(x) && (x.cat === "anti_tank" || (x.cat === "tank" && armour > 0.6 * foe.toe)), storms: mine, ids: [...ids], heavy: armour > 0.6 * foe.toe });
         if (P.tell) P.say(`${s} attack ${a.T} from ${from.join("+")} v ${w.v.toFixed(1)} col ${w.at}: ours -${(before[0] - sum(Object.values(P[s].units), E.toeOf)).toFixed(0)} his -${(before[1] - sum(Object.values(P[o].units), E.toeOf)).toFixed(0)} ${end || ""}`);
@@ -421,8 +436,8 @@
     }
   }
   P.makers.strong = (s, set) => {
-    const b = { s, set: { ...DEF, ...set }, know: {}, met: new Set(), forts: {}, goal: "", front: "" };
-    b.land = () => land(b); b.haul = () => haul(b); b["land.land"] = () => P.run(land(b));
+    const b = { s, set: { ...DEF, ...(s === "cw" && P.scenario === "campaign" ? LONG : {}), ...set }, know: {}, met: new Set(), forts: {}, goal: "", front: "" };
+    b.clears = b.set.clear; b.land = () => land(b); b.haul = () => haul(b); b["land.land"] = () => P.run(land(b));
     b["base.organize"] = () => { BASE.wells(s); equip(b); fill(b); BASE.feed(s); act(s, "water", (g) => E.waterStage(g)); };
     b["base.trucks"] = () => P.run(haul(b));
     /** Troops of the field force do not dig or build. */
@@ -437,5 +452,5 @@
   };
   /** Work out the plan of a stage without moving anybody: the convoys need it when the army has already moved. */
   const think = (b) => { b.foe = sight(b); b.fear = new Map(); b.zoc = zones(b); b.army = army(b); strategy(b); P.ref.front = { ...P.ref.front, [b.s]: b.front }; b.job = errands(b); };
-  P.strong = { field, cost, sight, weigh, think, equip, fill, under, DEF };
+  P.strong = { field, cost, sight, weigh, think, equip, fill, under, share, DEF };
 })(window.P);

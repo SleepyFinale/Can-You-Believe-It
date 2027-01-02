@@ -121,6 +121,8 @@
   const top = (g, u) => normHex(E.topOf(g, u).hex); P.hexOf = top;
   P.fighters = (side) => { const g = P[side], m = new Map(); for (const u of Object.values(g.units)) if (E.isCombat(u) && !u.rp && E.toeOf(u) > 0) { const h = top(g, u); if (validHex(h)) m.set(h, [...(m.get(h) || []), u]); } return m; };
   /** Hexes the enemy controls: next to his combat units. */
+  /** Hexes held only by units that are no combat units, such as engineers and headquarters without troops. */
+  P.loners = (side) => { const g = P[side], mine = P.fighters(side), m = new Set(); for (const u of Object.values(g.units)) if (["engineer", "hq"].includes(u.cls) && !u.rp && E.toeOf(u) > 0) { const h = top(g, u); if (validHex(h) && !mine.has(h)) m.add(h); } return m; };
   P.zoc = (side) => { const out = new Set(), foe = P.fighters(other(side)); for (const h of foe.keys()) for (const x of P.near(h)) out.add(x); return { hold: new Set(foe.keys()), zoc: out, game: P[side] }; };
   /** The same by the rules (10.1): only a hex that does exert a Zone of Control, and only where it reaches. Kept until the enemy's game changes. */
   const zones = new WeakMap();

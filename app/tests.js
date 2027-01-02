@@ -2230,6 +2230,26 @@ const key = Object.keys(E.REF.units).find((k) => { const u = E.REF.units[k]; ret
       PL.start(1, "crusader"); const his = Object.values(PL.ax.units).filter((u) => !u.parent && u.ref && E.validHex(E.normHex(u.hex)) && u.cls !== "convoy").map((u) => ({ hex: E.normHex(u.hex), ref: u.ref })), war = { ...PL.cw, log: [], rev: 1 }, at = (q) => /^Close Assault/.test(q.title), r = pilot(E.enact(war, FOE.enter(war, his, true)), at, { auto: { breakdown: true } }); if (!at(PI.run().q || { title: "" })) throw new Error("no assault in this game"); const title = PI.run().q.title, saved = JSON.parse(JSON.stringify(r.g)); PI.close(); is(saved.pilot.fight.at, "assault"); is(Object.keys(saved.pilot.forts).includes(saved.pilot.fight.T), true);
       PI.open(saved, { go: true }); let how = "busy", g = saved; while (how === "busy" || how === "save") { how = PI.tick(1000); if (how !== "busy") g = PI.book(); } is([how, PI.run().q.title], ["ask", title]); PI.close(); const end = pilot(g, () => false, { go: true }); is([end.faults, end.g.pilot.fight === undefined], [[], true]);
     }));
+    test("The Commonwealth's own settings hold in the full campaign only", shut(() => {
+      const was = PL.scenario, set = (s, id) => { PL.scenario = id; PL.setPlayer(s, { name: "strong" }); const b = PL.brains[s]; PL.setPlayer(s, { name: "simple" }); return [b.set.clear, b.set.mass, b.set.seen, b.set.way, b.clears]; };
+      is([set("cw", "campaign"), set("ax", "campaign"), set("cw", "crusader"), set("cw", "desert-fox-campaign")], [[1, 1, 1, 1.3, 1], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]); PL.scenario = was;
+    }));
+    test("8.13: a lone engineer in the way is assaulted, by the Commonwealth in the full campaign", shut(() => {
+      const meet = (set) => {
+        PL.start(5, "campaign"); PL.scenario = "campaign"; PL.setPlayer("cw", { name: "strong", set }); const T = "C3822", H = "C3722", top = (g, f) => Object.values(g.units).find((u) => !u.parent && f(u)), eng = top(PL.ax, (u) => u.cls === "engineer" && E.toeOf(u) > 0), foot = top(PL.cw, (u) => u.cls === "infantry" && E.toeOf(u) >= 5);
+        const put = (s, id, hex) => { PL[s] = { ...PL[s], units: Object.fromEntries(Object.entries(PL[s].units).map(([k, u]) => [k, k === id || u.parent === id ? { ...u, hex, flags: { ...u.flags, noWater: false }, cargo: { ...u.cargo, ammo: 30, water: 30 } } : E.normHex(u.hex) === hex ? { ...u, hex: "" } : u])) }; };
+        put("ax", eng.id, T); put("cw", foot.id, H); is([PL.near(T).includes(H), PL.fighters("ax").has(T), PL.loners("ax").has(T)], [true, false, true]); const n = PL.stats.assault || 0, yes = () => true; PL.land.fight("cw", [H], T, { guns: yes, shoots: yes, storms: yes }); return (PL.stats.assault || 0) - n;
+      };
+      is([meet({}), meet({ clear: 0 })], [1, 0]);
+    }));
+    test("The Raw points named in an assault correct what the counters suggest", () => {
+      const k = counter("ax", (u) => u.code && !u.hq && (u.groups || []).length), none = E.enact(book2.g, FOE.enter(book2.g, [], true)), g = FOE.standIn(E.enact(none, FOE.enter(none, [{ hex: "C4014", ref: k, toe: 6 }], true))).game, full = E.sum(E.unitsIn(g, "C4014"), (u) => E.sum(u.groups, (x) => x.toe * E.ratingsOf(x.w || u.code, g.gt, g.rulings, false).def)), share = (raw) => PL.strong.share(g, "C4014", raw);
+      is(full > 8, true); is([share(full / 2), share(full), share(full * 3), share(null) === 8 / full, PL.strong.share(g, "C4015", 5)], [0.5, 1, 1, true, 1]); is(share(0), 0);
+    });
+    test("A place once found weak is found strong again when the enemy names more", shut(() => {
+      PL.start(5, "campaign"); const k = counter("ax", (u) => u.code && !u.hq && (u.groups || []).length), g0 = { ...PL.cw, log: [], rev: 1 }, g = E.enact(g0, FOE.enter(g0, [{ hex: "C4014", ref: k }], true)), full = (x) => E.sum(E.unitsIn(x, "C4014"), (u) => E.sum(u.groups, (y) => y.toe * E.ratingsOf(y.w || u.code, x.gt, x.rulings, false).def)), all = full(FOE.standIn(g).game), toe = () => E.recon(PL.cw).seen.find((x) => x.hex === "C4014").toe; PI.open(g); const b = PI.run().brain; b.foe = PL.strong.sight(b);
+      const printed = Math.round(E.sum(E.unitsIn(FOE.standIn(g).game, "C4014"), E.toeOf)); is(all > 16, true); PI.foeLoses(b, "C4014", 0, 0); const weak = toe(); is(weak < printed * 0.7, true); PI.foeLoses(b, "C4014", 0, null); is(toe(), weak); PI.foeLoses(b, "C4014", 0, all); is(toe(), printed);
+    }));
     test("61.38: the computer keeps the garrison of Cairo and Alexandria where it is", shut(() => {
       PL.start(2, "race-for-tobruk"); const g = PL.cw; g.log = []; g.rev = 1; const towns = ["E1829", "E1830", "E1930", "E1931", "E1730", "E3613", "E3714"], at = (x) => Object.values(x.units).filter((u) => !u.parent && u.cls !== "squad" && towns.includes(E.normHex(u.hex))).map((u) => u.id), r = pilot(g); is(r.faults, []); is([g.gt, g.ops], [26, 3]); is(at(g).length > 3, true); is(at(g).filter((id) => r.g.units[id] && !r.g.units[id].parent && !towns.includes(E.normHex(r.g.units[id].hex))), []);
     }));

@@ -125,9 +125,12 @@
     if (held.length && !ammo(G(o), T)) { P.say(`${T}: no ammunition, ${held.length} units surrender`); yieldTo(o, T, "no ammunition"); return "gone"; }
     Object.assign(f, { use: useOf(list), hexes: Object.fromEntries([...new Set(list.map((x) => x.hex))].map((h) => [h, true])), foe: foeOf(dlist) }); Object.assign(dd, { use: useOf(dlist), foe: foeOf(list) }); f.extra = E.beyond(G(o), dd); dd.extra = E.beyond(G(s), f);
     f.eng = dd.eng = field ? field.fort > 0 && field.terrain !== "major_city" && list.some((x) => x.u.cls === "engineer") : false; if (!dlist.length) { const bare = rows(G(o), dd).length === 0; f.noDef = bare; }
-    let ra = E.assault(G(s), f), rd = E.assault(G(o), dd); if (rd.left) {                                                                             // 15.29: three hexes back, or 10% for each hex refused (15.82)
+    let ra = E.assault(G(s), f), rd = E.assault(G(o), dd); const raw = (x, n) => sum(E.ours(G(o), dd).filter((y) => y.rate > 0 && !y.idle), n); M.shown = { T, raw: rd.left ? null : raw(rd, (y) => y.g.toe * y.rate) };      // what he commits and holds back is laid open (15.3)
+    /* Nobody fights for the hex: troops at Cohesion -17 or worse give up (15.88). */
+    if (rd.left && brain(s) && brain(s).clears) { const men = held.filter((u) => E.isCombat(u)); if (men.length && men.every((u) => u.coh <= -17)) { P.say(`${T}: the defender surrenders`); yieldTo(o, T, "morale"); return "gone"; } }
+    if (rd.left) {                                                                             // 15.29: three hexes back, or 10% for each hex refused (15.82)
       const can = room(o, T, 3), l = E.ours(G(o), dd).filter((x) => x.rate > 0 && x.g.toe > 0), need = field && field.terrain === "major_city" ? 0 : Math.floor(sum(l, (x) => x.g.toe * x.rate) * 0.1 * (3 - can)); dd.lose = {};
-      for (const x of l) while ((dd.lose[x.id] || 0) < Math.floor(x.g.toe) && E.removed(G(o), dd).raw < need) dd.lose[x.id] = (dd.lose[x.id] || 0) + 1; record(o, "defender leaves", dd); if (can) retreat(o, s, T, can); return P.fighters(o).has(T) ? null : "gone";
+      for (const x of l) while ((dd.lose[x.id] || 0) < Math.floor(x.g.toe) && E.removed(G(o), dd).raw < need) dd.lose[x.id] = (dd.lose[x.id] || 0) + 1; record(o, "defender leaves", dd); if (can) retreat(o, s, T, can); return stands(s, T) ? null : "gone";
     }
     f.noDef = !!rd.noDef; f.pinnedAll = !!rd.pinnedAll; f.noFuel = !!rd.noFuelTanks; dd.probe = ra.probe;
     const roll = { myMoraleRoll: P.d66(), foeMoraleRoll: P.d66(), rollA: P.d66(), rollD: P.d66(), capDie: P.d6() };
@@ -143,9 +146,9 @@
     const A = ra.A, D = rd.D; f.lose = lose(G(s), f, A.lost, "raw", A.guns); dd.lose = lose(G(o), dd, D.lost, "raw", D.guns); f.after = A.engaged ? "engaged" : "contact"; dd.after = A.engaged ? "engaged" : "contact"; f.won = false;
     const men = (g, x) => sum(E.ours(g, x).filter((y) => y.lost && ["infantry", "engineer"].includes(y.cat)), (y) => y.lost), jail = (who, r, x, h) => { const n = r.captured ? Math.min(men(G(who), x), Math.ceil(r.prisoners || 0)) : 0; return n > 0 ? { gotMen: n, gotHex: h } : {}; };
     Object.assign(f, jail(o, D, dd, from[0])); Object.assign(dd, jail(s, A, f, T)); if (D.retreat) dd.after = "none";
-    const back = D.retreat > 0; if (back) f.won = true;
+    const back = D.retreat > 0; if (back) f.won = true; if (M.shown && M.shown.raw != null) M.shown.raw = Math.max(0, M.shown.raw - D.lost);
     const okA = record(s, "assault", f); if (okA) record(o, "defence", dd); if (okA) P.say(`${T}: ${s} attacks, column ${E.assaultColumns[ra.final].label}, attacker loses ${A.lost}, defender ${D.lost}${D.retreat ? `, retreat ${D.retreat}` : ""}`); if (!okA) { P.count("assault not possible: refused"); P.say(`${T}: refused: ${P.why(E.recordFight(G(s), f)).join(" ")}`); return null; }
-    if (back) return retreat(o, s, T, D.retreat) ? "gone" : null; return P.fighters(o).has(T) ? null : "gone";
+    if (back) return retreat(o, s, T, D.retreat) && !stands(s, T) ? "gone" : null; return stands(s, T) ? null : "gone";
   }
   /** Everything in a hex gives up. The winner gets the men as prisoners. */
   function yieldTo(o, h, why) {
@@ -168,17 +171,19 @@
   }
   /** Before the assault a defender who should be giving ground goes back of his own will. */
   function slipAway(o, s, T) {
-    if (brain(o)) { for (const u of tops(o, T)) { if (u.stage.pin) continue; const p = legalOut(o, u, T, 3) || legalOut(o, u, T, 2); if (p) P.move(o, "retreat before assault", { ...p, breakOff: u.stage.contact === "engaged" ? "engaged" : "contact" }, { quiet: true }); } return !P.fighters(o).has(T); }
+    if (brain(o)) { for (const u of tops(o, T)) { if (u.stage.pin) continue; const p = legalOut(o, u, T, 3) || legalOut(o, u, T, 2); if (p) P.move(o, "retreat before assault", { ...p, breakOff: u.stage.contact === "engaged" ? "engaged" : "contact" }, { quiet: true }); } return !stands(s, T); }
     const back = o === "cw" ? 1 : -1, i = idx(T); for (const u of tops(o, T)) { if (STAY.test(u.name) || u.stage.pin) continue; for (const k of [5, 3]) { const to = P.road[i + back * k]; if (to && P.march(o, "retreat before assault", [u.id], to, { half: "enemy", quiet: true, shy: true, breakOff: u.stage.contact === "engaged" ? "engaged" : "contact" })) break; } } return !tops(o, T).some((u) => sum(E.membersOf(G(o), u.id), (x) => E.toeOf(x)) > 0);
   }
   /** Does the defender go back before the assault? The simple player tosses a coin when he is the weaker. */
   const wants = (o, s, from, T, weaker) => (brain(o) && brain(o).slips ? brain(o).slips(T, from) : weaker && P.rand() < 0.5);
   /** One fight for T by another player's plan: what fires, what assaults. Returns "gone" when the hex is empty. */
+  /** Is anybody left in T who has to be fought? A lone engineer counter is not a combat unit, but nobody may walk over it (8.13). */
+  const stands = (s, T) => P.fighters(other(s)).has(T) || !!(brain(s) && brain(s).clears && P.loners(other(s)).has(T));
   M.fight = (s, from, T, o = {}) => {
     const d = other(s); field = ground(d, from, T);
     try {
       const [mine, his] = odds(s, from, T); if (wants(d, s, from, T, his > 0 && mine > 1.5 * his) && slipAway(d, s, T)) { P.count("defender slipped away"); return "gone"; }
-      const keep = o.storms && o.assault !== false ? kept(s, from, T, o.storms) : null; if (o.shell !== false) shell(s, from, T, o.guns, keep); if (o.tanks !== false) tanks(s, from, T, o.shoots, keep); if (!P.fighters(d).has(T)) return "gone"; return o.assault === false ? null : assault(s, from, T, o.storms);
+      const keep = o.storms && o.assault !== false ? kept(s, from, T, o.storms) : null; if (o.shell !== false) shell(s, from, T, o.guns, keep); if (o.tanks !== false) tanks(s, from, T, o.shoots, keep); if (!stands(s, T)) return "gone"; return o.assault === false ? null : assault(s, from, T, o.storms);
     } finally { field = null; }
   };
   /** Both sides may fight again in the same stage: a new Combat Segment (8.2, 11.25). */
@@ -213,6 +218,6 @@
   }
   M.close = (s) => { if (!P.fast && s === "cw" && G(s).ops === 3) for (let i = 0; i < 3; i++) P.safe("practice battle", drill, s); };
   M.land = (s) => { demolish(other(s)); moves(s); takeOver(s); fights(s); takeOver(s); };
-  Object.assign(M, { follow, following, takeOver, recalled, recalling, demolish, retreat, tops, rows, afford, lose, useOf, kept, climbs, base, setField: (x) => { field = x; } });
+  Object.assign(M, { shown: null, follow, following, takeOver, recalled, recalling, demolish, retreat, tops, rows, afford, lose, useOf, kept, climbs, base, setField: (x) => { field = x; } });
   M.attackerNow = M.attacker; P.land = M; P.modules.push(M);
 })(window.P);

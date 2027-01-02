@@ -106,11 +106,19 @@ A whole campaign took 50 to 75 minutes with 15 games at the same time.
 
 In each Operations Stage the strong player:
 
-1. Estimates each enemy stack from the counters on the map and their printed strength. It is told the types of unit in a hex after assaulting it, and a Zone of Control when it enters or stands next to one. It must not read anything else from the other side's game (`P[other]`).
+1. Estimates each enemy stack from the counters on the map and their printed strength. It is told the types of unit in a hex after assaulting it (the Commonwealth in the full campaign also uses the Raw points the defender named), and a Zone of Control when it enters or stands next to one. It must not read anything else from the other side's game (`P[other]`).
 2. Chooses an objective by its worth, its distance and the odds near it, and leaves garrisons. In the campaigns the Axis also wants Alexandria and Cairo.
 3. Works out the expected result of possible assaults with the app's own combat tables, and picks the best ones.
 4. Moves everybody else towards the objective, weighing distance against danger and thirst, and surrounds it when the odds are good.
 5. Sends convoys to whoever is worth most and lacks most, and lays dumps behind the advance.
+
+As the Commonwealth in the full campaign, and nowhere else, it also:
+
+- assaults lone engineers and headquarters that block the way. They are not combat units, but nobody may enter their hex (8.13);
+- counts on friends who have yet to move when it closes in on an objective, so that somebody goes first;
+- takes a place the enemy holds on the way to the objective first.
+
+These are the settings in `LONG`. Against the simple Axis, up to Game-Turn 20, they raised the average margin over the turns by 64, 99 and 67 points in three sets of 16, 16 and 12 games that were not used to find them (standard error about 30 each). Against the strong Axis 12 games showed no difference.
 
 It does not look ahead by playing the game forward, and it leaves the air, the sea, repairs and patrols to the simple player's routines.
 

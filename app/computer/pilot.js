@@ -61,11 +61,7 @@
   function* setup() {
     const s = run.s, left = () => { const l = E.setupLeft(G()); return l.land.length + l.trucks.length + l.supply.length + l.others.length + l.sites.filter((x) => x.open).length; }, had = left(); if (had && said("late") == null) keepSaid("late", "yes"); if (had || !E.squads(G()).length) { yield* BASE.placing(s); }
     if (s === "cw" && E.setupOf(G()).id === "63" && !(E.setupBook(G()).did || []).includes("guns")) act(s, "new guns", (g) => E.upgradeGuns(g), { quiet: true });
-    if (s === "cw" && !(G().air || {}).malta) {      // the island as the scenario has it: levels and guns are ours to spread (60.46, 61.34, 62.36, 63.37)
-      const m = E.maltaStart(G()), top = (k) => REF.air.off[k].max, order = ["Luqa", "Takali", "Hal Far", "Kalafrana", "Luqa", "Takali", "Hal Far", "Luqa", "Takali", "Safi", "Luqa", "Hal Far", "Safi", "Valetta"], lv = Object.fromEntries(E.MALTA.map((k) => [k, m.levels === "full" ? top(k) : 0])), aa = Object.fromEntries(E.MALTA.map((k) => [k, 0]));
-      if (m.levels !== "full") for (let n = m.levels, i = 0; n > 0 && i < 200; i++) { const k = order[i % order.length]; if (lv[k] < top(k)) { lv[k]++; n--; } } const f = E.MALTA.filter((k) => lv[k]).sort((a, b) => lv[b] - lv[a]).slice(0, 4), all = f.reduce((n, k) => n + lv[k], 0); let rest = m.aa; f.forEach((k, i) => { aa[k] = i === f.length - 1 ? rest : Math.floor(m.aa * lv[k] / all); rest -= aa[k]; });
-      act(s, "Malta at the start", (g) => E.setMalta(g, { lv, aa }), { quiet: true });
-    }
+    if (s === "cw" && !(G().air || {}).malta) act(s, "Malta at the start", (g) => E.setMalta(g, SEA.island(g)), { quiet: true });
     /* Once planes have flown, those that are missing were lost and not left out. */
     if (!E.air(G()).out.length && !G().log.some((e) => /^(Air combat|Flak over|Home from|Bomb |Offensive CAP|Defensive CAP|Scramble|Reconnaissance of)/.test(e.title) || e.lines.some((l) => /^(Air combat over|Flak over|Home from) /.test(l)))) P.flyers.setup(s);
     /* What was done before these were here has to be done again for them. Stores and movement are over. This stands before any question, so that a stop does not lose it. */

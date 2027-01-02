@@ -664,6 +664,32 @@
   test("46.17: anti-aircraft units are free in a Major City, but not in the open", () => {
     const AA = find((u) => u.side === "cw" && !u.hq && u.sp > 0 && u.groups.length && u.groups.every((g) => g.w && E.REF.weapons[g.w].cat === "anti_air")); const r = (hex) => E.stackIn(game(), hex, [unit("q", AA, { hex })]); is([r("E1829"), r("C3016") > 0], [0, true]); is(E.stackIn(game(), "", [unit("q", INF10)]) > 0, true, "not placed");
   });
+  /* A unit with its trucks full and its men and guns carrying ammunition to fire once. */
+  const laden = (o = {}) => { const u = unit("i", INF10, { groups: [{ w: null, toe: 6 }], trucks: { light: 0, medium: 2, heavy: 0 }, ...o }); u.cargo = { ...E.noStock(), ammo: E.oneFire(u) + 2 * E.REF.trucks.medium.cap.ammo }; return u; }, rate = E.oneFire(laden()) / 6, loaded = (g) => E.loadOf(g.units.i) <= 1 + 1e-9;
+  test("50.17: points lost in combat take the ammunition they carried, and no more", () => {
+    const g = game(laden()), was = g.units.i.cargo.ammo; is(E.loadOf(g.units.i), 1, "full"); const n = E.commit(g, "x", [], (y) => E.dropToe(y, "i", 0, 2, y.lines = [], "lost")); is([loaded(n), was - n.units.i.cargo.ammo], [true, 2 * rate]);
+    const half = game(laden()); half.units.i.cargo.ammo = 6 * rate; is(E.commit(half, "x", [], (y) => E.dropToe(y, "i", 0, 2, [], "lost")).units.i.cargo.ammo, 6 * rate, "the trucks have room for it");
+    const foot = game(laden({ trucks: { light: 0, medium: 0, heavy: 0 } })); foot.units.i.cargo.ammo = 6 * rate; is(E.commit(foot, "x", [], (y) => E.dropToe(y, "i", 0, 6, [], "lost")).units.i.cargo.ammo, 0, "nobody is left to carry it");
+  });
+  test("50.17: the same after an assault", () => {
+    const g = game(laden()); g.stocks.C1010.ammo = 100; const a = E.recordFight(g, { ...E.newFight(), hexes: { C1010: true }, role: "def", use: { "i.0": 6 }, lose: { "i.0": 2 }, extra: 5 }); if (a.blocked) throw new Error(illegal(a).join()); const n = E.enact(g, a); is([n.units.i.groups[0].toe, loaded(n)], [4, true]);
+  });
+  test("40.62, 50.17: lost trucks take their load, not what the men carry", () => {
+    const go = (u, t) => E.commit(game(u), "x", [], (y) => E.loseTrucks(y, [{ u: y.units.i, t, lost: 1 }], [])), u = laden({ trucks: { light: 0, medium: 0, heavy: 1 } }); u.cargo = { ...E.noStock(), ammo: E.oneFire(u) }; is(go(u, "heavy").units.i.cargo.ammo, E.oneFire(u));
+    for (const t of ["light", "heavy"]) { const m = laden({ trucks: { light: 2, medium: 0, heavy: 2 } }), cap = E.REF.trucks; m.cargo = { ...E.noStock(), ammo: E.oneFire(m) + 2 * cap.light.cap.ammo, fuel: 2 * cap.heavy.cap.fuel }; is(loaded(go(m, t)), true, t); }
+  });
+  test("50.17: guards take along the ammunition they carry", () => {
+    const g = game({ ...laden({ trucks: { light: 0, medium: 0, heavy: 0 } }), hex: "C1010" }); g.units.i.cargo.ammo = 6 * rate; const n = E.enact(g, E.formGuards(g, { id: "i", n: 2 })); is([n.units.i.cargo.ammo, n.log[n.log.length - 1].lines.some((l) => /guards carried/.test(l))], [4 * rate, true]);
+  });
+  test("27.4: a raid on a convoy with a mixed load leaves no overloaded trucks", () => {
+    const g = game(E.makeConvoy("i", "Convoy", { light: 0, medium: 2, heavy: 0 }, "C1010", "cw")), cap = E.REF.trucks.medium.cap; g.units.i.cargo = { ...E.noStock(), ammo: cap.ammo / 2, fuel: 1.5 * cap.fuel }; is(E.loadOf(g.units.i), 1, "full"); const n = E.enact(g, E.raidedBy(g, { what: "convoy", hex: "C1010", die: 1, truck: "medium", cargo: "" })); is([n.units.i.trucks.medium, loaded(n)], [1, true]);
+  });
+  test("50.17, 21.43: guns that break down leave no overloaded trucks", () => {
+    const T = crusaders({ groups: [{ w: "cw|Crusader Mk.I", toe: 10 }], trucks: { light: 0, medium: 1, heavy: 0 } }); T.cargo = { ...E.noStock(), ammo: E.oneFire(T) + E.REF.trucks.medium.cap.ammo }; const g = game(T), p = plan(["t"], [{ n: 12, terrain: "rough" }, { hex: "C1014" }]), r = E.planMove(g, p), due = r.groups.filter((x) => x.due); is(due.length > 0, true);
+    const n = E.commitMove(g, p, Object.fromEntries(due.map((x) => [x.key, x.parts[0].truck ? 11 : 66]))); is(n.units.t.groups[0].toe < 10, true, "some broke down"); is(E.loadOf(n.units.t) <= 1 + 1e-9, true);
+    const B = crusaders({ groups: [{ w: "cw|Crusader Mk.I", toe: 10 }], trucks: { light: 0, medium: 2, heavy: 0 } }), cap = E.REF.trucks.medium.cap.fuel; B.cargo = { ...E.noStock(), ammo: E.oneFire(B), fuel: 2 * cap }; const g2 = game(B), m = E.commitMove(g2, p, Object.fromEntries(E.planMove(g2, p).groups.filter((x) => x.due).map((x) => [x.key, 66]))), k = m.units.t;
+    is([k.trucks.medium < 2, k.groups[0].toe < 10, k.cargo.fuel], [true, true, k.trucks.medium * cap], "fuel stays as far as the trucks reach");
+  });
   test("Attention finds broken and empty units", () => { const g = game(foot("i", 6, { coh: -26 })); has({ issues: E.attention(g) }, "\u221226 or worse"); has({ issues: E.attention(g) }, "no ammunition"); });
 
   /* ---- found in the combat review ---- */
@@ -1570,7 +1596,7 @@
       const b = E.hitUs(g, raid("bTrucks", { bomb: 500, roll: 66, lose: { "v.medium": 5 } })); has(b, "must add up to 7"); has(E.hitUs(g, raid("bTrucks", { unit: "i", bomb: 5, roll: 66 })), "only by planes with D"); const all = E.clone(g); all.units.v.trucks.medium = 2; is(doit(all, E.hitUs(all, raid("bTrucks", { bomb: 500, roll: 66 }))).units.v, undefined);
     });
     test("40.61: infantry lost to strafing takes the trucks it rides on", () => {
-      const i = unit("i", INF10, { groups: [{ w: null, toe: 6 }], trucks: { light: 0, medium: 8, heavy: 0 } }), g = game(i), a = E.hitUs(g, raid("sInf", { unit: "i", tac: 50, roll: 66 })); clean2(a); const n = doit(g, a); is([n.units.i.groups[0].toe, n.units.i.trucks.medium], [3, 5]); const f = E.clone(g); f.units.i.trucks.medium = 0; is(doit(f, E.hitUs(f, raid("sInf", { unit: "i", tac: 50, roll: 66 }))).units.i.groups[0].toe, 3); has(E.hitUs(g, raid("sInf", { place: "C4807", tac: 9 })), "Major City");
+      const i = unit("i", INF10, { groups: [{ w: null, toe: 6 }], trucks: { light: 0, medium: 8, heavy: 0 } }), g = game(i), a = E.hitUs(g, raid("sInf", { unit: "i", tac: 50, roll: 66 })); clean2(a); const n = doit(g, a); is([n.units.i.groups[0].toe, n.units.i.trucks.medium], [3, 5]); const full = E.clone(g), own = E.oneFire(i); full.units.i.cargo = { ...E.noStock(), ammo: own + 8 * E.REF.trucks.medium.cap.ammo }; is(E.loadOf(full.units.i), 1); is(E.loadOf(doit(full, E.hitUs(full, raid("sInf", { unit: "i", tac: 50, roll: 66 }))).units.i) <= 1 + 1e-9, true, "load after the strafing"); const f = E.clone(g); f.units.i.trucks.medium = 0; is(doit(f, E.hitUs(f, raid("sInf", { unit: "i", tac: 50, roll: 66 }))).units.i.groups[0].toe, 3); has(E.hitUs(g, raid("sInf", { place: "C4807", tac: 9 })), "Major City");
     });
     test("40.64, 41.35: dumps lose a share of everything, rounded up", () => {
       const g = game(E.makeConvoy("v", "Convoy 1", { light: 9 }, "C1010", "cw")); g.stocks.C1010 = { ammo: 101, fuel: 1000, stores: 3, water: 0 }; const a = E.hitUs(g, raid("bDump", { bomb: 500, roll: 66 })); clean2(a); is(a.r.pct, 75); const n = doit(g, a); is([n.stocks.C1010, n.units.v.trucks.light], [{ ammo: 25, fuel: 250, stores: 0, water: 0 }, 1]);

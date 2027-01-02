@@ -85,7 +85,7 @@
   const sentNow = (g) => { const x = recon(g).sent; return x && x.at === stageKey(g) ? x : { at: stageKey(g), from: {}, to: {} }; };
   const count = (k, c) => [k ? `${fmt(k)} killed` : "", c ? `${fmt(c)} captured` : ""].filter(Boolean).join(", ") || "none lost";
   function dropToe(n, id, i, k, lines, why, marker) {
-    const u = n.units[id], w = u.groups[i].w; u.groups[i].toe -= k; u.fuel = Math.min(u.fuel, Math.max(0, E.tankCapacity(u, rulesOf(n)))); lines.push(`${u.name}: ${fmt(k)} TOE of ${w ? REF.weapons[w].name : "own points"} ${why}`);
+    const u = n.units[id], w = u.groups[i].w, was = E.oneFire(u); u.groups[i].toe -= k; u.fuel = Math.min(u.fuel, Math.max(0, E.tankCapacity(u, rulesOf(n)))); lines.push(`${u.name}: ${fmt(k)} TOE of ${w ? REF.weapons[w].name : "own points"} ${why}`); E.dropAmmo(u, was, lines);
     if (marker && w && REF.weapons[w].cat === "tank") { n.markers.push({ id: ++n.seq, hex: hexOf(n, u), what: REF.weapons[w].name, n: k, from: u.name, side: u.side, gt: n.gt, ops: n.ops, ...E.madeOf(u, null, i), dead: true }); lines.push(`Destroyed Tank Marker at ${hexOf(n, u)}: ${fmt(k)} ${REF.weapons[w].name} (14.5)`); }
   }
   /** Trucks gone take the fuel in their tanks and their water with them. */

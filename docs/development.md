@@ -61,7 +61,7 @@ seconds. The browser paths in the script are for Windows. On other systems, open
 
 ## Playing a whole campaign
 
-`tools/play` plays both sides through the app's own actions, to find crashes and plans that are wrongly refused:
+`tools/play` plays both sides through the app's own actions, to find crashes and plans that are wrongly refused. Nothing here sets `P.solo`, `P.brains` and the other hooks for the computer player of the `computer-player` branch, where `pilot.js` is too:
 
 ```console
 python tools/play/run_play.py --to 12 --seed 1

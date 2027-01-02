@@ -113,6 +113,8 @@
   }
 
   /* ---------- against the book ---------- */
+  /** Labels of markers and facilities, as against units. */
+  const vassalMarker = (label) => /^.. (- |m[A-Z ]|SGSU|TnkDel|LRDG|Air|Alight|off map|Minefield|Boat)/.test(label);
   const NATION = { cw: ["BR", "IN", "AU", "NZ", "SA", "AL"], ax: ["IT", "GE"] };
   /** The battle group a counter is, if any: those have no printed unit. */
   const groupOf = (groups, label) => { const q = flat(label.slice(3).replace(/^KG /, "").replace(/ - .*$/, "")); return q && groups.find((u) => flat(u.name).endsWith(q)); };
@@ -123,7 +125,7 @@
     const at = {}, unknown = [], units = Object.values(game.units), groups = units.filter((u) => u.group);
     for (const p of save.pieces) {
       const ref = V.counters[p.label], nat = p.label.slice(0, 2); if (ref) { if (U[ref].side === game.side) { const x = (at[ref] = at[ref] || { hexes: [] }); if (p.hex && !x.hexes.includes(p.hex)) x.hexes.push(p.hex); } continue; }
-      if (!p.hex || !NATION[game.side].includes(nat) || p.label[2] !== " " || /^.. (- |m[A-Z]|SGSU|TnkDel|LRDG|Air|Boat)/.test(p.label)) continue;
+      if (!p.hex || !NATION[game.side].includes(nat) || p.label[2] !== " " || vassalMarker(p.label)) continue;
       const g = groupOf(groups, p.label); if (g) at[g.id] = { hexes: [p.hex] }; else unknown.push({ label: p.label, hex: p.hex });
     }
     const seen = (u) => at[u.ref || u.id] || { hexes: [] }, moves = [], apart = [], off = []; let same = 0;

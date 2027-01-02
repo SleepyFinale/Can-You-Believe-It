@@ -243,7 +243,16 @@
     const g = game(crusaders()); g.weather = weather("sandstorm", ["C"]); const r = E.planMove(g, plan(["t"], [{ n: 4, terrain: "delta" }])); is(r.storm, false); is(r.groups[0].shift, 1);
   });
   test("8.63: an Engaged unit outside a Zone of Control may enter one", () => {
-    is(E.planMove(game(crusaders()), plan(["t"], [{ zoc: true }], { breakOff: "engagedFree" })).legal, true); has(E.planMove(game(crusaders()), plan(["t"], [{ zoc: true }], { breakOff: "engaged" })), "from one enemy Zone");
+    is(E.planMove(game(crusaders({ cargo: { ...E.noStock(), ammo: 50 } })), plan(["t"], [{ zoc: true }], { breakOff: "engagedFree" })).legal, true); has(E.planMove(game(crusaders()), plan(["t"], [{ zoc: true }], { breakOff: "engaged" })), "from one enemy Zone");
+  });
+  test("8.24, 8.63: an Engaged unit may not move on without paying to break off", () => {
+    const g = game(crusaders()); g.units.t.stage.contact = "engaged"; has(E.planMove(g, plan(["t"], [{}])), "pays 4 CP"); is(E.planMove(g, plan(["t"], [{}], { breakOff: "engagedFree" })).legal, true); is(E.planMove(g, plan(["t"], [{}], { half: "enemy" })).issues.some((i) => /pays 4 CP/.test(i.text)), false);
+  });
+  test("50.12: without ammunition no unit enters an enemy Zone of Control", () => {
+    const dry = game(crusaders()), wet = game(crusaders({ cargo: { ...E.noStock(), ammo: 50 } })); is(E.planMove(dry, plan(["t"], [{ zoc: true }])).issues.some((i) => i.level === "illegal" && /50\.12/.test(i.cite)), true); is(E.planMove(wet, plan(["t"], [{ zoc: true }])).legal, true);
+  });
+  test("8.15, 10.24: from one Zone of Control into a hex that combat has just emptied", () => {
+    const g = game(crusaders({ cargo: { ...E.noStock(), ammo: 50 } })); has(E.planMove(g, plan(["t"], [{ zoc: true }], { breakOff: "contact" })), "from one enemy Zone"); is(E.planMove(g, plan(["t"], [{ zoc: true, cleared: true }], { breakOff: "contact" })).legal, true);
   });
   test("49.16: dump fuel goes to the unit with empty tanks, whatever the order", () => {
     const g = game(crusaders({ fuel: 150 }), crusaders({ id: "s", fuel: 0 })); g.stocks.C1010.fuel = 30;
@@ -632,6 +641,29 @@
   test("Ticks last their stage, and the turn's own steps the turn", () => { let g = game(foot("i", 6)); const id = (x, s) => E.steps(x).find((y) => y.step === s).id; g = E.tick(E.tick(g, id(g, "I"), true), id(g, "V.A"), true); is(E.guideOf(g).done.length, 2); g = E.endStage(g); is(E.guideOf(g).done.length, 1); });
   test("7.14: initiative odds", () => { is([E.initiative(40, { rommel: false, german: false }).cw, E.initiative(40, { rommel: true }).ax, E.initiative(95, {}).cw], [3, 6, 5]); near(E.initiative(40, { german: true }).odds, 0.5, "even odds"); });
   test("Arrivals list this stage's units until they are in the game", () => { const g = game(); const k = Object.keys(E.REF.units).find((x) => E.REF.units[x].side === "cw" && Array.isArray(E.REF.units[x].arr)), [gt, ops] = E.REF.units[k].arr; Object.assign(g, { gt, ops }); is(E.arriving(g, `${gt}/${ops}`).includes(k), true); g.units.u = unit("u", k); is(E.arriving(g, `${gt}/${ops}`).includes(k), false); });
+  test("50.12: a city with endless supplies has ammunition in it", () => {
+    is(illegal(E.planMove(game(crusaders()), plan(["t"], [{ hex: "E1829", terrain: "major_city", zoc: true }]))).filter((x) => /without ammunition/i.test(x)), []);
+  });
+  test("8.24, 8.63: an Engaged unit may not leave for the 2 CP of a unit in Contact", () => {
+    const u = crusaders({ cargo: { ...E.noStock(), ammo: 50 } }); u.stage.contact = "engaged"; const go = (breakOff) => E.planMove(game(u), plan(["t"], [{}], { breakOff }));
+    has(go("contact"), "pays 4 CP"); is([go("engaged").legal, go("engagedFree").legal], [true, true]);
+  });
+  test("9.16: a garrison takes no stacking room in its own hex", () => {
+    const keys = Object.keys(E.REF.units).filter((k) => E.REF.units[k].sheet === "The Tobruk Garrison" && E.makeUnit(k, "x").sp > 0 && !E.REF.units[k].hq), one = E.makeUnit(INF10, "x").sp, n = Math.floor(E.REF.terrain.major_city.stack / one), ids = Array.from({ length: n }, (_, i) => `n${i}`);
+    const g = (hex, from) => ({ ...game(...keys.map((k, i) => unit(`g${i}`, k, { hex, parent: null })), ...ids.map((id) => unit(id, INF10, { hex: from }))), side: "ax" }), full = (r) => r.filter((x) => /Stacking Points/.test(x)).length;
+    const go = (hex) => full(illegal(E.planMove(g(hex, "C1010"), plan(ids, [{ hex, terrain: "major_city" }])))), see = (hex) => full(E.attention(g(hex, hex)).map((x) => x.text)); is([keys.length > 0, n > 0], [true, true]);
+    is([go("C4807"), go("C4321")], [0, 1], "moving in"); is([see("C4807"), see("C4321")], [0, 1], "attention");
+  });
+  test("9.25: at most five companies and batteries that stand alone in a hex, but any number in a Major City", () => {
+    const CO = find((r, k) => { const u = E.makeUnit(k, "x"); return r.side === "cw" && !r.hq && u.sp === 0 && E.isCombat(u) && E.toeOf(u) > 0 && !["convoy", "squad"].includes(u.cls); }), men = (n, hex) => Array.from({ length: n }, (_, i) => unit(`c${i}`, CO, { hex, parent: null }));
+    const r = (n, hex) => illegal(E.planMove(game(...men(n, hex), unit("x", CO)), plan(["x"], [{ hex, terrain: E.map.groundAt(hex) }]))).filter((x) => /companies/.test(x)).length;
+    const AA = find((x, k) => { const u = E.makeUnit(k, "x"); return !x.hq && u.sp === 0 && E.toeOf(u) > 0 && !["convoy", "squad"].includes(u.cls) && u.groups.every((g) => g.w && E.REF.weapons[g.w].cat === "anti_air"); });
+    is([r(4, "C3016"), r(5, "C3016"), r(5, "E1829")], [0, 1, 0]); has({ issues: E.attention(game(...men(6, "C3016"))) }, "five companies");
+    const g = game(), l = [...men(5, "C3016"), unit("a", AA, { hex: "C3016", parent: null }), unit("b", AA, { hex: "C3016", parent: null })]; is(E.looseIn(g, "C3016", l), 7); g.works = { hexes: { C3016: { air: { type: "strip", level: 1 } } }, jobs: [] }; is(E.looseIn(g, "C3016", l), 6, "one is free at a landing strip");
+  });
+  test("46.17: anti-aircraft units are free in a Major City, but not in the open", () => {
+    const AA = find((u) => u.side === "cw" && !u.hq && u.sp > 0 && u.groups.length && u.groups.every((g) => g.w && E.REF.weapons[g.w].cat === "anti_air")); const r = (hex) => E.stackIn(game(), hex, [unit("q", AA, { hex })]); is([r("E1829"), r("C3016") > 0], [0, true]); is(E.stackIn(game(), "", [unit("q", INF10)]) > 0, true, "not placed");
+  });
   test("Attention finds broken and empty units", () => { const g = game(foot("i", 6, { coh: -26 })); has({ issues: E.attention(g) }, "\u221226 or worse"); has({ issues: E.attention(g) }, "no ammunition"); });
 
   /* ---- found in the combat review ---- */

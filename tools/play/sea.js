@@ -41,12 +41,12 @@
     }
   }
   /** An engineer battalion, detached if it must be, walks to the port that needs one most. */
-  function sendCrew(s) {
+  function* sendCrew(s) {
     const g = G(s), b = book(), crews = (b.crew = b.crew || {}), down = LAND.filter((k) => E.portOf(g, k).held === s && !P.zoc(s).zoc.has(hexIn(k)) && DOWN.slice(1).some((d) => E.portOf(g, k)[d])), name = down[0]; if (!name) { delete crews[s]; return; }
     const able = (u) => u && E.canWork(u) && !u.hq && validHex(hexOf(g, u)) && !spent(u) && !u.stage.moved && !u.flags.working && E.toeOf(u) >= 1 && P.dist(hexOf(g, u), hexIn(name)) < 60, all = Object.values(g.units).filter(able); let u = g.units[crews[s]]; if (u && !able(u)) return;
     if (!u) { u = all.sort((x, y) => P.dist(hexOf(g, x), hexIn(name)) - P.dist(hexOf(g, y), hexIn(name)))[0]; if (!u) return; crews[s] = u.id; }
     P.ref.hold = [...new Set([...(P.ref.hold || []), s + u.id])]; if (hexOf(g, u) === hexIn(name)) return;
-    if (!isTop(g, u)) P.byHand(s, "Engineers detached", (n) => { const x = n.units[u.id], h = n.units[x.parent]; x.hex = hexOf(n, x); x.parent = null; x.stage.own += 1; if (h) h.stage.own += 1; }); P.march(s, "engineers go to a port", [u.id], hexIn(name), { shy: true, quiet: true });
+    if (!isTop(g, u) && !act(s, "a unit is detached", (n) => E.detach(n, { id: u.id }), { quiet: true })) return; yield* P.marching(s, "engineers go to a port", [u.id], hexIn(name), { shy: true, quiet: true });
   }
   /** Air attacks on ports, when no air module plays them: a raid every fourth Game-Turn, worked out on table 41.5. */
   function portRaids() {
@@ -65,10 +65,10 @@
     for (const k of KINDS) { out[k] = Math.max(0, Math.floor(Math.floor(room) * share(k) / T[k])); have[k] = (have[k] || 0) + out[k]; } return out;
   }
   const loaded = (gt) => sum(S.lanes, (l) => E.convoyInfo(G("ax"), gt, l.id).tons);
-  function plan(gt, early = false) {
+  function plan(gt, early = false, die = 0) {
     if (gt > 111) return; const g0 = G("ax");
     if (!E.sea(g0).turns[gt]) {
-      const d = P.d6(), letter = S.levels[gt] ? undefined : "C"; if (!act("ax", "roll the convoy tonnage", (g) => E.rollConvoy(g, { gt, die: d, letter, early }))) return;
+      const d = die || P.d6(), letter = S.levels[gt] ? undefined : "C"; if (!act("ax", "roll the convoy tonnage", (g) => E.rollConvoy(g, { gt, die: d, letter, early }))) return;
       const t = E.shipping(G("ax"), gt), c = S.capacity[t.letter]; same("56.5 convoy tonnage", 1000 * Math.ceil((c.fixed + c.per * d) / 1000), t.tons, `level ${t.letter}, die ${d}`); if (S.levels[gt]) same("56.4 convoy level", S.levels[gt], t.letter);
     }
     const lanes = S.lanes.filter((l) => E.laneOpen(G("ax"), l, gt) && (gt > 2 || [2, 3, 6].includes(l.id)) && held(l.to) !== "cw"), pick = (to) => { const l = lanes.filter((x) => x.to === to); return l.length ? l[gt % l.length].id : 0; }, load = (o) => act("ax", "load a convoy", (g) => E.loadConvoy(g, { gt, early, amounts: {}, rp: {}, ...o }));
@@ -81,14 +81,14 @@
       if (k) P.count("Replacement Points without room in a convoy", k);
     }
     const est = {}, need = (to) => (est[to] = est[to] || (() => { const h = stockAt(to); for (const c of E.sea(G("ax")).convoys.filter((y) => E.laneOf(y.lane).to === to)) for (const k of KINDS) h[k] += c[k]; return h; })());
-    const ports = [["Tobruk", 1], ["Benghazi", 1.5], ...(E.sea(G("ax")).open ? [["Bizerta", 0.3]] : []), ["Tripoli", 1]];
+    const east = held("Tobruk") === "ax" && E.portNow(G("ax"), "Tobruk").level > 0 && toeNear("cw", hexIn("Tobruk"), 4) < 1, ports = [["Tobruk", 1], ["Benghazi", east ? 0.35 : 1.5], ...(E.sea(G("ax")).open ? [["Bizerta", 0.3]] : []), ["Tripoli", 1]];
     for (const [to, scale] of ports) for (const ops of [1, 2, 3]) {
       const lane = pick(to); if (!lane || (to !== "Tripoli" && to !== "Bizerta" && toeNear("cw", hexIn(to), 3) > toeNear("ax", hexIn(to), 1))) continue; const left = E.shipping(G("ax"), gt).left; if (left < 8) break; const room = to === "Tripoli" && ops === 3 ? Math.min(left, 15000) : E.roomFor(G("ax"), { gt, lane, ops }), want = to === "Tripoli" ? Math.min(room, Math.ceil(left / (4 - ops))) : room;
       let amounts = mix(want, need(to), scale); if (to === "Tripoli" && ops === 3 && sum(KINDS, (k) => amounts[k] * T[k]) < left / 2) amounts = { ammo: Math.floor(want * 0.35 / T.ammo), fuel: Math.floor(want * 0.45 / T.fuel), stores: Math.floor(want * 0.19) };
       if (any(amounts)) load({ lane, ops, amounts });
     }
     const t = E.shipping(G("ax"), gt); if (loaded(gt) > t.tons + 1e-6) P.note("check", "56.22 convoys", `${loaded(gt)} tons in convoys of ${t.tons}`);
-    if (gt % 9 === 4 && t.left < 8) {                                                                              // the player changes his mind before the phase ends
+    if (!P.solo && gt % 9 === 4 && t.left < 8) {                                                                              // the player changes his mind before the phase ends
       const c = E.lots(G("ax"), gt).find((x) => KINDS.some((k) => x[k] > 0) && !Object.keys(x.rp).length); if (c && act("ax", "take cargo out again", (g) => E.unloadConvoy(g, c.id))) { const back = E.cargoTons(c); if (!near(E.shipping(G("ax"), gt).left, t.left + back)) P.note("check", "take cargo out again", `${E.shipping(G("ax"), gt).left} tons free, should be ${t.left + back}`); load({ lane: c.lane, ops: c.ops, amounts: { ammo: c.ammo, fuel: c.fuel, stores: c.stores } }); }
     }
   }
@@ -107,21 +107,22 @@
 
   /* ---------- the boxes off the map ---------- */
   const inBox = (u, box) => u.cls === "convoy" && !u.trip && !validHex(normHex(u.hex)) && E.campOf(G("ax"), u) === box && !u.parent;
-  function boxes() {
+  function* boxes() {
     const b = book(), key = E.stageKey(G("ax")), free = (id) => { const u = G("ax").units[id]; return u && !spent(u) && !u.stage.moved && b.boxed[id] !== key; }, go = (id, o) => { const a = act("ax", "trucks travel off the map", (g) => E.travel(g, { id, ...o }), { quiet: true }); if (a) delete b.boxed[id]; else P.count("trucks cannot leave the box or the edge"); return a; };
-    for (const u of Object.values(G("ax").units)) if (u.cls === "convoy" && !u.parent && !validHex(normHex(u.hex)) && !u.trip && !E.campOf(G("ax"), u)) act("ax", "trucks wait in a box", (g) => E.toBox(g, u.id, "Tripoli"));
-    if (G("ax").gt % 25 === 3 && G("ax").ops === 1) { const u = Object.values(G("ax").units).find((x) => inBox(x, "Tripoli")); if (u) probe("ax", "trucks wait in a box", (g) => E.toBox(g, u.id, "Tunis")); }
-    for (const u of Object.values(G("ax").units).filter((x) => x.cls === "convoy" && x.trip && !spent(x))) go(u.id, G("ax").gt % 20 === 7 && u.trip.done === 1 && u.trip.to === "the map" && !b.turned ? ((b.turned = true), { back: true }) : {});
+    if (!P.solo) for (const u of Object.values(G("ax").units)) if (u.cls === "convoy" && !u.parent && !validHex(normHex(u.hex)) && !u.trip && !E.campOf(G("ax"), u)) act("ax", "trucks wait in a box", (g) => E.toBox(g, u.id, "Tripoli"));
+    if (!P.solo && G("ax").gt % 25 === 3 && G("ax").ops === 1) { const u = Object.values(G("ax").units).find((x) => inBox(x, "Tripoli")); if (u) probe("ax", "trucks wait in a box", (g) => E.toBox(g, u.id, "Tunis")); }
+    for (const u of Object.values(G("ax").units).filter((x) => x.cls === "convoy" && x.trip && !spent(x))) { const on = go(u.id, !P.solo && G("ax").gt % 20 === 7 && u.trip.done === 1 && u.trip.to === "the map" && !b.turned ? ((b.turned = true), { back: true }) : {}); if (!on && P.solo) P.left(`${u.name} stands still on the way to ${u.trip.to}: ${P.why(E.travel(G("ax"), { id: u.id })).join(" ")} See the Campaign page.`); }
     // Loaded trucks leave in the stage after they were loaded (8.88).
     if (b.tunis && !G("ax").units[b.tunis]) b.tunis = "";
     for (const u of Object.values(G("ax").units).filter((x) => inBox(x, "Tripoli") && E.truckTotal(x) >= 1)) {
-      if (!free(u.id)) continue; const g = G("ax"), full = !!b.boxed[u.id] && any(u.cargo), dest = mapDump(); if (b.tunis === u.id && full) continue;
+      if (!free(u.id)) continue; const g = G("ax"), full = any(u.cargo) && (!!b.boxed[u.id] || E.loadOf(u) > 0.6), dest = mapDump(); if (b.tunis === u.id && full) continue;
       if (!full) { if (!b.tunis && E.sea(g).open && sum(KINDS, (k) => E.sea(g).box.Tunis[k] * T[k]) > 300 && go(u.id, { to: "Tunis" })) b.tunis = u.id; continue; }
+      if (P.solo && dest) { const a = E.travel(g, { id: u.id, to: "the map" }); if (a.issues.some((i) => i.level === "cost" && /stand still on the way/.test(i.text))) { P.left(`${u.name} waits in Tripoli: there is not enough fuel for the way to the map.`); continue; } }
       if (dest && go(u.id, { to: "the map" })) { P.ref.route = P.ref.route || {}; P.ref.route[`ax${u.id}`] = dest; if (!b.shuttle.includes(u.id) && b.shuttle.length < 10) b.shuttle.push(u.id); }
     }
     for (const u of Object.values(G("ax").units).filter((x) => inBox(x, "Tunis"))) if (free(u.id) && (b.boxed[u.id] || G("ax").gt % 4 === 0) && go(u.id, { to: "Tripoli" }) && b.tunis === u.id && !any(u.cargo)) b.tunis = "";
     // Empty stacks of the shuttle go back for more.
-    b.shuttle = b.shuttle.filter((id) => G("ax").units[id] && !G("ax").units[id].parent); for (const id of b.shuttle) { const u = G("ax").units[id], h = hexOf(G("ax"), u); if (!validHex(h) || spent(u) || E.truckLoad(u.cargo, u.trucks) > 0.5) continue; const lack = Math.floor(24 * E.truckTotal(u) - (u.cargo.fuel || 0) - u.fuel), left = Math.floor(E.have(G("ax"), h, "fuel")) - 200; if (h !== "A2802" && lack > 0 && E.placeAt(G("ax"), h).dump === "real") { if (left < lack) continue; act("ax", "fuel for the way back", (g) => E.transfer(g, { id, hex: h, dir: "load", amounts: { ...E.noStock(), fuel: lack, water: Math.max(0, Math.floor(Math.min(6 * E.truckTotal(u) - (u.cargo.water || 0), E.have(G("ax"), h, "water")))) } }), { quiet: true }); } if (h === "A2802") go(id, { to: "Tripoli" }); else P.march("ax", "empty trucks go back", [id], "A2802", { convoy: true, quiet: true, cp: E.workCpa(G("ax"), id) || 0 }); }
+    b.shuttle = b.shuttle.filter((id) => G("ax").units[id] && !G("ax").units[id].parent); for (const id of b.shuttle) { const u = G("ax").units[id], h = hexOf(G("ax"), u); if (!validHex(h) || spent(u) || E.truckLoad(u.cargo, u.trucks) > 0.5) continue; const lack = Math.floor(24 * E.truckTotal(u) - (u.cargo.fuel || 0) - u.fuel), left = Math.floor(E.have(G("ax"), h, "fuel")) - 200; if (h !== "A2802" && lack > 0 && E.placeAt(G("ax"), h).dump === "real") { if (left < lack) continue; act("ax", "fuel for the way back", (g) => E.transfer(g, { id, hex: h, dir: "load", amounts: { ...E.noStock(), fuel: lack, water: Math.max(0, Math.floor(Math.min(6 * E.truckTotal(u) - (u.cargo.water || 0), E.have(G("ax"), h, "water")))) } }), { quiet: true }); } if (h === "A2802") go(id, { to: "Tripoli" }); else yield* P.marching("ax", "empty trucks go back", [id], "A2802", { convoy: true, quiet: true, cp: E.workCpa(G("ax"), id) || 0 }); }
   }
   /** The trucks left in the boxes load for the next stage, or unload what they brought from Tunis. */
   function boxLoads() {
@@ -144,7 +145,7 @@
 
   /* ---------- Axis coastal ships ---------- */
   /** Sea hexes and off-map boxes between two ports, as counted on the map: a tenth more than the straight line. Tripoli is two boxes from the edge near Nofilia. */
-  const EDGE = "A2703", hexesTo = (a, b) => Math.max(1, Math.ceil(1.1 * P.dist(a, b)));
+  const EDGE = "A2703", hexesTo = (a, b) => (P.solo && E.map.seaWay(a, b)) || Math.max(1, Math.ceil(1.1 * P.dist(a, b)));
   const seaway = (a, b) => { const A = S.ports[a] && S.ports[a].box, B = S.ports[b] && S.ports[b].box; if (A && B) return { boxes: 2, hexes: 0 }; const x = A ? EDGE : hexIn(a), y = B ? EDGE : hexIn(b), box = A || B; return { boxes: box ? (box === "Tunis" ? 4 : 2) : 0, hexes: hexesTo(x, y) }; };
   const openTo = (name) => { const r = E.portNow(G("ax"), name); return r.held === "ax" && !r.closed && r.level > 0 && !(hexIn(name) && P.zoc("ax").hold.has(hexIn(name))); };
   const takes = (name, s) => { const h = hexIn(name), c = h ? E.capacity(G("ax"), h) : null; return c ? Math.max(0, c[s] - (Number((G("ax").stocks[h] || {})[s]) || 0) - E.landedOf(G("ax"), h, s)) : Infinity; };
@@ -152,11 +153,13 @@
     const b = book();
     for (const k of Object.keys(S.ships)) for (let leg = 0; leg < 4; leg++) {
       const x = E.ship(G("ax"), k), left = 50 - x.cp, at = x.at; let v = b.ships[k]; if (left < 5) break;
-      if (!S.ports[at] && !v) v = b.ships[k] = { to: "Tripoli", boxes: 2, hexes: 30 }; if (v && !openTo(v.to)) { const to = ["Benghazi", "Tripoli"].find(openTo); if (to === "Tripoli" && v.to !== to && !v.boxes) v = { to, boxes: 2, hexes: v.hexes + hexesTo(EDGE, hexIn(v.to) || EDGE) }; else v = { to, boxes: v.boxes, hexes: v.hexes + 10 }; b.ships[k] = v; }
+      if (P.solo && !S.ports[at] && !v) { P.left(`Coastal ship ${k} is at sea and I do not know where to. Move it on the Ports page.`); break; }
+      if (!S.ports[at] && !v) v = b.ships[k] = { to: "Tripoli", boxes: 2, hexes: 30 }; if (v && !openTo(v.to)) { const to = ["Benghazi", "Tripoli"].find(openTo); if (to === "Tripoli" && v.to !== to && !v.boxes) v = { to, boxes: 2, hexes: v.hexes + hexesTo(EDGE, hexIn(v.to) || EDGE) }; else if (P.solo && (v.boxes || !S.ports[v.to] || !S.ports[to] || S.ports[to].box || S.ports[v.to].box)) { P.left(`Coastal ship ${k} was on its way to ${v.to}, which is closed to it. Send it on yourself, on the Ports page.`); break; } else v = { to, boxes: v.boxes, hexes: v.hexes + (P.solo ? hexesTo(hexIn(v.to), hexIn(to)) : 10) }; b.ships[k] = v; }
       if (v && v.to === at) v = b.ships[k] = null;          // sent on to the port where it lies
+      const fwd = ["Tobruk", "Bardia", "Sollum", "Derna", "Mersa Matruh"].filter((n) => n !== at && openTo(n) && toeNear("cw", hexIn(n), 3) < 1);
       let load = null; if (!v) {
-        if (x.n) { const off = Math.floor(Math.min(x.n, E.portNow(G("ax"), at).left / T[x.s], takes(at, x.s))); if (off > 0 && openTo(at)) { if (!sail(k, { off })) break; continue; } if (openTo(at) && takes(at, x.s) > 0) break; }
-        const fwd = ["Tobruk", "Bardia", "Sollum", "Derna", "Mersa Matruh"].filter((n) => n !== at && openTo(n) && toeNear("cw", hexIn(n), 3) < 1), to = at === "Tripoli" ? ["C", "D"].includes(k) && E.sea(G("ax")).open && E.sea(G("ax")).box.Tunis.fuel > 4000 && !x.n && G("ax").gt % 3 === 0 ? "Bizerta" : ["Benghazi", "Zuetina", "Ras el Ali", "Nofilia"].find(openTo) : at === "Benghazi" && (["C", "D"].includes(k) || x.n) ? fwd[0] : at === "Benghazi" || at === "Bizerta" ? "Tripoli" : openTo("Benghazi") ? "Benghazi" : "Tripoli"; if (!to) break;
+        if (x.n) { const off = Math.floor(Math.min(x.n, E.portNow(G("ax"), at).left / T[x.s], takes(at, x.s))); if (off > 0 && openTo(at)) { if (!sail(k, { off })) break; continue; } if (openTo(at) && takes(at, x.s) > 0 && !(at === "Benghazi" && fwd.length)) break; }
+        const to = at === "Tripoli" ? ["C", "D"].includes(k) && E.sea(G("ax")).open && E.sea(G("ax")).box.Tunis.fuel > 4000 && !x.n && G("ax").gt % 3 === 0 ? "Bizerta" : ["Benghazi", "Zuetina", "Ras el Ali", "Nofilia"].find(openTo) : at === "Benghazi" && (["C", "D"].includes(k) || x.n) ? fwd[0] : at === "Benghazi" || at === "Bizerta" ? "Tripoli" : openTo("Benghazi") ? "Benghazi" : "Tripoli"; if (!to) break;
         if (!x.n && openTo(at) && !(at === "Tripoli" && to === "Bizerta") && ["Tripoli", "Bizerta"].concat(fwd.length ? ["Benghazi"] : []).includes(at)) {
           const have = stockAt(to), mine = stockAt(at), s = KINDS.filter((q) => mine[q] > (S.ports[at].box ? (q === "fuel" ? 800 : 0) : GOAL[q] / 4) && takes(to, q) > 0).sort((p, q) => have[p] / GOAL[p] - have[q] / GOAL[q])[0]; if (s) { const n = Math.floor(Math.min(E.shipMost(k, s), mine[s] - (S.ports[at].box ? (s === "fuel" ? 800 : 0) : GOAL[s] / 4), E.portNow(G("ax"), at).left / T[s], takes(to, s))); if (n > 0) load = { s, n }; } if (!load) break;
         } else if (!x.n && ["Tripoli", "Benghazi"].includes(at) && !(at === "Tripoli" && to === "Bizerta") && !(at === "Benghazi" && to === "Tripoli")) break;
@@ -185,7 +188,7 @@
     const rested = (u) => { const g = G("cw"), all = E.membersOf(g, u.id); return isTop(g, u) && !u.rp && u.cls !== "squad" && !u.train && !(P.ref.hold || []).includes(`cw${u.id}`) && !all.some((m) => spent(m) || m.stage.moved || m.flags.working || m.stage.train || m.stage.reserve || m.train || m.school) && E.workCpa(g, u.id) != null; };
     const run = (what, from, to, u) => { const was = E.portNow(G("cw"), to), x = E.seaLoad(G("cw"), [u.id]); if (!act("cw", what, (g) => E.seaMove(g, { ids: [u.id], from, to }))) return; const now = E.portNow(G("cw"), to), v = G("cw").units[u.id]; same("30.55 a transfer costs the whole CPA", E.workCpa(G("cw"), u.id) || 0, v.stage.own, u.name); if (hexOf(G("cw"), v) !== hexIn(to)) P.note("check", what, "not in the port"); if (!near(now.use.spIn, was.use.spIn + x.sp)) P.note("check", what, `Stacking Points ${was.use.spIn} and ${x.sp} make ${now.use.spIn}`); };
     if (dest && fine("Alexandria")) {
-      const g = G("cw"), r = E.portNow(g, dest), here = Object.values(g.units).filter((u) => S.ports.Alexandria.hexes.includes(normHex(u.hex)) && rested(u)), men = here.filter((u) => !E.isConvoy(u) && E.toeOf(u) > 0 && E.isCombat(u) && !/garrison|\bAA\b|training/i.test(u.name)).find((u) => { const x = E.seaLoad(g, [u.id]); return x.sp <= r.spIn && x.tons <= r.left && x.tons + r.use.in + r.use.out <= Math.floor(r.base * (1 - 0.1 * Math.floor(x.sp))) && !(r.crowded && x.sp > r.spIn); }); if (men) run("troops by sea", "Alexandria", dest, men);
+      const g = G("cw"), r = E.portNow(g, dest), here = Object.values(g.units).filter((u) => S.ports.Alexandria.hexes.includes(normHex(u.hex)) && rested(u)), men = here.filter((u) => !E.isConvoy(u) && E.toeOf(u) > 0 && E.isCombat(u) && !/garrison|\bAA\b|training/i.test(u.name)).find((u) => { const x = E.seaLoad(g, [u.id]); const at = hexIn(dest), there = Object.values(g.units).filter((y) => isTop(g, y) && normHex(y.hex) === at), most = (REF.terrain[E.map.groundAt(at)] || {}).stack; return !(most != null && E.stackIn(g, at, [...there, u]) > most) && x.sp <= r.spIn && x.tons <= r.left && x.tons + r.use.in + r.use.out <= Math.floor(r.base * (1 - 0.1 * Math.floor(x.sp))) && !(r.crowded && x.sp > r.spIn); }); if (men) run("troops by sea", "Alexandria", dest, men);
       const t = Object.values(G("cw").units).find((u) => E.isConvoy(u) && u.cls === "convoy" && S.ports.Alexandria.hexes.includes(normHex(u.hex)) && rested(u) && E.truckTotal(u) >= 1 && E.seaLoad(G("cw"), [u.id]).tons <= Math.min(E.portNow(G("cw"), dest).left, E.portNow(G("cw"), "Alexandria").left)); if (t) run("trucks by sea", "Alexandria", dest, t);
     }
     if (G("cw").ops === 3 && G("cw").gt % 5 === 0) for (const from of ["Tobruk", "Mersa Matruh"]) if (fine(from) && fine("Alexandria")) { const u = Object.values(G("cw").units).find((x) => normHex(x.hex) === hexIn(from) && !E.isConvoy(x) && rested(x) && x.max > 0 && E.toeOf(x) > 0 && E.ownStrength(x) < x.max / 2 && E.seaLoad(G("cw"), [x.id]).sp <= E.portNow(G("cw"), from).spOut); if (u) { run("worn troops go back by sea", from, "Alexandria", u); break; } }
@@ -252,6 +255,7 @@
   function bases() {
     if (alone() || P.cw.ops !== 2 || P.cw.gt % 2) return; const jobs = [["cw", "Luqa", "Malta scouts", null, 9], ["cw", "Takali", "Malta bombers", /Wellington|Blenheim Mk. IV$|Swordfish/, 12], ["ax", "Sicily", "Bombers in Sicily", /S.M. 79|Cant Z. 1007|S.M. 84|B.R. 20/, 12]];
     for (const [s, base, name, type, n] of jobs) {
+      if (P.solo && s !== P.solo) continue;
       if (s === "cw" && !E.maltaLevel(P.cw, base)) continue; const have = E.squads(G(s)).find((q) => q.name === name && !q.dead); if (have && have.lots.length) continue; const x = E.airReach(G(s), "transfer", base).find((y) => !y.why.length && !y.s.raid && !(validHex(y.l.at) && ["sandstorm", "rainstorm"].includes(E.weatherAt(G(s), y.l.at))) && !E.planeOf(y.l.t).boat && (type ? type.test(y.l.t) : scout(y.l) >= 0) && ready(G(s), y) >= 2 && y.l.at !== base && !(s === "cw" ? E.MALTA : ["Sicily", "Italy"]).includes(y.l.at) && y.l.n >= 2); if (!x) { P.count(`no planes to send to ${base}`); continue; }
       if (!have && !act(s, "raise a squadron", (g) => E.raiseSquad(g, { nat: E.planeOf(x.l.t).nat, name, base, role: "bomber", boat: false, sgsu: false }))) continue; const q = E.squads(G(s)).find((y) => y.name === name), was = q.lots.length, k = Math.min(ready(G(s), x), n, (E.squadSize(G(s), q) || { all: 12 }).all); act(s, "bombers change theatre", (g) => E.flyMission(g, { what: "transfer", to: base, take: { [x.key]: k }, join: q.id })); if (E.squads(G(s)).find((y) => y.name === name).lots.length === was) P.count(`the transfer to ${base} is not there yet`);
     }
@@ -309,11 +313,14 @@
   };
   M.sea = () => {
     holders(); mends(); if (P.cw.ops === 1) { P.safe("planes", planes); P.safe("convoy raids", convoys, "cw"); P.safe("raid on Malta", malta, "ax"); }
-    P.safe("planes to the islands", bases); P.safe("fleet", fleet, "cw"); P.safe("Chariot raid", chariot, "ax"); portRaids(); for (const s of P.order()) P.safe("harbor works", () => { sendCrew(s); works(s); }, s);
-    P.safe("supplies by sea", coast, "cw"); P.safe("convoys land", land, "ax"); P.safe("boxes off the map", () => { boxes(); boxLoads(); }, "ax");
+    P.safe("planes to the islands", bases); P.safe("fleet", fleet, "cw"); P.safe("Chariot raid", chariot, "ax"); portRaids(); for (const s of P.order()) P.safe("harbor works", () => works(s), s);
+    P.safe("supplies by sea", coast, "cw"); P.safe("convoys land", land, "ax"); P.safe("boxes off the map", boxLoads, "ax");
   };
+  M.move = (s) => { P.safe("engineers for the ports", () => P.run(sendCrew(s)), s); };
   M.land = (s) => { if (s === "cw") { bombard(); answer(); } };
-  M.trucks = (s) => { if (s === "cw") troops(); else ships(); };
+  M.trucks = (s) => { if (s === "cw") troops(); else { P.safe("boxes off the map", () => P.run(boxes()), "ax"); ships(); } };
   M.close = (s) => { readyAll(s); if (s === "cw") keepShips(); };
+  /* The parts pilot.js uses for one player's own book. */
+  Object.assign(M, { sendCrew, toeNear, plan, landConvoys: land, boxes, boxLoads, coast, troops, ships, LAND, hexIn, book, come, bases, crew, fly, atSea, scout, ground, SHORE }); P.sea = M;
   P.modules.push(M);
 })(window.P);

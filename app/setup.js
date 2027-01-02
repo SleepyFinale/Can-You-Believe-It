@@ -262,5 +262,5 @@
     });
   }
 
-  Object.assign(E, { blankUnits, standIn, arrivalOf, placeAway, setupOf, settingUp, setupBook: book, setupRows: mine, setupParts: partsOf, setupHosts: hosts, setupRaw: raw, setupLearning: learning, needsHost, fixedRow: noChoice, placeRow, poolRest, fieldList, handOut, loadTrucks, supplyRest, dumpsOf, dumpCounters: counters, dummiesLeft, sitesLeft, placeSite, sitesAwaited: awaits, strangeStock: strange, fixedDumps, placeDumps, placeHurt, setupOthers: others, setAll, setupLeft, setupDue, setupByHand: byHand, upgradeGuns, truckText, stockText });
+  Object.assign(E, { setupAllows: allowed, blankUnits, standIn, arrivalOf, placeAway, setupOf, settingUp, setupBook: book, setupRows: mine, setupParts: partsOf, setupHosts: hosts, setupRaw: raw, setupLearning: learning, needsHost, fixedRow: noChoice, placeRow, poolRest, fieldList, handOut, loadTrucks, supplyRest, dumpsOf, dumpCounters: counters, dummiesLeft, sitesLeft, placeSite, sitesAwaited: awaits, strangeStock: strange, fixedDumps, placeDumps, placeHurt, setupOthers: others, setAll, setupLeft, setupDue, setupByHand: byHand, upgradeGuns, truckText, stockText });
 })(typeof window !== "undefined" ? window : globalThis);
